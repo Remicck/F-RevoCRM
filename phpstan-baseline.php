@@ -686,6 +686,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ComboUtil.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$entity of function updateInventoryProductRel expects VTEntityData, VTWorkflowEntity given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryHandler.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 4,
@@ -880,36 +886,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$column_fields on CRMEntity\\|null\\.$#',
 	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordCountWithConditions\\(\\) never returns null so it can be removed from the return type\\.$#',
-	'identifier' => 'return.unusedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForAggrFunction\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdForPDF\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Vtiger_InventoryPDFController\\:\\:getChildReferenceRecordIdWithConditions\\(\\) should return array\\<int, string\\|null\\> but returns array\\<int, int\\|string\\|null\\>\\.$#',
-	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -951,6 +927,30 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of function getEntityName expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$referenceRecordIds of static method Vtiger_InventoryPDFController\\:\\:getAggsetAverage\\(\\) expects array\\<int, string\\|null\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$referenceRecordIds of static method Vtiger_InventoryPDFController\\:\\:getAggsetMax\\(\\) expects array\\<int, string\\|null\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$referenceRecordIds of static method Vtiger_InventoryPDFController\\:\\:getAggsetMin\\(\\) expects array\\<int, string\\|null\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$referenceRecordIds of static method Vtiger_InventoryPDFController\\:\\:getAggsetSum\\(\\) expects array\\<int, string\\|null\\>, array\\<int, int\\|string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -1004,7 +1004,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of function getMergedDescription expects int\\|string, string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$id of function getMergedDescription expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -1023,12 +1023,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$replacement of function preg_replace expects array\\<float\\|int\\|string\\>\\|string, int given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -1064,12 +1058,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$andor might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$childModuleName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -1077,12 +1065,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$childModuleReferenceColumn might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$modelColumnLeft might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
@@ -1132,60 +1114,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "/" between string and 1048576 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, string\\|null\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getAllPickListValues invoked with 3 parameters, 1\\-2 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Left side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.leftAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'due_date\' and \'due_date\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset int\\<min, \\-1\\>\\|int\\<1, max\\> does not exist on array\\<string, string\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
@@ -1256,30 +1184,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$fileicon might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$outgoingCallPermission might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$parentReferenceFieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$referenceFieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
 	'count' => 3,
@@ -1301,24 +1205,6 @@ $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
 	'identifier' => 'assignOp.invalid',
 	'count' => 2,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getOrderByForFolder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getSortOrderForFolder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
@@ -1388,18 +1274,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$recordNavigationInfo might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$searchKey might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 2,
@@ -1460,33 +1334,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int, array\\<string, mixed\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\-" between int\\|string and 1 results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -1504,24 +1354,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getTableName\\(\\) on WebserviceField\\|null\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 3,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'eventstatus\' and \'eventstatus\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
@@ -1574,30 +1406,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 3 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, non\\-empty\\-string, non\\-empty\\-string, non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 6,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset string might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -1634,56 +1442,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always true\\.$#',
-	'identifier' => 'booleanOr.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Ternary operator condition is always true\\.$#',
-	'identifier' => 'ternary.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$field in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$ownerField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int, array\\<string, mixed\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:buildWhereClauseConditionForCalendar\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -1724,32 +1484,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between \'birthday\' and \'birthday\' will always evaluate to true\\.$#',
 	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'eventstatus\' and \'eventstatus\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'columnname\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
@@ -1760,7 +1496,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: non\\-falsy\\-string, stdfilter\\?\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -1784,7 +1520,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
+	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: non\\-falsy\\-string, stdfilter\\?\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -1856,37 +1592,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of method PearDatabase\\:\\:sql_escape_string\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -1936,19 +1648,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 13,
+	'count' => 12,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 3,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$value of method QueryGenerator\\:\\:fixDateTimeValue\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -1988,61 +1694,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of \\|\\| is always true\\.$#',
-	'identifier' => 'booleanOr.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Right side of && is always true\\.$#',
-	'identifier' => 'booleanAnd.rightAlwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Strict comparison using \\!\\=\\= between bool and 10 will always evaluate to true\\.$#',
 	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Ternary operator condition is always true\\.$#',
-	'identifier' => 'ternary.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$value$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$field in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldObject in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$otherField in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 3,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$ownerField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sqlOperator might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -2056,7 +1714,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$value might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 4,
+	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -4310,14 +3968,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Access to an undefined property ADOConnection\\:\\:\\$clientFlags\\.$#',
+	'identifier' => 'property.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property adoSchema\\:\\:\\$XMLS_DEBUG\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
+	'message' => '#^Call to an undefined method ADOConnection\\:\\:setOption\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -4328,284 +3992,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method ADORecordSet\\|ADORecordSet_empty\\:\\:Move\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|non\\-empty\\-string on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on non\\-empty\\-array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$EOF on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$EOF on ADORecordSet\\|bool\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$_connectionID on ADOConnection\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$_connectionID on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$clientFlags on ADOConnection\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$debug on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$optionFlags on ADOConnection\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method AddColumnSQL\\(\\) on ADODB_DataDict\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Affected_Rows\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method CreateTableSQL\\(\\) on ADODB_DataDict\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method DBTimeStamp\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method DropColumnSQL\\(\\) on ADODB_DataDict\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method ErrorMsg\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method ErrorNo\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Execute\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 9,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method ExecuteSQLArray\\(\\) on ADODB_DataDict\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method FetchRow\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method FetchRow\\(\\) on ADORecordSet\\|bool\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method FieldCount\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method GenID\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method GetOne\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method GetRowAssoc\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method HasFailedTrans\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Insert_ID\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method LogSQL\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method MetaColumns\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method MetaTables\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Move\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method MoveNext\\(\\) on ADORecordSet\\|ADORecordSet_empty\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method PConnect\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method Quote\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method SQLDate\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method SelectLimit\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method UpdateBlob\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method UpdateBlobFile\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method disconnect\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method error\\(\\) on Logger\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method errorMsg\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method qstr\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method query\\(\\) on ADOConnection\\|false\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setOption\\(\\) on ADOConnection\\|false\\.$#',
-	'identifier' => 'method.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -4622,39 +4010,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'file\' might not exist on array\\{function\\: string, line\\?\\: int, file\\?\\: string, class\\?\\: class\\-string, type\\?\\: \'\\-\\>\'\\|\'\\:\\:\', args\\?\\: list\\<mixed\\>, object\\?\\: object\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'line\' might not exist on array\\{function\\: string, line\\?\\: int, file\\?\\: string, class\\?\\: class\\-string, type\\?\\: \'\\-\\>\'\\|\'\\:\\:\', args\\?\\: list\\<mixed\\>, object\\?\\: object\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_shift expects array, array\\<int\\|string, string\\|null\\>\\|false\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$argHostname of method ADOConnection\\:\\:PConnect\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$conn of function newDataDictionary expects ADOConnection, ADOConnection\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$db of class adoSchema constructor expects object, ADOConnection\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stristr expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
@@ -4670,9 +4028,63 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$rowNumber of method ADORecordSet\\:\\:Move\\(\\) expects int, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 3,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$s of method ADOConnection\\:\\:qStr\\(\\) expects string, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$sql of method ADOConnection\\:\\:Execute\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ts of method ADOConnection\\:\\:DBTimeStamp\\(\\) expects int\\|object, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$argUsername of method ADOConnection\\:\\:PConnect\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$nrows of method ADOConnection\\:\\:SelectLimit\\(\\) expects int, int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$argPassword of method ADOConnection\\:\\:PConnect\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#3 \\$offset of method ADOConnection\\:\\:SelectLimit\\(\\) expects int, float\\|int\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#4 \\$argDatabaseName of method ADOConnection\\:\\:PConnect\\(\\) expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
@@ -4694,51 +4106,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$callerfunc might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$colNames might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$last_insert_id might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$r might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$result in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$result_data might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$rows might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$sqlarray might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [

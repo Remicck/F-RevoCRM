@@ -266,7 +266,7 @@ class QueryGenerator {
 	public function initForCustomViewById($viewId) {
 		$customView = new CustomView($this->module);
 		$this->customViewColumnList = $customView->getColumnsListByCvid($viewId);
-		if ($this->customViewColumnList && is_array($this->customViewColumnList)) {
+		if ($this->customViewColumnList) {
 			foreach ($this->customViewColumnList as $customViewColumnInfo) {
 				$details = explode(':', $customViewColumnInfo);
 			if(empty($details[2]) && $details[1] == 'crmid' && $details[0] == 'vtiger_crmentity') {
@@ -295,19 +295,19 @@ class QueryGenerator {
 		}
 		$this->fields[] = 'id';
 
-		$this->stdFilterList = $customView->getStdFilterByCvid($viewId);
+		/** @var array{columnname?: string|null, stdfilter?: string|null, startdate?: string, enddate?: string} $stdFilterList getStdFilterByCvid() は resolveDateFilterValue() の結果か空配列を返す */
+		$stdFilterList = $customView->getStdFilterByCvid($viewId);
+		$this->stdFilterList = $stdFilterList;
 		$this->advFilterList = $customView->getAdvFilterByCvid($viewId);
 
-		if(is_array($this->stdFilterList)) {
-			$value = array();
-			if(!empty($this->stdFilterList['columnname'])) {
-				$this->startGroup('');
-				$name = explode(':',$this->stdFilterList['columnname']);
-				$name = $name[2];
-				$value[] = $this->fixDateTimeValue($name, $this->stdFilterList['startdate']);
-				$value[] = $this->fixDateTimeValue($name, $this->stdFilterList['enddate'], false);
-				$this->addCondition($name, $value, 'BETWEEN');
-			}
+		$value = array();
+		if(!empty($stdFilterList['columnname'])) {
+			$this->startGroup('');
+			$name = explode(':',$stdFilterList['columnname']);
+			$name = $name[2];
+			$value[] = $this->fixDateTimeValue($name, $stdFilterList['startdate']);
+			$value[] = $this->fixDateTimeValue($name, $stdFilterList['enddate'], false);
+			$this->addCondition($name, $value, 'BETWEEN');
 		}
 		if($this->conditionInstanceCount <= 0 && is_array($this->advFilterList) && php7_count($this->advFilterList) > 0) {
 			$this->startGroup('');
@@ -517,7 +517,8 @@ class QueryGenerator {
 				} else if ($field == 'due_date') {
 					$timeField = 'time_end';
 					$sql = $this->getSQLColumn($timeField);
-				} else if ($field == 'taskstatus' || $field == 'eventstatus') {
+				} else {
+					// $field は 'taskstatus' か 'eventstatus'
 					//In calendar list view, Status value = Planned is not displaying
 					$sql = "CASE WHEN (vtiger_activity.status not like '') THEN vtiger_activity.status ELSE vtiger_activity.eventstatus END AS status";
 				}
@@ -549,7 +550,7 @@ class QueryGenerator {
 				continue;
 			}
 
-			$field = $moduleFields[$fieldName];
+			$field = $moduleFields[$fieldName] ?? null;
 			if(!$field) continue;
 			$baseTable = $field->getTableName();
 			$tableIndexList = $this->meta->getEntityTableIndexList();
@@ -597,11 +598,12 @@ class QueryGenerator {
 		}
 		$baseTable = $this->meta->getEntityBaseTable();
 		$baseTableIndex = $moduleTableIndexList[$baseTable];
-		foreach ($this->whereFields as $fieldName) {
+		// clearConditionals() の後は null（反復しない）
+		foreach ((array) $this->whereFields as $fieldName) {
 			if(empty($fieldName)) {
 				continue;
 			}
-			$field = $moduleFields[$fieldName];
+			$field = $moduleFields[$fieldName] ?? null;
 			if(empty($field)) {
 				// not accessible field.
 				continue;
@@ -675,6 +677,7 @@ class QueryGenerator {
 			}
 		}
 		$ownerFields = $this->meta->getOwnerFields();
+		$ownerField = null;
 		if (php7_count($ownerFields) > 0) {
 			$ownerField = $ownerFields[0];
 		}
@@ -750,7 +753,7 @@ class QueryGenerator {
 				$fieldName = $conditionInfo['fieldName'];
 				$referenceFieldObject = $moduleFields[$conditionInfo['referenceField']];
 				$fields = $meta->getModuleFields();
-				$fieldObject = $fields[$fieldName];
+				$fieldObject = $fields[$fieldName] ?? null;
 
 				if(empty($fieldObject)) continue;
 
@@ -801,9 +804,10 @@ class QueryGenerator {
 		$baseTableIndex = $moduleTableIndexList[$baseTable];
 		$groupSql = $this->groupInfo;
 		$fieldSqlList = array();
-		foreach ($this->conditionals as $index=>$conditionInfo) {
+		// clearConditionals() の後は null（反復しない）
+		foreach ((array) $this->conditionals as $index=>$conditionInfo) {
 			$fieldName = $conditionInfo['name'];
-			$field = $moduleFieldList[$fieldName];
+			$field = $moduleFieldList[$fieldName] ?? null;
 			if(empty($field) || $conditionInfo['operator'] == 'None') {
 				continue;
 			}
@@ -834,9 +838,7 @@ class QueryGenerator {
 				}
 
 			}
-			if(!is_array($valueSqlList)) {
-				$valueSqlList = array($valueSqlList);
-			}
+			// getConditionValue() は常に配列を返す
 			foreach ($valueSqlList as $valueSql) {
 				if (in_array($fieldName, $this->referenceFieldList)) {
 					if($conditionInfo['operator'] == 'y'){
@@ -951,7 +953,7 @@ class QueryGenerator {
 					if($field->getColumnName() == 'eventstatus'){
 						$otherFieldName = 'taskstatus';
 					}
-					$otherField = $moduleFieldList[$otherFieldName];
+					$otherField = $moduleFieldList[$otherFieldName] ?? null;
 
 					$specialCondition = '';
 					$specialConditionForOtherField='';
@@ -1031,6 +1033,7 @@ class QueryGenerator {
 
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if(($baseModule == 'Calendar' || $baseModule == 'Events') && !$currentUserModel->isAdminUser()) {
+			/** @var Activity $moduleFocus CRMEntity::getInstance('Calendar') は Activity を返す */
 			$moduleFocus = CRMEntity::getInstance('Calendar');
 			$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 			if ($condition) {
@@ -1086,6 +1089,8 @@ class QueryGenerator {
 			$valueArray = array($value);
 		}
 		$sql = array();
+		// 未知の演算子のときは未定義の変数（null）を文字列にしていたため、空文字で初期化する
+		$sqlOperator = '';
 		if($operator == 'between' || $operator == 'bw' || $operator == 'notequal') {
 			if($field->getFieldName() == 'birthday') {
 				$valueArray[0] = getValidDBInsertDateTimeValue($valueArray[0]);
@@ -1330,11 +1335,15 @@ class QueryGenerator {
 	protected function makeGroupSqlReplacements($fieldSqlList, $groupSql) {
 		$pos = 0;
 		$nextOffset = 0;
+		if ($groupSql === null) {
+			// 置き換える箇所が無い
+			return $groupSql;
+		}
 		foreach ($fieldSqlList as $index => $fieldSql) {
 			$pos = strpos($groupSql, $index.'', $nextOffset);
 			if($pos !== false) {
 				$beforeStr = substr($groupSql,0,$pos);
-				$afterStr = substr($groupSql, $pos + strlen($index));
+				$afterStr = substr($groupSql, $pos + strlen((string) $index));
 				$nextOffset = strlen($beforeStr.$fieldSql);
 				$groupSql = $beforeStr.$fieldSql.$afterStr;
 			}
@@ -1382,7 +1391,7 @@ class QueryGenerator {
 	 */
 	public function fixDateTimeValue($name, $value, $first = true) {
 		$moduleFields = $this->getModuleFields();
-		$field = $moduleFields[$name];
+		$field = $moduleFields[$name] ?? null;
 		$type = $field ? $field->getFieldDataType() : false;
 		if($type == 'datetime') {
 			if(strrpos($value, ' ') === false) {
@@ -1605,6 +1614,8 @@ class QueryGenerator {
 			$moduleFields = $this->getModuleFields();
 			$field = $moduleFields[$fieldName];
 			$type = $field->getFieldDataType();
+			// 検索文字列が無いときは未定義の変数（null）を使っていたため、null で初期化する
+			$value = null;
 			if(isset($input['search_text']) && $input['search_text']!="") {
 				// search other characters like "|, ?, ?" by jagi
 				$value = $input['search_text'];
@@ -1621,7 +1632,7 @@ class QueryGenerator {
 					if(sizeof($mod_keys) >= 1) {
 						// Iterate on the keys, to get the first key which doesn't start with LBL_      (assuming it is not used in PickList)
 						foreach($mod_keys as $mod_idx=>$mod_key) {
-							$stridx = strpos($mod_key, 'LBL_');
+							$stridx = strpos((string) $mod_key, 'LBL_');
 							// Use strict type comparision, refer strpos for more details
 							if ($stridx !== 0) {
 								$value = $mod_key;

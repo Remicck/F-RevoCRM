@@ -248,7 +248,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		if ($fieldObject && isset($fieldObject->referenceFieldName)) {
 			// if its a reference field then we need to add the fieldname to table name
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldObject->referenceFieldName, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $referenceField, $referenceModule, $fieldname) = $matches;
 			}
 			$field = $fieldObject;
@@ -273,10 +273,10 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		foreach ($this->fields as $field) {
 			// handle for reference field
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $field, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $referenceField, $referenceModule, $fieldname) = $matches;
 				$parentReferenceFieldModel = null;
-				$parentReferenceFieldModel = $moduleFields[$field];
+				$parentReferenceFieldModel = $moduleFields[$field] ?? null;
 				if ($parentReferenceFieldModel) {
 					$columns[] = $parentReferenceFieldModel->getTableName().$referenceField.'.'.$parentReferenceFieldModel->getColumnName() .
 							' AS '.$referenceField.$fieldname;
@@ -299,7 +299,8 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				} else if ($field == 'due_date') {
 					$timeField = 'time_end';
 					$sql = $this->getSQLColumn($timeField);
-				} else if ($field == 'taskstatus' || $field == 'eventstatus') {
+				} else {
+					// $field は 'taskstatus' か 'eventstatus'
 					//In calendar list view, Status value = Planned is not displaying
 					$sql = "CASE WHEN (vtiger_activity.status not like '') THEN vtiger_activity.status ELSE vtiger_activity.eventstatus END AS status";
 				}
@@ -333,7 +334,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			if ($fieldName == 'id') {
 				continue;
 			}
-			$field = $moduleFields[$fieldName];
+			$field = $moduleFields[$fieldName] ?? null;
 			if (!$field)
 				continue;
 
@@ -341,7 +342,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			$referenceParentFieldName = '';
 			// for reference field do not add the table names to the list
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $referenceParentFieldName, $referenceModuleName, $fieldName) = $matches;
 			}
 
@@ -420,11 +421,12 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			}
 		}
 
-		foreach ($this->whereFields as $fieldName) {
+		// clearConditionals() の後は null（反復しない）
+		foreach ((array) $this->whereFields as $fieldName) {
 			if (empty($fieldName))
 				continue;
 
-			$field = $moduleFields[$fieldName];
+			$field = $moduleFields[$fieldName] ?? null;
 			if (empty($field))
 				continue; // not accessible field.
 
@@ -432,7 +434,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			$referenceParentFieldName = '';
 			// for reference field do not add the table names to the list
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $referenceParentFieldName, $referenceModuleName, $fieldName) = $matches;
 			}
 
@@ -561,6 +563,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			$tableJoinMapping[$table] = 'INNER JOIN';
 		}
 		$ownerFields = $this->meta->getOwnerFields();
+		$ownerField = null;
 		if (php7_count($ownerFields) > 0) {
 			$ownerField = $ownerFields[0];
 		}
@@ -653,15 +656,16 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		$groupSql = $this->groupInfo;
 		$fieldSqlList = array();
 
-		foreach ($this->conditionals as $index => $conditionInfo) {
+		// clearConditionals() の後は null（反復しない）
+		foreach ((array) $this->conditionals as $index => $conditionInfo) {
 			$parentReferenceField = '';
 			$baseFieldName = $fieldName = $conditionInfo['name'];
 			$parentReferenceField = $referenceModule = '';
-			$field = $moduleFieldList[$fieldName];
+			$field = $moduleFieldList[$fieldName] ?? null;
 
 			// if its a reference field then we need to add the fieldname to table name
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $baseFieldName, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $parentReferenceField, $referenceModule, $fieldName) = $matches;
 			}
 
@@ -695,9 +699,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 					}
 				}
 			}
-			if (!is_array($valueSqlList)) {
-				$valueSqlList = array($valueSqlList);
-			}
+			// getConditionValue() は常に配列を返す
 			foreach ($valueSqlList as $valueSql) {
 				if (in_array($baseFieldName, $this->referenceFieldList)) {
                     			$trim = 'TRIM';
@@ -804,7 +806,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 					if ($field->getColumnName() == 'eventstatus') {
 						$otherFieldName = 'taskstatus';
 					}
-					$otherField = $moduleFieldList[$otherFieldName];
+					$otherField = $moduleFieldList[$otherFieldName] ?? null;
 
 					$specialCondition = '';
 					$specialConditionForOtherField = '';
@@ -881,6 +883,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
 		if(($baseModule == 'Calendar' || $baseModule == 'Events') && !$currentUserModel->isAdminUser()) {
+			/** @var Activity $moduleFocus CRMEntity::getInstance('Calendar') は Activity を返す */
 			$moduleFocus = CRMEntity::getInstance('Calendar');
 			$condition = $moduleFocus->buildWhereClauseConditionForCalendar();
 
@@ -917,12 +920,12 @@ class EnhancedQueryGenerator extends QueryGenerator {
 		$parentReferenceField = '';
 		$referenceModule = '';
 		preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-		if (php7_count($matches) != 0) {
+		if (count($matches) != 0) {
 			list($full, $parentReferenceField, $referenceModule, $fieldName) = $matches;
 		}
 		if (!empty($parentReferenceField) && !empty($referenceModule)) {
 			$referenceModuleMeta = $this->getMeta($referenceModule);
-			$referenceModuleFields = $referenceModuleMeta ? $referenceModuleMeta->getModuleFields() : array();
+			$referenceModuleFields = $referenceModuleMeta->getModuleFields();
 			$orderByFieldModel = isset($referenceModuleFields[$fieldName]) ? $referenceModuleFields[$fieldName] : null;
 		} else {
 			$orderByFieldModel = isset($fieldList[$fieldName]) ? $fieldList[$fieldName] : null;

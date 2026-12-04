@@ -153,7 +153,7 @@ class Vtiger_InventoryPDFController {
 			$taxable_total = $quantity * $listPrice - $discount;
 			$taxable_total = number_format($taxable_total, $no_of_decimal_places,'.','');
 			$producttotal = $taxable_total;
-			if($this->focus->column_fields["hdnTaxType"] == "individual") {
+			if($this->focus?->column_fields["hdnTaxType"] == "individual") {
 				for($tax_count=0;$tax_count<php7_count($productLineItem['taxes']);$tax_count++) {
 					$tax_percent = $productLineItem['taxes'][$tax_count]['percentage'];
 					$total_tax_percent += $tax_percent;
@@ -310,6 +310,7 @@ class Vtiger_InventoryPDFController {
 		// Company information
 		$result = $adb->pquery("SELECT * FROM vtiger_organizationdetails", array());
 		$num_rows = $adb->num_rows($result);
+		$modelColumnLeft = null;
 		if($num_rows) {
 			$resultrow = $adb->fetch_array($result);
 
@@ -452,7 +453,7 @@ class Vtiger_InventoryPDFController {
 	 */
 	function buildCurrencySymbol() {
 		global $adb;
-		$currencyId = $this->focus->column_fields['currency_id'];
+		$currencyId = $this->focus?->column_fields['currency_id'];
 		if(!empty($currencyId)) {
 			$result = $adb->pquery("SELECT currency_symbol FROM vtiger_currency_info WHERE id=?", array($currencyId));
 			return decode_html($adb->query_result($result,0,'currency_symbol'));
@@ -627,7 +628,7 @@ class Vtiger_InventoryPDFController {
 						foreach ($referenceRecordIds as $key => $referenceRecordId) {
 							if (empty($childdescription[$key])) {
 								$loopChildBlock = $childblock;
-								$loopChildBlock = preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', $key + 1, $loopChildBlock);
+								$loopChildBlock = preg_replace('/\$' . strtolower($parentModuleName) . '-child_key_no\$/', (string) ($key + 1), $loopChildBlock);
 							} else {
 								$loopChildBlock = $childdescription[$key];
 							}
@@ -673,7 +674,7 @@ class Vtiger_InventoryPDFController {
 	 * @param int|string $recordId
 	 * @param int|false $startcount
 	 * @param int|false $limitcount
-	 * @return array<int, string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
+	 * @return array<int, int|string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
 	 */
 	private static function getChildReferenceRecordIdForPDF($match, $loopcount, $childModuleName, $parentModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
@@ -724,7 +725,7 @@ class Vtiger_InventoryPDFController {
 	 * @param int|string $recordId
 	 * @param int|false $startcount
 	 * @param int|false $limitcount
-	 * @return array<int, string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
+	 * @return array<int, int|string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
 	 */
 	private static function getChildReferenceRecordIdWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId, $looplimit, $startcount, $limitcount)
 	{
@@ -736,6 +737,8 @@ class Vtiger_InventoryPDFController {
 		preg_match_all($pattern, $childConditions, $matchChildCondition);
 		$childMouleWhereQuery = "";
 		$childMouleSortQuery = "";
+		// 最初の条件では未定義の変数（null）を使っていたため、null で初期化する
+		$andor = null;
 		foreach ($matchChildCondition[0] as $key => $matchChildConditionValue) {
 			$matchingvaluearray = explode("|", $matchChildConditionValue);
 			$ifcount = php7_count($matchingvaluearray);
@@ -749,7 +752,7 @@ class Vtiger_InventoryPDFController {
 						$matchingReferenceValue = explode('-', $matchingvalue)[1];
 						$columnname = explode(':', $matchingReferenceValue)[1]; // 子モジュール項目名
 
-						if ($allowOperator[$matchingvaluearray[$i * 4 + 2]]) {
+						if ($allowOperator[$matchingvaluearray[$i * 4 + 2]] ?? null) {
 							$operator = $allowOperator[$matchingvaluearray[$i * 4 + 2]]; // 比較演算子　$allowOperatorに含まれているものだけを使用する。
 							$addstring = "";
 							if (in_array($operator, array("LIKE", "NOT LIKE"))) {
@@ -804,7 +807,7 @@ class Vtiger_InventoryPDFController {
 	 * @param string $childModuleName
 	 * @param string $childModuleReferenceColumn
 	 * @param int|string $recordId
-	 * @return int|null 子レコードの件数（Vtiger_Functions::getChildReferenceRecordCount() の結果）
+	 * @return int 子レコードの件数（Vtiger_Functions::getChildReferenceRecordCount() の結果）
 	 */
 	private static function getChildReferenceRecordCountWithConditions($parentModuleName, $childConditions, $childModuleName, $childModuleReferenceColumn, $recordId)
 	{
@@ -816,6 +819,8 @@ class Vtiger_InventoryPDFController {
 		preg_match_all($pattern, $childConditions, $matchChildCondition);
 		$childMouleWhereQuery = "";
 		$childMouleSortQuery = "";
+		// 最初の条件では未定義の変数（null）を使っていたため、null で初期化する
+		$andor = null;
 		foreach ($matchChildCondition[0] as $key => $matchChildConditionValue) {
 			$matchingvaluearray = explode("|", $matchChildConditionValue);
 			$ifcount = php7_count($matchingvaluearray);
@@ -829,7 +834,7 @@ class Vtiger_InventoryPDFController {
 						$matchingReferenceValue = explode('-', $matchingvalue)[1];
 						$columnname = explode(':', $matchingReferenceValue)[1]; // 子モジュール項目名
 
-						if ($allowOperator[$matchingvaluearray[$i * 4 + 2]]) {
+						if ($allowOperator[$matchingvaluearray[$i * 4 + 2]] ?? null) {
 							$operator = $allowOperator[$matchingvaluearray[$i * 4 + 2]]; // 比較演算子　$allowOperatorに含まれているものだけを使用する。
 							$addstring = "";
 							if (in_array($operator, array("LIKE", "NOT LIKE"))) {
@@ -1505,12 +1510,14 @@ class Vtiger_InventoryPDFController {
 	 * @param float $ifjoincount
 	 * @param list<string> $matchingvaluearray
 	 * @param int|string $recordId
-	 * @return array<int, string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
+	 * @return array<int, int|string|null> 子レコードの crmid の一覧（Vtiger_Functions::getChildReferenceRecordId() の結果）
 	 */
 	private static function getChildReferenceRecordIdForAggrFunction($ifjoincount, $matchingvaluearray, $recordId){
 		$childMouleWhereQuery = "";
 		$allowOperator = array("==" => "=", "===" => "=", "<=>" => "<=>", "<>" => "<>", "!=" => "!=", "!==" => "!=", "<" => "<", "<=" => "<=", ">" => ">", ">=" => ">=", "contain" => "LIKE", "notcontain" => "NOT LIKE");
 		if($ifjoincount > 0){
+			// 最初の条件では未定義の変数（null）を使っていたため、null で初期化する
+			$andor = null;
 			for ($i = 0; $i < $ifjoincount; $i++) {
 				if($i > 0){
 					$andor = $matchingvaluearray[$i * 4 + 1];
@@ -1527,7 +1534,7 @@ class Vtiger_InventoryPDFController {
 				$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 	
 				// 子モジュールのレコードIDを取得。
-				if ($allowOperator[$operator]) {
+				if ($allowOperator[$operator] ?? null) {
 					$operator = $allowOperator[$operator]; // 比較演算子　$allowOperatorに含まれているものだけを使用する。
 					$addstring = "";
 					if (in_array($operator, array("LIKE", "NOT LIKE"))) {

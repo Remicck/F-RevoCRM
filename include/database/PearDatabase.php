@@ -152,6 +152,29 @@ class PearDatabase{
 	// END
 
     /**
+     * 接続（ADOConnection）を返す。
+     * 未接続（connect() の失敗・disconnect() の後）のときは、元のコードでメソッドを呼んだときと同じく Error を投げる
+     * @return ADOConnection
+     */
+    private function getConnection() {
+        if (!($this->database instanceof ADOConnection)) {
+            throw new Error('Call to a member function on ' . gettype($this->database) . ' (PearDatabase is not connected)');
+        }
+        return $this->database;
+    }
+
+    /**
+     * ログ出力先を返す。コンストラクタを通らずに作られた（$log が null の）ときは、元のコードと同じく Error を投げる
+     * @return Logger
+     */
+    private function getLogger() {
+        if ($this->log === null) {
+            throw new Error('Call to a member function on null (PearDatabase::$log is not set)');
+        }
+        return $this->log;
+    }
+
+    /**
      * @return bool
      */
     function isMySQL() { return (stripos((string) $this->dbType ,'mysql') === 0);}
@@ -204,7 +227,7 @@ class PearDatabase{
      */
     function setOption($name, $value){
 		if(isset($this->dbOptions)) $this->dbOptions[$name] = $value;
-		if(isset($this->database)) $this->database->setOption($name, $value);
+		if(isset($this->database)) $this->getConnection()->setOption($name, $value);
     }
 
     /**
@@ -248,7 +271,7 @@ class PearDatabase{
     /**
      * @return bool
      */
-    function hasFailedTransaction(){ return $this->database->HasFailedTrans();   }
+    function hasFailedTransaction(){ return $this->getConnection()->HasFailedTrans();   }
 
     /**
      * @param string $msg
@@ -260,15 +283,15 @@ class PearDatabase{
 			$bt = debug_backtrace();
 			$ut = array();
 			foreach ($bt as $t) {
-				$ut[] = array('file'=>$t['file'],'line'=>$t['line'],'function'=>$t['function']);
+				$ut[] = array('file'=>$t['file'] ?? null,'line'=>$t['line'] ?? null,'function'=>$t['function']);
 			}
 			echo '<pre>';
 			var_export($ut);
 			echo '</pre>';
-		    $this->println("ADODB error ".$msg."->[".$this->database->ErrorNo()."]".$this->database->ErrorMsg());
-		    die ($msg."ADODB error ".$msg."->".$this->database->ErrorMsg());
+		    $this->println("ADODB error ".$msg."->[".$this->getConnection()->ErrorNo()."]".$this->getConnection()->ErrorMsg());
+		    die ($msg."ADODB error ".$msg."->".$this->getConnection()->ErrorMsg());
 		} else {
-		    $this->println("ADODB error ".$msg."->[".$this->database->ErrorNo()."]".$this->database->ErrorMsg());
+		    $this->println("ADODB error ".$msg."->[".$this->getConnection()->ErrorNo()."]".$this->getConnection()->ErrorMsg());
 		}
 		return false;
     }
@@ -330,7 +353,7 @@ class PearDatabase{
 				$data = implode(' ', $argv);
 			}
 
-			$this->database->Execute($logsql, array($this->logSqlTimingID, $type, NULL, NULL, $data, $today));
+			$this->getConnection()->Execute($logsql, array($this->logSqlTimingID, $type, NULL, NULL, $data, $today));
 		}
 
 		$type = 'SQL';
@@ -338,7 +361,7 @@ class PearDatabase{
 		if (is_array($params) && !empty($params)) {
 			$data .= "\n[" . implode(",", $params) . "]";
 		}
-		$this->database->Execute($logsql, array($this->logSqlTimingID, $type, $startat, $endat, $data, $today));
+		$this->getConnection()->Execute($logsql, array($this->logSqlTimingID, $type, $startat, $endat, $data, $today));
 
 		$type = 'CALLERS';
 		$data = array();
@@ -347,13 +370,14 @@ class PearDatabase{
 			if ($calleridx == 0) {
 				continue;
 			}
+			$callerfunc = '';
 			if ($calleridx < $callerscount) {
-				$callerfunc = $callers[$calleridx+1]['function'];
+				$callerfunc = $callers[$calleridx+1]['function'] ?? null;
 				if (!empty($callerfunc)) $callerfunc = " ($callerfunc) ";
 			}
-			$data[] = "CALLER: (" . $callers[$calleridx]['line'] . ') ' . $callers[$calleridx]['file'] . $callerfunc;
+			$data[] = "CALLER: (" . ($callers[$calleridx]['line'] ?? '') . ') ' . ($callers[$calleridx]['file'] ?? '') . $callerfunc;
 		}
-		$this->database->Execute($logsql, array($this->logSqlTimingID, $type, NULL, NULL, implode("\n", $data), $today));
+		$this->getConnection()->Execute($logsql, array($this->logSqlTimingID, $type, NULL, NULL, implode("\n", $data), $today));
 	}
 
 	/**
@@ -372,12 +396,12 @@ class PearDatabase{
 			$sql_start_time = microtime(true);
 
 			$setnameSql = "SET NAMES utf8mb4 COLLATE utf8mb4_general_ci";
-			$this->database->Execute($setnameSql);
+			$this->getConnection()->Execute($setnameSql);
 			$this->logSqlTiming($sql_start_time, microtime(true), $setnameSql);
 		}
 
 		// Ensure sql_mode is friendly
-		$this->database->Execute("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION'");
+		$this->getConnection()->Execute("SET SESSION sql_mode = 'NO_ENGINE_SUBSTITUTION'");
 	}
 
 	/**
@@ -423,7 +447,7 @@ class PearDatabase{
 
 	$sql_start_time = microtime(true);
 	/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
-	$result = & $this->database->Execute($sql);
+	$result = & $this->getConnection()->Execute($sql);
 	$this->logSqlTiming($sql_start_time, microtime(true), $sql);
 
 	$this->lastmysqlrow = -1;
@@ -449,7 +473,7 @@ class PearDatabase{
             }
 			if(is_string($vals[$index])) {
 				if($vals[$index] == '') {
-					$vals[$index] = $this->database->Quote($vals[$index]);
+					$vals[$index] = $this->getConnection()->Quote($vals[$index]);
 				}
 				else {
 					$vals[$index] = "'".$this->sql_escape_string($vals[$index]). "'";
@@ -492,10 +516,10 @@ class PearDatabase{
 		if($this->avoidPreparedSql || empty($params)) {
 			$sql = $this->convert2Sql($sql, $params);
 			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
-			$result = $this->database->Execute($sql);
+			$result = $this->getConnection()->Execute($sql);
 		} else {
 			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
-			$result = $this->database->Execute($sql, $params);
+			$result = $this->getConnection()->Execute($sql, $params);
 		}
 		$sql_end_time = microtime(true);
 		$this->logSqlTiming($sql_start_time, $sql_end_time, $sql, $params);
@@ -554,7 +578,7 @@ class PearDatabase{
 	$this->executeSetNamesUTF8SQL();
 
 	$sql_start_time = microtime(true);
-	$result = $this->database->UpdateBlob($tablename, $colname, $data, $id);
+	$result = $this->getConnection()->UpdateBlob($tablename, $colname, $data, $id);
 	$this->logSqlTiming($sql_start_time, microtime(true), "Update Blob $tablename, $colname, $id");
 
 	$this->println("updateBlob t=".$tablename." c=".$colname." id=".$id." status=".$result);
@@ -575,7 +599,7 @@ class PearDatabase{
 	$this->executeSetNamesUTF8SQL();
 
 	$sql_start_time = microtime(true);
-	$result = $this->database->UpdateBlobFile($tablename, $colname, $filename, $id);
+	$result = $this->getConnection()->UpdateBlobFile($tablename, $colname, $filename, $id);
 	$this->logSqlTiming($sql_start_time, microtime(true), "Update Blob $tablename, $colname, $id");
 
 	$this->println("updateBlobFile t=".$tablename." c=".$colname." id=".$id." f=".$filename." status=".$result);
@@ -601,7 +625,7 @@ class PearDatabase{
 
 	$sql_start_time = microtime(true);
 	/** @var ADORecordSet|ADORecordSet_empty|false $result 内部で Execute() するため失敗すると false（PHPDoc は ADORecordSet） */
-	$result =& $this->database->SelectLimit($sql,$count,$start);
+	$result =& $this->getConnection()->SelectLimit($sql,$count,$start);
 	$this->logSqlTiming($sql_start_time, microtime(true), "$sql LIMIT $count, $start");
 
 	if(!$result) $this->checkError($msg.' Limit Query Failed:' . $sql . '::', $dieOnError);
@@ -623,7 +647,7 @@ class PearDatabase{
 
 	$sql_start_time = microtime(true);
 	/** @var string|false|null $result mysqli は値を文字列（NULL は null）で返す。行が無いときは false */
-	$result =& $this->database->GetOne($sql);
+	$result =& $this->getConnection()->GetOne($sql);
 	$this->logSqlTiming($sql_start_time, microtime(true), "$sql GetONE");
 
 	if(!$result) $this->checkError($msg.' Get one Query Failed:' . $sql . '::', $dieOnError);
@@ -699,6 +723,7 @@ class PearDatabase{
      */
     function getRowCount(&$result){
 		global $log;
+		$rows = null;
 		if(isset($result) && !empty($result))
 		    $rows= $result->RecordCount();
 		return $rows;
@@ -721,6 +746,10 @@ class PearDatabase{
      * @return int
      */
     function num_fields(&$result) {
+		if ($result === false) {
+			// 元のコードと同じく、結果が無いときはメソッド呼び出しの失敗として Error を投げる
+			throw new Error('Call to a member function FieldCount() on bool');
+		}
 		return $result->FieldCount();
     }
 
@@ -752,6 +781,7 @@ class PearDatabase{
     function run_query_record_html($query) {
 	    if (!is_array($rec = $this->run_query_record($query)))
 	    	return $rec;
+	    $r = null;
 	    foreach ($rec as $walk => $cur)
 	    	$r[$walk] = to_html($cur);
 	    return $r;
@@ -832,6 +862,10 @@ class PearDatabase{
     function run_query_allrecords($query) {
 	    $result = $this->query($query);
 	    $records = array();
+	    if ($result === false) {
+	    	// 失敗したときは件数が null のためループに入らない
+	    	return $records;
+	    }
 	    $sz = $this->num_rows($result);
 	    for ($i=0; $i<$sz; $i++) {
 		    /** @var array<int|string, string|null>|false $row mysqli は値を文字列（NULL は null）で返す */
@@ -849,9 +883,12 @@ class PearDatabase{
     function run_query_field($query,$field='') {
 	    $rowdata = $this->run_query_record($query);
 	    if($field != '')
-	    	return $rowdata[$field];
-	    else
-	    	return array_shift($rowdata);
+	    	return is_array($rowdata) ? $rowdata[$field] : null;
+	    if (!is_array($rowdata)) {
+	    	// 元のコードと同じく、行が無いときは array_shift() の引数の型の誤りとして TypeError を投げる
+	    	throw new TypeError('array_shift(): Argument #1 ($array) must be of type array, ' . gettype($rowdata) . ' given');
+	    }
+	    return array_shift($rowdata);
     }
 
     /**
@@ -862,7 +899,7 @@ class PearDatabase{
     function run_query_list($query,$field){
 	    $records = $this->run_query_allrecords($query);
 	    foreach($records as $walk => $cur)
-			$list[] = $cur[$field];
+			$list[] = is_array($cur) ? $cur[$field] : null;
     }
 
     /**
@@ -951,6 +988,10 @@ class PearDatabase{
     function query_result(&$result, $row, $col=0) {
 		if (!is_object($result))
 	                throw new Exception("result is not an object");
+		if (!($result instanceof ADORecordSet)) {
+			// ADORecordSet_empty（SELECT 以外の結果）には Move() が無い。元のコードと同じく Error を投げる
+			throw new Error('Call to undefined method ' . get_class($result) . '::Move()');
+		}
 		$result->Move($row);
 		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
 		$fetched = $result->FetchRow();
@@ -973,10 +1014,18 @@ class PearDatabase{
 	function query_result_rowdata(&$result, $row=0) {
 		if (!is_object($result))
                 throw new Exception("result is not an object");
+		if (!($result instanceof ADORecordSet)) {
+			// ADORecordSet_empty（SELECT 以外の結果）には Move() が無い。元のコードと同じく Error を投げる
+			throw new Error('Call to undefined method ' . get_class($result) . '::Move()');
+		}
 		$result->Move($row);
 		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
 		$fetched = $result->FetchRow();
 		$rowdata = $this->change_key_case($fetched);
+		if (!is_array($rowdata)) {
+			// 行が無いときは false をそのまま返す
+			return $rowdata;
+		}
 
 		foreach($rowdata as $col => $coldata) {
 			if($col != 'fieldlabel')
@@ -1001,6 +1050,10 @@ class PearDatabase{
 	function raw_query_result_rowdata(&$result, $row=0) {
 		if (!is_object($result))
                 throw new Exception("result is not an object");
+		if (!($result instanceof ADORecordSet)) {
+			// ADORecordSet_empty（SELECT 以外の結果）には Move() が無い。元のコードと同じく Error を投げる
+			throw new Error('Call to undefined method ' . get_class($result) . '::Move()');
+		}
 		$result->Move($row);
 		/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
 		$fetched = $result->FetchRow();
@@ -1017,7 +1070,7 @@ class PearDatabase{
     function getAffectedRowCount(&$result){
 		global $log;
 		$log->debug('getAffectedRowCount');
-		$rows =$this->database->Affected_Rows();
+		$rows =$this->getConnection()->Affected_Rows();
 		$log->debug('getAffectedRowCount rows = '.$rows);
 		return $rows;
     }
@@ -1034,7 +1087,7 @@ class PearDatabase{
 
 		if($this->getRowCount($result ) == 1)
 	    	return $result;
-		$this->log->error('Rows Returned:'. $this->getRowCount($result) .' More than 1 row returned for '. $sql);
+		$this->getLogger()->error('Rows Returned:'. $this->getRowCount($result) .' More than 1 row returned for '. $sql);
 		return '';
     }
 	/* function which extends requireSingleResult api to execute prepared statment
@@ -1053,7 +1106,7 @@ class PearDatabase{
 
 		if($this->getRowCount($result ) == 1)
 	    	return $result;
-		$this->log->error('Rows Returned:'. $this->getRowCount($result) .' More than 1 row returned for '. $sql);
+		$this->getLogger()->error('Rows Returned:'. $this->getRowCount($result) .' More than 1 row returned for '. $sql);
 		return '';
     }
 
@@ -1065,11 +1118,16 @@ class PearDatabase{
      * @return array<int|string, string|null>|false|null 行が無いときは null
      */
     function fetchByAssoc(&$result, $rowNum = -1, $encode=true) {
-		if($result->EOF) {
+		if (!$result) {
+			// 元のコードと同じく、結果が無いときはメソッド呼び出しの失敗として Error を投げる
+			throw new Error('Call to a member function GetRowAssoc() on ' . gettype($result));
+		}
+		// ADORecordSet_empty（SELECT 以外の結果）は常に EOF
+		if($result->EOF || !($result instanceof ADORecordSet)) {
 		    $this->println("ADODB fetchByAssoc return null");
 		    return NULL;
 		}
-		if(isset($result) && $rowNum < 0) {
+		if($rowNum < 0) {
 		    /** @var array<int|string, string|null>|false $assoc mysqli は値を文字列（NULL は null）で返す */
 		    $assoc = $result->GetRowAssoc(false);
 		    $row = $this->change_key_case($assoc);
@@ -1104,6 +1162,10 @@ class PearDatabase{
 		global $log;
 		$log->info('getNextRow');
 		if(isset($result)){
+			if ($result === false) {
+				// 元のコードと同じく、結果が無いときはメソッド呼び出しの失敗として Error を投げる
+				throw new Error('Call to a member function FetchRow() on bool');
+			}
 	    	/** @var array<int|string, string|null>|false $fetched mysqli は値を文字列（NULL は null）で返す */
 	    	$fetched = $result->FetchRow();
 	    	$row = $this->change_key_case($fetched);
@@ -1158,26 +1220,28 @@ class PearDatabase{
 		}
 
 		$this->database = ADONewConnection($this->dbType);
+		$connection = $this->getConnection();
 	
 		// Setting client flag for Import csv to database(LOAD DATA LOCAL INFILE.....)
-		if ($this->database->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
-			$this->database->clientFlags = $dbconfigoption['clientFlags'];
+		if ($connection->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
+			$connection->clientFlags = $dbconfigoption['clientFlags'];
 		}
 
-		if ($this->dbType == 'mysqli') {
+		// ADONewConnection('mysqli') は ADODB_mysqli を返す
+		if ($this->dbType == 'mysqli' && $connection instanceof ADODB_mysqli) {
 			$optionFlags = array();
-			if ($this->database->optionFlags) {
-				$optionFlags = $this->database->optionFlags;
+			if ($connection->optionFlags) {
+				$optionFlags = $connection->optionFlags;
 			}
 
 			$optionFlags = array_merge($optionFlags, array(array(MYSQLI_OPT_LOCAL_INFILE, true)));
-			$this->database->optionFlags = $optionFlags;
+			$connection->optionFlags = $optionFlags;
 		}
 		// End
 
-		$result = $this->database->PConnect($this->dbHostName, $this->userName, $this->userPassword, $this->dbName);
+		$result = $connection->PConnect($this->dbHostName, $this->userName, $this->userPassword, $this->dbName);
 		if ($result) {
-			$this->database->LogSQL($this->enableSQLlog);
+			$connection->LogSQL($this->enableSQLlog);
 
 			// 'SET NAMES utf8mb4' needs to be executed even if database has default CHARSET utf8mb4
 			// as mysql server might be running with different charset!
@@ -1253,7 +1317,7 @@ class PearDatabase{
      * @return string
      */
     function quote($string){
-		return $this->database->qstr($string);
+		return $this->getConnection()->qstr($string);
     }
 
     /**
@@ -1263,12 +1327,12 @@ class PearDatabase{
 		$this->println("ADODB disconnect");
 		if(isset($this->database)){
 	    	if($this->dbType == "mysql"){
-			mysql_close($this->database->_connectionID);
+			mysql_close($this->getConnection()->_connectionID);
 	    }else if($this->dbType=="mysqli"){
-                mysqli_close($this->database->_connectionID);
+                mysqli_close($this->getConnection()->_connectionID);
             } 
             else {
-			$this->database->disconnect();
+			$this->getConnection()->disconnect();
 	    }
 	    unset($this->database);
 		}
@@ -1279,7 +1343,7 @@ class PearDatabase{
      * @return void
      */
     function setDebug($value) {
-		$this->database->debug = $value;
+		$this->getConnection()->debug = $value;
     }
 
     // ADODB newly added methods
@@ -1301,7 +1365,7 @@ class PearDatabase{
 		if($dbType!=false) $this->dbType=$dbType;
 
 		$this->checkConnection();
-		$db = $this->database;
+		$db = $this->getConnection();
 
 		require_once 'libraries/adodb_vtigerfix/adodb-xmlschema.inc.php';
 		$schema = new adoSchema( $db );
@@ -1328,7 +1392,11 @@ class PearDatabase{
     function createTable($tablename, $flds) {
 		$this->println("ADODB createTable table=".$tablename." flds=".$flds);
 		$this->checkConnection();
-		$dict = NewDataDictionary($this->database);
+		$connection = $this->getConnection();
+		$dict = NewDataDictionary($connection);
+		if ($dict === false) {
+			throw new Error('Call to a member function on bool (NewDataDictionary failed)');
+		}
 		$sqlarray = $dict->CreateTableSQL($tablename, $flds);
 		$result = $dict->ExecuteSQLArray($sqlarray);
 		$this->println("ADODB createTable table=".$tablename." flds=".$flds." status=".$result);
@@ -1344,8 +1412,13 @@ class PearDatabase{
     function alterTable($tablename, $flds, $oper) {
 		$this->println("ADODB alterTableTable table=".$tablename." flds=".$flds." oper=".$oper);
 		$this->checkConnection();
-		$dict = NewDataDictionary($this->database);
+		$connection = $this->getConnection();
+		$dict = NewDataDictionary($connection);
+		if ($dict === false) {
+			throw new Error('Call to a member function on bool (NewDataDictionary failed)');
+		}
 
+		$sqlarray = null;
 		if($oper == 'Add_Column') {
 		    $sqlarray = $dict->AddColumnSQL($tablename, $flds);
 		} else if($oper == 'Delete_Column') {
@@ -1367,8 +1440,9 @@ class PearDatabase{
     function getColumnNames($tablename) {
 		$this->println("ADODB getColumnNames table=".$tablename);
 		$this->checkConnection();
-		$adoflds = $this->database->MetaColumns($tablename);
+		$adoflds = $this->getConnection()->MetaColumns($tablename);
 		$i=0;
+		$colNames = null;
         if(!empty($adoflds)){
             foreach($adoflds as $fld) {
                 $colNames[$i] = $fld->name;
@@ -1386,13 +1460,13 @@ class PearDatabase{
      */
     function formatString($tablename,$fldname, $str) {
 		$this->checkConnection();
-		$adoflds = $this->database->MetaColumns($tablename);
+		$adoflds = $this->getConnection()->MetaColumns($tablename);
 
 		foreach ( $adoflds as $fld ) {
 		    if(strcasecmp($fld->name,$fldname)==0) {
 				$fldtype =strtoupper($fld->type);
 				if(strcmp($fldtype,'CHAR')==0 || strcmp($fldtype,'VARCHAR') == 0 || strcmp($fldtype,'VARCHAR2') == 0 || strcmp($fldtype,'LONGTEXT')==0 || strcmp($fldtype,'TEXT')==0) {
-				    return $this->database->Quote($str);
+				    return $this->getConnection()->Quote($str);
 				} else if(strcmp($fldtype,'DATE') ==0 || strcmp($fldtype,'TIMESTAMP')==0) {
 				    return $this->formatDate($str);
 				} else {
@@ -1411,7 +1485,7 @@ class PearDatabase{
      */
     function formatDate($datetime, $strip_quotes=false) {
 		$this->checkConnection();
-		$db = &$this->database;
+		$db = $this->getConnection();
 		$date = $db->DBTimeStamp($datetime);
 		/* remove single quotes to use the date as parameter for Prepared statement */
 		if($strip_quotes == true) {
@@ -1426,7 +1500,7 @@ class PearDatabase{
      */
     function getDBDateString($datecolname) {
 		$this->checkConnection();
-		$db = &$this->database;
+		$db = $this->getConnection();
 		$datestr = $db->SQLDate("Y-m-d, H:i:s" ,$datecolname);
 		return $datestr;
     }
@@ -1437,7 +1511,7 @@ class PearDatabase{
      */
     function getUniqueID($seqname) {
 		$this->checkConnection();
-		return $this->database->GenID($seqname."_seq",1);
+		return $this->getConnection()->GenID($seqname."_seq",1);
 	}
 
     /**
@@ -1445,7 +1519,7 @@ class PearDatabase{
      */
     function get_tables() {
 		$this->checkConnection();
-		$result = & $this->database->MetaTables('TABLES');
+		$result = & $this->getConnection()->MetaTables('TABLES');
 		$this->println($result);
 		return $result;
     }
@@ -1458,7 +1532,7 @@ class PearDatabase{
 	function sql_escape_string($str)
 	{
 		if($this->isMySql()){
-			$result_data = ($this->dbType=='mysqli')?mysqli_real_escape_string($this->database->_connectionID,$str):mysql_real_escape_string($str);
+			$result_data = ($this->dbType=='mysqli')?mysqli_real_escape_string($this->getConnection()->_connectionID,$str):mysql_real_escape_string($str);
                 }
 		elseif($this->isPostgres())
 			$result_data = pg_escape_string($str);
@@ -1471,15 +1545,16 @@ class PearDatabase{
 	 * @return int|string|false|null
 	 */
 	function getLastInsertID($seqname = '') {
+		$last_insert_id = null;
 		if($this->isPostgres()) {
 			$result = pg_query("SELECT currval('".$seqname."_seq')");
 			if($result)
 			{
 				$row = pg_fetch_row($result);
-				$last_insert_id = $row[0];
+				$last_insert_id = $row === false ? null : $row[0];
 			}
 		} else {
-			$last_insert_id = $this->database->Insert_ID();
+			$last_insert_id = $this->getConnection()->Insert_ID();
 		}
 		return $last_insert_id;
 	}
@@ -1504,7 +1579,12 @@ class PearDatabase{
 		global $db_type;
 		if($db_type == 'pgsql')
 			return true;
-		$dbvarRS = $this->database->Execute("show variables like '%_database' ");
+		/** @var ADORecordSet|ADORecordSet_empty|false $dbvarRS ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
+		$dbvarRS = $this->getConnection()->Execute("show variables like '%_database' ");
+		if ($dbvarRS === false) {
+			// 元のコードと同じく、取得に失敗したときはメソッド呼び出しの失敗として Error を投げる
+			throw new Error('Call to a member function FetchRow() on bool');
+		}
 		$db_character_set = null;
 		$db_collation_type = null;
 		while(!$dbvarRS->EOF) {
@@ -1518,7 +1598,7 @@ class PearDatabase{
 			// If we have all the required information break the loop.
 			if($db_character_set != null && $db_collation_type != null) break;
 		}
-		return (stristr($db_character_set, 'utf8') && stristr($db_collation_type, 'utf8'));
+		return (stristr((string) $db_character_set, 'utf8') && stristr((string) $db_collation_type, 'utf8'));
 	}
 
 	/**
@@ -1528,7 +1608,12 @@ class PearDatabase{
 		global $db_type;
 		if($db_type == 'pgsql')
 			return 'UTF8';
-		$dbvarRS = $this->database->query("show variables like '%_database' ");
+		/** @var ADORecordSet|ADORecordSet_empty|false $dbvarRS ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
+		$dbvarRS = $this->getConnection()->query("show variables like '%_database' ");
+		if ($dbvarRS === false) {
+			// 元のコードと同じく、取得に失敗したときはメソッド呼び出しの失敗として Error を投げる
+			throw new Error('Call to a member function FetchRow() on bool');
+		}
 		$db_character_set = null;
 		while(!$dbvarRS->EOF) {
 			/** @var array<int|string, string|null> $arr EOF でなければ行がある */

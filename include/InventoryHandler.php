@@ -10,7 +10,7 @@
 
 /**
  * @return void
- * @param VTEntityData $entity
+ * @param VTWorkflowEntity $entity ワークフローのエンティティメソッドとして VTEntityMethodManager::executeMethod() から呼ばれる
  */
 function handleInventoryProductRel($entity){
 	require_once("include/utils/InventoryUtils.php");

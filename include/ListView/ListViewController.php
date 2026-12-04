@@ -80,7 +80,7 @@ class ListViewController {
 		$isRoleBased = vtws_isRoleBasedPicklist($name);
 		$this->picklistRoleMap[$name] = $isRoleBased;
 		if ($this->picklistRoleMap[$name]) {
-			$this->picklistValueMap[$name] = getAllPickListValues($name,$this->user->roleid, $this->db);
+			$this->picklistValueMap[$name] = getAllPickListValues($name,$this->user->roleid);
 		}
 	}
 
@@ -95,9 +95,12 @@ class ListViewController {
 		$rowCount = $this->db->num_rows($result);
 
 		$columnName = $field->getColumnName();
+		// 参照先の項目でないときは未定義の変数（null）を使っていたため、null で初期化する
+		$parentReferenceFieldName = null;
+		$referenceFieldName = null;
 		if($field->referenceFieldName) {
 			preg_match('/(\w+) ; \((\w+)\) (\w+)/', $field->referenceFieldName, $matches);
-			if (php7_count($matches) != 0) {
+			if (count($matches) != 0) {
 				list($full, $parentReferenceFieldName, $referenceModule, $referenceFieldName) = $matches;
 			}
 			$columnName = $parentReferenceFieldName.$referenceFieldName;
@@ -204,7 +207,7 @@ class ListViewController {
 
 				//if the assigned to is related to the reference field
 				preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-				if(php7_count($matches) > 0) {
+				if(count($matches) > 0) {
 					list($full, $referenceParentField, $module, $fieldName) = $matches;
 					$columnName = strtolower($referenceParentField.$fieldName);
 				} else {
@@ -218,7 +221,7 @@ class ListViewController {
 					}
 				}
 				if(php7_count($idList) > 0) {
-					if(!is_array($this->ownerNameList[$fieldName])) {
+					if(!is_array($this->ownerNameList[$fieldName] ?? null)) {
 						$this->ownerNameList[$fieldName] = getOwnerNameList($idList);
 					} else {
 						//array_merge API loses key information so need to merge the arrays
@@ -244,6 +247,7 @@ class ListViewController {
 		}
 
 		//performance optimization for uitype 61
+		/** @var array<int|string, string> $attachmentsCache 添付ファイルの ID => ファイル名 */
 		$attachmentsCache = array();
 		$attachmentIds = array();
 		if(php7_count($fileTypeFields)) {
@@ -266,12 +270,16 @@ class ListViewController {
 		}
 
 		$moduleInstance = Vtiger_Module_Model::getInstance("PBXManager");
+		// PBXManager が無効のときは未定義の変数（null）を使っていたため、偽で初期化する
+		$outgoingCallPermission = false;
 		if($moduleInstance && $moduleInstance->isActive()) {
 			$outgoingCallPermission = PBXManager_Server_Model::checkPermissionForOutgoingCall();
 			$clickToCallLabel = vtranslate("LBL_CLICK_TO_CALL");
 		}
 
 		$data = array();
+		// アイコンは設定していない（未定義の変数を空文字として連結していた）
+		$fileicon = '';
 		for ($i = 0; $i < $rowCount; ++$i) {
 			//Getting the recordId
 			if($module != 'Users') {
@@ -293,7 +301,7 @@ class ListViewController {
 				$fieldDataType = $field->getFieldDataType();
 				// for reference fields read the value differently
 				preg_match('/(\w+) ; \((\w+)\) (\w+)/', $fieldName, $matches);
-				if(php7_count($matches) > 0) {
+				if(count($matches) > 0) {
 					list($full, $referenceParentField, $module, $fieldName) = $matches;
 					$matches = null;
 					$rawValue = $this->db->query_result($result, $i, strtolower($referenceParentField.$fieldName));
@@ -391,7 +399,8 @@ class ListViewController {
 						if($module == 'Calendar' &&($fieldName == 'date_start' || $fieldName == 'due_date')) {
 							if($fieldName == 'date_start') {
 								$timeField = 'time_start';
-							}else if($fieldName == 'due_date') {
+							}else {
+								// $fieldName は 'due_date'
 								$timeField = 'time_end';
 							}
 							$timeFieldValue = $this->db->query_result($result, $i, $timeField);
@@ -534,7 +543,7 @@ class ListViewController {
 					}
 				} elseif ( in_array($uitype,array(7,9,90)) ) {
 					$value = "<span align='right'>".textlength_check($value)."</span>";
-				} elseif($field && $field->isNameField) {
+				} elseif($field->isNameField) {
 					$value = "<a href='index.php?module=$field->moduleName&view=Detail&".
 								"record=$recordId' title='".vtranslate($field->moduleName, $field->moduleName).":". $value ."'>$value</a>";
 				} elseif($field->getUIType() == 61) {

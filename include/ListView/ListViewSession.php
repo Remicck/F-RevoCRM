@@ -88,6 +88,8 @@ class ListViewSession {
 		$reUseData = false;
 		$displayBufferRecordCount = 10;
 		$bufferRecordCount = 15;
+		// 一覧の情報が無いときは未定義の変数（null）を返していたため、null で初期化する
+		$recordNavigationInfo = null;
 		if($currentModule == 'Documents'){
 			$sql = "select folderid from vtiger_notes where notesid=?";
 			$params = array($currentRecordId);
@@ -108,6 +110,8 @@ class ListViewSession {
 			}else{
 				$recordList = array();
 				$recordPageMapping = array();
+				// 現在のレコードが見つからないときは未定義の変数（null）を比較していたため、null で初期化する
+				$searchKey = null;
 				foreach ($recordNavigationInfo as $start=>$recordIdList){
 					foreach ($recordIdList as $index=>$recordId) {
 						$recordList[] = $recordId;
@@ -142,6 +146,7 @@ class ListViewSession {
 			$instance->getNonAdminAccessControlQuery($currentModule, $current_user);
 			vtlib_setup_modulevars($currentModule, $instance);
 			if($currentModule=='Documents' && !empty($folderId)){
+				/** @var Documents $instance CRMEntity::getInstance('Documents') は Documents を返す */
 				$list_query = preg_replace("/[\n\r\s]+/"," ",$list_query);
 				$list_query = explode('ORDER BY', $list_query);
                 $default_orderby = $list_query[1];
@@ -187,7 +192,7 @@ class ListViewSession {
 			$recordNavigationInfo = array();
 			if($searchKey !== false){
 				foreach ($navigationRecordList as $index => $recordId) {
-					if(!is_array($recordNavigationInfo[$current])){
+					if(!is_array($recordNavigationInfo[$current] ?? null)){
 						$recordNavigationInfo[$current] = array();
 					}
 					if($index == $firstPageRecordCount  || $index == ($firstPageRecordCount+$pageCount * $list_max_entries_per_page)){
