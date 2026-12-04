@@ -625,7 +625,8 @@ class PearDatabase{
 
 	$sql_start_time = microtime(true);
 	/** @var ADORecordSet|ADORecordSet_empty|false $result 内部で Execute() するため失敗すると false（PHPDoc は ADORecordSet） */
-	$result =& $this->getConnection()->SelectLimit($sql,$count,$start);
+	// SelectLimit() は件数・開始位置を最初に (int) にするため、同じ変換をしてから渡す
+	$result =& $this->getConnection()->SelectLimit($sql,(int) $count,(int) $start);
 	$this->logSqlTiming($sql_start_time, microtime(true), "$sql LIMIT $count, $start");
 
 	if(!$result) $this->checkError($msg.' Limit Query Failed:' . $sql . '::', $dieOnError);
@@ -668,6 +669,11 @@ class PearDatabase{
 		return 0;
 	}
 
+	if (!($result instanceof ADORecordSet))
+	{
+		// ADORecordSet_empty（SELECT 以外の結果）は列が無い（FieldCount() が 0）ので、空の配列を返す
+		return $field_array;
+	}
 	$i = 0;
 	$n = $result->FieldCount();
 	while ($i < $n)
@@ -699,6 +705,11 @@ class PearDatabase{
 	    return 0;
 	}
 
+	if (!($result instanceof ADORecordSet))
+	{
+		// ADORecordSet_empty（SELECT 以外の結果）は列が無い（FieldCount() が 0）ので、空の配列を返す
+		return $field_array;
+	}
 	$i = 0;
 	$n = $result->FieldCount();
 	while ($i < $n)

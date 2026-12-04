@@ -218,26 +218,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Entering…\' and array\\<string, string\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ComboUtil.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between non\\-falsy\\-string and int results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "/" between int\\<0, max\\> and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -248,57 +230,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 8,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string might not exist on array\\<int\\|string, string\\|null\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$str of function decode_html expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function nl2br expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of method Vtiger_Percentage_UIType\\:\\:getDisplayValue\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arg1 of function max expects non\\-empty\\-array, list\\<int\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arg1 of function min expects non\\-empty\\-array, list\\<int\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
@@ -344,7 +278,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
@@ -356,63 +290,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'viewname\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type float\\|int\\|string\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 3,
 	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/ListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
+	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
 ];
 $ignoreErrors[] = [
@@ -420,18 +306,6 @@ $ignoreErrors[] = [
 	'identifier' => 'function.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Entering…\' and array\\<int\\|string, string\\> results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/include/PopulateComboValues.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between int\\|string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on mixed\\.$#',
@@ -446,45 +320,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$moduleName on WebserviceField\\|null\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getColumnName\\(\\) on WebserviceField\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 8,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getTableName\\(\\) on WebserviceField\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 3,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\: non\\-falsy\\-string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'relationTable\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -509,12 +347,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$datetime of class DateTime constructor expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method QueryGenerator\\:\\:getMeta\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -554,39 +386,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: non\\-falsy\\-string, stdfilter\\?\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\: non\\-falsy\\-string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'enddate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'relationTable\' might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: non\\-falsy\\-string, stdfilter\\?\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'startdate\' might not exist on array\\{columnname\\: string\\|null, stdfilter\\: string\\|null, startdate\\?\\: string, enddate\\?\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -608,6 +410,18 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getColumnsListByCvid\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$cvid of method CustomView\\:\\:getStdFilterByCvid\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$dateFilterRow of method CustomView\\:\\:resolveDateFilterValue\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<string, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -615,36 +429,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$datetime of class DateTime constructor expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of static method CurrencyField\\:\\:convertToDBFormat\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:getCustomViewQueryById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -692,61 +476,19 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between mixed and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<mixed\\>\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'PriceBooks\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'Products\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset array\\<mixed\\>\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$currencyid of function getPricesForProducts expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$lv_array of function setSessionVar expects array\\<string, mixed\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$start of function VT_getSimpleNavigationValues expects int, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$start of function VT_getSimpleNavigationValues expects int, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#5 \\$recordid of function getRelatedTableHeaderNavigation expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$related of function setSessionVar expects string, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/RelatedListView.php',
@@ -1304,15 +1046,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method ADORecordSet\\|ADORecordSet_empty\\:\\:FetchField\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
+	'path' => __DIR__ . '/include/database/PearDatabase.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Comparison operation "\\<" between int\\<0, max\\> and the results in an error\\.$#',
+	'identifier' => 'smaller.invalid',
+	'count' => 2,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
@@ -1382,19 +1124,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$nrows of method ADOConnection\\:\\:SelectLimit\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$argPassword of method ADOConnection\\:\\:PConnect\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$offset of method ADOConnection\\:\\:SelectLimit\\(\\) expects int, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
@@ -1428,24 +1158,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of method CRMEntity\\:\\:retrieve_entity_info\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/include/events/VTEntityData.inc',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$name on list\\<string\\|null\\>\\|string\\|VTEventConditionSymbol\\|null\\.$#',
@@ -1532,25 +1244,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/events/VTEventTrigger.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'picklistValues\' might not exist on array\\{name\\: \'picklist\', refersTo\\?\\: list\\<string\\>, picklistValues\\?\\: list\\<array\\<string, mixed\\>\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTWSEntityType.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'refersTo\' might not exist on array\\{name\\: \'reference\', refersTo\\?\\: list\\<string\\>, picklistValues\\?\\: list\\<array\\<string, mixed\\>\\>\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTWSEntityType.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset string might not exist on array\\<string, VTWSFieldType\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/events/VTWSEntityType.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset string might not exist on array\\<string, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTWSEntityType.inc',
@@ -2366,7 +2060,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, array\\<mixed\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string\\|null, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/utils.php',
@@ -3105,12 +2799,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
@@ -4254,12 +3942,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_PDF_TCPDF\\:\\:\\$columnlength\\.$#',

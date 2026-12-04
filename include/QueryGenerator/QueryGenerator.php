@@ -260,7 +260,7 @@ class QueryGenerator {
 	}
 
 	/**
-	 * @param int|string $viewId
+	 * @param int|string|null $viewId CustomView::getViewId() の結果（見つからなければ null で、列・条件は空になる）
 	 * @return void
 	 */
 	public function initForCustomViewById($viewId) {
@@ -305,8 +305,9 @@ class QueryGenerator {
 			$this->startGroup('');
 			$name = explode(':',$stdFilterList['columnname']);
 			$name = $name[2];
-			$value[] = $this->fixDateTimeValue($name, $stdFilterList['startdate']);
-			$value[] = $this->fixDateTimeValue($name, $stdFilterList['enddate'], false);
+			// 日付が無いときは未定義のキー（null）を渡していたため、null を渡す
+			$value[] = $this->fixDateTimeValue($name, $stdFilterList['startdate'] ?? null);
+			$value[] = $this->fixDateTimeValue($name, $stdFilterList['enddate'] ?? null, false);
 			$this->addCondition($name, $value, 'BETWEEN');
 		}
 		if($this->conditionInstanceCount <= 0 && is_array($this->advFilterList) && php7_count($this->advFilterList) > 0) {
@@ -365,19 +366,20 @@ class QueryGenerator {
 						$dateFilterResolvedList = $customView->resolveDateFilterValue($filter);
 						// If datatype is DT then we should append time also
 						if($nameComponents[4] == 'DT'){
-							$startdate = explode(' ', $dateFilterResolvedList['startdate']);
+							// 日付が無いときは未定義のキー（null）を explode() に渡していた（空文字と同じ）
+							$startdate = explode(' ', $dateFilterResolvedList['startdate'] ?? '');
 							if($startdate[1] == '')
 								$startdate[1] = '00:00:00';
 							$dateFilterResolvedList['startdate'] = $startdate[0].' '.$startdate[1];
 
-							$enddate = explode(' ',$dateFilterResolvedList['enddate']);
+							$enddate = explode(' ',$dateFilterResolvedList['enddate'] ?? '');
 							if($enddate[1] == '')
 								$enddate[1] = '23:59:59';
 							$dateFilterResolvedList['enddate'] = $enddate[0].' '.$enddate[1];
 						}
 						$value = array();
-						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['startdate']);
-						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['enddate'], false);
+						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['startdate'] ?? null);
+						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['enddate'] ?? null, false);
 						$this->addCondition($name, $value, 'BETWEEN');
 					} else if($nameComponents[4] == 'DT' && ($filter['comparator'] == 'e' || $filter['comparator'] == 'n')) {
 						$filter['stdfilter'] = $filter['comparator'];
@@ -435,7 +437,7 @@ class QueryGenerator {
 	}
 
 	/**
-	 * @param int|string $viewId
+	 * @param int|string|null $viewId CustomView::getViewId() の結果（見つからなければ null で、条件の無いクエリになる）
 	 * @return string|null
 	 */
 	public function getCustomViewQueryById($viewId) {
@@ -1415,16 +1417,17 @@ class QueryGenerator {
 
 	/**
 	 * @param string $name
-	 * @param string $value
+	 * @param string|null $value 日付が無い条件（resolveDateFilterValue() の結果に startdate・enddate が無い）では null
 	 * @param bool $first
-	 * @return string
+	 * @return ($value is string ? string : string|null)
 	 */
 	public function fixDateTimeValue($name, $value, $first = true) {
 		$moduleFields = $this->getModuleFields();
 		$field = $moduleFields[$name] ?? null;
 		$type = $field ? $field->getFieldDataType() : false;
 		if($type == 'datetime') {
-			if(strrpos($value, ' ') === false) {
+			// null は strrpos() に渡したときと同じく空文字として扱う
+			if(strrpos((string) $value, ' ') === false) {
 				if($first) {
 					return $value.' 00:00:00';
 				}else{
@@ -1563,9 +1566,9 @@ class QueryGenerator {
 
 			$json = new Zend_Json();
 			$advft_criteria = $_REQUEST['advft_criteria'];
-			if(!empty($advft_criteria))	$advft_criteria = $json->decode($advft_criteria);
+			if(!empty($advft_criteria))	$advft_criteria = $json->decode($this->conditionValueToString($advft_criteria));
 			$advft_criteria_groups = $_REQUEST['advft_criteria_groups'];
-			if(!empty($advft_criteria_groups))	$advft_criteria_groups = $json->decode($advft_criteria_groups);
+			if(!empty($advft_criteria_groups))	$advft_criteria_groups = $json->decode($this->conditionValueToString($advft_criteria_groups));
 
 			if(empty($advft_criteria) || php7_count($advft_criteria) <= 0) {
 				return ;
@@ -1681,10 +1684,11 @@ class QueryGenerator {
 				}
 				if($type == 'currency') {
 					// Some of the currency fields like Unit Price, Total, Sub-total etc of Inventory modules, do not need currency conversion
+					// 通貨項目は文字列型ではないため、$value は上で trim() した文字列
 					if($field->getUIType() == '72') {
-						$value = CurrencyField::convertToDBFormat($value, null, true);
+						$value = CurrencyField::convertToDBFormat($this->conditionValueToString($value), null, true);
 					} else {
-						$currencyField = new CurrencyField($value);
+						$currencyField = new CurrencyField($this->conditionValueToString($value));
 						$value = $currencyField->getDBInsertedValue();
 					}
 				}

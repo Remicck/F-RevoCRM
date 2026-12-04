@@ -35,7 +35,8 @@ class PopulateComboValues
 	{
 		global $log;
         $tableName = Vtiger_Util_Helper::validateStringForSql($tableName);
-		$log->debug("Entering insertComboValues(".$values.", ".$tableName.") method ...");
+		// 配列は文字列の連結で 'Array' になっていたため、同じ文字列を書く
+		$log->debug("Entering insertComboValues(Array, ".$tableName.") method ...");
 		global $adb;
 		//inserting the value in the vtiger_picklistvalues_seq for the getting uniqueID for each picklist values...
 		$i=0;
@@ -149,7 +150,8 @@ class PopulateComboValues
 	function insertNonPicklistValues($values, $tableName)
 	{
 		global $log;
-		$log->debug("Entering insertNonPicklistValues(".$values.", ".$tableName.") method ...");
+		// 配列は文字列の連結で 'Array' になっていたため、同じ文字列を書く
+		$log->debug("Entering insertNonPicklistValues(Array, ".$tableName.") method ...");
 		global $adb;
 		$i=0;
 		foreach ($values as $val => $cal)

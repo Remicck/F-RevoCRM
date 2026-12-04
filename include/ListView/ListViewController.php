@@ -539,7 +539,12 @@ class ListViewController {
 					if(!empty($value)){
 						$temp_val = html_entity_decode($value,ENT_QUOTES,$default_charset);
 						$json = new Zend_Json();
-						$value = vt_suppressHTMLTags(implode(',',$json->decode($temp_val)));
+						$emailList = $json->decode($temp_val);
+						if (!is_array($emailList)) {
+							// JSON の配列でないときは、元のコードと同じく implode() の TypeError で止める
+							throw new TypeError('implode(): Argument #2 ($array) must be of type ?array, ' . get_debug_type($emailList) . ' given');
+						}
+						$value = vt_suppressHTMLTags(implode(',',$emailList));
 					}
 				} elseif ( in_array($uitype,array(7,9,90)) ) {
 					$value = "<span align='right'>".textlength_check($value)."</span>";

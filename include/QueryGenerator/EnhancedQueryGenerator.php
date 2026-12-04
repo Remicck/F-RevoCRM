@@ -149,19 +149,21 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						$dateFilterResolvedList = $customView->resolveDateFilterValue($filter);
 						// If datatype is DT then we should append time also
 						if ($nameComponents[4] == 'DT') {
-							$startdate = explode(' ', $dateFilterResolvedList['startdate']);
+							// 日付が無いときは未定義のキー（null）を explode() に渡していた（空文字と同じ）
+							$startdate = explode(' ', $dateFilterResolvedList['startdate'] ?? '');
 							if ($startdate[1] == '')
 								$startdate[1] = '00:00:00';
 							$dateFilterResolvedList['startdate'] = $startdate[0].' '.$startdate[1];
 
-							$enddate = explode(' ', $dateFilterResolvedList['enddate']);
+							$enddate = explode(' ', $dateFilterResolvedList['enddate'] ?? '');
 							if ($enddate[1] == '')
 								$enddate[1] = '23:59:59';
 							$dateFilterResolvedList['enddate'] = $enddate[0].' '.$enddate[1];
 						}
 						$value = array();
-						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['startdate']);
-						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['enddate'], false);
+						// 日付が無いときは未定義のキー（null）を渡していたため、null を渡す
+						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['startdate'] ?? null);
+						$value[] = $this->fixDateTimeValue($name, $dateFilterResolvedList['enddate'] ?? null, false);
 						$this->addCondition($name, $value, 'BETWEEN');
 					} else if (($nameComponents[4] == 'D' || $nameComponents[4] == 'DT') && in_array($filter['comparator'], $specialDateTimeConditions)) {
 						$values = self::getSpecialDateConditionValue($filter['comparator'], $filter['value'], $nameComponents[4], true);
@@ -371,6 +373,10 @@ class EnhancedQueryGenerator extends QueryGenerator {
 			} else {
 				// handling reference fields joins
 				$referenceParentFieldModel = $field->parentReferenceField;
+				if ($referenceParentFieldModel === null || $referenceParentFieldModel->moduleName === null) {
+					// 参照元の項目・そのモジュール名が無いときは、元のコードと同じく空のモジュール名でメタ情報を取得したときと同じ例外で止める
+					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, 'Permission to perform the operation is denied for name : ');
+				}
 				$referenceParentFieldModuleName = $referenceParentFieldModel->moduleName;
 				$referenceParentFieldModuleMeta = $this->getMeta($referenceParentFieldModuleName);
 				$moduleColumnIndex = $referenceParentFieldModuleMeta->getEntityTableIndexList();
@@ -490,6 +496,10 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				}
 			} else {
 				$referenceParentFieldModel = $field->parentReferenceField;
+				if ($referenceParentFieldModel === null || $referenceParentFieldModel->moduleName === null) {
+					// 参照元の項目・そのモジュール名が無いときは、元のコードと同じく空のモジュール名でメタ情報を取得したときと同じ例外で止める
+					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, 'Permission to perform the operation is denied for name : ');
+				}
 				$referenceParentFieldModuleMeta = $this->getMeta($referenceParentFieldModel->moduleName);
 				$referenceModuleColumnIndex = $referenceParentFieldModuleMeta->getEntityTableIndexList();
 				$referenceParentFieldTable = $referenceParentFieldModel->getTableName();
@@ -991,7 +1001,12 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 				return array('comparator' => 'bw', 'date' => array($olderDate, $today));
 
-			case 'morethandaysago' : $days = $value - 1;
+			case 'morethandaysago' :
+				if (!is_numeric($value)) {
+					// 日数が数値でないときは、元のコードと同じく引き算の TypeError で止める
+					throw new TypeError('Unsupported operand types: string - int');
+				}
+				$days = $value - 1;
 				$olderDate = date('Y-m-d', (int) strtotime('-'.$days.' days'));
 				return array('comparator' => 'l', 'date' => $olderDate);
 
@@ -1004,7 +1019,12 @@ class EnhancedQueryGenerator extends QueryGenerator {
 
 				return array('comparator' => 'bw', 'date' => array($today, $futureDate));
 
-			case 'inmorethan' : $days = $value - 1;
+			case 'inmorethan' :
+				if (!is_numeric($value)) {
+					// 日数が数値でないときは、元のコードと同じく引き算の TypeError で止める
+					throw new TypeError('Unsupported operand types: string - int');
+				}
+				$days = $value - 1;
 				$futureDate = date('Y-m-d', (int) strtotime('+'.$days.' days'));
 				return array('comparator' => 'g', 'date' => $futureDate);
 

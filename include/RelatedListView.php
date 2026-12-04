@@ -116,6 +116,10 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 
 	global $theme;
 	$pricebook_id = vtlib_purify($_REQUEST['record']);
+	if (is_array($pricebook_id)) {
+		// 価格表の ID は画面から 1 つだけ送られる。配列のときは処理しない
+		throw new TypeError('record must be a single value, array given');
+	}
 	$theme_path="themes/".$theme."/";
 	$image_path=$theme_path."images/";
 
@@ -129,23 +133,58 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 
 	$module = 'PriceBooks';
 	$relatedmodule = 'Products';
-	if(!$_SESSION['rlvs'][$module][$relatedmodule])
+	// 一覧の状態（$_SESSION['rlvs'][モジュール名][関連モジュール名]）を、入れ子の添字アクセスと同じ動作で読み書きする
+	// （配列ならその値、文字列なら TypeError、それ以外は null）
+	$readSessionOffset = function ($container, $key) {
+		if (is_array($container)) {
+			return $container[$key] ?? null;
+		}
+		if (is_string($container)) {
+			throw new TypeError('Cannot access offset of type string on string');
+		}
+		return null;
+	};
+	// 書き込みの途中の値は、未設定・null・false なら空の配列から作り、それ以外の配列でない値は止める
+	$toWritableArray = function ($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new Error('Cannot use a scalar value as an array');
+	};
+	if(!$readSessionOffset($readSessionOffset($_SESSION['rlvs'] ?? null, $module), $relatedmodule))
 	{
 		$modObj = new ListViewSession();
 		$modObj->sortby = $focus->default_order_by;
 		$modObj->sorder = $focus->default_sort_order;
-		$_SESSION['rlvs'][$module][$relatedmodule] = get_object_vars($modObj);
+		$relatedListState = $toWritableArray($_SESSION['rlvs'] ?? null);
+		$moduleState = $toWritableArray($relatedListState[$module] ?? null);
+		$moduleState[$relatedmodule] = get_object_vars($modObj);
+		$relatedListState[$module] = $moduleState;
+		$_SESSION['rlvs'] = $relatedListState;
 	}
 
 
 	if(isset($_REQUEST['relmodule']) && $_REQUEST['relmodule']!='' && $_REQUEST['relmodule'] == $relatedmodule) {
 		$relmodule = vtlib_purify($_REQUEST['relmodule']);
-		if($_SESSION['rlvs'][$module][$relmodule]) {
-			setSessionVar($_SESSION['rlvs'][$module][$relmodule],$noofrows,$list_max_entries_per_page,$module,$relmodule);
+		if (!is_string($relmodule)) {
+			// 'Products' と等しいことを確かめているので文字列
+			throw new TypeError('relmodule must be a string');
+		}
+		$relatedListSession = $readSessionOffset($readSessionOffset($_SESSION['rlvs'] ?? null, $module), $relmodule);
+		if($relatedListSession) {
+			// setSessionVar() は添字に書き込むため、配列でない値は元のコードと同じく止める
+			setSessionVar($toWritableArray($relatedListSession),$noofrows,$list_max_entries_per_page,$module,$relmodule);
 		}
 	}
 	global $relationId;
 	$start = RelatedListViewSession::getRequestCurrentPage($relationId, $query);
+	if (!is_int($start) && !is_float($start) && !is_numeric($start)) {
+		// 開始ページは数値で保存する。数値でないときは下の計算と同じく TypeError で止める
+		throw new TypeError('Unsupported operand types: ' . get_debug_type($start) . ' - int');
+	}
 	$navigation_array =  VT_getSimpleNavigationValues($start, $list_max_entries_per_page,
 			$noofrows);
 

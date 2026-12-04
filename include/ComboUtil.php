@@ -19,7 +19,8 @@ require_once('include/database/PearDatabase.php');
 function getComboArray($combofieldNames)
 {
 	global $log,$mod_strings;
-        $log->debug("Entering getComboArray(".$combofieldNames.") method ...");
+        // 配列は文字列の連結で 'Array' になっていたため、同じ文字列を書く
+        $log->debug("Entering getComboArray(Array) method ...");
 	global $adb,$current_user;
         $roleid=$current_user->roleid;
 	$comboFieldArray = Array();

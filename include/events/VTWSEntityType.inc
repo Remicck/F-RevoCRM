@@ -114,13 +114,14 @@ class VTWSEntityType{
 	
 	/**
 	 * @param string $fieldName
-	 * @return string
+	 * @return string|null 項目が無いときは null
 	 */
 	function getFieldLabel($fieldName){
 		if(!isset($this->fieldLabels)){
 			$this->getFieldLabels();
 		}
-		return $this->fieldLabels[$fieldName];
+		// 項目が無いときは未定義のキー（null）を返していた
+		return $this->fieldLabels[$fieldName] ?? null;
 	}
 	
 	/**
@@ -152,7 +153,8 @@ class VTWSEntityType{
 					switch($type['name']){
 						case 'reference':
 							$et->type = 'Related';
-							$et->relatedTo = $type['refersTo'];
+							// vtws_describe() は参照項目に refersTo を付ける。無いときは未定義のキー（null）を入れていた
+							$et->relatedTo = $type['refersTo'] ?? null;
 							break;
 						case 'integer':
 							$et->type = 'Number';
@@ -166,7 +168,8 @@ class VTWSEntityType{
 							break;
 						case 'picklist':
 							$et->type = 'Select';
-							$et->values = $type['picklistValues'];
+							// vtws_describe() は選択肢の項目に picklistValues を付ける。無いときは未定義のキー（null）を入れていた
+							$et->values = $type['picklistValues'] ?? null;
 							break;
 						case 'datetime':
 							$et->type = 'DateTime';

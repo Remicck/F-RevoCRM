@@ -48,13 +48,33 @@ class RelatedListViewSession {
 	}
 
 	/**
+	 * セッションの入れ子の書き込みの途中の値を配列にする。
+	 * 未設定・null・false は、PHP が入れ子の書き込みで作るのと同じく空の配列にし、それ以外の配列でない値は止める
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function toWritableArray($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new TypeError('Cannot use a scalar value as an array');
+	}
+
+	/**
 	 * @param int|string $relationId
 	 * @param mixed $header
 	 * @return void
 	 */
 	public static function addRelatedModuleToSession($relationId, $header) {
 		global $currentModule;
-		$_SESSION['relatedlist'][$currentModule][$relationId] = $header;
+		$relatedLists = self::toWritableArray($_SESSION['relatedlist'] ?? null);
+		$moduleState = self::toWritableArray($relatedLists[$currentModule] ?? null);
+		$moduleState[$relationId] = $header;
+		$relatedLists[$currentModule] = $moduleState;
+		$_SESSION['relatedlist'] = $relatedLists;
 		$start = RelatedListViewSession::getRequestStartPage();
 		RelatedListViewSession::saveRelatedModuleStartPage($relationId, $start);
 	}
@@ -67,7 +87,24 @@ class RelatedListViewSession {
 	public static function removeRelatedModuleFromSession($relationId, $header) {
 		global $currentModule;
 
-		unset($_SESSION['relatedlist'][$currentModule][$relationId]);
+		// 未設定（null・false）なら unset() と同じく何もしない
+		$relatedLists = $_SESSION['relatedlist'] ?? null;
+		if ($relatedLists === null || $relatedLists === false) {
+			return;
+		}
+		if (!is_array($relatedLists)) {
+			throw new Error('Cannot unset offset in a non-array variable');
+		}
+		$moduleState = $relatedLists[$currentModule] ?? null;
+		if ($moduleState === null || $moduleState === false) {
+			return;
+		}
+		if (!is_array($moduleState)) {
+			throw new Error('Cannot unset offset in a non-array variable');
+		}
+		unset($moduleState[$relationId]);
+		$relatedLists[$currentModule] = $moduleState;
+		$_SESSION['relatedlist'] = $relatedLists;
 	}
 
 	/**
@@ -96,7 +133,13 @@ class RelatedListViewSession {
 	public static function saveRelatedModuleStartPage($relationId, $start) {
 		global $currentModule;
 
-		$_SESSION['rlvs'][$currentModule][$relationId]['start'] = $start;
+		$relatedListState = self::toWritableArray($_SESSION['rlvs'] ?? null);
+		$moduleState = self::toWritableArray($relatedListState[$currentModule] ?? null);
+		$relationState = self::toWritableArray($moduleState[$relationId] ?? null);
+		$relationState['start'] = $start;
+		$moduleState[$relationId] = $relationState;
+		$relatedListState[$currentModule] = $moduleState;
+		$_SESSION['rlvs'] = $relatedListState;
 	}
 
 	/**

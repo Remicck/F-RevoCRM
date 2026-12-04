@@ -75,6 +75,37 @@ class Vtiger_InventoryPDFController {
 	protected $focus = null;
 
 	/**
+	 * 値を、文字列を受け取る組み込み関数（nl2br・strip_tags・str_replace など）に渡したときと同じ変換で文字列にする
+	 * （スカラー・null は文字列、配列や __toString() の無いオブジェクトは TypeError）
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toBuiltinString($value) {
+		if (is_string($value)) {
+			return $value;
+		}
+		if (is_scalar($value) || $value === null || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		throw new TypeError('Argument must be of type string, ' . get_debug_type($value) . ' given');
+	}
+
+	/**
+	 * 値を (string) と同じ変換で文字列にする（配列は 'Array'、__toString() の無いオブジェクトは Error）
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toCastString($value) {
+		if (is_scalar($value) || $value === null || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		if (is_array($value)) {
+			return 'Array';
+		}
+		throw new Error('Object of class ' . get_debug_type($value) . ' could not be converted to string');
+	}
+
+	/**
 	 * @param string $module
 	 */
 	function __construct($module) {
@@ -555,7 +586,8 @@ class Vtiger_InventoryPDFController {
 	function focusColumnValue($key, $defvalue='') {
 		$focus = $this->focus;
 		if(isset($focus->column_fields[$key])) {
-			return decode_html($focus->column_fields[$key]);
+			// decode_html() は (string) にしてから使う
+			return decode_html(self::toCastString($focus->column_fields[$key]));
 		}
 		return $defvalue;
 	}
@@ -573,7 +605,8 @@ class Vtiger_InventoryPDFController {
 			$module = getSalesEntityType($id);
 		}
 		$label = getEntityName($module, array($id));
-		return decode_html($label[$id]);
+		// 名前が取れないときは未定義のキー（null）を渡していた
+		return decode_html($label[$id] ?? null);
 	}
 
 	/**
@@ -689,7 +722,7 @@ class Vtiger_InventoryPDFController {
 						list($childModuleName, $columnNameChild) = explode('-', $templateVariablePairChild[$i]);
 						list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 						preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-						$parentModuleName = $childmatches[0];
+						$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 						$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 
 						// 子モジュールのレコードIDを取得。
@@ -711,6 +744,10 @@ class Vtiger_InventoryPDFController {
 
 						// $loop-minrows-x$ 子レコード表示時に表示する最小行数。足りない分は空行を入れる。
 						if($blankrowscount){
+							if (!is_numeric($blankrowscount)) {
+								// 最小行数が数値でないときは、元のコードと同じく引き算の TypeError で止める
+								throw new TypeError('Unsupported operand types: string - int');
+							}
 							$limitremainingcount = $blankrowscount - php7_count($referenceRecordIds);
 							if($limitremainingcount > 0){
 								for ($k=0; $k < $limitremainingcount; $k++) { 
@@ -1036,7 +1073,7 @@ class Vtiger_InventoryPDFController {
 				$fieldname = self::convertFieldName($fieldname);
 
 				// 改行が適用されるように修正
-				$value = nl2br($value);
+				$value = nl2br(self::toBuiltinString($value));
 
 				// 置換に失敗したとき（null）は、次の preg_replace() と implode() と同じく空文字として扱う
 				$block = (string) preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
@@ -1093,8 +1130,10 @@ class Vtiger_InventoryPDFController {
 		$percentageFieldsList = array('discount_percent',);
 
 		foreach ($percentageFieldsList as $fieldName) {
-			$percentageField = new Vtiger_Percentage_UIType(array($product[$fieldName.$number]));
-			$value = $percentageField->getDisplayValue($product[$fieldName.$number]);
+			/** @var int|string $percentValue getAssociatedProducts() が値引き率（0 か、decimalFormat() した文字列）を入れる */
+			$percentValue = $product[$fieldName.$number];
+			$percentageField = new Vtiger_Percentage_UIType(array($percentValue));
+			$value = $percentageField->getDisplayValue($percentValue);
 			if(preg_match('/^[0-9.,]*$/', $value)) {
 				$value .= '%';
 			}
@@ -1139,7 +1178,7 @@ class Vtiger_InventoryPDFController {
 					$fieldname = strtolower($name);
 					$fieldname = preg_replace('/'.$cnt.'$/', '', $fieldname);
 					// 改行が適用されるように修正
-					$value = nl2br($value);
+					$value = nl2br(self::toBuiltinString($value));
 					// 置換に失敗したとき（null）は、次の preg_replace() と implode() と同じく空文字として扱う
 					$block = (string) preg_replace('/\$'.$prefix.'\-'.$fieldname.'\$/', $value, $block);
 				}
@@ -1296,19 +1335,19 @@ class Vtiger_InventoryPDFController {
 			switch ($functionname) {
 				case 'aggset_sum':
 					$returnvalue = self::customFunction_aggset_sum($matchingvaluearray, $recordId);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				case 'aggset_average':
 					$returnvalue = self::customFunction_aggset_average($matchingvaluearray, $recordId);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				case 'aggset_min':
 					$returnvalue = self::customFunction_aggset_min($matchingvaluearray, $recordId);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				case 'aggset_max':
 					$returnvalue = self::customFunction_aggset_max($matchingvaluearray, $recordId);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				default:
 					# code...
@@ -1357,22 +1396,22 @@ class Vtiger_InventoryPDFController {
 				case 'if':
 					// テンプレートの if は真・偽の値に文字列を渡すので結果は文字列（str_replace() と同じ変換）
 					$returnvalue = (string) self::customFunction_if($comparator, $param2, $param3, $param4, $param5);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				
 				case 'datefmt':
 					$returnvalue = self::customFunction_datefmt($comparator, $param2);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 
 				case 'strreplace':
 					// 置換に失敗したとき（null）は、str_replace() と同じく空文字として扱う
 					$returnvalue = (string) self::customFunction_strreplace($comparator, $param2, $param3);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				case 'ifs':
 					$returnvalue = self::customFunction_ifs($matchingvaluearray);
-					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, $returnvalue, $template);
+					$template = str_replace($keywordfrom . $matchingvalue . $keywordto, self::toBuiltinString($returnvalue), $template);
 					break;
 				default:
 					# code...
@@ -1504,7 +1543,7 @@ class Vtiger_InventoryPDFController {
 		switch (strip_tags($type)) {
 			case 'int':
 				// 数値型の場合、数値のみ抽出する(￥10,000⇒10000)
-				return intval(preg_replace('/[^0-9０-９]/', '', strip_tags($comparator)));
+				return intval(preg_replace('/[^0-9０-９]/', '', strip_tags(self::toBuiltinString($comparator))));
 			default:
 				return $comparator;
 		}
@@ -1624,7 +1663,7 @@ class Vtiger_InventoryPDFController {
 				list($childModuleName, $matchingReferenceValue) = explode('-', $matchingvalue);
 				list($childModuleReferenceColumn, $columnname) = explode(':', $matchingReferenceValue);
 				preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-				$parentModuleName = $childmatches[0];
+				$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 				$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 	
 				// 子モジュールのレコードIDを取得。
@@ -1659,7 +1698,7 @@ class Vtiger_InventoryPDFController {
 			list($childModuleName, $matchingReferenceValue) = explode('-', $matchingvalue);
 			list($childModuleReferenceColumn, $columnname) = explode(':', $matchingReferenceValue);
 			preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-			$parentModuleName = $childmatches[0];
+			$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 			$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 
 			//条件未設定の場合
@@ -1679,7 +1718,7 @@ class Vtiger_InventoryPDFController {
 		list($childModuleName, $columnNameChild) = explode('-', $agg_columnname);
 		list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 		preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-		$parentModuleName = $childmatches[0];
+		$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 		$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 		$resultvalue = array();
 		foreach ($referenceRecordIds as $key => $recordid) {
@@ -1711,7 +1750,7 @@ class Vtiger_InventoryPDFController {
 		list($childModuleName, $columnNameChild) = explode('-', $agg_columnname);
 		list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 		preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-		$parentModuleName = $childmatches[0];
+		$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 		$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 		$resultvalue = array();
 		foreach ($referenceRecordIds as $key => $recordid) {
@@ -1744,12 +1783,16 @@ class Vtiger_InventoryPDFController {
 		list($childModuleName, $columnNameChild) = explode('-', $agg_columnname);
 		list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 		preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-		$parentModuleName = $childmatches[0];
+		$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 		$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 		$resultvalue = array();
 		foreach ($referenceRecordIds as $key => $recordid) {
 			$childModuleRecordModel = Vtiger_Record_Model::getInstanceById($recordid, $childModuleName);
 			$resultvalue[] = self::convertComparator($childModuleRecordModel->get($childModuleColumnName), 'int');
+		}
+		if ($resultvalue === array()) {
+			// 子レコードが無いときは、元のコードと同じく min() の ValueError で止める
+			throw new ValueError('min(): Argument #1 ($value) must contain at least one element');
 		}
 		$resultvalue = min($resultvalue);
 
@@ -1776,12 +1819,16 @@ class Vtiger_InventoryPDFController {
 		list($childModuleName, $columnNameChild) = explode('-', $agg_columnname);
 		list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 		preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-		$parentModuleName = $childmatches[0];
+		$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 		$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 		$resultvalue = array();
 		foreach ($referenceRecordIds as $key => $recordid) {
 			$childModuleRecordModel = Vtiger_Record_Model::getInstanceById($recordid, $childModuleName);
 			$resultvalue[] = self::convertComparator($childModuleRecordModel->get($childModuleColumnName), 'int');
+		}
+		if ($resultvalue === array()) {
+			// 子レコードが無いときは、元のコードと同じく max() の ValueError で止める
+			throw new ValueError('max(): Argument #1 ($value) must contain at least one element');
 		}
 		$resultvalue = max($resultvalue);
 
@@ -1868,7 +1915,7 @@ class Vtiger_InventoryPDFController {
 						list($childModuleName, $columnNameChild) = explode('-', $templateVariablePairChild[$i]);
 						list($childModuleReferenceColumn, $childModuleColumnName) = explode(':', $columnNameChild);
 						preg_match('/(?<=\[).*?(?=\])/', $childModuleName, $childmatches);
-						$parentModuleName = $childmatches[0];
+						$parentModuleName = $childmatches[0] ?? ''; // [モジュール名] が無いときは null だった。下では文字列に埋め込む・モジュール名として使うだけで、null と '' は同じ結果
 						$childModuleName = str_replace("[$parentModuleName]", '', $childModuleName);
 
 						// 子モジュールのレコード数を取得。
@@ -1883,6 +1930,10 @@ class Vtiger_InventoryPDFController {
 			$childcnt += 1;
 		}
 
+		if (!is_numeric($loopperpage)) {
+			// 1 ページの件数が数値でないときは、元のコードと同じく割り算の TypeError で止める
+			throw new TypeError('Unsupported operand types: int / string');
+		}
 		return ceil($childrecordcount / $loopperpage);;
 	}
 }

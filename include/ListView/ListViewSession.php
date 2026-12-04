@@ -63,6 +63,41 @@ class ListViewSession {
 	}
 
 	/**
+	 * $_SESSION['lvs'][$module][$viewId][$key] に値を書く。
+	 * 途中が未設定（null）・false なら、PHP が入れ子の書き込みで作るのと同じく空の配列から作る。
+	 * 文字列などの配列でない値が入っていたときは、入れ子の書き込みと同じく止める
+	 * @param string $module
+	 * @param int|string $viewId
+	 * @param string $key
+	 * @param mixed $value
+	 * @return void
+	 */
+	private static function setViewState($module, $viewId, $key, $value) {
+		$listViewState = self::toWritableArray($_SESSION['lvs'] ?? null);
+		$moduleState = self::toWritableArray($listViewState[$module] ?? null);
+		$viewState = self::toWritableArray($moduleState[$viewId] ?? null);
+		$viewState[$key] = $value;
+		$moduleState[$viewId] = $viewState;
+		$listViewState[$module] = $moduleState;
+		$_SESSION['lvs'] = $listViewState;
+	}
+
+	/**
+	 * 入れ子の書き込みの途中の値を配列にする（未設定・null・false は空の配列）
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function toWritableArray($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new TypeError('Cannot use a scalar value as an array');
+	}
+
+	/**
 	 * @param string $currentModule
 	 * @param int|string|null $viewId CustomView::getViewId() の値（ビューが無ければ null）
 	 * @return mixed セッションに保存した開始ページ（無ければ 1）
@@ -133,7 +168,6 @@ class ListViewSession {
 				}
 			}else{
 				$recordList = array();
-				$recordPageMapping = array();
 				// 現在のレコードが見つからないときは未定義の変数（null）を比較していたため、null で初期化する
 				$searchKey = null;
 				foreach ($recordNavigationInfo as $start=>$recordIdList){
@@ -143,7 +177,11 @@ class ListViewSession {
 					}
 					foreach ($recordIdList as $index=>$recordId) {
 						$recordList[] = $recordId;
-						$recordPageMapping[$recordId] = $start;
+						if (is_array($recordId) || is_object($recordId)) {
+							// レコード ID => ページの対応は使っていないので作らない。
+							// ただし配列のキーに使えない値は、作っていたときと同じく TypeError で止める
+							throw new TypeError('Illegal offset type');
+						}
 						if($recordId == $currentRecordId){
 							$searchKey = php7_count($recordList)-1;
 							$_REQUEST['start'] = $start;
@@ -281,7 +319,13 @@ class ListViewSession {
 			}
 		}
 		if(!$queryMode) {
-			$_SESSION['lvs'][$currentModule][$viewid]['start'] = intval($start);
+			if (is_scalar($start) || is_array($start)) {
+				$startPage = intval($start);
+			} else {
+				// オブジェクトは intval() に渡したときと同じく 1 になる（セッションの値は resource にならない）
+				$startPage = 1;
+			}
+			self::setViewState($currentModule, $viewid, 'start', $startPage);
 		}
 		return $start;
 	}
@@ -320,7 +364,11 @@ class ListViewSession {
 	 * @return void
 	 */
 	public static function setCurrentView($module, $viewId) {
-		$_SESSION['lvs'][$module]['viewname'] = $viewId;
+		$listViewState = self::toWritableArray($_SESSION['lvs'] ?? null);
+		$moduleState = self::toWritableArray($listViewState[$module] ?? null);
+		$moduleState['viewname'] = $viewId;
+		$listViewState[$module] = $moduleState;
+		$_SESSION['lvs'] = $listViewState;
 	}
 
 	/**

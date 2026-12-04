@@ -57,9 +57,10 @@ class VTEntityData{
 		}
 
 		require_once('data/CRMEntity.php');
-		$focus = CRMEntity::getInstance($setype);
+		// レコードが無い（null）ときは、'' と同じくモジュールのファイルが見つからずに止まる
+		$focus = CRMEntity::getInstance((string) $setype);
 
-		$focus->retrieve_entity_info($entityId, $setype);
+		$focus->retrieve_entity_info($entityId, (string) $setype);
 		$focus->id = $entityId;
 		$obj->isNew = false;
 		$obj->focus = $focus;
@@ -109,11 +110,27 @@ class VTEntityData{
 			$entityFieldNames = explode(',', $entityFields['fieldname']);
 			$label = '';
 			foreach ($entityFieldNames as $fieldName) {
-				$label .= $crmEntity->column_fields[$fieldName].' ';
+				$label .= self::toLabelPart($crmEntity->column_fields[$fieldName]).' ';
 			}
 			$obj->focus->column_fields['label'] = trim($label);
 		}
 	return $obj;
+	}
+
+	/**
+	 * 項目の値を、文字列の連結と同じ変換で文字列にする
+	 * （スカラー・null は文字列、配列は 'Array'、__toString() の無いオブジェクトは Error）
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toLabelPart($value) {
+		if (is_scalar($value) || $value === null || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		if (is_array($value)) {
+			return 'Array';
+		}
+		throw new Error('Object of class ' . get_debug_type($value) . ' could not be converted to string');
 	}
 
 	/**
@@ -237,8 +254,9 @@ class VTEntityData{
 		$obj->moduleName = $moduleName;
 
 		require_once('data/CRMEntity.php');
-		$focus = CRMEntity::getInstance($moduleName);
-		$focus->retrieve_entity_info($entityId, $moduleName, $allowDeleted = true);
+		// レコードが無い（null）ときは、'' と同じくモジュールのファイルが見つからずに止まる
+		$focus = CRMEntity::getInstance((string) $moduleName);
+		$focus->retrieve_entity_info($entityId, (string) $moduleName, $allowDeleted = true);
 		$focus->id = $entityId;
 
 		$obj->focus = $focus;
