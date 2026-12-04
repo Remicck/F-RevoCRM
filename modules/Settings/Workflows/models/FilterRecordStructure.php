@@ -27,6 +27,7 @@ class Settings_Workflows_FilterRecordStructure_Model extends Settings_Workflows_
 		$baseModuleModel = $moduleModel = $this->getModule();
 		$blockModelList = $moduleModel->getBlocks();
 		foreach($blockModelList as $blockLabel=>$blockModel) {
+			/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 			$fieldModelList = $blockModel->getFields();
 			if (!empty ($fieldModelList)) {
 				$values[$blockLabel] = array();
@@ -79,6 +80,7 @@ class Settings_Workflows_FilterRecordStructure_Model extends Settings_Workflows_
 				$moduleModel = Vtiger_Module_Model::getInstance($refModule);
 				$blockModelList = $moduleModel->getBlocks();
 				foreach($blockModelList as $blockLabel=>$blockModel) {
+					/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 					$fieldModelList = $blockModel->getFields();
 					if (!empty ($fieldModelList)) {
 						if(php7_count($referenceModules) > 1) {

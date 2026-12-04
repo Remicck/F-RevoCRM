@@ -73,6 +73,10 @@ class Settings_Workflows_TaskType_Model extends Vtiger_Base_Model {
 		$db = PearDatabase::getInstance();
 		$result = $db->pquery("SELECT * FROM com_vtiger_workflow_tasktypes where classname=?",array($taskClass));
 		$row = $db->query_result_rowdata($result, 0);
+		if ($row === false) {
+			// 登録されていないクラスのときは値の無いタスクの種類にする（以前も false のまま値を読んで null になっていた）
+			$row = array();
+		}
 		$taskTypeObject = VTTaskType::getInstance($row);
 		return self::getInstanceFromTaskTypeObject($taskTypeObject);
 	}

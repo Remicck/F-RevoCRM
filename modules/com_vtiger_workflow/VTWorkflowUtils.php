@@ -162,7 +162,9 @@ class VTWorkflowUtils {
 		$modules = array();
 		foreach ($it as $row) {
 			/** @var SqlResultIteratorRow $row */
-			$modules[] = $row->get('name');
+			/** @var string $moduleName vtiger_tab.name（NOT NULL） */
+			$moduleName = $row->get('name');
+			$modules[] = $moduleName;
 		}
 		return $modules;
 	}

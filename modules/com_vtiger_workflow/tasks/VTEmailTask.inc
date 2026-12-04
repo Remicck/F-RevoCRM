@@ -68,17 +68,19 @@ class VTEmailTask extends VTTask{
 		$admin = $util->adminUser();
 		$module = $entity->getModuleName();
 		/** @var array{fromEmail: string, fromName: string|null, replyTo: string|null, toEmail: string|null, ccEmail: string|null, bccEmail: string|null, subject: string|null, content: string|null}|null $taskContents getContents() が false（宛先・送信元が無い）のときは null */
-		$taskContents = Zend_Json::decode($this->getContents($entity));
+		// false（宛先・送信元が無い）は '' として読む（JSON の読み込みは false も '' も同じに扱う）
+		$taskContents = Zend_Json::decode((string) $this->getContents($entity));
 		/** @var array{module: string, id: int|string}|null $relatedInfo コメントから実行されたときのコメントのモジュールと ID（ModCommentsHandler） */
-		$relatedInfo = Zend_Json::decode($this->getRelatedInfo());
-		$from_email	= $taskContents['fromEmail'];
-		$from_name	= $taskContents['fromName'];
+		$relatedInfo = Zend_Json::decode((string) $this->getRelatedInfo());
+		$from_email	= $taskContents['fromEmail'] ?? null;
+		$from_name	= $taskContents['fromName'] ?? null;
 //		$to_email	= $taskContents['toEmail'];
-		$cc			= $taskContents['ccEmail'];
-		$bcc		= $taskContents['bccEmail'];
-		$replyTo 	= $taskContents['replyTo'];
-		$subject	= $taskContents['subject'];
-		$content	= $taskContents['content'];
+		$cc			= $taskContents['ccEmail'] ?? null;
+		$bcc		= $taskContents['bccEmail'] ?? null;
+		$replyTo 	= $taskContents['replyTo'] ?? null;
+		$subject	= $taskContents['subject'] ?? null;
+		$content	= $taskContents['content'] ?? null;
+		// 内容が無い（null）ときは各値も null（以前も null から読んで null になっていた）
 		$isPdfTemplateEnabled = $this->pdf;
 		$pdfTemplateId = $this->pdfTemplateId;
 
@@ -93,8 +95,10 @@ class VTEmailTask extends VTTask{
 			$entityId = $entityIdDetails[1];
 			$moduleName = 'Emails';
 			$userId = $current_user->id;
+			/** @var Emails $emailFocus */
 			$emailFocus = CRMEntity::getInstance($moduleName);
-			$processedContent = Emails_Mailer_Model::getProcessedContent($content); // To remove script tags
+			// 本文が無いときは '' として処理する（getProcessedContent() は文字列にして置き換える）
+			$processedContent = Emails_Mailer_Model::getProcessedContent((string) $content); // To remove script tags
 			$mailerInstance = Emails_Mailer_Model::getInstance();
 			$mailerInstance->isHTML(true);
 			$processedContentWithURLS = $mailerInstance->convertToValidURL($processedContent);
@@ -164,25 +168,32 @@ class VTEmailTask extends VTTask{
 			$this->addCCAddress($mailerInstance, $bcc,true);
 			$mailerInstance->From = $from_email;
 			$mailerInstance->FromName = decode_html($from_name);
-			$mailerInstance->AddReplyTo($replyTo);
+			// 返信先が無いときは '' として渡す（以前も trim() で '' になっていた）
+			$mailerInstance->AddReplyTo((string) $replyTo);
 			$mailerInstance->Subject = strip_tags(decode_html($subject));
 			$mailerInstance->Body = decode_emptyspace_html($content);
 			$mailerInstance->Body = Emails_Mailer_Model::convertCssToInline($mailerInstance->Body);
 			$mailerInstance->Body = Emails_Mailer_Model::makeImageURLValid($mailerInstance->Body);
+			/** @var Emails_Record_Model $emailRecord メールのレコード */
 			$emailRecord = Emails_Record_Model::getInstanceById($emailId);
 			$mailerInstance->Body = $emailRecord->convertUrlsToTrackUrls($mailerInstance->Body,$entityId);
 			$plainBody = decode_html($content);
 			$plainBody = preg_replace(array("/<p>/i","/<br>/i","/<br \/>/i"),array("\n","\n","\n"),$plainBody);
-			$plainBody = strip_tags($plainBody);
+			$plainBody = strip_tags((string) $plainBody);
 			$plainBody = Emails_Mailer_Model::convertToAscii($plainBody);
 			$plainBody = $emailRecord->convertUrlsToTrackUrls($plainBody,$entityId,'plain');
 			$mailerInstance->AltBody = $plainBody;
 			
 			$path = ''; // コメントの添付ファイルが無いときは未定義（空）のままだった
+			$modcommentsRecordModel = null; // コメントから実行されたときだけ設定する
 			//Block to get file details if comment is having attachment
 			if(!empty($relatedInfo) && $relatedInfo['module'] == 'ModComments'){
 				$modcommentsRecordId = $relatedInfo['id'];
 				$modcommentsRecordModel = ModComments_Record_Model::getInstanceById($modcommentsRecordId);
+				if ($modcommentsRecordModel === false) {
+					// コメントが無いときは、以前も false のメソッドを呼んで止まっていた
+					throw new Exception('Comment not found: ' . $modcommentsRecordId);
+				}
 				$modcommentsRecordModel->set('id',$modcommentsRecordId);
 				$fileDetails = $modcommentsRecordModel->getFileDetails();
 				//If no attachment details are found
@@ -203,7 +214,8 @@ class VTEmailTask extends VTTask{
 			if(!empty($emailId)) {
 				$emailFocus->setEmailAccessCountValue($emailId);
 			}
-			if($path){
+			// $path はコメントの添付ファイルがあるときだけ設定される
+			if($path && $modcommentsRecordModel !== null){
 				if(!empty($fileDetails) && is_array($fileDetails)){
 					foreach($fileDetails as $fileDetail){
 						$modcommentsRecordModel->uploadAndSaveFile($emailId,$fileDetail['attachmentsid']);
@@ -254,6 +266,7 @@ class VTEmailTask extends VTTask{
 				list($moduleId, $recordId) = vtws_getIdComponents($entityId);
 				$fromUserId = Vtiger_Util_Helper::getCreator($recordId);
 			}
+			/** @var Users $userObj */
 			$userObj = CRMEntity::getInstance('Users');
 			$userObj->retrieveCurrentUserInfoFromFile($fromUserId);
 			if ($this->fromEmail && !($ownerEntity->getModuleName() === 'Groups' && strpos($this->fromEmail, 'assigned_user_id : (Users) ') !== false)) {
@@ -277,11 +290,8 @@ class VTEmailTask extends VTTask{
 						$fromNameTag = $this->fromEmail;
 					}else{
 						$fromNameTag = $this->fromEmail;
-						if($userObj) {
-							$fromEmailTag = $userObj->email1;
-						}else{
-							$fromEmailTag = $this->getDefaultFromEmail($this->fromEmail);
-						}
+						// CRMEntity::getInstance() は必ずオブジェクトを返す
+						$fromEmailTag = $userObj->email1;
 					}
 				}
 				$et = new VTEmailRecipientsTemplate($fromEmailTag);
@@ -290,14 +300,9 @@ class VTEmailTask extends VTTask{
 				$nt = new VTEmailRecipientsTemplate($fromNameTag);
 				$fromName = $nt->render($entityCache, $entityId);
 			} else {
-				if ($userObj) {
-					$fromEmail = $userObj->email1;
-					$fromName =	$userObj->userlabel;
-				} else {
-					$fromEmail = $this->getDefaultFromEmail();
-					$userObj = Users::getActiveAdminUser();
-					$fromName =	$userObj->userlabel;
-				}
+				// CRMEntity::getInstance() は必ずオブジェクトを返す
+				$fromEmail = $userObj->email1;
+				$fromName =	$userObj->userlabel;
 			}
 
 			if (!$fromEmail) {
@@ -374,6 +379,7 @@ class VTEmailTask extends VTTask{
 			}
 			$content = $taskContents['content'];
 			if($this->signature == 'Yes') {
+				/** @var Users $userObj */
 				$userObj = CRMEntity::getInstance('Users');
 				$userObj->retrieveCurrentUserInfoFromFile($fromUserId);
 				$content .= '<br><br>'.  decode_html($userObj->signature);
@@ -479,7 +485,7 @@ class VTEmailTask extends VTTask{
 					$cc = trim($nameAddrPair[1], '>');
 				}
 				if (!empty($cc)) {
-					$mailerObj->$method($cc, $name);
+					$mailerObj->$method($cc, (string) $name);
 				}
 			}
 		}

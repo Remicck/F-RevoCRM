@@ -134,7 +134,9 @@ class VTCreateEventTask extends VTTask{
 						$userId = $entityData->get('assigned_user_id'); 
 					}
 					if($this->assigned_user_id == 'loginUser' && isset($_SESSION['authenticated_user_id']) && $_SESSION['authenticated_user_id'] > 0){ 
-						$userId = '19x'.$_SESSION['authenticated_user_id']; 
+						/** @var int|string $authenticatedUserId ログイン中の利用者 ID */
+						$authenticatedUserId = $_SESSION['authenticated_user_id'];
+						$userId = '19x'.$authenticatedUserId; 
 					}
 				}
 			}
@@ -147,7 +149,9 @@ class VTCreateEventTask extends VTTask{
 		$adminUser = $utils->adminUser();
 		if($this->assigned_user_id == 'loginUser' && isset($_SESSION['authenticated_user_id']) && $_SESSION['authenticated_user_id'] > 0){ 
 			$u = new Users();
-			$u->retrieveCurrentUserInfoFromFile($_SESSION['authenticated_user_id']);
+			/** @var int|string $authenticatedUserId ログイン中の利用者 ID */
+			$authenticatedUserId = $_SESSION['authenticated_user_id'];
+			$u->retrieveCurrentUserInfoFromFile($authenticatedUserId);
 			$adminUser = $u;
 		}
 		$entityCache = new VTEntityCache($adminUser);
@@ -177,7 +181,8 @@ class VTCreateEventTask extends VTTask{
 		);
 		
 		//Setting visibility value
-		$assignedTo = explode('x', $userId);
+		$assignedTo = explode('x', (string) $userId);
+		/** @var string|null $sharedType 共有の種類（vtiger_sharedcalendar の設定） */
 		$sharedType = Calendar_Module_Model::getSharedType($assignedTo[1]);
 		if($sharedType == 'selectedusers' || empty($sharedType)) {
 			$sharedType = 'public';
@@ -254,7 +259,9 @@ class VTCreateEventTask extends VTTask{
 		try {
 			$fields['source'] = 'WORKFLOW';
 			$event = vtws_create($moduleName, $fields, $adminUser);
-			$eventIdDetails = vtws_getIdComponents($event['id']);
+			/** @var string $createdWsId 作成したレコードの Webservice ID */
+			$createdWsId = $event['id'];
+			$eventIdDetails = vtws_getIdComponents($createdWsId);
 			$entityIdDetails = vtws_getIdComponents($id);
 
 			relateEntities(CRMEntity::getInstance($parentModuleName), $parentModuleName, $entityIdDetails[1], 'Calendar', $eventIdDetails[1]);
@@ -262,7 +269,7 @@ class VTCreateEventTask extends VTTask{
 			$handler = vtws_getModuleHandlerFromName($moduleName, $adminUser);
 			$meta = $handler->getMeta();
 			$recordValues = DataTransform::sanitizeForInsert($event,$meta);
-			list($typeId, $id) = vtws_getIdComponents($event['id']);
+			list($typeId, $id) = vtws_getIdComponents($createdWsId);
 			$event = CRMEntity::getInstance($moduleName);
 			$event->id = $id;
 			foreach($recordValues as $recordFieldname => $recordFieldValue){
@@ -299,7 +306,7 @@ class VTCreateEventTask extends VTTask{
 			$workFlow = $workFlowManager->retrieve($this->workflowId);
 
 			$mailBody = vtranslate('LBL_DUPLICATION_FAILURE_FROM_WORKFLOWS', $moduleName, vtranslate('SINGLE_'.$moduleName, $moduleName),
-													decode_html($workFlow->workflowname), vtranslate('SINGLE_'.$moduleName, $moduleName));
+													decode_html($workFlow?->workflowname), vtranslate('SINGLE_'.$moduleName, $moduleName));
 			sendMailToUserOnDuplicationPrevention($moduleName, $fields, $mailBody);
 		} catch (Exception $e) {
 		}
@@ -317,7 +324,8 @@ class VTCreateEventTask extends VTTask{
 	 */
 	private function calculateDate($entityData, $days, $direction, $datefield){
 		/** @var string|null $baseDate 基準にする日付の項目の値 */
-		$baseDate = $entityData->get($datefield);
+		// 項目名が無いときは '' として読む（キーの null は '' と同じ）
+		$baseDate = $entityData->get((string) $datefield);
 		if($baseDate == '') {
 			$baseDate = date('Y-m-d');
 		}
@@ -325,10 +333,11 @@ class VTCreateEventTask extends VTTask{
 			$days = 0;
 		}
 		preg_match('/\d\d\d\d-\d\d-\d\d/', $baseDate, $match);
-		$baseDate = strtotime($match[0]);
+		// 日付が無いときは以前も null（無いキー）を渡して false になっていた
+		$baseDate = strtotime($match[0] ?? '');
 //		$date = strftime('%Y-%m-%d', $baseDate+$days*24*60*60*
 		$date = date('Y-m-d', $baseDate+$days*24*60*60*
-										 (strtolower($direction)=='before'?-1:1));
+										 (strtolower((string) $direction)=='before'?-1:1));
 		return $date;
 	}
 

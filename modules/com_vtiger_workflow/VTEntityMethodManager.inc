@@ -52,6 +52,10 @@ class VTEntityMethodManager{
 			$functionPath = $data['function_path'];
 			$functionName = $data['function_name'];
 			require_once($functionPath);
+			if (!is_callable($functionName)) {
+				// 登録された関数が無いときは、以前も未定義の関数の呼び出しで止まっていた
+				throw new Exception('Entity method function not found: ' . $functionName);
+			}
 			$functionName($entityData);
 		}
 	}

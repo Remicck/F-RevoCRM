@@ -140,7 +140,8 @@ class WorkFlowScheduler {
 						}
 						$wsEntityId = vtws_getWebserviceEntityId($moduleName, $recordId);
 						$entityData = $entityCache->forId($wsEntityId);
-						$data = $entityData->getData();
+						// レコードを取得できなかったときは null。値を読むだけなので空の配列と同じに扱う
+						$data = $entityData->getData() ?? array();
 						//Setting events contact_id values to $_REQUEST object as save_module function of Activity.php depends on $_REQUEST
 						if($moduleName == 'Events') {
 							Vtiger_Functions::setEventsContactIdToRequest($recordId);
@@ -156,7 +157,9 @@ class WorkFlowScheduler {
 								} 
 								$trigger = $task->trigger;
 								if ($trigger != null) {
-									$delay = strtotime($data[$trigger['field']]) + $trigger['days'] * 86400;
+									/** @var string|null $triggerFieldValue 日付・日時の項目の値 */
+									$triggerFieldValue = $data[$trigger['field']];
+									$delay = strtotime((string) $triggerFieldValue) + $trigger['days'] * 86400;
 								}
 								// If task is scheduled then we have to schedule CronTx with that specified time
 								$time = time();
@@ -228,7 +231,8 @@ class WorkFlowScheduler {
 		//3. If its a new group, then start the group with the group join.
 		//4. And for the first condition in the new group, dont append any joincondition.
 
-        if ($noOfConditions > 0) {
+        // php7_count() は配列でないときは 0 を返すので、ここに来るのは配列のときだけ
+        if ($noOfConditions > 0 && is_array($conditions)) {
 			if ($queryGenerator->conditionInstanceCount > 0) {
 				$queryGenerator->startGroup(QueryGenerator::$AND);
 			} else {

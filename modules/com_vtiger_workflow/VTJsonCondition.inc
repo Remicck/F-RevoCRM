@@ -19,7 +19,7 @@ class VTJsonCondition {
 	 * @param string $condition 条件の JSON 文字列（com_vtiger_workflows.test）
 	 * @param VTEntityCache $entityCache
 	 * @param string $id Webservice ID
-	 * @return bool
+	 * @return bool|int 条件が 1 つだけのときは checkCondition() の結果（preg_match() の int のこともある）をそのまま返す
 	 */
 	function evaluate($condition, $entityCache, $id) {
 		/** @var list<array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: int|string, groupjoin?: string, isEvaluated?: bool}>|null $expr */
@@ -27,7 +27,8 @@ class VTJsonCondition {
 		$finalResult = TRUE;
 		if (is_array($expr)) {
 			$entityData = $entityCache->forId($id);
-			$data = $entityData->getData();
+			// レコードを取得できなかったときは null。値を読むだけなので空の配列と同じに扱う
+			$data = $entityData->getData() ?? array();
 
 			/** @var array<int|string, array{logicaloperator: string, result?: bool|int}> $groupResults */
 			$groupResults = array();
@@ -64,6 +65,10 @@ class VTJsonCondition {
 						if(is_array($referenceFieldId)) {
 							$checkResult = false;
 							foreach ($referenceFieldId as $key=>$value) {
+								if ($value === null) {
+									// 明細行に値が無いときは、以前も取得に失敗したレコードとして読み飛ばされていた
+									continue;
+								}
 								$entity = $entityCache->forId($value);
 								if ($entity->getModuleName() == $referenceModule) {
 									$cond['fieldname'] = $fieldname;
@@ -166,7 +171,7 @@ class VTJsonCondition {
 	}
 
 	/**
-	 * @param string|null $value ' |##| ' またはカンマ区切りの値
+	 * @param string $value ' |##| ' またはカンマ区切りの値
 	 * @return list<string>
 	 */
 	function getPicklistArray($value){
@@ -185,7 +190,8 @@ class VTJsonCondition {
 	 * @return bool|int
 	 */
 	function checkCondition($entityData, $cond, $referredEntityData=null) {
-		$data = $entityData->getData();
+		// レコードを取得できなかったときは null。値を読むだけなので空の配列と同じに扱う
+		$data = $entityData->getData() ?? array();
 
 		$condition = $cond['operation'];
 		if(empty($condition)) return false;
@@ -214,7 +220,7 @@ class VTJsonCondition {
 
 		if ($expressionType == 'fieldname') {
 			if ($referredEntityData != null) {
-				$referredData = $referredEntityData->getData();
+				$referredData = $referredEntityData->getData() ?? array();
 			} else {
 				$referredData = $data;
 			}
@@ -227,8 +233,10 @@ class VTJsonCondition {
 				$expression = $parser->expression();
 				$exprEvaluater = new VTFieldExpressionEvaluater($expression);
 				if ($referredEntityData != null) {
+					/** @var string|int|float|bool|null $value 式の結果（項目の値・定数・関数の結果） */
 					$value = $exprEvaluater->evaluate($referredEntityData);
 				} else {
+					/** @var string|int|float|bool|null $value 式の結果（項目の値・定数・関数の結果） */
 					$value = $exprEvaluater->evaluate($entityData);
 				}
 			}catch(Exception $e) {
@@ -247,16 +255,16 @@ class VTJsonCondition {
 			$rawFieldValue = $fieldValue;
 			$date = new DateTimeField($fieldValue);
 			$fieldValue = $date->getDisplayDateTimeValue();
-			$valueArray = explode(' ', $value);
+			$valueArray = explode(' ', (string) $value);
 			if(php7_count($valueArray) == 1) {
 				$fieldValueArray = explode(' ', $fieldValue);
 				$fieldValue = getValidDBInsertDateValue($fieldValueArray[0]);
 			}
 		}
 		//strtotime condition is added for days before, days after where we give integer values, so strtotime will return 0 for such cases.
-		if($fieldInstance && $fieldInstance->getFieldDataType() == 'date' && $condition != 'between' && strtotime($value)) {
+		if($fieldInstance && $fieldInstance->getFieldDataType() == 'date' && $condition != 'between' && strtotime((string) $value)) {
 			//Convert User Date Format filter value to DB date format
-			$value = getValidDBInsertDateValue($value);
+			$value = getValidDBInsertDateValue((string) $value);
 		}
 
 		if($fieldInstance && $fieldInstance->getFieldDataType() == 'time') {
@@ -265,23 +273,26 @@ class VTJsonCondition {
 			}
 		}
 
+		// 担当者の条件で比べる ID の一覧（担当者とグループの両方の Webservice ID）。以前は $value に配列を入れていた
+		$ownerIdList = null;
 		if ($fieldInstance && ($fieldInstance->getFieldDataType() == 'owner' || $fieldInstance->getFieldDataType() == 'ownergroup')) {
 			if($condition == 'is' || $condition == 'is not') { 
 				//To avoid again checking whether it is user or not 
 				$idList = array();
-				$idList[] = vtws_getWebserviceEntityId('Users',$value); 
-				$idList[] = vtws_getWebserviceEntityId('Groups',$value);
-				$value = $idList;
+				// ID は文字列につなげて使われる
+				$idList[] = vtws_getWebserviceEntityId('Users',(string) $value); 
+				$idList[] = vtws_getWebserviceEntityId('Groups',(string) $value);
+				$ownerIdList = $idList;
 				$condition = ($condition == 'is') ? 'contains' : 'does not contain';
 			}
 		}
 		if($fieldInstance && $fieldInstance->getFieldName() == 'folderid') {
-			$value = vtws_getWebserviceEntityId('DocumentFolders', $value);
+			$value = vtws_getWebserviceEntityId('DocumentFolders', (string) $value);
 		}
 
 		if(is_numeric($fieldValue) && is_numeric($value)){
-			$fieldValue = round($fieldValue, 8);
-			$value = round($value,8);
+			$fieldValue = round((float) $fieldValue, 8);
+			$value = round((float) $value,8);
 		}
 
 		switch ($condition) {
@@ -298,7 +309,7 @@ class VTJsonCondition {
 			case "greater than or equal to":
 				return $fieldValue >= $value;
 			case "is":
-				if (preg_match('/([^:]+):boolean$/', $value, $match)) {
+				if (preg_match('/([^:]+):boolean$/', (string) $value, $match)) {
 					$value = $match[1];
 					if ($value == 'true') {
 						return $fieldValue === 'on' || $fieldValue === 1 || $fieldValue === '1';
@@ -306,17 +317,17 @@ class VTJsonCondition {
 						return $fieldValue === 'off' || $fieldValue === 0 || $fieldValue === '0' || $fieldValue === '';
 					}
 				} else if($fieldInstance && $fieldInstance->getFieldDataType() == 'multipicklist'){
-					$fieldValue = $this->getPicklistArray($fieldValue);
-					$value = $this->getPicklistArray($value);
+					$fieldValue = $this->getPicklistArray((string) $fieldValue);
+					$value = $this->getPicklistArray((string) $value);
 					return empty(array_diff($fieldValue, $value)) && empty(array_diff($value, $fieldValue));
 				} else {
 					if($fieldInstance && $fieldInstance->getFieldDataType() == 'datetime') {
-						$value = getValidDBInsertDateValue($value);
+						$value = getValidDBInsertDateValue((string) $value);
 					} 
 					return $fieldValue == $value;
 				}
 			case "is not":
-				if (preg_match('/([^:]+):boolean$/', $value, $match)) {
+				if (preg_match('/([^:]+):boolean$/', (string) $value, $match)) {
 					$value = $match[1];
 					if ($value == 'true') {
 						return $fieldValue === 'off' || $fieldValue === 0 || $fieldValue === '0' || $fieldValue === '';
@@ -324,12 +335,12 @@ class VTJsonCondition {
 						return $fieldValue === 'on' || $fieldValue === 1 || $fieldValue === '1';
 					}
 				} else if($fieldInstance && $fieldInstance->getFieldDataType() == 'multipicklist'){
-					$fieldValue = $this->getPicklistArray($fieldValue);
-					$value = $this->getPicklistArray($value);
+					$fieldValue = $this->getPicklistArray((string) $fieldValue);
+					$value = $this->getPicklistArray((string) $value);
 					return !empty(array_diff($fieldValue, $value)) || !empty(array_diff($value, $fieldValue));
 				} else {
 					if($fieldInstance && $fieldInstance->getFieldDataType() == 'datetime') {
-						$value = getValidDBInsertDateValue($value);
+						$value = getValidDBInsertDateValue((string) $value);
 					}
 					return $fieldValue != $value;
 				}
@@ -338,71 +349,70 @@ class VTJsonCondition {
 					if(empty($fieldValue) && empty($value)) {
 						return true;
 					} else if(!empty($fieldValue)) {
-						$fieldValue = $this->getPicklistArray($fieldValue);
-						if(is_array($fieldValue)) {
-							$valueExplodedArr = $this->getPicklistArray($value);
-							$matchcount = 0;
-							foreach($valueExplodedArr as $val){
-								foreach ($fieldValue as $arrayValue) {
-									if($val == $arrayValue){
-										$matchcount++;
-										break;
-									}
+						$fieldValue = $this->getPicklistArray((string) $fieldValue);
+						// getPicklistArray() は必ず配列を返す
+						$valueExplodedArr = $this->getPicklistArray((string) $value);
+						$matchcount = 0;
+						foreach($valueExplodedArr as $val){
+							foreach ($fieldValue as $arrayValue) {
+								if($val == $arrayValue){
+									$matchcount++;
+									break;
 								}
 							}
-							if($matchcount == php7_count($valueExplodedArr)){
-								return true;
-							}else{
-								return false;
-							}
+						}
+						if($matchcount == php7_count($valueExplodedArr)){
+							return true;
+						}else{
+							return false;
 						}
 					}
 					return false;
 				}
-				if(is_array($value)){ 
-					return in_array($fieldValue, $value); 
+				if($ownerIdList !== null){ 
+					return in_array($fieldValue, $ownerIdList); 
 				}
 				if(empty($fieldValue) && empty($value)) {
 					return true;
 				}
-				return strpos($fieldValue, $value) !== FALSE;
+				return strpos((string) $fieldValue, (string) $value) !== FALSE;
 			case "does not contain":
 				if($fieldInstance && $fieldInstance->getFieldDataType() == 'multipicklist'){
 					if(empty($fieldValue) && empty($value)) {
 						return false;
 					} else if(!empty($fieldValue)) {
-						$fieldValue = $this->getPicklistArray($fieldValue);
-						if(is_array($fieldValue)) {
-							$valueExplodedArr = $this->getPicklistArray($value);
-							$matchcount = 0;
-							foreach($valueExplodedArr as $val){
-								foreach ($fieldValue as $arrayValue) {
-									if($val == $arrayValue){
-										$matchcount++;
-										break;
-									}
+						$fieldValue = $this->getPicklistArray((string) $fieldValue);
+						// getPicklistArray() は必ず配列を返す
+						$valueExplodedArr = $this->getPicklistArray((string) $value);
+						$matchcount = 0;
+						foreach($valueExplodedArr as $val){
+							foreach ($fieldValue as $arrayValue) {
+								if($val == $arrayValue){
+									$matchcount++;
+									break;
 								}
 							}
-							if($matchcount == php7_count($valueExplodedArr)){
-								return false;
-							}else{
-								return true;
-							}
+						}
+						if($matchcount == php7_count($valueExplodedArr)){
+							return false;
+						}else{
+							return true;
 						}
 					}
 					return true;
 				}
-				if(empty($value)) unset($value);
-				if(is_array($value)){ 
-					return !in_array($fieldValue, $value); 
+				// 空のときは以前 unset() して未定義（null）として使っていた
+				if(empty($value)) $value = null;
+				if($ownerIdList !== null){ 
+					return !in_array($fieldValue, $ownerIdList); 
 				} 
-				return strpos($fieldValue, $value) === FALSE;
+				return strpos((string) $fieldValue, (string) $value) === FALSE;
 			case "starts with":
-				return $this->startsWith($fieldValue, $value);
+				return $this->startsWith((string) $fieldValue, (string) $value);
 			case "ends with":
-				return $this->endsWith($fieldValue, $value);
+				return $this->endsWith((string) $fieldValue, (string) $value);
 			case "matches":
-				return preg_match($value, $fieldValue);
+				return preg_match((string) $value, (string) $fieldValue);
 
 			case "has changed" :
 				$entityDelta = new VTEntityDelta();
@@ -429,7 +439,7 @@ class VTJsonCondition {
 				if(empty($fieldValue)) {
 					return false;
 				}
-				$value = getValidDBInsertDateValue($value);
+				$value = getValidDBInsertDateValue((string) $value);
 				if($fieldValue < $value) {
 					return true;
 				}
@@ -438,7 +448,7 @@ class VTJsonCondition {
 				if(empty($fieldValue)) {
 					return false;
 				}
-				$value = getValidDBInsertDateValue($value);
+				$value = getValidDBInsertDateValue((string) $value);
 				if($fieldValue > $value) {
 					return true;
 				}
@@ -447,7 +457,7 @@ class VTJsonCondition {
 				if(empty($fieldValue)) {
 					return false;
 				}
-				$values = explode(',', $value);
+				$values = explode(',', (string) $value);
 				$values = array_map('getValidDBInsertDateValue',$values);
 				if($fieldValue > $values[0] && $fieldValue < $values[1]) {
 					return true;
@@ -456,10 +466,10 @@ class VTJsonCondition {
 			case 'is today':
 				$today = date('Y-m-d');
 				if($cond['fieldname'] == 'birthday') {
-					$fieldValue = date('m-d', (int) strtotime($fieldValue));
+					$fieldValue = date('m-d', (int) strtotime((string) $fieldValue));
 					$today = date('m-d');
 				} else {
-					$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
+					$fieldValue = date('Y-m-d', (int) strtotime((string) $fieldValue));
 				}
 
 				if($fieldValue == $today) {
@@ -509,7 +519,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$olderDate = date('Y-m-d', (int) strtotime('-'.$value.' days'));
-				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
+				$fieldValue = date('Y-m-d', (int) strtotime((string) $fieldValue));
 				if($fieldValue == $olderDate) {
 					return true;
 				}
@@ -519,7 +529,7 @@ class VTJsonCondition {
 					return false;
 				}
 				$futureDate = date('Y-m-d', (int) strtotime('+'.$value.' days'));
-				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
+				$fieldValue = date('Y-m-d', (int) strtotime((string) $fieldValue));
 				if($fieldValue == $futureDate) {
 					return true;
 				}
@@ -574,20 +584,20 @@ class VTJsonCondition {
 				$entityDelta = new VTEntityDelta();
 				$idParts = vtws_getIdComponents($entityData->getId());
 				return ($entityDelta->hasChanged($entityData->getModuleName(), $idParts[1], $cond['fieldname'])
-					&& (decode_html($value) == decode_html($entityDelta->getOldValue($entityData->getModuleName(), $idParts[1], $cond['fieldname']))));
+					&& (decode_html((string) $value) == decode_html($entityDelta->getOldValue($entityData->getModuleName(), $idParts[1], $cond['fieldname']))));
 			case 'is added':
 				//This condition was used only for comments. It should not execute from not from workflows, So it was always "FALSE"
 				return false;
 			case 'is tomorrow' :
 				$tomorrow = date('Y-m-d', (int) strtotime('+1 days'));
-				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
+				$fieldValue = date('Y-m-d', (int) strtotime((string) $fieldValue));
 				if($fieldValue == $tomorrow) {
 					return true;
 				}
 				return false;
 			case 'is yesterday' :
 				$yesterday = date('Y-m-d', (int) strtotime('-1 days'));
-				$fieldValue = date('Y-m-d', (int) strtotime($fieldValue));
+				$fieldValue = date('Y-m-d', (int) strtotime((string) $fieldValue));
 				if($fieldValue == $yesterday) {
 					return true;
 				}

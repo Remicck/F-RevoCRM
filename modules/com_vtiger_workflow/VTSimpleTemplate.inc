@@ -44,111 +44,110 @@ class VTSimpleTemplate{
 		if ($match[1] == 'logo') {
 			return $this->getMetaValue($match[1]);
 		}
-		// If parent is empty then we can't do any thing here
-		if(!empty($this->parent)){
-			if(count($matches)==0){
-				$fieldname = $match[1];
+		// render() で必ず parent を設定してから呼ぶ（VTEntityCache::forId() は常にオブジェクトを返す）
+		if(count($matches)==0){
+			$fieldname = $match[1];
 
-				//To handle comments for this module
-				if (in_array($fieldname, array('lastComment', 'last5Comments', 'allComments'))) {
-					return $this->getComments($this->parent->getModuleName(), $fieldname, $this->parent->getId());
-				}
+			//To handle comments for this module
+			if (in_array($fieldname, array('lastComment', 'last5Comments', 'allComments'))) {
+				return $this->getComments($this->parent->getModuleName(), $fieldname, $this->parent->getId());
+			}
 
-				$data = $this->parent->getData();
+			// レコードを取得できなかったときは null。値を読むだけなので空の配列と同じに扱う
+			$data = $this->parent->getData() ?? array();
 
-				if(isset($data[$fieldname]) || $fieldname === '_DATE_FORMAT_') {
-					if($this->useValue($data, $fieldname)){
-						/** @var string|int|float|null $fieldValue 項目の値（vtws_retrieve() の値は DB の文字列。ワークフローの項目更新で数値が入ることもある） */
-						$fieldValue = $data[$fieldname];
-						$result = $this->transformToUserFormat($this->parent->getModuleName(), $fieldname, $fieldValue);
-					} else {
-						$result ='';
-					}
+			if(isset($data[$fieldname]) || $fieldname === '_DATE_FORMAT_') {
+				if($this->useValue($data, $fieldname)){
+					/** @var string|int|float|null $fieldValue 項目の値（vtws_retrieve() の値は DB の文字列。ワークフローの項目更新で数値が入ることもある） */
+					$fieldValue = $data[$fieldname];
+					$result = $this->transformToUserFormat($this->parent->getModuleName(), $fieldname, $fieldValue);
 				} else {
-					$result ='$'.$fieldname;
+					$result ='';
 				}
+			} else {
+				$result ='$'.$fieldname;
+			}
+		}else{
+			list($full, $referenceField, $referenceModule, $fieldname) = $matches;
+			if($referenceModule === '__VtigerMeta__' || $fieldname === 'dbLabel') {
+				$result = $this->getMetaValue($fieldname);
+			} else if ('__VtigerCompany__' == $referenceModule) { 
+				$result = $this->getCompanySetting($fieldname); 
 			}else{
-				list($full, $referenceField, $referenceModule, $fieldname) = $matches;
-				if($referenceModule === '__VtigerMeta__' || $fieldname === 'dbLabel') {
-					$result = $this->getMetaValue($fieldname);
-				} else if ('__VtigerCompany__' == $referenceModule) { 
-					$result = $this->getCompanySetting($fieldname); 
+				/** @var string|null $referenceId 参照項目の値（Webservice ID。contact_id はカンマ区切りの複数） */
+				$referenceId = $this->parent->get($referenceField);
+				if($referenceId==null){
+					$result="";
 				}else{
-					/** @var string|null $referenceId 参照項目の値（Webservice ID。contact_id はカンマ区切りの複数） */
-					$referenceId = $this->parent->get($referenceField);
-					if($referenceId==null){
-						$result="";
-					}else{
-						//To handle comments for this reference module
-						if (in_array($fieldname, array('lastComment', 'last5Comments', 'allComments'))) {
-							return $this->getComments($referenceModule, $fieldname, $referenceId);
-						}
+					//To handle comments for this reference module
+					if (in_array($fieldname, array('lastComment', 'last5Comments', 'allComments'))) {
+						return $this->getComments($referenceModule, $fieldname, $referenceId);
+					}
 
-						if ($referenceField === 'contact_id') {
-							$referenceIdsList = explode(',', $referenceId);
-							$parts = array();
-							foreach ($referenceIdsList as $referenceId) {
-								$entity = $this->cache->forId($referenceId);
-								$data = $entity->getData();
-								if($this->useValue($data, $fieldname)) {
-									/** @var string|int|float|null $fieldValue */
-									$fieldValue = $data[$fieldname];
-									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
-								}
+					if ($referenceField === 'contact_id') {
+						$referenceIdsList = explode(',', $referenceId);
+						$parts = array();
+						foreach ($referenceIdsList as $referenceId) {
+							$entity = $this->cache->forId($referenceId);
+							$data = $entity->getData() ?? array();
+							if($this->useValue($data, $fieldname)) {
+								/** @var string|int|float|null $fieldValue */
+								$fieldValue = $data[$fieldname];
+								$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
 							}
-							return implode(',', $parts);
 						}
-						$entity = $this->cache->forId($referenceId);
-						if($referenceModule==="Users" && $entity->getModuleName()=="Groups"){
-							list($groupEntityId, $groupId) = vtws_getIdComponents($referenceId);
+						return implode(',', $parts);
+					}
+					$entity = $this->cache->forId($referenceId);
+					if($referenceModule==="Users" && $entity->getModuleName()=="Groups"){
+						list($groupEntityId, $groupId) = vtws_getIdComponents($referenceId);
 
-							require_once('include/utils/GetGroupUsers.php');
-							$ggu = new GetGroupUsers();
-							$ggu->getAllUsersInGroup($groupId);
+						require_once('include/utils/GetGroupUsers.php');
+						$ggu = new GetGroupUsers();
+						$ggu->getAllUsersInGroup($groupId);
 
-							//Clearing static cache for sub groups
-							GetGroupUsers::$groupIdsList = array();
+						//Clearing static cache for sub groups
+						GetGroupUsers::$groupIdsList = array();
 
-							$users = $ggu->group_users;
-							$parts = Array();
-							foreach($users as $userId){
-								$refId = vtws_getWebserviceEntityId("Users", $userId);
-								$entity = $this->cache->forId($refId);
-								$data = $entity->getData();
-								if($this->useValue($data, $fieldname)){
-									/** @var string|int|float|null $fieldValue */
-									$fieldValue = $data[$fieldname];
-									$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
-								}
-							}
-							$result = implode(",", $parts);
-
-						} elseif($entity->getModuleName()===$referenceModule){
-							$data = $entity->getData();
+						$users = $ggu->group_users;
+						$parts = Array();
+						foreach($users as $userId){
+							$refId = vtws_getWebserviceEntityId("Users", $userId);
+							$entity = $this->cache->forId($refId);
+							$data = $entity->getData() ?? array();
 							if($this->useValue($data, $fieldname)){
-								$handler = vtws_getModuleHandlerFromName($referenceModule, $this->cache->user);
-								$meta = $handler->getMeta();
-								$referenceFieldList = $meta->getReferenceFieldDetails();
-								if(array_key_exists($fieldname,$referenceFieldList)) {
-									/** @var string $webserviceId 参照項目の値（Webservice ID） */
-									$webserviceId = $data[$fieldname];
-									$idComponents = vtws_getIdComponents($webserviceId);
-									if($fieldname == 'currency_id' && $referenceModule == 'Users') {
-										$result = decode_html(getCurrencyName($idComponents[1]));
-									} else {
-										$result = decode_html(Vtiger_Util_Helper::getRecordName($idComponents[1]));
-									}
-								}else{
-									/** @var string|int|float|null $fieldValue */
-									$fieldValue = $data[$fieldname];
-									$result = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
+								/** @var string|int|float|null $fieldValue */
+								$fieldValue = $data[$fieldname];
+								$parts[] = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
+							}
+						}
+						$result = implode(",", $parts);
+
+					} elseif($entity->getModuleName()===$referenceModule){
+						$data = $entity->getData() ?? array();
+						if($this->useValue($data, $fieldname)){
+							$handler = vtws_getModuleHandlerFromName($referenceModule, $this->cache->user);
+							$meta = $handler->getMeta();
+							$referenceFieldList = $meta->getReferenceFieldDetails();
+							if(array_key_exists($fieldname,$referenceFieldList)) {
+								/** @var string $webserviceId 参照項目の値（Webservice ID） */
+								$webserviceId = $data[$fieldname];
+								$idComponents = vtws_getIdComponents($webserviceId);
+								if($fieldname == 'currency_id' && $referenceModule == 'Users') {
+									$result = decode_html(getCurrencyName($idComponents[1]));
+								} else {
+									$result = decode_html(Vtiger_Util_Helper::getRecordName($idComponents[1]));
 								}
 							}else{
-								$result = '';
+								/** @var string|int|float|null $fieldValue */
+								$fieldValue = $data[$fieldname];
+								$result = $this->transformToUserFormat($referenceModule, $fieldname, $fieldValue);
 							}
 						}else{
 							$result = '';
 						}
+					}else{
+						$result = '';
 					}
 				}
 			}
@@ -158,7 +157,7 @@ class VTSimpleTemplate{
 	}
 
 	/**
-	 * @param array<string, mixed>|null $data
+	 * @param array<string, mixed> $data
 	 * @param string $fieldname
 	 * @return bool
 	 */
@@ -170,7 +169,8 @@ class VTSimpleTemplate{
 	 * @return string|null
 	 */
 	function parseTemplate(){
-		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), $this->template);
+		// テンプレートが null のときは '' として置き換える（以前も null は '' として扱われていた）
+		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), (string) $this->template);
 	}
 
 	/**
@@ -206,13 +206,17 @@ class VTSimpleTemplate{
 			case 'usertimezone'			:	$ownerId = $this->getOwnerId();
 
 											if (!$ownerId && ($this->parent->moduleName == "PriceBooks" || $this->parent->moduleName == "Faq")) {
-												$modifiedby = explode( "x" , $this->parent->data['modifiedby'] );
+												/** @var string|null $modifiedbyWsId 更新者の Webservice ID */
+												$modifiedbyWsId = $this->parent->get('modifiedby');
+												$modifiedby = explode( "x" , (string) $modifiedbyWsId );
 												$ownerId = $modifiedby[1];
 											}
 											if ($ownerId) {
 												$ownerFocus = CRMEntity::getInstance('Users');
 												$ownerFocus->retrieve_entity_info($ownerId, 'Users');
-												return getTranslatedString($ownerFocus->column_fields['time_zone'], 'Users');
+												/** @var string|null $ownerTimeZone 利用者のタイムゾーン（vtiger_users.time_zone） */
+												$ownerTimeZone = $ownerFocus->column_fields['time_zone'];
+												return getTranslatedString($ownerTimeZone, 'Users');
 											}
 											return '';
 			case 'crmdetailviewurl'		:	$wsId = $this->parent->getId();
@@ -248,6 +252,7 @@ class VTSimpleTemplate{
 											$ownerObject = new Users();
 											$ownerObject->retrieveCurrentUserInfoFromFile($ownerId);
 
+											/** @var string|null $reportsToId 上司の利用者 ID（vtiger_users.reports_to_id） */
 											$reportsToId = $ownerObject->column_fields['reports_to_id'];
 											if(empty($reportsToId)) return '';
 											$reportsToOwnerObject = new Users();
@@ -291,7 +296,7 @@ class VTSimpleTemplate{
 		$ownerObject = new Users();
 		$ownerObject->retrieveCurrentUserInfoFromFile($ownerId);
 
-		if ($ownerObject && $fieldName === '_DATE_FORMAT_') {
+		if ($fieldName === '_DATE_FORMAT_') {
 			/** @var string $dateFormat 利用者の日付形式（vtiger_users.date_format） */
 			$dateFormat = $ownerObject->column_fields['date_format'];
 			return $dateFormat;
@@ -370,7 +375,7 @@ class VTSimpleTemplate{
 
 			case 'multipicklist' :  require_once 'includes/runtime/LanguageHandler.php';
 									require_once 'includes/runtime/Globals.php';
-									$fieldValueParts = explode(' |##| ',$fieldValue);
+									$fieldValueParts = explode(' |##| ',(string) $fieldValue);
 									foreach($fieldValueParts as $index=>$fieldValue) {
 										$fieldValueParts[$index] = vtranslate($fieldValue,$moduleName,$ownerObject->column_fields['language']);
 									}
@@ -387,22 +392,21 @@ class VTSimpleTemplate{
 									break;
 			case 'owner' :
 			case 'reference'	:  if($fieldName == 'currency_id') {
-										$currencyId = explode('x', $fieldValue);
+										$currencyId = explode('x', (string) $fieldValue);
 										$currencyId = $currencyId[1];
 										$fieldValue = decode_html(getCurrencyName($currencyId));
 									}else{
 										if($fieldValue != 0 && $fieldValue != null){
-											$id = explode('x', $fieldValue);
+											$id = explode('x', (string) $fieldValue);
 											$webServiceObject = VtigerWebserviceObject::fromId($adb,$id[0]);
-											if($webServiceObject){
-												$Value = getEntityName($webServiceObject->getEntityName(), $id);
-												$fieldValue = $Value[$id[1]];
-											}
+											// fromId() は見つからないときは例外を投げ、必ずオブジェクトを返す
+											$Value = getEntityName($webServiceObject->getEntityName(), $id);
+											$fieldValue = $Value[$id[1]];
 										}
 									}
 									break;
 			case 'double'		:   if ($moduleName === 'HelpDesk' && in_array($fieldName, array('days', 'hours'))) {
-										$fieldValue = decimalFormat($fieldValue);
+										$fieldValue = decimalFormat((string) $fieldValue);
 									}
 									break;
 			default				:	break;

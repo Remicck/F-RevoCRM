@@ -31,7 +31,9 @@ class VTExpressionTreeNode{
 	 * @return VTExpressionSymbol 演算子・関数名
 	 */
 	function getName(){
-		return $this->arr[0];
+		/** @var VTExpressionSymbol $name 先頭は必ず演算子・関数名の記号（VTExpressionParser が作る） */
+		$name = $this->arr[0];
+		return $name;
 	}
 }
 
@@ -98,7 +100,8 @@ class VTExpressionParser{
 	 */
 	function consume($label, $value){
 		$token=$this->nextToken();
-		if($token->label!=$label || $token->value!=$value){
+		// 種類が合うときの値は記号（呼び出し元は SYMBOL・CLOSE_BRACKET だけを渡す）
+		if($token->label!=$label || !($token->value instanceof VTExpressionSymbol) || $token->value!=$value){
 			throw new Exception("Was expecting a $label of value $value got a {$token->label} of {$token->value} instead.");
 		}
 	}
@@ -119,7 +122,8 @@ class VTExpressionParser{
 	 * @return bool
 	 */
 	function check($token, $label, $value){
-		return $token->label == $label && $token->value==$value;
+		// 種類が合うときの値は記号（呼び出し元は SYMBOL だけを渡す）
+		return $token->label == $label && $token->value instanceof VTExpressionSymbol && $token->value==$value;
 	}
 
 	/**
@@ -138,12 +142,13 @@ class VTExpressionParser{
 		$token = $this->nextToken();
 		switch($token->label){
 			case "STRING":
-				return $token->value;
 			case "INTEGER":
-				return $token->value;
 			case "FLOAT":
-				return $token->value;
 			case "SYMBOL":
+				if ($token->value === null) {
+					// 値の無いトークンは EOF だけなので、ここには来ない
+					throw new Exception();
+				}
 				return $token->value;
 			case "OPEN_BRACKET":
 				$val = $this->expression();
@@ -184,7 +189,9 @@ class VTExpressionParser{
 		if($this->checkSymbol($la1, 'if')){
 			return $this->ifCondition();
 		}else if($la1->label=='SYMBOL' && $la2->label=='OPEN_BRACKET'){
-			$arr = array($this->nextToken()->value);
+			/** @var VTExpressionSymbol $functionName 関数名（SYMBOL のトークンの値） */
+			$functionName = $this->nextToken()->value;
+			$arr = array($functionName);
 			$this->nextToken();
 			if($this->la()->label != 'CLOSE_BRACKET'){
 				$arr[] = $this->expression();
@@ -228,7 +235,9 @@ class VTExpressionParser{
 		if($prec>=0){
 			$lhs = $this->binOpPrec($prec-1);
 			$la = $this->la();
-			if($la->label == 'OPERATOR' && in_array($la->value->value, $this->precedence[$prec])){
+			// OPERATOR のトークンの値は記号
+			if($la->label == 'OPERATOR' && $la->value instanceof VTExpressionSymbol && in_array($la->value->value, $this->precedence[$prec])){
+				/** @var VTExpressionSymbol $operator 直前に先読みした OPERATOR のトークンの値 */
 				$operator = $this->nextToken()->value;
 				$rhs = $this->binOpPrec($prec);
 				return new VTExpressionTreeNode(array($operator, $lhs, $rhs));
@@ -245,7 +254,8 @@ class VTExpressionParser{
 	 */
 	function unaryOp(){
 		$la = $this->la();
-		if($la->label=="OPERATOR" && in_array($la->value->value, array('+', '-'))){
+		// OPERATOR のトークンの値は記号
+		if($la->label=="OPERATOR" && $la->value instanceof VTExpressionSymbol && in_array($la->value->value, array('+', '-'))){
 			$token = $this->nextToken();
 			$operator = $la->value;
 			$operand = $this->unaryOp();

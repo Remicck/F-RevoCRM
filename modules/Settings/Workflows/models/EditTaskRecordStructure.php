@@ -38,7 +38,12 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 			return $this->structuredValues;
 		}
 
-		$taskTypeModel = $this->getTaskRecordModel()->getTaskType();
+		$taskRecordModel = $this->getTaskRecordModel();
+		if ($taskRecordModel === false) {
+			// 呼び出し元（EditTask・EditV7Task・CreateEntity の画面）は先に setTaskRecordModel() で設定している
+			throw new Exception('Task record model is not set');
+		}
+		$taskTypeModel = $taskRecordModel->getTaskType();
 		$taskTypeName = $taskTypeModel->getName();
 		if($taskTypeName == 'VTUpdateFieldsTask' || $taskTypeName == "VTCreateEntityTask"){
 			return parent::getStructure();
@@ -51,6 +56,7 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 		$baseModuleModel = $moduleModel = $this->getModule();
 		$blockModelList = $moduleModel->getBlocks();
 		foreach($blockModelList as $blockLabel=>$blockModel) {
+			/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 			$fieldModelList = $blockModel->getFields();
 			if (!empty ($fieldModelList)) {
 				$values[$blockLabel] = array();
@@ -128,6 +134,7 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 				$moduleModel = Vtiger_Module_Model::getInstance($refModule);
 				$blockModelList = $moduleModel->getBlocks();
 				foreach($blockModelList as $blockLabel=>$blockModel) {
+					/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 					$fieldModelList = $blockModel->getFields();
 					if (!empty ($fieldModelList)) {
 						foreach ($fieldModelList as $fieldName => $fieldModel) {

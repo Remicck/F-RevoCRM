@@ -31,7 +31,7 @@
 		 *
 		 * @param VTTask $task The task instance to save.
 		 * Returns: The id of the task
-		 * @return int|string|false 新規のとき getUniqueID() の値（採番に失敗すると false）
+		 * @return int|string 新規のときは getUniqueID() の値
 		 */
 		public function saveTask($task){
 			$adb = $this->adb;
@@ -42,6 +42,10 @@
 				return $taskId;
 			}else{
 				$taskId = $adb->getUniqueID("com_vtiger_workflowtasks");
+				if ($taskId === false) {
+					// 採番できないときは保存できないため止める
+					throw new Exception('Could not get a new task id');
+				}
 				$task->id = $taskId;
 				$adb->pquery("insert into com_vtiger_workflowtasks
 							(task_id, workflow_id, summary, task)
@@ -52,7 +56,7 @@
 		}
 
 		/**
-		 * @param int|string $taskId
+		 * @param int|string|null $taskId 保存前のタスクでは null（何も消さない）
 		 * @return void
 		 */
 		public function deleteTask($taskId){
@@ -64,7 +68,7 @@
 		/**
 		 * Create a new class instance
 		 * @param string $taskType タスクの種類名（com_vtiger_workflow_tasktypes.tasktypename）
-		 * @param int|string $workflowId
+		 * @param int|string|null $workflowId 保存前のワークフローでは null
 		 * @return VTTask
 		 */
 		public function createTask($taskType, $workflowId) {
@@ -85,12 +89,17 @@
 		 * Retrieve a task from the database
 		 *
 		 * @param int|string $taskId The id of the task to retrieve.
-		 * @return VTTask The retrieved task.
+		 * @return VTTask|false The retrieved task. タスクが無いときは false
 		 */
 		public function retrieveTask($taskId){
 			$adb = $this->adb;
 			$result = $adb->pquery("select task from com_vtiger_workflowtasks where task_id=?", array($taskId));
 			$data = $adb->raw_query_result_rowdata($result, 0);
+			if ($data === false) {
+				// 行が無いときは、以前も unserialize() の失敗で false を返していた
+				return false;
+			}
+			/** @var string $task saveTask() で serialize() したタスク（task 列は NOT NULL） */
 			$task = $data["task"];
 			$task = $this->unserializeTask($task);
 			
@@ -161,7 +170,8 @@
 		private function taskName($serializedTask){
 			$matches = array();
 			preg_match ('/"([^"]+)"/', $serializedTask, $matches);
-			return $matches[1];
+			// 見つからないときは空（requireTask() は空のときは何も読まない）
+			return $matches[1] ?? '';
 		}
 
 		/**
@@ -410,7 +420,7 @@ class VTTaskType {
 			$moduleslist = $rawData['modules'];
 			$sourceModule = $rawData['sourcemodule'];
 			/** @var array{include: list<string>, exclude: list<string>} $modules registerTaskType() が書き込んだ形 */
-			$modules = Zend_Json::decode($moduleslist);
+			$modules = Zend_Json::decode((string) $moduleslist);
 			$includeModules = $modules['include'];
 			$excludeModules = $modules['exclude'];
 			
@@ -434,7 +444,8 @@ class VTTaskType {
 					$taskTypeInstances[$taskName] = self::getInstance($rawData);
 				}
 				continue;
-			} elseif(!empty($excludeModules)) {
+			} else {
+				// ここに来るのは include が空で exclude が空でないときだけ
 				if(!(in_array($moduleName, $excludeModules))) {
 					$taskTypeInstances[$taskName] = self::getInstance($rawData);
 				}

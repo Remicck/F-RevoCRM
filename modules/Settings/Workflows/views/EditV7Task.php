@@ -80,7 +80,7 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 				$ownerFieldModels = $relationModuleModel->getFieldsByType('owner');
 
 				/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename: string}> $fieldMapping */
-				$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
+				$fieldMapping = Zend_Json::decode((string) $taskObject->field_value_mapping);
 				// 担当の値が空のときは代入されず、前の項目の値（最初の項目では未定義＝ null）のまま使っていた
 				$userRecordModel = null;
 				$ownerName = null;
@@ -98,6 +98,10 @@ class Settings_Workflows_EditV7Task_View extends Settings_Vtiger_Index_View {
 							$ownerName = $userRecordModel->getId();
 						} else if(!empty ($mappingInfo['value'])) {
 							$groupRecordModel = Settings_Groups_Record_Model::getInstance($mappingInfo['value']);
+							if ($groupRecordModel === null) {
+								// 担当者にもグループにも無い名前のときは、続けられないため止める
+								throw new Exception('Group not found: ' . $mappingInfo['value']);
+							}
 							$ownerName = $groupRecordModel->getId();
 						}
 

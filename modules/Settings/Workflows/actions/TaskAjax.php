@@ -119,7 +119,7 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 			require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
 
 			/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename?: string}>|null $fieldMapping 項目への設定内容（画面から送られた JSON） */
-			$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
+			$fieldMapping = Zend_Json::decode((string) $taskObject->field_value_mapping);
 			if (is_array($fieldMapping)) {
 				foreach ($fieldMapping as $key => $mappingInfo) {
 					if ($mappingInfo['valuetype'] == 'expression') {
@@ -169,17 +169,24 @@ class Settings_Workflows_TaskAjax_Action extends Settings_Vtiger_IndexAjax_View 
 				$ownerFieldModels = $relationModuleModel->getFieldsByType('owner');
 
 				/** @var array<int, array{fieldname: string, value: string, valuetype: string, modulename?: string}>|null $fieldMapping 直前に JSON にしたもの（元が null のときは null） */
-				$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
-				foreach ($fieldMapping as $key => $mappingInfo) {
-					if (array_key_exists($mappingInfo['fieldname'], $ownerFieldModels)) {
-						$userRecordModel = Users_Record_Model::getInstanceById($mappingInfo['value'], 'Users');
-						$ownerName = $userRecordModel->get('user_name');
+				$fieldMapping = Zend_Json::decode((string) $taskObject->field_value_mapping);
+				// 元が null のときは null を JSON にしたもの（項目の設定が無い）なので、処理しない
+				if (is_array($fieldMapping)) {
+					foreach ($fieldMapping as $key => $mappingInfo) {
+						if (array_key_exists($mappingInfo['fieldname'], $ownerFieldModels)) {
+							$userRecordModel = Users_Record_Model::getInstanceById($mappingInfo['value'], 'Users');
+							$ownerName = $userRecordModel->get('user_name');
 
-						if (!$ownerName && !empty($mappingInfo['value'])) {
-							$groupRecordModel = Settings_Groups_Record_Model::getInstance($mappingInfo['value']);
-							$ownerName = $groupRecordModel->getName();
+							if (!$ownerName && !empty($mappingInfo['value'])) {
+								$groupRecordModel = Settings_Groups_Record_Model::getInstance($mappingInfo['value']);
+								if ($groupRecordModel === null) {
+									// 担当者にもグループにも無い ID のときは、続けられないため止める
+									throw new Exception('Group not found: ' . $mappingInfo['value']);
+								}
+								$ownerName = $groupRecordModel->getName();
+							}
+							$fieldMapping[$key]['value'] = $ownerName;
 						}
-						$fieldMapping[$key]['value'] = $ownerName;
 					}
 				}
 				$taskObject->field_value_mapping = Zend_Json::encode($fieldMapping);

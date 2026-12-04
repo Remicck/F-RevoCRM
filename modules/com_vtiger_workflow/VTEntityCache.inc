@@ -112,6 +112,10 @@ class VTWorkflowEntity{
 	 * @return mixed
 	 */
 	function get($fieldName){
+		if ($this->data === null) {
+			// レコードを取得できなかったときは値も無い（以前も null から読んで null になっていた）
+			return null;
+		}
 		return $this->data[$fieldName];
 	}
 

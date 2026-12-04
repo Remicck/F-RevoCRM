@@ -113,7 +113,7 @@ class Settings_Workflows_ListView_Model extends Settings_Vtiger_ListView_Model {
 
 			$test = decode_html($test);
 			$row['raw_test'] = $test;
-			if(!empty($test) && $test != ''){
+			if(!empty($test)){
 			   /** @var list<array{fieldname: string, operation: string, value: string}>|null $wfCond */
 			   $wfCond = json_decode($test,true);
 			   $conditionList = array();

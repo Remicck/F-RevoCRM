@@ -16,17 +16,17 @@ interface VTExpressionEnv{
 }
 
 /**
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  * @return mixed
  */
 function __vt_add($arr){
 	if(sizeof($arr)==1){
 		return $arr[0];
 	}else{
-		if(strlen(substr(strrchr($arr[0], "."), 1))>strlen(substr(strrchr($arr[1], "."), 1))){
-			$maxDigit = strlen(substr(strrchr($arr[0], "."), 1));
+		if(strlen(substr((string) strrchr((string) $arr[0], "."), 1))>strlen(substr((string) strrchr((string) $arr[1], "."), 1))){
+			$maxDigit = strlen(substr((string) strrchr((string) $arr[0], "."), 1));
 		} else {
-			$maxDigit = strlen(substr(strrchr($arr[1], "."), 1));
+			$maxDigit = strlen(substr((string) strrchr((string) $arr[1], "."), 1));
 		}
 		return bcadd($arr[0], $arr[1] , $maxDigit);
 	}
@@ -34,16 +34,16 @@ function __vt_add($arr){
 
 /**
  * @return float|int|string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub($arr){
 	if(sizeof($arr)==1){
 		return -$arr[0];
 	}else{
-		if(strlen(substr(strrchr($arr[0], "."), 1))>strlen(substr(strrchr($arr[1], "."), 1))){
-			$maxDigit = strlen(substr(strrchr($arr[0], "."), 1));
+		if(strlen(substr((string) strrchr((string) $arr[0], "."), 1))>strlen(substr((string) strrchr((string) $arr[1], "."), 1))){
+			$maxDigit = strlen(substr((string) strrchr((string) $arr[0], "."), 1));
 		} else {
-			$maxDigit = strlen(substr(strrchr($arr[1], "."), 1));
+			$maxDigit = strlen(substr((string) strrchr((string) $arr[1], "."), 1));
 		}
 		return bcsub($arr[0], $arr[1], $maxDigit);
 	}
@@ -51,7 +51,7 @@ function __vt_sub($arr){
 
 /**
  * @return float|int
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_mul($arr){
 	return $arr[0]*$arr[1];
@@ -59,7 +59,7 @@ function __vt_mul($arr){
 
 /**
  * @return float|int
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_div($arr){
 	if($arr[1] == 0 || empty($arr[1]))
@@ -69,7 +69,7 @@ function __vt_div($arr){
 
 /**
  * @return bool
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_equals($arr){
 	return $arr[0] == $arr[1];
@@ -77,7 +77,7 @@ function __vt_equals($arr){
 
 /**
  * @return bool
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_ltequals($arr) {
 	return $arr[0] <= $arr[1];
@@ -85,7 +85,7 @@ function __vt_ltequals($arr) {
 
 /**
  * @return bool
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_gtequals($arr) {
 	return $arr[0] >= $arr[1];
@@ -93,7 +93,7 @@ function __vt_gtequals($arr) {
 
 /**
  * @return bool
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_lt($arr) {
 	return $arr[0] < $arr[1];
@@ -101,7 +101,7 @@ function __vt_lt($arr) {
 
 /**
  * @return bool
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_gt($arr) {
 	return $arr[0] > $arr[1];
@@ -109,7 +109,7 @@ function __vt_gt($arr) {
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_concat($arr){
 	return implode($arr);
@@ -123,10 +123,11 @@ function __vt_concat($arr){
 
 /**
  * @return int|string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_time_diff($arr) {
 	$storedTimeZone = date_default_timezone_get();
+	/** @var string $defaultTimezone config.inc.php の $default_timezone */
 	$defaultTimezone = vglobal('default_timezone');
 	date_default_timezone_set($defaultTimezone);
 	$time_operand1 = $time_operand2 = 0;
@@ -135,8 +136,8 @@ function __vt_time_diff($arr) {
 			$time_operand1 = $time1 = $arr[0];
 			$time_operand2 = $time2 = $arr[1];
 
-			$trimmedOperand1 = trim($time_operand1);
-			$trimmedOperand2 = trim($time_operand2);
+			$trimmedOperand1 = trim((string) $time_operand1);
+			$trimmedOperand2 = trim((string) $time_operand2);
 			list($date1,$time1) = explode(' ', $trimmedOperand1);
 			list($date2,$time2) = explode(' ', $trimmedOperand2);
 			if(strpos($date1,":")){
@@ -168,7 +169,7 @@ function __vt_time_diff($arr) {
 		$time_operand1 = $time_operand1->format('Y-m-d H:i:s');
 
 		$time_operand2 = $arr[0];
-		$trimmedOperand = trim($time_operand2);
+		$trimmedOperand = trim((string) $time_operand2);
 		list($date,$time) = explode(' ', $trimmedOperand);
 		if(empty($time)) {
 			$time_operand2 = $time_operand2." 00:00:00";
@@ -178,16 +179,14 @@ function __vt_time_diff($arr) {
 		}
 	}
 
-	if(empty($time_operand1) || empty($time_operand2)) return 0;
-
 	$time_operand1 = getValidDBInsertDateTimeValue($time_operand1);
 	$time_operand2 = getValidDBInsertDateTimeValue($time_operand2);
 
 	//to give the difference if it is only time field
 	if(empty($time_operand1) && empty($time_operand2)) {
 		$pattern = "/([01]?[0-9]|2[0-3]):[0-5][0-9]/";
-		if(preg_match($pattern, $time1) && preg_match($pattern, $time2)){
-			$timeDiff = strtotime($time1) - strtotime($time2);
+		if(preg_match($pattern, (string) $time1) && preg_match($pattern, (string) $time2)){
+			$timeDiff = strtotime((string) $time1) - strtotime((string) $time2);
 			return date('H:i:s', $timeDiff);
 		}
 	}
@@ -200,20 +199,22 @@ function __vt_time_diff($arr) {
  * $arr[0] - Input time1, $arr[1] - Input time2
  * (if $arr[1] is not available $arr[0] = Current Time, $arr[1] = Input time1)
  * @return float number of days（round() の結果）
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_time_diffdays($arr) {
 	//Two Input timediffdays
 	if(php7_count($arr)>1){
-		$operand1 = explode(' ',trim($arr[0]));
-		$operand2 = explode(' ',trim($arr[1]));
+		$operand1 = explode(' ',trim((string) $arr[0]));
+		$operand2 = explode(' ',trim((string) $arr[1]));
 		//If both inputs are datetime 
 		if($operand1[1] && $operand2[1]){
 			$timediff  = __vt_time_diff($arr);
 		}else{
 			//If one of input is date then ignore time part
 			$storedTimeZone = date_default_timezone_get();
-			date_default_timezone_set(vglobal('default_timezone'));
+			/** @var string $defaultTimezone config.inc.php の $default_timezone */
+			$defaultTimezone = vglobal('default_timezone');
+			date_default_timezone_set($defaultTimezone);
 			$arr[0]=$operand1[1]?DateTimeField::convertToUserTimeZone($arr[0])->format('Y-m-d'):$operand1[0];  
 			$arr[1]=$operand2[1]?DateTimeField::convertToUserTimeZone($arr[1])->format('Y-m-d'):$operand2[0]; 
 			date_default_timezone_set($storedTimeZone);
@@ -221,7 +222,7 @@ function __vt_time_diffdays($arr) {
 		}
 	//One input timediffdays
 	}else{
-		$operand1 = explode(' ',trim($arr[0]));
+		$operand1 = explode(' ',trim((string) $arr[0]));
 		$operand2=$arr[0];
 		if($operand1[1]){
 			$arr[0]=date('Y-m-d H:i:s'); // Current DateTime- user timezone
@@ -239,7 +240,7 @@ function __vt_time_diffdays($arr) {
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_add_days($arr) {
 
@@ -253,8 +254,9 @@ function __vt_add_days($arr) {
 	if($baseDate==null || empty($baseDate)) {
 		$baseDate = date('Y-m-d'); // Current date
 	}
-	preg_match('/\d\d\d\d-\d\d-\d\d/', $baseDate, $match);
-	$baseDate = strtotime($match[0]);
+	preg_match('/\d\d\d\d-\d\d-\d\d/', (string) $baseDate, $match);
+	// 日付が無いときは以前も null（無いキー）を渡して false になっていた
+	$baseDate = strtotime($match[0] ?? '');
 //	$date = strftime('%Y-%m-%d', $baseDate + ($noOfDays * 24 * 60 * 60));
 	$date = date('Y-m-d', $baseDate + ($noOfDays * 24 * 60 * 60));
 	return $date;
@@ -262,7 +264,7 @@ function __vt_add_days($arr) {
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub_days($arr) {
 
@@ -276,27 +278,28 @@ function __vt_sub_days($arr) {
 	if($baseDate==null || empty($baseDate)) {
 		$baseDate = date('Y-m-d'); // Current date
 	}
-	preg_match('/\d\d\d\d-\d\d-\d\d/', $baseDate, $match);
-	$baseDate = strtotime($match[0]);
+	preg_match('/\d\d\d\d-\d\d-\d\d/', (string) $baseDate, $match);
+	// 日付が無いときは以前も null（無いキー）を渡して false になっていた
+	$baseDate = strtotime($match[0] ?? '');
 //	$date = strftime('%Y-%m-%d', $baseDate - ($noOfDays * 24 * 60 * 60));
 	$date = date('Y-m-d', $baseDate - ($noOfDays * 24 * 60 * 60));
 	return $date;
 }
 /**
  * @return int
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_get_age($arr){
 	$time_current = date('Y/m/d');
 	$time_current_int = (int)date('Ymd', (int) strtotime($time_current)); 
-	$time_users_int = (int)date('Ymd', (int) strtotime($arr[0]));   
+	$time_users_int = (int)date('Ymd', (int) strtotime((string) $arr[0]));   
 	$age = (int)(($time_current_int - $time_users_int) / 10000);
 	return $age;
 }
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_get_date($arr) {
 	$type = $arr[0];
@@ -310,7 +313,7 @@ function __vt_get_date($arr) {
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_add_time($arr) {
 	if(php7_count($arr) > 1) {
@@ -320,13 +323,14 @@ function __vt_add_time($arr) {
 		$baseTime = date('H:i:s');
 		$minutes = $arr[0];
 	}
-	$endTime = strtotime("+$minutes minutes", strtotime($baseTime));
+	// 基準の時刻を読めないときの false は、以前も 0 として渡していた
+	$endTime = strtotime("+$minutes minutes", (int) strtotime((string) $baseTime));
 	return date('H:i:s',(int) $endTime);
 }
 
 /**
  * @return string
- * @param array<int, mixed> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_sub_time($arr) {
 	if(php7_count($arr) > 1) {
@@ -336,13 +340,14 @@ function __vt_sub_time($arr) {
 		$baseTime = date('H:i:s');
 		$minutes = $arr[0];
 	}
-	$endTime = strtotime("-$minutes minutes", strtotime($baseTime));
+	// 基準の時刻を読めないときの false は、以前も 0 として渡していた
+	$endTime = strtotime("-$minutes minutes", (int) strtotime((string) $baseTime));
 	return date('H:i:s',(int) $endTime);
 }
 
 /**
  * @return float|int
- * @param array<int, mixed> $elements 評価済みの引数（項目の値・定数・他の関数の結果）
+ * @param array<int, string|int|float|bool|null> $elements 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_power($elements) {
 	if(!empty($elements[0])) {
@@ -361,11 +366,11 @@ class VTFieldExpressionEvaluater{
 	public $expr;
 	/** @var WebserviceField|null 値を書き込む先の項目 */
 	public $fieldInstance;
-	/** @var array<string, callable(array<int, mixed>): mixed> */
+	/** @var array<string, callable(array<int, string|int|float|bool|null>): mixed> */
 	public $functions;
-	/** @var array<string, callable(array<int, mixed>): mixed> */
+	/** @var array<string, callable(array<int, string|int|float|bool|null>): mixed> */
 	public $operations;
-	/** @var array<string, callable(array<int, mixed>): mixed> */
+	/** @var array<string, callable(array<int, string|int|float|bool|null>): mixed> */
 	public $operators;
 
 	/**
@@ -429,7 +434,8 @@ class VTFieldExpressionEvaluater{
 					return $this->exec($params[2]);
 				}
 			}else{
-				$params = array_map(array($this, 'exec'), $expr->getParams());
+				/** @var array<int, string|int|float|bool|null> $params 評価済みの引数（項目の値・定数・他の関数の結果） */
+			$params = array_map(array($this, 'exec'), $expr->getParams());
 				$func = $this->operations[$op->value];
 				return $func($params);
 			}
@@ -470,8 +476,9 @@ class VTFieldExpressionEvaluater{
 					$referenceModuleFields = $referenceModuleMeta->getModuleFields();
 					$referenceFieldInstance = $referenceModuleFields[$referencedFieldName] ?? null;
 					if(!empty($referenceFieldInstance) && ($referenceFieldInstance->getFieldDataType() == "reference")){
+						/** @var string|null $referenceWsRecordId 参照項目の値（Webservice ID） */
 						$referenceWsRecordId = $referenceRecordEntity->get($referencedFieldName);
-						$referenceRecordIdComponents = vtws_getIdComponents($referenceWsRecordId);
+						$referenceRecordIdComponents = vtws_getIdComponents((string) $referenceWsRecordId);
 						$referenceRecordId = $referenceRecordIdComponents[1];
 						if(!empty($referenceRecordId)) {
 							$referenceList = $referenceFieldInstance->getReferenceList();
@@ -507,8 +514,9 @@ class VTFieldExpressionEvaluater{
 			$moduleFields = $handlerMeta->getModuleFields();
 			$fieldInstance = $moduleFields[$sym->value] ?? null;
 			if(!empty($fieldInstance)&& ($fieldInstance->getFieldDataType() == "reference")){
+				/** @var string|null $referenceWsRecordId 参照項目の値（Webservice ID） */
 				$referenceWsRecordId = $this->env->get($sym->value);
-				$referenceRecordIdComponents = vtws_getIdComponents($referenceWsRecordId);
+				$referenceRecordIdComponents = vtws_getIdComponents((string) $referenceWsRecordId);
 				$referenceRecordId = $referenceRecordIdComponents[1];
 				if(!empty($referenceRecordId)) {
 					$referenceList = $fieldInstance->getReferenceList();

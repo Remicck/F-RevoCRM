@@ -83,9 +83,10 @@ class VTCreateTodoTask extends VTTask{
 		}
 
 		/** @var string|null $baseDate 基準にする日時の項目の値 */
-		$baseDate = $entityData->get($this->datefield);
+		// 項目名が無いときは '' として読む（キーの null は '' と同じ）
+		$baseDate = $entityData->get((string) $this->datefield);
 		$baseTime = null; // 基準の項目が日付だけのときは未定義（null）のまま使っていた
-		$dateTime = explode(' ', $baseDate);
+		$dateTime = explode(' ', (string) $baseDate);
 		if($dateTime[1]){
 			$userFormatDate = DateTimeField::convertToUserTimeZone($baseDate);
 			$baseDate = $userFormatDate->format('Y-m-d H:i:s');
@@ -101,9 +102,10 @@ class VTCreateTodoTask extends VTTask{
 			$days = '0';
 		}
 		preg_match('/\d\d\d\d-\d\d-\d\d/', $baseDate, $match);
-		$baseDate = strtotime($match[0]);
+		// 日付が無いときは以前も null（無いキー）を渡して false になっていた
+		$baseDate = strtotime($match[0] ?? '');
 //		$date = strftime('%Y-%m-%d', $baseDate+$days*24*60*60*(strtolower($this->direction)=='before'?-1:1));
-		$date = date('Y-m-d', $baseDate+$days*24*60*60*(strtolower($this->direction)=='before'?-1:1));
+		$date = date('Y-m-d', $baseDate+$days*24*60*60*(strtolower((string) $this->direction)=='before'?-1:1));
 		// Added to check if the user/group is active
 		if(!empty($this->assigned_user_id)) {
 			$userExists = $adb->pquery('SELECT 1 FROM vtiger_users WHERE id = ? AND status = ?', array($this->assigned_user_id, 'Active'));
@@ -122,7 +124,9 @@ class VTCreateTodoTask extends VTTask{
 						$userId = $entityData->get('assigned_user_id');
 					}
 					if($this->assigned_user_id == 'loginUser' && isset($_SESSION['authenticated_user_id']) && $_SESSION['authenticated_user_id'] > 0){ 
-						$userId = '19x'.$_SESSION['authenticated_user_id']; 
+						/** @var int|string $authenticatedUserId ログイン中の利用者 ID */
+						$authenticatedUserId = $_SESSION['authenticated_user_id'];
+						$userId = '19x'.$authenticatedUserId; 
 					}
 				}
 			}
@@ -164,7 +168,9 @@ class VTCreateTodoTask extends VTTask{
 		$adminUser = $this->getAdmin();
 		if($this->assigned_user_id == 'loginUser' && isset($_SESSION['authenticated_user_id']) && $_SESSION['authenticated_user_id'] > 0){ 
 			$u = new Users();
-			$u->retrieveCurrentUserInfoFromFile($_SESSION['authenticated_user_id']);
+			/** @var int|string $authenticatedUserId ログイン中の利用者 ID */
+			$authenticatedUserId = $_SESSION['authenticated_user_id'];
+			$u->retrieveCurrentUserInfoFromFile($authenticatedUserId);
 			$adminUser = $u;
 		}
 		$id = $entityData->getId();
@@ -223,7 +229,9 @@ class VTCreateTodoTask extends VTTask{
 		try {
 			$fields['source'] = 'WORKFLOW';
 			$todo = vtws_create($moduleName, $fields, $adminUser);
-			$todoIdDetails = vtws_getIdComponents($todo['id']);
+			/** @var string $createdWsId 作成したレコードの Webservice ID */
+			$createdWsId = $todo['id'];
+			$todoIdDetails = vtws_getIdComponents($createdWsId);
 			$entityIdDetails = vtws_getIdComponents($id);
 
 			relateEntities(CRMEntity::getInstance($parentModuleName), $parentModuleName, $entityIdDetails[1], $moduleName, $todoIdDetails[1]);
@@ -232,7 +240,7 @@ class VTCreateTodoTask extends VTTask{
 			$workFlow = $workFlowManager->retrieve($this->workflowId);
 
 			$mailBody = vtranslate('LBL_DUPLICATION_FAILURE_FROM_WORKFLOWS', $moduleName, vtranslate('SINGLE_'.$moduleName, $moduleName),
-													decode_html($workFlow->workflowname), vtranslate('SINGLE_'.$moduleName, $moduleName));
+													decode_html($workFlow?->workflowname), vtranslate('SINGLE_'.$moduleName, $moduleName));
 			sendMailToUserOnDuplicationPrevention($moduleName, $fields, $mailBody);
 		} catch (Exception $e) {
 		}

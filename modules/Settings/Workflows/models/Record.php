@@ -102,7 +102,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	}
 
 	/**
-	 * @param string $moduleName
+	 * @param string|null $moduleName Workflow::$moduleName（新規作成前は null のこともある）
 	 * @return $this
 	 */
 	public function setModule($moduleName) {
@@ -274,7 +274,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 		$workflowModel = new self();
 
 		$workflowModel->set('summary', $wf->description);
-		$workflowModel->set('conditions', Zend_Json::decode($wf->test));
+		$workflowModel->set('conditions', Zend_Json::decode((string) $wf->test));
 		$workflowModel->set('execution_condition', $wf->executionCondition);
 		$workflowModel->set('module_name', $wf->moduleName);
 		$workflowModel->set('workflow_id', $wf->id);
@@ -395,7 +395,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return mixed 条件の valuetype。見つからないときは false
 	 */
 	function getFieldFilterValueType($fieldname) {
-		/** @var array<int, array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|null $conditions */
+		/** @var array<int, array{fieldname: string, operation: string, value: string, valuetype: string, joincondition: string, groupid: string, groupjoin?: string}>|scalar|null $conditions 条件の JSON を読んだもの（JSON によっては配列にならない） */
 		$conditions = $this->get('conditions');
 		if(!empty($conditions) && is_array($conditions)) {
 			foreach($conditions as $filter) {
@@ -412,7 +412,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 	 * @return void
 	 */
 	function transformAdvanceFilterToWorkFlowFilter() {
-		/** @var array<int|string, array{columns?: list<array{columnname: string, comparator: string, value: string, valuetype: string, column_condition: string, groupid: string}>, condition?: string}>|null $conditions 詳細検索の条件（グループ番号 => 条件） */
+		/** @var array<int|string, array{columns?: list<array{columnname: string, comparator: string, value: string, valuetype: string, column_condition: string, groupid: string}>|scalar, condition?: string}>|null $conditions 詳細検索の条件（グループ番号 => 条件） */
 		$conditions = $this->get('conditions');
 		$wfCondition = array();
 
@@ -507,7 +507,7 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 				if($taskTypeModel->get('tasktypename') == 'VTUpdateFieldsTask') {
 					$taskObject = $taskModel->getTaskObject();
 					/** @var array<int, array{fieldname: string, value: string, valuetype: string}> $fieldMapping */
-					$fieldMapping = Zend_Json::decode($taskObject->field_value_mapping);
+					$fieldMapping = Zend_Json::decode((string) $taskObject->field_value_mapping);
 					foreach ($fieldMapping as $key=>$field) {
 						if($field['fieldname'] == $fieldName || strpos($field['value'],$fieldName) !== false) {
 							unset($fieldMapping[$key]);
@@ -618,13 +618,14 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 						$value = getUserFullName($value);
 					} else {
 						$groupNameList = getGroupName($value);
-						$value = $groupNameList[0];
+						// グループが見つからないときは null（以前も無いキーを読んで null になっていた）
+						$value = $groupNameList[0] ?? null;
 					}
 				}
 				if ($value) {
 					if ($fieldModel && in_array('Currency', $fieldModel->getReferenceList())) {
 						$currencyNamewithSymbol = getCurrencyName($value);
-						$currencyName = explode(':', $currencyNamewithSymbol);
+						$currencyName = explode(':', (string) $currencyNamewithSymbol);
 						$value = $currencyName[0];
 					}
 					if ($fieldModel && (in_array($fieldDataType, array('picklist', 'multipicklist')))) {

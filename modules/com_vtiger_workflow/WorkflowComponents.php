@@ -68,7 +68,7 @@ function vtJsonDependentModules($adb, $request) {
             if(!vtlib_isModuleActive($tabModuleName))continue;
 			$dependentFields[$tabModuleName] = array('fieldname' => $fieldName, 'modulelabel' => getTranslatedString($tabModuleName, $tabModuleName));            
 		} else {
-			$dataTypeInfo = explode('~', $typeOfData);
+			$dataTypeInfo = explode('~', (string) $typeOfData);
 			if ($dataTypeInfo[1] == 'M') { // If the current reference field is mandatory
 				$skipFieldsList[$tabModuleName] = array('fieldname' => $fieldName);
 			}

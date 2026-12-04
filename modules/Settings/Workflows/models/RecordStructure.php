@@ -44,7 +44,16 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 		$recordModel = $this->getWorkFlowModel();
 		$recordId = $recordModel->getId();
 
-		$taskTypeModel = $this->getTaskRecordModel()->getTaskType();
+		// タスクの設定を持つのは EditTask のモード（Settings_Workflows_EditTaskRecordStructure_Model）だけ。
+		// それ以外のモードではこのメソッドを呼んでいない（呼ぶと未定義のメソッドの呼び出しで止まっていた）
+		if (!$this instanceof Settings_Workflows_EditTaskRecordStructure_Model) {
+			throw new Exception('Task record model is required');
+		}
+		$taskRecordModel = $this->getTaskRecordModel();
+		if ($taskRecordModel === false) {
+			throw new Exception('Task record model is not set');
+		}
+		$taskTypeModel = $taskRecordModel->getTaskType();
 		$taskTypeName = $taskTypeModel->getName();
 		$values = array();
 
@@ -54,6 +63,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 			unset($blockModelList['LBL_ITEM_DETAILS']);
 		}
 		foreach($blockModelList as $blockLabel=>$blockModel) {
+			/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 			$fieldModelList = $blockModel->getFields();
 			if (!empty ($fieldModelList)) {
 				$values[$blockLabel] = array();
@@ -102,6 +112,7 @@ class Settings_Workflows_RecordStructure_Model extends Vtiger_RecordStructure_Mo
 					unset($blockModelList['LBL_ITEM_DETAILS']);
 				}
 				foreach($blockModelList as $blockLabel=>$blockModel) {
+					/** @var array<string, Vtiger_Field_Model> $fieldModelList */
 					$fieldModelList = $blockModel->getFields();
 					if (!empty ($fieldModelList)) {
 						foreach($fieldModelList as $fieldName=>$fieldModel) {

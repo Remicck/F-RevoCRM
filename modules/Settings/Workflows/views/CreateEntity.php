@@ -36,6 +36,7 @@ class Settings_Workflows_CreateEntity_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('TASK_TYPE_MODEL', $taskTypeModel);
 
 		$viewer->assign('TASK_TEMPLATE_PATH', $taskTypeModel->getTemplatePath());
+		/** @var Settings_Workflows_EditTaskRecordStructure_Model $recordStructureInstance RECORD_STRUCTURE_MODE_EDITTASK で作る */
 		$recordStructureInstance = Settings_Workflows_RecordStructure_Model::getInstanceForWorkFlowModule($workflowModel,
 																			Settings_Workflows_RecordStructure_Model::RECORD_STRUCTURE_MODE_EDITTASK);
         $recordStructureInstance->setTaskRecordModel($taskModel);

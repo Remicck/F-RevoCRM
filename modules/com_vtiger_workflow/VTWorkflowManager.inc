@@ -55,11 +55,15 @@ class VTWorkflowManager{
 					$wf->schtypeid, $wf->schtime, $wf->schdayofmonth, $wf->schdayofweek, $wf->schannualdates, $wf->nexttrigger_time, $wf->status, $wf->name, $wf->id));
 		}else{
 			$workflowId = $adb->getUniqueID("com_vtiger_workflows");
+			if ($workflowId === false) {
+				// 採番できないときは保存できないため止める
+				throw new Exception('Could not get a new workflow id');
+			}
 			$workflow->id = $workflowId;
 			$wf=$workflow;
 			if($wf->filtersavedinnew == null) $wf->filtersavedinnew = 5;
 
-			$result=$adb->getColumnNames("com_vtiger_workflows");
+			$result=$this->getWorkflowColumnNames();
 			if(in_array("type",$result)) {
 				$adb->pquery("insert into com_vtiger_workflows
 							(workflow_id, module_name, summary, test, execution_condition, type, defaultworkflow, filtersavedinnew,
@@ -78,12 +82,25 @@ class VTWorkflowManager{
 
 
 	/**
+	 * com_vtiger_workflows の列名
+	 * @return array<int, string>
+	 */
+	private function getWorkflowColumnNames() {
+		$columnNames = $this->adb->getColumnNames('com_vtiger_workflows');
+		if (!is_array($columnNames)) {
+			// 列が取れないときは、以前も in_array() に null を渡して止まっていた
+			throw new Exception('Could not get the columns of com_vtiger_workflows');
+		}
+		return $columnNames;
+	}
+
+	/**
 	 * @return array<int, Workflow>
 	 */
 	function getWorkflows(){
 		$adb=$this->adb;
 
-		$result=$adb->getColumnNames("com_vtiger_workflows");
+		$result=$this->getWorkflowColumnNames();
 		if(in_array("defaultworkflow",$result)){
 			$result = $adb->pquery("select workflow_id, module_name, summary, test, execution_condition,defaultworkflow, type, filtersavedinnew
 								from com_vtiger_workflows where status=?",array(1));
@@ -146,7 +163,7 @@ class VTWorkflowManager{
 			return $this->getWorkflowsForResult($cache->getWorkflowForModule($moduleName));
 		} else {
 		//my changes
-		$result=$adb->getColumnNames("com_vtiger_workflows");
+		$result=$this->getWorkflowColumnNames();
 		if(in_array('defaultworkflow',$result)){
 			$result = $adb->pquery("select workflow_id, module_name, summary, test, execution_condition, defaultworkflow, type, filtersavedinnew
 								from com_vtiger_workflows where module_name=? and status=?",array($moduleName,1));
@@ -172,8 +189,11 @@ class VTWorkflowManager{
 		$i=0;
 		foreach($it as $row){
 			/** @var SqlResultIteratorRow $row */
-			$workflow = $this->getWorkflowInstance($row->get('type'));
-			$workflow->setup($row->data);
+			// type 列が NULL のときは '' として設定を探す（getConfig() は null も '' も同じに扱う）
+			$workflow = $this->getWorkflowInstance((string) $row->get('type'));
+			/** @var array<int|string, string|null> $rowData 反復中の行は必ずある（false になるのは行が無いときだけ） */
+			$rowData = $row->data;
+			$workflow->setup($rowData);
 
 			$workflows[$i++]=$workflow;
 		}
@@ -212,7 +232,10 @@ class VTWorkflowManager{
 
 		if($adb->num_rows($result)){
 			$data = $adb->raw_query_result_rowdata($result, 0);
-			$workflow = $this->getWorkflowInstance($data['type']);
+			if ($data === false) {
+				return null;
+			}
+			$workflow = $this->getWorkflowInstance((string) $data['type']);
 			$workflow->setup($data);
 			return $workflow;
 		}else{
@@ -221,7 +244,7 @@ class VTWorkflowManager{
 	}
 
 	/**
-	 * @param int|string $id
+	 * @param int|string|null $id 保存前のワークフローでは null（何も消さない）
 	 * @return void
 	 */
 	function delete($id){
@@ -298,6 +321,10 @@ class VTWorkflowManager{
 		$tasks = $data['tasks'];
 		foreach($tasks as $taskStr){
 			$task = $tm->unserializeTask($taskStr);
+			if ($task === false) {
+				// タスクとして読めないときは、以前も false のプロパティに代入して止まっていた
+				throw new Exception('Could not read a task of the workflow');
+			}
 			$task->workflowId = $workflow->id;
 			$tm->saveTask($task);
 		}
@@ -326,7 +353,7 @@ class VTWorkflowManager{
 			return $cache->getWorkflowForModuleSupportingComments($moduleName);
 		}
 
-		$result = $adb->getColumnNames('com_vtiger_workflows');
+		$result = $this->getWorkflowColumnNames();
 		if(in_array('defaultworkflow', $result)) {
 			$result = $adb->pquery('SELECT workflow_id, module_name, summary, test, execution_condition, defaultworkflow, type, filtersavedinnew
 								FROM com_vtiger_workflows WHERE module_name = ? AND test LIKE (?) AND status=?', array($moduleName, '%_VT_add_comment%',1));
@@ -339,7 +366,7 @@ class VTWorkflowManager{
 		$commentSupportedWorkflowModels = array();
 		foreach ($workflowModels as $workflowId => $workflowModel) {
 			/** @var array<int, array<string, mixed>>|null $conditions */
-			$conditions = Zend_Json::decode($workflowModel->test);
+			$conditions = Zend_Json::decode((string) $workflowModel->test);
 			if (is_array($conditions)) {
 				foreach ($conditions as $key => $conditionInfo) {
 					if ($conditionInfo['fieldname'] === '_VT_add_comment') {
@@ -363,7 +390,7 @@ class VTWorkflowManager{
 		$db = $this->adb;
 		$cache = Vtiger_Cache::getInstance();
 		if(!$cache->hasInventoryWorkflowsSupportingProductQtyUpdate($moduleName)) {
-			$result = $db->getColumnNames('com_vtiger_workflows');
+			$result = $this->getWorkflowColumnNames();
 			$query = 'SELECT';
 			if(in_array('defaultworkflow', $result)) {
 				$query .= ' defaultworkflow, ';
@@ -468,7 +495,7 @@ class Workflow{
 	/**
 	 * @param VTEntityCache $entityCache
 	 * @param string $id Webservice ID
-	 * @return bool
+	 * @return bool|int 条件の評価結果（VTJsonCondition::evaluate() の値。真偽として使う）
 	 */
 	function evaluate($entityCache, $id){
 		if($this->test==""){
@@ -521,7 +548,8 @@ class Workflow{
 	function performTasks($entityData,$relatedInfo = false) {
 		global $adb;
 		$scheduleDates = array();
-		$data = $entityData->getData();
+		// レコードを取得できなかったときは null。値を読むだけなので空の配列と同じに扱う
+		$data = $entityData->getData() ?? array();
 
 		require_once('modules/com_vtiger_workflow/VTTaskManager.inc');
 		require_once('modules/com_vtiger_workflow/VTTaskQueue.inc');
@@ -541,7 +569,9 @@ class Workflow{
 				$delay = 0;
 				$trigger = $task->trigger;
 				if($trigger != null){
-					$delay = strtotime($data[$trigger['field']])+$trigger['days']*86400;
+					/** @var string|null $triggerFieldValue 日付・日時の項目の値 */
+					$triggerFieldValue = $data[$trigger['field']];
+					$delay = strtotime((string) $triggerFieldValue)+$trigger['days']*86400;
 				}
 				if($task->executeImmediately==true){
 					try {
@@ -704,7 +734,7 @@ class Workflow{
 		$currentTime = time();
 		$currentWeekDay = date('N', $currentTime);
 		if ($scheduledDaysOfWeek) {
-			/** @var array<int, int|string>|null $scheduledDaysOfWeek */
+			/** @var array<int, 1|2|3|4|5|6|7|'1'|'2'|'3'|'4'|'5'|'6'|'7'>|null $scheduledDaysOfWeek 曜日（画面の選択肢の値 1〜7） */
 			$scheduledDaysOfWeek = Zend_Json::decode($scheduledDaysOfWeek);
 			if (is_array($scheduledDaysOfWeek)) {
 				// algorithm :
@@ -724,7 +754,7 @@ class Workflow{
 							if (php7_count($scheduledDaysOfWeek) == 1) { //if only one weekday selected, then get next week
 								$nextTime = date('Y-m-d', (int) strtotime('next ' . $weekDays[$weekDay])) . ' ' . $scheduledTime;
 							} else {
-								$nextWeekDay = $scheduledDaysOfWeek[$index + 1]; // its the last day of the week i.e. sunday
+								$nextWeekDay = $scheduledDaysOfWeek[$index + 1] ?? null; // its the last day of the week i.e. sunday
 								if (empty($nextWeekDay)) {
 									$nextWeekDay = $scheduledDaysOfWeek[0];
 								}

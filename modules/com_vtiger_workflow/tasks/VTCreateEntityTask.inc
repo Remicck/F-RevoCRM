@@ -91,6 +91,7 @@ class VTCreateEntityTask extends VTTask {
 					$field = $fieldValue;
 					$module = $referenceModule;
 					if ($referenceModule == $entityType) {
+						/** @var string|null $fieldValue 作成するレコードの項目の値 */
 						$fieldValue = $newEntity->column_fields[$fieldValue];
 					} else if (count($matches) > 0) {
 						$referenceField = $matches[1];
@@ -106,9 +107,12 @@ class VTCreateEntityTask extends VTTask {
 							continue;
 						}
 						$referenceFieldFocus = $this->getReferenceFieldFocus($referencedModule, $referenceField, $referenceRecordId);
+						/** @var string|null $fieldValue 参照先のレコードの項目の値 */
 						$fieldValue = $referenceFieldFocus->column_fields[$referencedFieldName];
 					} else {
-						$fieldValue = decode_html($focus->column_fields[$fieldValue]);
+						/** @var string|null $sourceFieldValue 元のレコードの項目の値 */
+						$sourceFieldValue = $focus->column_fields[$fieldValue];
+						$fieldValue = decode_html($sourceFieldValue);
 					}
 
 					$moduleModel = Vtiger_Module_Model::getInstance($module);
@@ -120,18 +124,15 @@ class VTCreateEntityTask extends VTTask {
 						}
 						if ($fieldInstance->getFieldDataType() == 'reference' && $moduleFieldInstance->getFieldDataType() != 'reference') {
 							if (!empty($fieldValue)) {
-								if (!empty($fieldInstance)) {
-									$referenceList = $fieldInstance->getReferenceList();
-									if ((php7_count($referenceList) == 1) && $referenceList[0] == "Users") {
-										$userRecordLabels = Vtiger_Functions::getOwnerRecordLabels($fieldValue);
-										$fieldValue = $userRecordLabels[$fieldValue];
-									} elseif ((php7_count($referenceList) == 1) && $referenceList[0] == "Currency") {
-										$fieldValue = getCurrencyName($fieldValue);
-									} elseif ($fieldInstance->getFieldName() == "roleid") {
-										$fieldValue = getRoleName($fieldValue);
-									} else {
-										$fieldValue = Vtiger_Util_Helper::getRecordName($fieldValue);
-									}
+								// ここは if($fieldInstance) の中なので、項目は必ずある
+								$referenceList = $fieldInstance->getReferenceList();
+								if ((php7_count($referenceList) == 1) && $referenceList[0] == "Users") {
+									$userRecordLabels = Vtiger_Functions::getOwnerRecordLabels($fieldValue);
+									$fieldValue = $userRecordLabels[$fieldValue];
+								} elseif ((php7_count($referenceList) == 1) && $referenceList[0] == "Currency") {
+									$fieldValue = getCurrencyName($fieldValue);
+								} elseif ($fieldInstance->getFieldName() == "roleid") {
+									$fieldValue = getRoleName((string) $fieldValue);
 								} else {
 									$fieldValue = Vtiger_Util_Helper::getRecordName($fieldValue);
 								}
@@ -150,8 +151,10 @@ class VTCreateEntityTask extends VTTask {
 						$expression = $parser->expression();
 						$exprEvaluater = new VTFieldExpressionEvaluater($expression);
 						if ($referenceModule == $entityType) {
+							/** @var string|int|float|bool|null $fieldValue 式の結果（項目の値・定数・関数の結果） */
 							$fieldValue = $exprEvaluater->evaluate($newEntityData);
 						} else {
+							/** @var string|int|float|bool|null $fieldValue 式の結果（項目の値・定数・関数の結果） */
 							$fieldValue = $exprEvaluater->evaluate($entity);
 						}
 					} catch (Exception $e) {
@@ -169,8 +172,9 @@ class VTCreateEntityTask extends VTTask {
 				}
 
 				if (in_array($fieldName, $ownerFields) && !is_numeric($fieldValue)) {
-					$userId = getUserId_Ol($fieldValue);
-					$groupId = getGrpId($fieldValue);
+					// 名前として探す（数値でない値は文字列にして渡す）
+					$userId = getUserId_Ol((string) $fieldValue);
+					$groupId = getGrpId((string) $fieldValue);
 
 					if ($userId == 0 && $groupId == 0) {
 						$fieldValue = $focus->column_fields[$fieldName];
@@ -223,7 +227,7 @@ class VTCreateEntityTask extends VTTask {
 				$workFlow = $workFlowManager->retrieve($this->workflowId);
 
 				$mailBody = vtranslate('LBL_DUPLICATION_FAILURE_FROM_WORKFLOWS', $entityType, vtranslate('SINGLE_'.$entityType, $entityType),
-														decode_html($workFlow->workflowname), vtranslate('SINGLE_'.$entityType, $entityType));
+														decode_html($workFlow?->workflowname), vtranslate('SINGLE_'.$entityType, $entityType));
 				sendMailToUserOnDuplicationPrevention($entityType, $newEntity->column_fields, $mailBody);
 			} catch (Exception $e) {
 			}

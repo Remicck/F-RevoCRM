@@ -214,6 +214,7 @@ class VTUpdateFieldsTask extends VTTask {
 						}else{
 							foreach ($referenceRecordIds as $key => $referenceRecordId) {
 								$referenceFocus = $this->getReferenceFieldFocus($referencedModule, $referenceField, $referenceRecordId);
+								/** @var string|null $fieldValue 参照先のレコードの項目の値 */
 								$fieldValue= $referenceFocus->column_fields[$referencedFieldName];
 								if($fieldValue == null && trim($fieldInfo['value']) == $referenceFocus->table_index){
 									$fieldValue = $referenceFocus->id;
@@ -221,7 +222,9 @@ class VTUpdateFieldsTask extends VTTask {
 								}
 	
 								// while getting the focus currency fields are converted to user format
+								/** @var string|null $currencyfieldValueInDB 通貨項目の値 */
 								$currencyfieldValueInDB = $referenceFocus->column_fields[$referencedFieldName . "_raw"];
+								/** @var string|null $currencyfieldConvertedValue 通貨項目の値 */
 								$currencyfieldConvertedValue = $referenceFocus->column_fields[$referencedFieldName . "_raw_converted"];
 	
 								$rightOperandReferenceModuleHandler = vtws_getModuleHandlerFromName($referencedModule, $current_user);
@@ -240,9 +243,12 @@ class VTUpdateFieldsTask extends VTTask {
 						}
 
 						// while getting the focus currency fields are converted to user format
+						/** @var string|null $currencyfieldValueInDB 通貨項目の値 */
 						$currencyfieldValueInDB = $focus->column_fields[$fieldValue . "_raw"];
+						/** @var string|null $currencyfieldConvertedValue 通貨項目の値 */
 						$currencyfieldConvertedValue = $focus->column_fields[$fieldValue . "_raw_converted"];
 
+						/** @var string|null $fieldValue 項目の値 */
 						$fieldValue = $focus->column_fields[$fieldValue];
 						if($fieldValue == null && trim($fieldInfo['value']) == $focus->table_index){
 							$fieldValue = $focus->id;
@@ -260,7 +266,7 @@ class VTUpdateFieldsTask extends VTTask {
 					}
 
 					if($fieldDataType == 'date' && !empty($fieldValue)) {
-						$dbDateValue = getValidDBInsertDateTimeValue($fieldValue);
+						$dbDateValue = getValidDBInsertDateTimeValue((string) $fieldValue);
 						//Convert the DB Date Time Format to User Date Time Format
 						$dateTime = new DateTimeField($dbDateValue);
 						$fieldValue = $dateTime->getDisplayDateTimeValue();
@@ -302,7 +308,7 @@ class VTUpdateFieldsTask extends VTTask {
 									$fieldValue = getCurrencyName($fieldValue);
 								}elseif($rightOperandFieldInstance->getFieldName()=="roleid"){
 									$fieldValueRaw = $fieldValue;
-									$fieldValue = getRoleName($fieldValue);
+									$fieldValue = getRoleName((string) $fieldValue);
 								}else{
 									$fieldValueRaw = $fieldValue;
 									$fieldValue = Vtiger_Util_Helper::getRecordName($fieldValue);
@@ -319,10 +325,13 @@ class VTUpdateFieldsTask extends VTTask {
 					// End
 				} elseif ($fieldValueType == 'expression') {
 					//関連項目に値が入っていない場合は処理しない。
-					if(strpos($fieldInfo['value'], 'aggregate') !== false && !$entity->get($referenceField)) return;
+					// 参照項目が無いときは項目名を空として読む（キーの null は '' と同じ）
+					if(strpos($fieldInfo['value'], 'aggregate') !== false && !$entity->get((string) $referenceField)) return;
 
 					//既に実行済の場合は処理は行わない。
-					$referenceFieldId = explode("x", $entity->get($referenceField))[1];
+					/** @var string|null $referenceFieldWsId 参照項目の値（Webservice ID） */
+					$referenceFieldWsId = $entity->get((string) $referenceField);
+					$referenceFieldId = explode("x", (string) $referenceFieldWsId)[1];
 					if(strpos($fieldInfo['value'], 'aggregate') !== false && is_array($aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']]) && in_array($referenceFieldId,$aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']])) return;
 
 					require_once 'modules/com_vtiger_workflow/expression_engine/include.inc';
@@ -332,6 +341,7 @@ class VTUpdateFieldsTask extends VTTask {
 					$expression = $parser->expression();
 					$exprEvaluater = new VTFieldExpressionEvaluater($expression);
 					$exprEvaluater->fieldInstance = $fieldInstance;
+					/** @var string|int|float|bool|null|array{string|int|float|bool|null, string|int|null, string, string} $fieldValue 式の結果（配列のときは [値, 元の値, 元の項目名, 元のモジュール名]） */
 					$fieldValue = $exprEvaluater->evaluate($entity);
 					if (is_array($fieldValue)) {
 						list($fieldValue, $fieldValueRaw, $sourceFieldName, $sourceModuleName) = $fieldValue;
@@ -348,7 +358,9 @@ class VTUpdateFieldsTask extends VTTask {
 
 					//実行した集計関数を保存する。
 					if(strpos($fieldInfo['value'], 'aggregate') !== false){
-						$referenceFieldId = explode("x", $entity->get($referenceField))[1];
+						/** @var string|null $referenceFieldWsId 参照項目の値（Webservice ID） */
+						$referenceFieldWsId = $entity->get((string) $referenceField);
+						$referenceFieldId = explode("x", (string) $referenceFieldWsId)[1];
 						$aggregateArray[$this->id][$fieldInfoKey][$fieldInfo['value']][] = $referenceFieldId;
 					}
 				} else {
@@ -356,7 +368,7 @@ class VTUpdateFieldsTask extends VTTask {
 						$fieldValue = $focus->id;
 						$rightOperandFieldType = 'selfRecordId';
 					}
-					if (preg_match('/([^:]+):boolean$/', $fieldValue, $match)) {
+					if (preg_match('/([^:]+):boolean$/', (string) $fieldValue, $match)) {
 						$fieldValue = $match[1];
 						if ($fieldValue == 'true') {
 							$fieldValue = '1';
@@ -467,7 +479,8 @@ class VTUpdateFieldsTask extends VTTask {
 				}
 			}
 			foreach ($focus->column_fields as $fieldName => $fieldValue) {
-				$focus->column_fields[$fieldName] = html_entity_decode($fieldValue, ENT_QUOTES, $default_charset);
+				/** @var string|null $fieldValue 項目の値（null は以前も html_entity_decode() が '' にしていた） */
+				$focus->column_fields[$fieldName] = html_entity_decode((string) $fieldValue, ENT_QUOTES, $default_charset);
 			}
 			$_REQUEST['file'] = '';
 			$_REQUEST['ajxaction'] = '';
@@ -534,8 +547,9 @@ class VTUpdateFieldsTask extends VTTask {
 						$vtEntityDelta = new VTEntityDelta();
 						$delta = $vtEntityDelta->getEntityDelta($moduleName, $entity->getId(), false);
 						foreach ($referenceFocus->column_fields as $fieldName => $fieldValue) {
-							$referenceFocus->column_fields[$fieldName] = html_entity_decode($fieldValue, ENT_QUOTES, $default_charset);
-							$delta[$fieldName]['currentValue'] = html_entity_decode($fieldValue, ENT_QUOTES, $default_charset);
+							/** @var string|null $fieldValue 項目の値（null は以前も html_entity_decode() が '' にしていた） */
+							$referenceFocus->column_fields[$fieldName] = html_entity_decode((string) $fieldValue, ENT_QUOTES, $default_charset);
+							$delta[$fieldName]['currentValue'] = html_entity_decode((string) $fieldValue, ENT_QUOTES, $default_charset);
 						}
 						$referenceFocus->isLineItemUpdate = false;
 						$referenceFocus->isWorkFlowFieldUpdate = true;
@@ -578,8 +592,8 @@ class VTUpdateFieldsTask extends VTTask {
 	//Function use to convert the field value in to current user format
 	/**
 	 * @param WebserviceField|null $fieldObj
-	 * @param mixed $fieldValue
-	 * @return mixed
+	 * @param string|int|float|bool|null $fieldValue 式の結果
+	 * @return string|int|float|bool|null
 	 */
 	public function convertValueToUserFormat($fieldObj, $fieldValue) {
 		global $current_user;
@@ -607,8 +621,8 @@ class VTUpdateFieldsTask extends VTTask {
 	/**
 	 * Function to calculate Product Unit Price.
 	 * Product Unit Price value converted with based product currency
-	 * @param mixed $fieldValue
-	 * @return mixed
+	 * @param string|int|float|bool|null $fieldValue 項目の値・式の結果
+	 * @return string|int|float|bool|null
 	 */
 	public function calculateProductUnitPrice($fieldValue) {
 		$currency_details = getAllCurrencies('all');

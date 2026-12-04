@@ -74,7 +74,8 @@ class VTWorkflowTemplateManager{
 	public function createWorkflow($template){
 		$adb = $this->adb;
 		$wfm = new VTWorkflowManager($adb);
-		return $wfm->deserializeWorkflow($template->template);
+		// テンプレートの中身が無いときは '' として読む（JSON の読み込みは null も '' も同じに扱う）
+		return $wfm->deserializeWorkflow((string) $template->template);
 	}
 
 	/**
@@ -125,6 +126,10 @@ class VTWorkflowTemplateManager{
 				return $templateId;
 			}else{
 				$templateId = $adb->getUniqueID("com_vtiger_workflowtemplates");
+				if ($templateId === false) {
+					// 採番できないときは保存できないため止める
+					throw new Exception('Could not get a new template id');
+				}
 				$template->id = $templateId;
 				$adb->pquery("insert into com_vtiger_workflowtemplates 
 							(template_id, title, module_name, template) 
@@ -196,7 +201,7 @@ class VTWorkflowTemplateManager{
 
 
 	/**
-	 * @param ADORecordSet|false $result
+	 * @param ADORecordSet|ADORecordSet_empty|false $result
 	 * @return list<VTWorkflowTemplate>
 	 */
 	private function getTemplatesForResult($result){

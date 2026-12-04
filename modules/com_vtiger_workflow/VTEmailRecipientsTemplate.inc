@@ -26,7 +26,7 @@ class VTEmailRecipientsTemplate extends VTSimpleTemplate {
 	}
 
 	/**
-	 * @param array<string, mixed>|null $data
+	 * @param array<string, mixed> $data
 	 * @param string $fieldname
 	 * @return bool
 	 */

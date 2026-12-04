@@ -37,6 +37,7 @@ class Settings_Workflows_SaveWorkflow_Action extends Vtiger_Action_Controller {
 			$executionCondition = $workflow_trigger;
 		}
 
+		/** @var Settings_Workflows_Module_Model $moduleModel Settings:Workflows の Module モデル */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance($request->getModule(false));
 		if ($recordId) {
 			$workflowModel = Settings_Workflows_Record_Model::getInstance($recordId);

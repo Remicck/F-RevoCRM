@@ -27,20 +27,23 @@ class VTSendNotificationTask extends VTEmailTask {
 		$module = $entity->getModuleName();
 
 		/** @var array{fromEmail: string, fromName: string|null, replyTo: string|null, toEmail: string, ccEmail: string, bccEmail: string, subject: string, content: string}|null $taskContents getContents() が false（宛先・送信元が無い）のときは null */
-		$taskContents = Zend_Json::decode($this->getContents($entity));
-		$fromEmail	= $taskContents['fromEmail'];
-		$fromName	= $taskContents['fromName'];
-		$toEmail	= $taskContents['toEmail'];
-		$cc			= $taskContents['ccEmail'];
-		$bcc		= $taskContents['bccEmail'];
-		$subject	= $taskContents['subject'];
-		$content	= $taskContents['content'];
+		// false（宛先・送信元が無い）は '' として読む（JSON の読み込みは false も '' も同じに扱う）
+		$taskContents = Zend_Json::decode((string) $this->getContents($entity));
+		// 内容が無い（null）ときは各値も null（以前も null から読んで null になっていた）
+		$fromEmail	= $taskContents['fromEmail'] ?? null;
+		$fromName	= $taskContents['fromName'] ?? null;
+		$toEmail	= $taskContents['toEmail'] ?? null;
+		$cc			= $taskContents['ccEmail'] ?? null;
+		$bcc		= $taskContents['bccEmail'] ?? null;
+		$subject	= $taskContents['subject'] ?? null;
+		$content	= $taskContents['content'] ?? null;
 
 		//Storing the details of emails
 		$entityIdDetails = vtws_getIdComponents($entity->getId());
 		$entityId = $entityIdDetails[1];
 		$moduleName = 'Emails';
 		$userId = $current_user->id;
+		/** @var Emails $emailFocus */
 		$emailFocus = CRMEntity::getInstance($moduleName);
 		$dateTime = new DateTimeField(null);
 
@@ -118,6 +121,7 @@ class VTSendNotificationTask extends VTEmailTask {
 				}
 			}
 			if ($ownerId) {
+				/** @var Users $ownerFocus */
 				$ownerFocus = CRMEntity::getInstance('Users');
 				$ownerFocus->retrieve_entity_info($ownerId, 'Users');
 
