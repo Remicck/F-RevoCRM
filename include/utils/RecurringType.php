@@ -226,6 +226,9 @@ class RecurringType {
 		return $this->recur_type;
 	}
 
+	/**
+	 * @return int|string 繰り返しの間隔（リクエスト・DB の値。未指定なら 1）
+	 */
 	function getRecurringFrequency() {
 		return $this->recur_freq;
 	}
@@ -307,6 +310,9 @@ class RecurringType {
 		return $recurringInfo;
 	}
 
+	/**
+	 * @return array<string, mixed>
+	 */
 	function getDisplayRecurringInfo() {
 		global $currentModule;
 

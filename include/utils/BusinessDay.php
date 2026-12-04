@@ -36,7 +36,7 @@ class FR_BusinessDay {
 
     /**
      * 読み込み済みのマスタ（'Y-m-d' => day_type）。リクエスト内キャッシュ
-     * @var array<string, mixed>
+     * @var array<string, string>
      */
     private static $cache = array();
 
@@ -125,7 +125,8 @@ class FR_BusinessDay {
         }
         $days = array();
         foreach ($weekdays as $weekday) {
-            if (!is_numeric(trim((string) $weekday))) {
+            // 数値・文字列以外（配列など）は曜日として扱わない
+            if (!is_scalar($weekday) || !is_numeric(trim((string) $weekday))) {
                 continue;
             }
             $day = (int) trim((string) $weekday);
@@ -327,7 +328,7 @@ class FR_BusinessDay {
      * @param string $from 'Y-m-d'
      * @param string $to 'Y-m-d'
      * @param string|null $dayType 'holiday' / 'workday' / null（すべて）
-     * @return list<array<string, mixed>> 日付昇順の配列。各要素は holiday_date / holiday_name / day_type / holiday_type
+     * @return list<array{holiday_date: string, holiday_name: string, day_type: string, holiday_type: string}> 日付昇順の配列
      */
     public static function getRegisteredDays($from, $to, $dayType = null) {
         $from = self::normalize($from);
@@ -353,7 +354,12 @@ class FR_BusinessDay {
         $rows = array();
         $count = $db->num_rows($result);
         for ($i = 0; $i < $count; $i++) {
+            /** @var array<string, string>|false $row vtiger_holidays の列はすべて NOT NULL */
             $row = $db->query_result_rowdata($result, $i);
+            // 件数の範囲内なので行は必ずある
+            if ($row === false) {
+                continue;
+            }
             $rows[] = array(
                 'holiday_date' => $row['holiday_date'],
                 'holiday_name' => decode_html($row['holiday_name']),
@@ -419,7 +425,12 @@ class FR_BusinessDay {
         }
         $count = $db->num_rows($result);
         for ($i = 0; $i < $count; $i++) {
+            /** @var array<string, string>|false $row vtiger_holidays の列はすべて NOT NULL */
             $row = $db->query_result_rowdata($result, $i);
+            // 件数の範囲内なので行は必ずある
+            if ($row === false) {
+                continue;
+            }
             self::$cache[$row['holiday_date']] = $row['day_type'];
         }
     }

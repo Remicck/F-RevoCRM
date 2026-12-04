@@ -1679,7 +1679,7 @@ function getParentRole($roleId)
 	$log->debug("Entering getParentRole(".$roleId.") method ...");
 	$roleInfo=getRoleInformation($roleId);
 	$parentRole=$roleInfo[$roleId][1];
-	$tempParentRoleArr=explode('::',$parentRole);
+	$tempParentRoleArr=explode('::',(string)$parentRole);
 	$parentRoleArr=Array();
 	foreach($tempParentRoleArr as $role_id)
 	{
@@ -2082,7 +2082,7 @@ function getListViewSecurityParameter($module)
 
 /**
  * @param string $module
- * @return ADORecordSet|false
+ * @return ADORecordSet|false|null 対象のグループが無いときは null
  */
 function get_current_user_access_groups($module)
 {
@@ -2093,6 +2093,7 @@ function get_current_user_access_groups($module)
 	$sharing_write_group_list=getWriteSharingGroupsList($module);
 	$query ="select groupname,groupid from vtiger_groups";
 	$params = array();
+	$result = null;
 	if(php7_count($current_user_group_list) > 0 && php7_count($sharing_write_group_list) > 0)
 	{
 		$query .= " where (groupid in (". generateQuestionMarks($current_user_group_list) .") or groupid in (". generateQuestionMarks($sharing_write_group_list) ."))";

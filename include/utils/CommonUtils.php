@@ -230,7 +230,7 @@ function getUserName($userid) {
 }
 
 /**
- * @param int|string $userid
+ * @param int|string|null $userid DB の列の値（null もありうる）も渡される
  * @return string
  */
 function getUserFullName($userid) {
@@ -263,8 +263,8 @@ function getNewDisplayDate() {
 /** This function returns the conversion rate and vtiger_currency symbol
  * in array format for a given id.
  * param $id - vtiger_currency id.
- * @param int|string $id
- * @return array{rate: mixed, symbol: mixed}
+ * @param int|string|null $id DB の列の値（null もありうる）も渡される
+ * @return array{rate: numeric-string|int, symbol: string} 通貨が無いときは rate 0・symbol ''（DB の値は文字列）
  */
 function getCurrencySymbolandCRate($id) {
 	return Vtiger_Functions::getCurrencySymbolandRate($id);

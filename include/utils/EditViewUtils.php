@@ -86,7 +86,7 @@ function getConvertSoToInvoice($focus,$so_focus,$soid)
 * Param $focus - module object
 * Param $seid - sales entity id
 * Return type is an object array
-* @param CRMEntity|object $focus
+* @param CRMEntity|Vtiger_Record_Model $focus 在庫系モジュールのレコードの CRMEntity（Products の getDetailsForInventoryModule() からはレコードモデル）
 * @param string $module
  * @param int|string $seid
  * @param string|false $refModuleName
@@ -505,8 +505,8 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$taxDetails[$taxId]['taxid']		= $taxId;
 		$taxDetails[$taxId]['type']			= $tax_details[$tax_count]['type'];
 		$taxDetails[$taxId]['method']		= $tax_details[$tax_count]['method'];
-		$taxDetails[$taxId]['regions']		= Zend_Json::decode(html_entity_decode($tax_details[$tax_count]['regions']));
-		$taxDetails[$taxId]['compoundon']	= Zend_Json::decode(html_entity_decode($tax_details[$tax_count]['compoundon']));
+		$taxDetails[$taxId]['regions']		= Zend_Json::decode(html_entity_decode((string)$tax_details[$tax_count]['regions']));
+		$taxDetails[$taxId]['compoundon']	= Zend_Json::decode(html_entity_decode((string)$tax_details[$tax_count]['compoundon']));
 	}
 
 	$compoundTaxesInfo = getCompoundTaxesInfoForInventoryRecord($focus->id, $module);
@@ -597,8 +597,8 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['taxid']		= $shtax_details[$shtax_count]['taxid'];
 		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['type']		= $shtax_details[$shtax_count]['type'];
 		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['method']		= $shtax_details[$shtax_count]['method'];
-		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['regions']	= Zend_Json::decode(html_entity_decode($shtax_details[$shtax_count]['regions']));
-		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['compoundon']	= Zend_Json::decode(html_entity_decode($shtax_details[$shtax_count]['compoundon']));
+		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['regions']	= Zend_Json::decode(html_entity_decode((string)$shtax_details[$shtax_count]['regions']));
+		$product_Detail[1]['final_details']['sh_taxes'][$shtax_count]['compoundon']	= Zend_Json::decode(html_entity_decode((string)$shtax_details[$shtax_count]['compoundon']));
 	}
 	$shtaxtotal = number_format($shtaxtotal, $no_of_decimal_places,'.','');
 	$product_Detail[1]['final_details']['shtax_totalamount'] = $shtaxtotal;

@@ -578,9 +578,9 @@ function getUserId_Ol($username)
 
 
 /** Function to get a action id for a given action name
-  * @param string $action -- action name :: Type string
+  * @param int|string $action -- action name :: Type string（アクション ID の数値も渡される）
     * @returns $actionid -- action id :: Type integer
-    * @return int|string
+    * @return int|string|null tabdata.php が無く、該当するアクションも無いときは null
        */
 
 //outlook security
@@ -1290,7 +1290,7 @@ function formatForSqlLike($str, $flag=0,$is_field=false) {
 
 /**	Function used to get all the picklists and their values for a module
 	@param string $module - Module name to which the list of picklists and their values needed
-	@return array<int|string, array<int|string, mixed>> $fieldlists - Array of picklists and their values
+	@return array<int|string, array<int|string, mixed>>|null $fieldlists - Array of picklists and their values（対象の項目が無いときは null）
 **/
 function getAccessPickListValues($module)
 {
@@ -1316,6 +1316,8 @@ function getAccessPickListValues($module)
 	}
 
 	$temp_status = Array();
+	$mulselresult = null;
+	$fieldlists = null;
 	for($i=0;$i < $adb->num_rows($result);$i++)
 {
 		$fieldname = Vtiger_Util_Helper::validateStringForSql($adb->query_result($result,$i,"fieldname"));
@@ -1385,6 +1387,7 @@ function get_config_status() {
 function getMigrationCharsetFlag() {
 	global $adb;
 
+	$db_status = null;
 	if(!$adb->isPostgres())
 		$db_status=$adb->check_db_utf8_support();
 	$config_status=get_config_status();
@@ -1633,7 +1636,7 @@ function get_use_asterisk($id){
  * @param string $status - the status of the call (outgoing/incoming/missed)
  * @param PearDatabase $adb - the peardatabase object
  * @param array{name: string|null, module: string, id: string|null}|false|null $useCallerInfo
- * @return int|null
+ * @return int|false|null 採番できなかったときは false
   */
 function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $useCallerInfo){
 	$sql = "select * from vtiger_asteriskextensions where asterisk_extension=?";
@@ -1650,6 +1653,8 @@ function addToCallHistory($userExtension, $callfrom, $callto, $status, $adb, $us
 		$callto = "Unknown";
 }
 
+	$callerName = null;
+	$receiver = null;
 	if($status == 'outgoing'){
 		//call is from user to record
 		$sql = "select * from vtiger_asteriskextensions where asterisk_extension=?";
@@ -2005,8 +2010,8 @@ function com_vtGetModules($adb) {
 	$it = new SqlResultIterator($adb, $adb->pquery($sql, array()));
 	$modules = array();
 	foreach($it as $row) {
-		if(isPermitted($row->name,'index') == "yes") {
-			$modules[$row->name] = getTranslatedString($row->name);
+		if(isPermitted($row->get('name'),'index') == "yes") {
+			$modules[$row->get('name')] = getTranslatedString($row->get('name'));
 		}
 	}
 	return $modules;
@@ -2397,6 +2402,7 @@ function getSelectedRecords($input,$module,$idstring,$excludedRecords) {
 	if($idstring == 'relatedListSelectAll') {
 
 		$recordid = vtlib_purify($input['recordid']);
+		$result = null;
 		if($module == 'Accounts') {
 			$result = getCampaignAccountIds($recordid);
 		}
@@ -2788,7 +2794,7 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 }
 
 /**
- * @param Users_Record_Model|string $userModel
+ * @param Users_Record_Model|'' $userModel 省略時は（セッションの）ログイン中のユーザー
  * @param string $moduleName
  * @param array<string, mixed> $fieldData
  * @param string $mailBody
@@ -2796,6 +2802,7 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
  */
 function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBody, $userModel = '') {
 	if (!$userModel) {
+		/** @var int|string|null $userId ログイン時にセッションへ入れたユーザー ID */
 		$userId = $_SESSION['authenticated_user_id'];
 		if ($userId) {
 			$userModel = Users_Record_Model::getInstanceFromPreferenceFile($userId);
@@ -2807,6 +2814,7 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 	$mailer = Emails_Mailer_Model::getInstance();
 	$mailer->IsHTML(true);
 
+	/** @var Emails_Record_Model $emailRecordModel */
 	$emailRecordModel = Emails_Record_Model::getCleanInstance('Emails');
 	$fromEmail = $emailRecordModel->getFromEmailAddress();
 	$replyTo = $emailRecordModel->getReplyToEmail();
@@ -2845,6 +2853,7 @@ function sendMailToUserOnDuplicationPrevention($moduleName, $fieldData, $mailBod
 	$body .= '<br>';
 
 	if ($userModel->isAdminUser()) {
+		/** @var string $siteURL config.inc.php の $site_URL */
 		$siteURL = vglobal('site_URL');
 		$url = "$siteURL/index.php?parent=Settings&module=LayoutEditor&sourceModule=$moduleName&mode=showDuplicationHandling";
 		$here = '<a href="'.$url.'" target="_blank">'.vtranslate('LBL_CLICK_HERE', $moduleName).'</a>';

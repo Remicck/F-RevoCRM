@@ -204,6 +204,10 @@ class VTCacheUtils {
                                 'typeofdata' => $field->get('typeofdata'),
                                 'presence' => $field->get('presence'),
                             );
+                         // false のまま要素を足すと配列になる（同じ結果になるよう先に配列にする）
+                         if($modulefields === false) {
+                             $modulefields = array();
+                         }
                          $modulefields[] = $cacheField;
                      }
                     }

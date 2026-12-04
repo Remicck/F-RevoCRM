@@ -75,8 +75,9 @@ function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
 	{	
 		//send mail to the handler
 		$handlerType = '';
-		$handler = getRecordOwnerId($product_id);
-		foreach($handler as $type=>$id){
+		$handler = '';
+		$ownerInfo = getRecordOwnerId($product_id);
+		foreach($ownerInfo as $type=>$id){
 			$handlerType = $type;
 			$handler=$id;
 		}
@@ -91,6 +92,8 @@ function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
 			return null;
 		}
 		//Get the email details from database;
+		$notification_table = null;
+		$quan_name = '';
 		if($module == 'SalesOrder')
 		{
 			$notification_table = 'SalesOrderNotification';
@@ -115,18 +118,18 @@ function sendPrdStckMail($product_id,$upd_qty,$prod_name,$qtyinstk,$qty,$module)
 		if($status == 0 || $status == '')
 				return false;
 
-		$subject = str_replace('{PRODUCTNAME}',$prod_name,$subject);
-		$body = str_replace('{HANDLER}',$handler_name,$body);
-		$body = str_replace('{PRODUCTNAME}',$prod_name,$body);
+		$subject = str_replace('{PRODUCTNAME}',(string)$prod_name,(string)$subject);
+		$body = str_replace('{HANDLER}',(string)$handler_name,(string)$body);
+		$body = str_replace('{PRODUCTNAME}',(string)$prod_name,$body);
 		if($module == 'Invoice')
 		{
-			$body = str_replace('{CURRENTSTOCK}',$upd_qty,$body);
-			$body = str_replace('{REORDERLEVELVALUE}',$reorderlevel,$body);
+			$body = str_replace('{CURRENTSTOCK}',(string)$upd_qty,$body);
+			$body = str_replace('{REORDERLEVELVALUE}',(string)$reorderlevel,$body);
 		}
 		else
 		{
-			$body = str_replace('{CURRENTSTOCK}',$qtyinstk,$body);
-			$body = str_replace($quan_name,$qty,$body);
+			$body = str_replace('{CURRENTSTOCK}',(string)$qtyinstk,$body);
+			$body = str_replace($quan_name,(string)$qty,$body);
 		}
 		$body = str_replace('{CURRENTUSER}',$current_user->user_name,$body);
 
@@ -254,8 +257,8 @@ function addInventoryHistory($module, $id, $relatedname, $total, $history_fldval
 /**	Function used to get the list of Tax types as a array
  *	@param string $available - available or empty where as default is all, if available then the taxes which are available now will be returned otherwise all taxes will be returned
  *      @param string $sh - sh or empty, if sh passed then the shipping and handling related taxes will be returned
- *      @param string $mode - edit or empty, if mode is edit, then it will return taxes including desabled.
- *      @param string $id - crmid or empty, getting crmid to get tax values..
+ *      @param string|null $mode - edit or empty, if mode is edit, then it will return taxes including desabled.
+ *      @param int|string|null $id - crmid or empty, getting crmid to get tax values..
  *	return array $taxtypes - return all the tax types as a array
  *	@return array<int, array<string, string|null>>
  */
@@ -287,6 +290,7 @@ function getAllTaxes($available='all', $sh='',$mode='',$id='')
 			}
 		} else {
 			//This where condition is added to get all products or only availble products
+			$where = '';
 			if ($available != 'all' && $available == 'available') {
 				$where = " WHERE $tablename.deleted=0";
 			}
@@ -332,6 +336,7 @@ function getAllTaxes($available='all', $sh='',$mode='',$id='')
 			$res = $adb->pquery("select * from $tablename  where $where_ids  deleted=0 order by taxid",$result_ids);
 		} else {
 			//This where condition is added to get all products or only availble products
+			$where = '';
 			if ($available != 'all' && $available == 'available') {
 				$where = " where $tablename.deleted=0";
 			}
@@ -452,7 +457,7 @@ function deleteInventoryProductDetails($focus)
 }
 
 /**
- * @param VTEntityData $entity
+ * @param VTWorkflowEntity $entity
  * @return void
  */
 function updateInventoryProductRel($entity) {
@@ -475,6 +480,8 @@ function updateInventoryProductRel($entity) {
 	}
 
 	$moduleName = $entity->getModuleName();
+	$statusFieldName = null;
+	$statusFieldValue = null;
 	if ($moduleName === 'Invoice') {
 		$statusFieldName = 'invoicestatus';
 		$statusFieldValue = 'Cancel';
@@ -664,6 +671,8 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 	$tot_no_prod = $_REQUEST['totalProductCount'];
 	//If the taxtype is group then retrieve all available taxes, else retrive associated taxes for each product inside loop
 	$prod_seq=1;
+	$description = null;
+	$compoundTaxesInfo = null;
 	for($i=1; $i<=$tot_no_prod; $i++)
 	{
 		//if the product is deleted then we should avoid saving the deleted products
@@ -761,7 +770,7 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 					if (!is_array($compoundExistingInfo)) {
 						$compoundExistingInfo = array();
 					}
-					$compoundNewInfo = Zend_Json::decode(html_entity_decode($taxDetails['compoundon']));
+					$compoundNewInfo = Zend_Json::decode(html_entity_decode((string)$taxDetails['compoundon']));
 					$compoundFinalInfo = array_merge($compoundExistingInfo, $compoundNewInfo);
 					$compoundTaxesInfo[$taxDetails['taxid']] = array_unique($compoundFinalInfo);
 				}
@@ -906,7 +915,7 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 
 /**	function used to get the tax type for the entity (PO, SO, Quotes or Invoice)
  *	@param string $module - module name
- *	@param int $id - id of the PO or SO or Quotes or Invoice
+ *	@param int|string|null $id - id of the PO or SO or Quotes or Invoice
  *	@return string $taxtype - taxtype for the given entity which will be individual or group
  */
 function getInventoryTaxType($module, $id)
@@ -992,9 +1001,9 @@ function getInventoryProductTaxValue($id, $productId, $taxName, $lineItemId = 0)
 }
 
 /**	function used to get the shipping & handling tax percentage for the given inventory id and taxname
- *	@param int $id - entity id which will be PO/SO/Quotes or Invoice id
- *	@param string $taxname - shipping and handling taxname
- *	@return float $taxpercentage - shipping and handling taxpercentage which is associated with the given entity
+ *	@param int|string|null $id - entity id which will be PO/SO/Quotes or Invoice id
+ *	@param string|null $taxname - shipping and handling taxname
+ *	@return string|int $taxpercentage（値が無いときは 0） - shipping and handling taxpercentage which is associated with the given entity
  */
 function getInventorySHTaxPercent($id, $taxname)
 {
@@ -1386,7 +1395,9 @@ function createRecords($obj) {
 	// 関連項目のキャッシュを作成
 	$cache = $obj->createCacheForReference($moduleFields);
 
-	$fieldMapping = $obj->fieldMapping;
+	// field_mapping は JSON をデコードした「項目名 => 列番号」の配列（配列でなければ項目は無い）
+	/** @var array<string, mixed> $fieldMapping */
+	$fieldMapping = is_array($obj->fieldMapping) ? $obj->fieldMapping : array();
 	$fieldColumnMapping = $moduleMeta->getFieldColumnMapping();
 
 	$createdRecords = array();
@@ -1450,6 +1461,7 @@ function createRecords($obj) {
 	if ($createdRecords) {
 		$inventoryModules = getInventoryModules();
 		$recordModels = Vtiger_Record_Model::getInstancesFromIds($createdRecords, $moduleName);
+		$keyLabel = array();
 		foreach ($recordModels as $recordModel) {
             $keyLabel[$recordModel->get("id")]=$recordModel->get("subject");
 			$focus = $recordModel->getEntity();
@@ -1476,8 +1488,8 @@ function createRecords($obj) {
 /**
  * @param array<string, mixed> $fieldData
  * @param EntityMeta $moduleMeta
- * @param Users $user
- * @param array<string, mixed> $cache
+ * @param Users|Users_Record_Model $user
+ * @param array<string, list<array<string, string|null>>>|null $cache Import_Data_Action::createCacheForReference() が作ったキャッシュ
  * @return bool
  */
 function isRecordExistInDB($fieldData, $moduleMeta, $user, $cache) {
@@ -1519,13 +1531,15 @@ function isRecordExistInDB($fieldData, $moduleMeta, $user, $cache) {
  * @param Import_Data_Action $obj
  * @param array<string, mixed> $inventoryFieldData
  * @param list<array<string, mixed>> $lineItemDetails
- * @param array<string, mixed> $cache
+ * @param array<string, list<array<string, string|null>>>|null $cache Import_Data_Action::createCacheForReference() が作ったキャッシュ
  * @return array<string, mixed>|null
  */
 function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 	global $adb, $log;
 	$moduleName = $obj->module;
-	$fieldMapping = $obj->fieldMapping;
+	// field_mapping は JSON をデコードした「項目名 => 列番号」の配列（配列でなければ項目は無い）
+	/** @var array<string, mixed> $fieldMapping */
+	$fieldMapping = is_array($obj->fieldMapping) ? $obj->fieldMapping : array();
 
 	try {
 		$inventoryHandler = vtws_getModuleHandlerFromName($moduleName, $obj->user);
@@ -1536,6 +1550,7 @@ function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {
 		$lineItemMeta = $lineItemHandler->getMeta();
 		
 		$lineItems = array();
+		$count = 0;
 		foreach ($lineItemDetails as $index => $lineItemFieldData) {
 			$isLineItemExist = isRecordExistInDB($lineItemFieldData, $lineItemMeta, $obj->user, $cache);
 			if($isLineItemExist) {
@@ -1758,8 +1773,8 @@ function getAllCharges() {
 		$chargeInfo['value']	= $rowData['value'];
 		$chargeInfo['istaxable']= $rowData['istaxable'];
 		$chargeInfo['deleted']	= $rowData['deleted'];
-		$chargeInfo['regions']	= Zend_Json::decode(html_entity_decode($rowData['regions']));
-		$chargeInfo['taxes']	= Zend_Json::decode(html_entity_decode($rowData['taxes']));
+		$chargeInfo['regions']	= Zend_Json::decode(html_entity_decode((string)$rowData['regions']));
+		$chargeInfo['taxes']	= Zend_Json::decode(html_entity_decode((string)$rowData['taxes']));
 
 		$allChargesInfo[$chargeInfo['id']] = $chargeInfo;
 	}

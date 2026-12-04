@@ -38,7 +38,7 @@ class EmailTemplate {
 	protected $referencedFields;
 	/** @var array<int|string, list<mixed>> */
 	protected $multiRefValues = array();
-	/** @var list<mixed> */
+	/** @var list<string|null> 複数参照項目の値（レコード ID のカンマ区切り） */
 	protected $multiRefIds = array();
 	/** @var bool */
 	public $removeTags = false;
@@ -66,7 +66,7 @@ class EmailTemplate {
         $description = preg_replace("/\\$\\$/","$ $",$description);
 		$this->rawDescription = $description;
 		$this->processedDescription = $description;
-        $result = preg_match_all("/\\$(?:[a-zA-Z0-9]+)-(?:[a-zA-Z0-9]+)(?:_[a-zA-Z0-9]+)?(?::[a-zA-Z0-9]+)?(?:_[a-zA-Z0-9]+)*\\$/", $this->rawDescription, $matches);
+        $result = preg_match_all("/\\$(?:[a-zA-Z0-9]+)-(?:[a-zA-Z0-9]+)(?:_[a-zA-Z0-9]+)?(?::[a-zA-Z0-9]+)?(?:_[a-zA-Z0-9]+)*\\$/", (string)$this->rawDescription, $matches);
         if($result != 0){
             $templateVariablePair = $matches[0];
             $this->templateFields = Array();
@@ -189,7 +189,7 @@ class EmailTemplate {
 				/*If we are processing multi reference fields, we might have record 
 				 * id as'24,23'. So we need to explode with comma(,). 
 				 */
-				$recordIds = explode(',', $recordId);
+				$recordIds = explode(',', (string)$recordId);
 				$sql .= ' ' . $tableList[0] . '.' . $moduleTableIndexList[$tableList[0]] . ' IN('.  generateQuestionMarks($recordIds).')';
 				$sqlparams = $recordIds;
 				$db = PearDatabase::getInstance();
@@ -316,11 +316,11 @@ s								 */
 						$replaceValue = $values[array_search($column, $fieldColumnMapping)];
 						if($this->removeTags){
 							$encodedValue = json_encode($replaceValue, JSON_UNESCAPED_UNICODE);
-							$replaceValue = substr($encodedValue, 1, -1);
+							$replaceValue = substr((string)$encodedValue, 1, -1);
 						}
 
 						$this->processedDescription = str_replace($needle,
-								$replaceValue , $this->processedDescription);
+								$replaceValue , (string)$this->processedDescription);
 					}
 				} else {
 					foreach ($columnList as $column) {
@@ -338,10 +338,10 @@ s								 */
 						}
 						if($this->removeTags){
 							$encodedValue = json_encode($replacer, JSON_UNESCAPED_UNICODE);
-							$replacer = substr($encodedValue, 1, -1);
+							$replacer = substr((string)$encodedValue, 1, -1);
 						}
 
-						$this->processedDescription = str_replace($needle, $replacer, $this->processedDescription);
+						$this->processedDescription = str_replace($needle, $replacer, (string)$this->processedDescription);
 					}
 					if (empty($params['owner']))
 						$this->processedmodules[$module] = true;

@@ -651,7 +651,7 @@ function getRelatedTableHeaderNavigation($navigation_array, $url_qry, $module, $
 /**
  * @param string $module
  * @param string $entityName
- * @return int
+ * @return int|string|null 特定できた crmid（名前が空なら 0）
  */
 function getEntityId($module, $entityName) {
 	global $log;
@@ -674,9 +674,9 @@ function getEntityId($module, $entityName) {
 // カラム名から関連項目を取得
 /**
  * @param string $module
- * @return int
- * @param array<string, mixed>|string $referenceValueList
- * @param array<mixed> $cache
+ * @return string|null 特定できた crmid（カラム条件の一致先の ID 列が NULL なら null）
+ * @param array<string, string>|string $referenceValueList カラム名 => 値、またはラベル
+ * @param array<string, list<array<string, string|null>>>|null $cache Import_Data_Action::createCacheForReference() が作ったキャッシュ
  */
 function getEntityIdByColumns($module, $referenceValueList, $cache) {
 	global $log;

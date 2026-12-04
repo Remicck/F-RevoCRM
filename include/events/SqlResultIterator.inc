@@ -90,6 +90,10 @@
 			if($copyFields===null){
 				$columnData = $adb->getFieldsDefinition($this->result);
 				$columnNames = array();
+				// 結果が空のときは 0 が返る（列は無い）
+				if(!is_array($columnData)){
+					$columnData = array();
+				}
 				foreach($columnData as $column){
 					$columnNames[]=$column->name;
 				}
@@ -124,6 +128,10 @@
 		 * @return string|null
 		 */
 		function get($column){
+			// 行が無いときは値も無い
+			if($this->data === false){
+				return null;
+			}
 			return $this->data[$column];
 		}
 		

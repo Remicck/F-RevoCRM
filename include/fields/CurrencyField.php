@@ -33,7 +33,7 @@ class CurrencyField {
 
     /**
      * Decimal Separator for example (dot, comma, space)
-     * @var mixed
+     * @var string
      */
     var $decimalSeparator = '.';
 
@@ -63,7 +63,7 @@ class CurrencyField {
 
 	/**
 	 * Currency Conversion Rate
-	 * @var int|float
+	 * @var int|float|numeric-string vtiger_currency_info.conversion_rate（DB の値は文字列）
 	 */
 	var $conversionRate = 1;
 
@@ -213,6 +213,8 @@ class CurrencyField {
      * @return string|null 書式パターンが不明なときは未定義の変数を返すため null
      */
 	private function _formatCurrencyValue($value) {
+		// 書式パターンが不明なときは null を返す
+		$number = null;
         if(empty($value)) {
             $value = 0;
         }

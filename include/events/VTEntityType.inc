@@ -57,7 +57,7 @@ class VTEntityType{
 			array($this->getTabId()));
 		$it = new SqlResultIterator($adb, $result);
 		foreach($it as $row){
-			$arr[] = $row->fieldname;
+			$arr[] = $row->get('fieldname');
 		}
 		return $arr;
 	}

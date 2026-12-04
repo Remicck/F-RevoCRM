@@ -123,11 +123,11 @@
 			$result= $adb->pquery($query, $params);
 			$it = new SqlResultIterator($adb, $result);
 			foreach($it as $row) {
-				$evtinfosbyname[$row->event_name][] = array(
-					'condition'     => $row->cond,
-					'handler_class' => $row->handler_class,
-					'handler_path'  => $row->handler_path,
-					'dependent_on'	=> $row->dependent_on,
+				$evtinfosbyname[$row->get('event_name')][] = array(
+					'condition'     => $row->get('cond'),
+					'handler_class' => $row->get('handler_class'),
+					'handler_path'  => $row->get('handler_path'),
+					'dependent_on'	=> $row->get('dependent_on'),
 				);
 			}
 
@@ -171,7 +171,11 @@
 
 							$dependentEventsNotCompleted = false;
 							$dependentOn = $eventInfo['dependent_on'];
-							$dependentEvents = Zend_Json::decode($dependentOn);
+							$dependentEvents = Zend_Json::decode((string)$dependentOn);
+							// dependent_on は依存するハンドラクラス名の JSON 配列（配列でなければ依存は無い）
+							if(!is_array($dependentEvents)) {
+								$dependentEvents = array();
+							}
 							foreach($dependentEvents as $eventHandlerClass) {
 								if(!in_array($eventHandlerClass, $completedEvents)) {
 									$dependentEventsNotCompleted = true;

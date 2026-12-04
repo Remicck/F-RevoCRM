@@ -166,7 +166,7 @@
 		  $it = new SqlResultIterator($adb, $result);
 		  $arr = array();
 		  foreach($it as $row){
-			$arr[] = $row->handler_class;
+			$arr[] = $row->get('handler_class');
 		  }
 		  return $arr;
 		}
@@ -204,11 +204,11 @@
 			$out = array();
 			foreach($it as $row){
 				$el = array();
-				$el['eventName'] = $row->event_name;
-				$el['handlerPath'] = $row->handler_path;
-				$el['handlerClass'] = $row->handler_class;
-				$el['condition'] = $row->cond;
-				$el['isActive'] = $row->is_active;
+				$el['eventName'] = $row->get('event_name');
+				$el['handlerPath'] = $row->get('handler_path');
+				$el['handlerClass'] = $row->get('handler_class');
+				$el['condition'] = $row->get('cond');
+				$el['isActive'] = $row->get('is_active');
 				$out[] = $el;
 			}
 			return $out;
