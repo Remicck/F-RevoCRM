@@ -134,6 +134,8 @@ parameters:
         - libraries/InStyle/InStyle.php
         - libraries/csrf-magic/csrf-magic.php
         - setup/migration/FRMigrationClass.php
+        # tests/Integration/Migration/Utf8mb4ConversionTest.php が読み込むマイグレーション
+        - setup/migration/scripts/20260917072813_convert_all_tables_to_utf8mb4.php
         - setup/migration/FRMigrationCache.php
         - modules/Users/CreateUserPrivilegeFile.php
         - modules/Documents/utils/FolderPermission.php

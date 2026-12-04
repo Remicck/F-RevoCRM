@@ -11653,41 +11653,5 @@ $ignoreErrors[] = [
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$date of static method FR_BusinessDay\\:\\:isHoliday\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Documents/BusinessDayTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method execute\\(\\) on an unknown class Migration20260917072813_ConvertAllTablesToUtf8mb4\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method process\\(\\) on an unknown class Migration20260917072813_ConvertAllTablesToUtf8mb4\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Class Migration20260917072813_ConvertAllTablesToUtf8mb4 not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class Migration20260917072813_ConvertAllTablesToUtf8mb4 not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 5,
-	'path' => __DIR__ . '/tests/Integration/Migration/Utf8mb4ConversionTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$record of method Users_Module_Model\\:\\:getQueryByModuleField\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/tests/Unit/Users/Models/ModuleTest.php',
-];
 
 return ['parameters' => ['ignoreErrors' => $ignoreErrors]];

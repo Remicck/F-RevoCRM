@@ -13,7 +13,7 @@ class Users_Module_Model extends Vtiger_Module_Model {
 	 * Function to get list view query for popup window
 	 * @param string $sourceModule Parent module
 	 * @param string $field parent fieldname
-	 * @param int $record parent id
+	 * @param int|string $record parent id（新規作成時は ''。リクエストの値のときは文字列）
 	 * @param string $listQuery
 	 * @return string|null Listview Query。上書きしないときは null
 	 */

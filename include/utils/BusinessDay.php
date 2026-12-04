@@ -183,7 +183,7 @@ class FR_BusinessDay {
      *
      * 空（未入力）は false（＝休日ではない）。日付として解釈できない値は例外を投げる。
      *
-     * @param string $date 'Y-m-d'
+     * @param string|null $date 'Y-m-d'（null・空文字は未入力として false）
      * @return bool
      * @throws InvalidArgumentException 日付が不正な場合
      */
