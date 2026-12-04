@@ -118,6 +118,28 @@ class PurchaseOrder extends CRMEntity {
 	}
 
 	/**
+	 * 数量を足し算に使う値にする（算術演算と同じ変換をし、数値にできない値は算術演算と同じく TypeError）
+	 * @param mixed $value
+	 * @return int|float
+	 */
+	private static function toNumber($value) {
+		if (is_int($value) || is_float($value)) {
+			return $value;
+		}
+		if (is_numeric($value)) {
+			return $value + 0;
+		}
+		if (is_string($value) && preg_match('/^\s*[+-]?(\d+(\.\d*)?|\.\d+)/', $value)) {
+			// 先頭だけが数値の文字列は、算術演算と同じく先頭の数値を使う
+			return (float)$value;
+		}
+		if ($value === null || is_bool($value)) {
+			return (int)$value;
+		}
+		throw new TypeError('Unsupported operand types');
+	}
+
+	/**
 	 * @param string $module
 	 * @return void
 	 */
@@ -130,10 +152,15 @@ class PurchaseOrder extends CRMEntity {
 		$totalNoOfProducts = $_REQUEST['totalProductCount'];
 		for($i=1; $i<=$totalNoOfProducts; $i++) {
 			$productId = $_REQUEST['hdnProductId'.$i];
+			if ($productId !== null && !is_string($productId) && !is_int($productId)) {
+				// 明細の製品 ID は画面から文字列で送られる。配列などは受け付けない
+				throw new TypeError('hdnProductId must be a string, '.gettype($productId).' given');
+			}
 			$requestProductIdsList[$productId] = $productId;
 			//Checking same item more than once
-			if(array_key_exists($productId, $requestQuantitiesList)) {
-				$requestQuantitiesList[$productId] = $requestQuantitiesList[$productId] + $_REQUEST['qty'.$i];
+			// array_key_exists() は null のキーを '' として探す（配列のキーと同じ）
+			if(array_key_exists($productId ?? '', $requestQuantitiesList)) {
+				$requestQuantitiesList[$productId] = self::toNumber($requestQuantitiesList[$productId]) + self::toNumber($_REQUEST['qty'.$i]);
 				continue;
 			}
 			$requestQuantitiesList[$productId] = $_REQUEST['qty'.$i];
@@ -424,7 +451,8 @@ class PurchaseOrder extends CRMEntity {
 		$postatus_access = (getFieldVisibilityPermission('PurchaseOrder', $current_user->id, 'postatus') != '0')? 1 : 0;
 		$picklistarray = getAccessPickListValues('PurchaseOrder');
 
-		$postatus_array = ($postatus_access != 1)? $picklistarray['postatus']: array();
+		// 選択できる値が無いときは、以前も（警告を出して）null にしていた
+		$postatus_array = ($postatus_access != 1)? ($picklistarray['postatus'] ?? null): array();
 		//- ==> picklist field is not permitted in profile
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($postatus_access != 1)? 'Not Accessible': '-';
@@ -440,6 +468,10 @@ class PurchaseOrder extends CRMEntity {
 			// END
 			$entries[] = $row['vendorname'];
 			$entries[] = $row['total'];
+			if (!is_array($postatus_array)) {
+				// 選択できる値が無い（null）ときは、以前も in_array() の TypeError で止まっていた
+				throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, '.gettype($postatus_array).' given');
+			}
 			$entries[] = (in_array($row['postatus'], $postatus_array))? $row['postatus']: $error_msg;
 			$date = new DateTimeField($row['lastmodified']);
 			$entries[] = $date->getDisplayDateTimeValue();

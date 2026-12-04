@@ -11,6 +11,19 @@
 class Products_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 
 	/**
+	 * 選択肢の値を文字列にする（配列のキー・decode_html() と同じく null は空文字）。
+	 * 文字列にできない値（配列など）は TypeError にする
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toPicklistValueString($value) {
+		if ($value !== null && !is_scalar($value)) {
+			throw new TypeError('The picklist value must be of type string, '.gettype($value).' given');
+		}
+		return (string)$value;
+	}
+
+	/**
 	 * @return void
 	 */
 	public function process(Vtiger_Request $request) {
@@ -28,13 +41,17 @@ class Products_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			if($fieldModel->isViewable()){
 				$recordFieldValue = $recordModel->get($fieldName);
 				if (is_array($recordFieldValue) && $fieldModel->getFieldDataType() == 'multipicklist') {
+					$picklistValues = array();
 					foreach ($recordFieldValue as $picklistValue) {
+						$picklistValue = self::toPicklistValueString($picklistValue);
+						$picklistValues[] = $picklistValue;
 						$picklistColorMap[$picklistValue] = Settings_Picklist_Module_Model::getPicklistColorByValue($fieldName, $picklistValue);
 					}
-					$recordFieldValue = implode(' |##| ', $recordFieldValue);
+					$recordFieldValue = implode(' |##| ', $picklistValues);
 				}
 				if ($fieldModel->getFieldDataType() == 'picklist') {
-					$picklistColorMap[$recordFieldValue] = Settings_Picklist_Module_Model::getPicklistColorByValue($fieldName, $recordFieldValue);
+					$picklistValue = self::toPicklistValueString($recordFieldValue);
+					$picklistColorMap[$picklistValue] = Settings_Picklist_Module_Model::getPicklistColorByValue($fieldName, $picklistValue);
 				}
 				$fieldValue = $displayValue = Vtiger_Util_Helper::toSafeHTML($recordFieldValue);
 				if ($fieldName !== 'unit_price' && $fieldModel->getFieldDataType() !== 'datetime'  && $fieldModel->getFieldDataType() !== 'double') {

@@ -18,6 +18,28 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 	public $chargesAndItsTaxes;
 
 	/**
+	 * 計算に使う値を数値にする（算術演算と同じ変換をし、数値にできない値は算術演算と同じく TypeError）
+	 * @param mixed $value
+	 * @return int|float
+	 */
+	private static function toNumber($value) {
+		if (is_int($value) || is_float($value)) {
+			return $value;
+		}
+		if (is_numeric($value)) {
+			return $value + 0;
+		}
+		if (is_string($value) && preg_match('/^\s*[+-]?(\d+(\.\d*)?|\.\d+)/', $value)) {
+			// 先頭だけが数値の文字列は、算術演算と同じく先頭の数値を使う
+			return (float)$value;
+		}
+		if ($value === null || is_bool($value)) {
+			return (int)$value;
+		}
+		throw new TypeError('Unsupported operand types');
+	}
+
+	/**
 	 * @return array<string, string|null>
 	 */
 	function getCurrencyInfo() {
@@ -285,17 +307,22 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 	 */
 	function setRecordFieldValues($parentRecordModel) {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
+		$currentUserId = $currentUser->getId();
+		if ($currentUserId === null) {
+			// ログイン中のユーザーには必ず id がある（無いときは以前も権限ファイルの読み込みで止まっていた）
+			throw new Exception('Current user not found');
+		}
 
 		$fieldsList = array_keys($this->getModule()->getFields());
 		$parentFieldsList = array_keys($parentRecordModel->getModule()->getFields());
 
 		$commonFields = array_intersect($fieldsList, $parentFieldsList);
 		foreach ($commonFields as $fieldName) {
-			if (getFieldVisibilityPermission($parentRecordModel->getModuleName(), $currentUser->getId(), $fieldName) == 0) {
+			if (getFieldVisibilityPermission($parentRecordModel->getModuleName(), $currentUserId, $fieldName) == 0) {
 				$this->set($fieldName, $parentRecordModel->get($fieldName));
 			}
 		}
-		if($this->getModuleName() == 'PurchaseOrder' && getFieldVisibilityPermission($parentRecordModel->getModuleName(), $currentUser->getId(), 'account_id') == 0) {
+		if($this->getModuleName() == 'PurchaseOrder' && getFieldVisibilityPermission($parentRecordModel->getModuleName(), $currentUserId, 'account_id') == 0) {
 			$this->set('accountid',$parentRecordModel->get('account_id'));
 		}
 		return $this;
@@ -498,12 +525,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			if ($taxRecordModel->getTaxMethod() !== 'Deducted') {
 				$taxInfo = array();
 				$taxInfo['values']['default'] = $taxRecordModel->getTax();
-				foreach ($taxRecordModel->getRegionTaxes() as $list) {
-					if (is_array($list['list'])) {
-						foreach(array_fill_keys($list['list'], $list['value']) as $key => $value) {
-							$taxInfo['values'][$key] = $value;
-						}
-					}
+				foreach (Inventory_TaxRecord_Model::getValuesByRegionId($taxRecordModel->getRegionTaxes()) as $key => $value) {
+					$taxInfo['values'][$key] = $value;
 				}
 
 				$taxInfo['compoundOn'] = $taxRecordModel->getTaxesOnCompound();
@@ -517,12 +540,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		foreach ($charges as $chargeId => $chargeModel) {
 			$chargeInfo = array();
 			$chargeInfo['values']['default'] = $chargeModel->getValue();
-			foreach ($chargeModel->getSelectedRegions() as $list) {
-				if (is_array($list['list'])) {
-					foreach(array_fill_keys($list['list'], $list['value']) as $key => $value) {
-						$chargeInfo['values'][$key] = $value;
-					}
-				}
+			foreach (Inventory_TaxRecord_Model::getValuesByRegionId($chargeModel->getSelectedRegions()) as $key => $value) {
+				$chargeInfo['values'][$key] = $value;
 			}
 
 			$chargeInfo['isPercent'] = ($chargeModel->get('format') === 'Percent') ? true : false;
@@ -538,12 +557,8 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		foreach ($chargeTaxes as $taxId => $taxRecordModel) {
 			$taxInfo = array();
 			$taxInfo['values']['default'] = $taxRecordModel->getTax();
-			foreach ($taxRecordModel->getRegionTaxes() as $list) {
-				if (is_array($list['list'])) {
-					foreach(array_fill_keys($list['list'], $list['value']) as $key => $value) {
-						$taxInfo['values'][$key] = $value;
-					}
-				}
+			foreach (Inventory_TaxRecord_Model::getValuesByRegionId($taxRecordModel->getRegionTaxes()) as $key => $value) {
+				$taxInfo['values'][$key] = $value;
 			}
 
 			$taxInfo['compoundOn'] = $taxRecordModel->getTaxesOnCompound();
@@ -727,13 +742,22 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$chargesAndItsTaxes = $this->getCharges();
 			$chargeInfo = $chargesAndItsTaxes[$chargeId];
 			if ($chargeInfo && $chargeInfo['taxes']) {
-				$taxes = array_keys($chargeInfo['taxes']);
+				$chargeTaxes = $chargeInfo['taxes'];
+				if (!is_array($chargeTaxes)) {
+					// 保存した JSON の taxes は税 ID => 税率の配列。配列でないときは以前も array_keys() の TypeError で止まっていた
+					throw new TypeError('array_keys(): Argument #1 ($array) must be of type array, '.gettype($chargeTaxes).' given');
+				}
+				$taxes = array_keys($chargeTaxes);
 				foreach ($taxes as $taxId) {
 					$chargeTaxModelsList[$taxId] = Inventory_TaxRecord_Model::getInstanceById($taxId, Inventory_TaxRecord_Model::SHIPPING_AND_HANDLING_TAX);
 				}
 			}
 
 			$chargeModel = Inventory_Charges_Model::getChargeModel($chargeId);
+			if ($chargeModel === null) {
+				// 諸費用が見つからないときは、以前と同じくメソッド呼び出しの Error で止める
+				throw new Error('Call to a member function getSelectedTaxes() on null');
+			}
 			$selectedChargeTaxes = $chargeModel->getSelectedTaxes();
 			foreach ($selectedChargeTaxes as $taxId => $taxRecordModel) {
 				$chargeTaxModelsList[$taxId] = $taxRecordModel;
@@ -819,17 +843,15 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$itemTaxDetails = $itemRecordModel->getTaxClassDetails();	
 			$regionsList = array();
 			foreach ($itemTaxDetails as $taxInfo) {
+				/** @var string $taxId 税 ID（vtiger_inventorytaxinfo.taxid） */
+				$taxId = $taxInfo['taxid'];
 				$regionsInfo = array('default' => $taxInfo['percentage']);
 				if ($taxInfo['productregions']) {
-					foreach ($taxInfo['productregions'] as $list) {
-						if (is_array($list['list'])) {
-							foreach (array_fill_keys($list['list'], $list['value']) as $key => $value) {
-								$regionsInfo[$key] = $value;
-							}
-						}
+					foreach (Inventory_TaxRecord_Model::getValuesByRegionId($taxInfo['productregions']) as $key => $value) {
+						$regionsInfo[$key] = $value;
 					}
 				}
-				$regionsList[$taxInfo['taxid']] = $regionsInfo;
+				$regionsList[$taxId] = $regionsInfo;
 			}
 
 			$taxTotal = 0;
@@ -860,7 +882,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 
 				$taxInfo['amount']		= $taxAmount;
 				$taxInfo['percentage']	= $taxValue;
-				$taxInfo['regionsList']	= $regionsList[$taxInfo['taxid']];
+				$taxInfo['regionsList']	= $regionsList[$taxId];
 				$taxDetails[$taxId] = $taxInfo;
 			}
 
@@ -869,10 +891,16 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$taxAmount = $taxInfo['amount'];
 				if ($taxInfo['compoundon']) {
 					$amount = $totalAfterDiscount;
-					foreach ($taxInfo['compoundon'] as $compTaxId) {
-						$amount = $amount + $taxDetails[$compTaxId]['amount'];
+					// compoundon は税 ID の一覧の JSON を戻したもの。配列でないときは以前も foreach で読み飛ばしていた
+					$compoundTaxIds = is_array($taxInfo['compoundon']) ? $taxInfo['compoundon'] : array();
+					foreach ($compoundTaxIds as $compTaxId) {
+						if (!is_int($compTaxId) && !is_string($compTaxId)) {
+							throw new TypeError('Illegal offset type');
+						}
+						// 明細に無い税 ID のときは、以前も（警告を出して）null を足していた
+						$amount = $amount + ($taxDetails[$compTaxId]['amount'] ?? null);
 					}
-					$taxAmount = $amount * $taxInfo['percentage'] / 100;
+					$taxAmount = $amount * self::toNumber($taxInfo['percentage']) / 100;
 				}
 				$taxTotal = $taxTotal + $taxAmount;
 

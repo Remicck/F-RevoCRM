@@ -184,6 +184,16 @@ class Products extends CRMEntity {
 		$log->debug("Exiting from insertTaxInformation($tablename, $module) method ...");
 	}
 
+	/**
+	 * 価格のリクエスト値として受け付ける値か（画面からは文字列、送られないときは null）
+	 * @param mixed $value
+	 * @return bool
+	 * @phpstan-assert-if-true int|float|string|null $value
+	 */
+	private static function isPriceRequestValue($value) {
+		return $value === null || is_string($value) || is_int($value) || is_float($value);
+	}
+
 	/**	function to save the product price information in vtiger_productcurrencyrel table
 	 *	@param string $tablename - vtiger_tablename to save the product currency relationship (productcurrencyrel)
 	 *	@param string $module	 - current module name
@@ -219,8 +229,14 @@ class Products extends CRMEntity {
 			$cur_checkname = 'cur_' . $curid . '_check';
 			$cur_valuename = 'curname' . $curid;
 
-			$requestPrice = CurrencyField::convertToDBFormat($_REQUEST['unit_price'], null, true);
-			$actualPrice = CurrencyField::convertToDBFormat($_REQUEST[$cur_valuename], null, true);
+			$requestUnitPrice = $_REQUEST['unit_price'];
+			$requestCurrencyPrice = $_REQUEST[$cur_valuename];
+			if (!self::isPriceRequestValue($requestUnitPrice) || !self::isPriceRequestValue($requestCurrencyPrice)) {
+				// 価格は画面から文字列で送られる（送られないときは null）。配列などは受け付けない
+				throw new InvalidArgumentException('Invalid price value');
+			}
+			$requestPrice = CurrencyField::convertToDBFormat($requestUnitPrice, null, true);
+			$actualPrice = CurrencyField::convertToDBFormat($requestCurrencyPrice, null, true);
 			$isQuickCreate = false;
 			if($_REQUEST['action']=='SaveAjax' && isset($_REQUEST['base_currency']) && $_REQUEST['base_currency'] == $cur_valuename){
 				$actualPrice = $requestPrice;

@@ -11,6 +11,40 @@
 class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 	/**
+	 * $_SESSION['lvs'][$moduleName][$viewId]['start'] に一覧のページ番号を書く（入れ子の書き込みと同じ結果にする）。
+	 * 途中が未設定（null）・false なら、PHP が入れ子の書き込みで作るのと同じく空の配列から作る。
+	 * 文字列などの配列でない値が入っていたときは、入れ子の書き込みと同じく止める
+	 * @param string $moduleName
+	 * @param int|string $viewId
+	 * @param mixed $page
+	 * @return void
+	 */
+	private static function setListViewStartPage($moduleName, $viewId, $page) {
+		$listViewState = self::toWritableArray($_SESSION['lvs'] ?? null);
+		$moduleState = self::toWritableArray($listViewState[$moduleName] ?? null);
+		$viewState = self::toWritableArray($moduleState[$viewId] ?? null);
+		$viewState['start'] = $page;
+		$moduleState[$viewId] = $viewState;
+		$listViewState[$moduleName] = $moduleState;
+		$_SESSION['lvs'] = $listViewState;
+	}
+
+	/**
+	 * 入れ子の書き込みの途中の値を配列にする（未設定・null・false は空の配列）
+	 * @param mixed $value
+	 * @return array<mixed>
+	 */
+	private static function toWritableArray($value) {
+		if (is_array($value)) {
+			return $value;
+		}
+		if ($value === null || $value === false) {
+			return array();
+		}
+		throw new TypeError('Cannot use a scalar value as an array');
+	}
+
+	/**
 	 * Function to get the list of listview links for the module
 	 * @param array<string, mixed> $linkParams
 	 * @return array<string, list<Vtiger_Link_Model>> - Associate array of Link Type to List of Vtiger_Link_Model instances
@@ -138,6 +172,7 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
 
 		$db = PearDatabase::getInstance();
 
+		/** @var string $moduleName モジュール名（vtiger_tab.name） */
 		$moduleName = $this->getModule()->get('name');
 		$moduleFocus = CRMEntity::getInstance($moduleName);
 		/** @var Vtiger_Module_Model $moduleModel */
@@ -225,7 +260,7 @@ class Documents_ListView_Model extends Vtiger_ListView_Model {
             /** @var int|string $viewid */
             $viewid = $pagingModel->get('viewid');
         }
-        $_SESSION['lvs'][$moduleName][$viewid]['start'] = $pagingModel->get('page');
+        self::setListViewStartPage($moduleName, $viewid, $pagingModel->get('page'));
 		ListViewSession::setSessionQuery($moduleName, $listQuery, $viewid);
 
 		$listQuery .= " LIMIT $startIndex,".($pageLimit+1);

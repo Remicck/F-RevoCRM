@@ -342,7 +342,7 @@ class Invoice extends CRMEntity {
 		$invoicestatus_access = (getFieldVisibilityPermission('Invoice', $current_user->id, 'invoicestatus') != '0')? 1 : 0;
 		$picklistarray = getAccessPickListValues('Invoice');
 
-		$invoicestatus_array = ($invoicestatus_access != 1)? $picklistarray['invoicestatus']: array();
+		$invoicestatus_array = ($invoicestatus_access != 1)? ($picklistarray['invoicestatus'] ?? null): array();
 		//- ==> picklist field is not permitted in profile
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($invoicestatus_access != 1)? 'Not Accessible': '-';
@@ -358,6 +358,10 @@ class Invoice extends CRMEntity {
 			// END
 			$entries[] = $row['accountname'];
 			$entries[] = $row['total'];
+			if (!is_array($invoicestatus_array)) {
+				// 選択できる値が無い（null）ときは、以前も in_array() の TypeError で止まっていた
+				throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, '.gettype($invoicestatus_array).' given');
+			}
 			$entries[] = (in_array($row['invoicestatus'], $invoicestatus_array))? $row['invoicestatus']: $error_msg;
 			$entries[] = DateTimeField::convertToUserFormat($row['lastmodified']);
 

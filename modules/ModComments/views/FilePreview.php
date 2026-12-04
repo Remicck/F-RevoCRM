@@ -44,7 +44,8 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
             $storedFileName = $fileDetails['storedname'];
 			/** @var string|null $defaultCharset config.inc.php の $default_charset */
 			$defaultCharset = vglobal('default_charset');
-			$fileName = html_entity_decode($fileName, ENT_QUOTES, $defaultCharset);
+			// 名前が無い（null）ときは、html_entity_decode() と同じく空文字として扱う
+			$fileName = html_entity_decode((string)$fileName, ENT_QUOTES, $defaultCharset);
 			$savedFile = $fileDetails['attachmentsid']."_".$storedFileName;
 
 			$fileSize = filesize($filePath.$savedFile);
@@ -59,7 +60,8 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 		$type = $fileDetails['type'];
 		$contents = $fileContent;
 		$filename = $fileDetails['name'];
-		$parts = explode('.', $filename);
+		// 名前が無い（null）ときは、explode() と同じく空文字として扱う
+		$parts = explode('.', (string)$filename);
 		$downloadUrl = null;
 		$trimmedFileName = null;
 		if ($recordModel->get('filename')) {

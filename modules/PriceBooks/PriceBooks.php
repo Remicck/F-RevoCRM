@@ -394,7 +394,8 @@ class PriceBooks extends CRMEntity {
 	 */
 	function createRecords($obj){
 		global $adb;
-		$moduleName = $obj->module;
+		// インポートの対象モジュール（PriceBooks）は必ず設定されている
+		$moduleName = (string) $obj->module;
 		$moduleHandler = vtws_getModuleHandlerFromName($moduleName, $obj->user);
 		$moduleMeta = $moduleHandler->getMeta();
 		$moduleObjectId = $moduleMeta->getEntityId();
@@ -424,6 +425,8 @@ class PriceBooks extends CRMEntity {
 		$bookNameList = array();
 		$fieldMapping = $obj->fieldMapping;
 		$fieldColumnMapping = $moduleMeta->getFieldColumnMapping();
+		// 最初のレコードの作成に失敗したときは未定義のまま trim() していた（未定義の null は '' と同じ結果）
+		$label = '';
 		for ($i = 0; $i < $numberOfRecords; ++$i) {
 			$row = $adb->raw_query_result_rowdata($result, $i);
 			$rowId = $row['id'];
@@ -458,17 +461,31 @@ class PriceBooks extends CRMEntity {
                 $entityInfo['status'] = Import_Data_Action::$IMPORT_RECORD_CREATED;
             }
 
-                $entityIdComponents = vtws_getIdComponents($entityInfo['id']);
+                $entityWsId = $entityInfo['id'];
+                if ($entityWsId !== null && !is_string($entityWsId)) {
+                    // vtws_create() が返す id は "<モジュール ID>x<レコード ID>" の文字列（失敗時は null）
+                    throw new TypeError('The record id must be of type string, '.gettype($entityWsId).' given');
+                }
+                $entityIdComponents = vtws_getIdComponents($entityWsId);
                 $recordId = $entityIdComponents[1];
                 if(!empty($recordId)) {
                     $entityfields = getEntityFieldNames($moduleName);
                     $label = '';
                     if(is_array($entityfields['fieldname'])){
                         foreach($entityfields['fieldname'] as $field){
-                            $label .= $fieldData[$field]." ";
+                            if (!is_int($field) && !is_string($field)) {
+                                // 名前の項目は項目名（文字列）の一覧
+                                throw new TypeError('Illegal offset type');
+                            }
+                            $label .= ($fieldData[$field] ?? null)." ";
                         }
                     }else {
-                        $label = $fieldData[$entityfields['fieldname']];
+                        $entityFieldName = $entityfields['fieldname'];
+                        if (!is_int($entityFieldName) && !is_string($entityFieldName)) {
+                            // 名前の項目は項目名（文字列）
+                            throw new TypeError('Illegal offset type');
+                        }
+                        $label = $fieldData[$entityFieldName] ?? null;
                     }
 
                     $adb->pquery('UPDATE vtiger_crmentity SET label=? WHERE crmid=?', array(trim($label), $recordId));
@@ -568,11 +585,10 @@ class PriceBooks extends CRMEntity {
                     /** @var string $pricebookWsId vtws_create() が返した id（"<モジュール ID>x<レコード ID>"） */
                     $pricebookWsId = $entityinfo['id'];
                     $pricebookId = vtws_getIdComponents($pricebookWsId);
-                    if($productInstance){
-                        /** @var PriceBooks_Record_Model $recordModel */
-                        $recordModel = Vtiger_Record_Model::getInstanceById($pricebookId[1]);
-                        $recordModel->updateListPrice($productId, $product['listprice']);
-                    }
+                    // getInstanceById() は常にレコードのモデルを返す（見つからないときは例外）
+                    /** @var PriceBooks_Record_Model $recordModel */
+                    $recordModel = Vtiger_Record_Model::getInstanceById($pricebookId[1]);
+                    $recordModel->updateListPrice($productId, $product['listprice']);
                 }
 			}
 		}

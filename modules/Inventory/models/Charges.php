@@ -177,9 +177,11 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get charge model
 	 * @param int|string|false $chargeId
-	 * @return Inventory_Charges_Model
+	 * @return Inventory_Charges_Model|null
 	 */
 	public static function getChargeModel($chargeId = false) {
+		// 該当する行が無いときは null を返す（以前も未定義の変数＝null を返していた）
+		$chargeRecordModel = null;
 		if ($chargeId) {
 			$db = PearDatabase::getInstance();
 			$result = $db->pquery('SELECT * FROM '.self::CHARGES_TABLE_NAME.' WHERE chargeid=? AND deleted = 0', array($chargeId));

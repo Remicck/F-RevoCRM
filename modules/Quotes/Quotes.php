@@ -331,7 +331,7 @@ class Quotes extends CRMEntity {
 		$quotestage_access = (getFieldVisibilityPermission('Quotes', $current_user->id, 'quotestage') != '0')? 1 : 0;
 		$picklistarray = getAccessPickListValues('Quotes');
 
-		$quotestage_array = ($quotestage_access != 1)? $picklistarray['quotestage']: array();
+		$quotestage_array = ($quotestage_access != 1)? ($picklistarray['quotestage'] ?? null): array();
 		//- ==> picklist field is not permitted in profile
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($quotestage_access != 1)? 'Not Accessible': '-';
@@ -347,6 +347,10 @@ class Quotes extends CRMEntity {
 			// END
 			$entries[] = $row['accountname'];
 			$entries[] = $row['total'];
+			if (!is_array($quotestage_array)) {
+				// 選択できる値が無い（null）ときは、以前も in_array() の TypeError で止まっていた
+				throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, '.gettype($quotestage_array).' given');
+			}
 			$entries[] = (in_array($row['quotestage'], $quotestage_array))? $row['quotestage']: $error_msg;
 			$date = new DateTimeField($row['lastmodified']);
 			$entries[] = $date->getDisplayDateTimeValue();

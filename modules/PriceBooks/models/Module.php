@@ -73,6 +73,8 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 		if (in_array($sourceModule, $relatedModulesList)) {
 			$pos = stripos($listQuery, ' where ');
             		$db = PearDatabase::getInstance();
+			// どちらにも当たらないときは未定義のまま使っていた（convert2Sql() は未定義の null を '' と同じく扱う）
+			$condition = '';
 			if ($currencyId && in_array($field, array('productid', 'serviceid'))) {
 				$condition = " vtiger_pricebook.pricebookid IN (SELECT pricebookid FROM vtiger_pricebookproductrel WHERE productid = ?)
 								AND vtiger_pricebook.currency_id = $currencyId AND vtiger_pricebook.active = 1";

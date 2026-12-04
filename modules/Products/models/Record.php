@@ -47,12 +47,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$regionsList = array();
 		foreach ($taxes as $taxName => $taxInfo) {
 			$regionsInfo = array('default' => $taxInfo['taxpercentage']);
-			foreach ($taxInfo['regions'] as $list) {
-				if (is_array($list['list'])) {
-					foreach(array_fill_keys($list['list'], $list['value']) as $key => $value) {
-						$regionsInfo[$key] = $value;
-					}
-				}
+			foreach (Inventory_TaxRecord_Model::getValuesByRegionId($taxInfo['regions']) as $key => $value) {
+				$regionsInfo[$key] = $value;
 			}
 			$taxes[$taxName]['regionsList'] = Vtiger_Util_Helper::toSafeHTML(Zend_Json::encode($regionsInfo));
 		}
@@ -239,6 +235,31 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	}
 
 	/**
+	 * 地域ごとの税率の要素（{list: [地域 ID, ...], value: 税率}）から、地域 ID の一覧を取り出す。
+	 * 地域 ID は array_merge() / array_intersect() と同じく、文字列として比べられる値（スカラー・null）だけを受け付ける。
+	 * 要素や list が配列でないときは、以前の $regions['list'] / array_merge() と同じく TypeError で止める
+	 * @param mixed $regions
+	 * @return array<int|string, int|float|string|bool|null>
+	 */
+	private static function getRegionIdList($regions) {
+		if (is_string($regions)) {
+			throw new TypeError('Cannot access offset of type string on string');
+		}
+		$regionIds = is_array($regions) ? ($regions['list'] ?? null) : null;
+		if (!is_array($regionIds)) {
+			throw new TypeError('array_merge(): Argument #2 must be of type array, '.gettype($regionIds).' given');
+		}
+		$regionIdList = array();
+		foreach ($regionIds as $key => $regionId) {
+			if ($regionId !== null && !is_scalar($regionId)) {
+				throw new TypeError('The region id must be of type string, '.gettype($regionId).' given');
+			}
+			$regionIdList[$key] = $regionId;
+		}
+		return $regionIdList;
+	}
+
+	/**
 	 * Function to get Tax Class Details for this record(Product)
 	 * @return array<int, array<string, mixed>> List of Taxes
 	 */
@@ -263,18 +284,22 @@ class Products_Record_Model extends Vtiger_Record_Model {
 			return $taxClassDetails;
 		}
 
-		$taxClassDetails = getTaxDetailsForProduct($record, 'available_associated');
+		$productTaxDetails = getTaxDetailsForProduct($record, 'available_associated');
+		$taxClassDetails = $productTaxDetails;
 		$noOfTaxes = php7_count($taxClassDetails);
 
 		for($i=0; $i<$noOfTaxes; $i++) {
-			$taxValueDetails = getProductTaxPercentage($taxClassDetails[$i]['taxname'], $this->getId());
+			// 書き換える前の行から読む（この行の taxname・regions はまだ書き換えていない）
+			$taxName = $productTaxDetails[$i]['taxname'];
+			$taxRegions = $productTaxDetails[$i]['regions'];
+			$taxValueDetails = getProductTaxPercentage($taxName, $this->getId());
 			$taxClassDetails[$i]['percentage'] = $taxValueDetails['percentage'];
-			$taxClassDetails[$i]['check_name'] = $taxClassDetails[$i]['taxname'].'_check';
+			$taxClassDetails[$i]['check_name'] = $taxName.'_check';
 			$taxClassDetails[$i]['check_value'] = 1;
 			//if the tax is not associated with the product then we should get the default value and unchecked
 			if($taxValueDetails['percentage'] === NULL || $taxValueDetails['percentage'] === '') {
 				$taxClassDetails[$i]['check_value'] = 0;
-				$taxClassDetails[$i]['percentage'] = getTaxPercentage($taxClassDetails[$i]['taxname']);
+				$taxClassDetails[$i]['percentage'] = getTaxPercentage($taxName);
 			}
 
 			$regionDetails = $taxValueDetails['regions'];
@@ -282,14 +307,22 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 			if (is_array($regionDetails)) {
 				foreach ($regionDetails as $regions) {
-					$regionsList = array_merge($regionsList, $regions['list']);
+					$regionsList = array_merge($regionsList, self::getRegionIdList($regions));
 				}
 			}
 
-			if ($taxClassDetails[$i]['regions']) {
-				foreach ($taxClassDetails[$i]['regions'] as $regions) {
-					$isFound = (php7_count(array_intersect($regions['list'], $regionsList))) ? true : false;
+			if ($taxRegions) {
+				// regions が配列でないときは、以前も foreach で読み飛ばしていた
+				foreach (is_array($taxRegions) ? $taxRegions : array() as $regions) {
+					$isFound = (php7_count(array_intersect(self::getRegionIdList($regions), $regionsList))) ? true : false;
 					if (!$isFound) {
+						if (!is_array($regionDetails)) {
+							// 製品の地域ごとの税率が無い（null・false）ときは、以前も [] で配列を作っていた。文字列などは以前も Error で止まっていた
+							if ($regionDetails !== null && $regionDetails !== false) {
+								throw new Error('Cannot use a scalar value as an array');
+							}
+							$regionDetails = array();
+						}
 						$regionDetails[] = $regions;
 					}
 				}
@@ -420,7 +453,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get images lists of given product records
-	 * @param list<int|string>|false $recordIdsList
+	 * @param list<int|string|null>|false $recordIdsList 製品 ID の一覧（明細から集めたときは、製品の無い明細の null を含むことがある。null はどの行にも当たらない）
 	 * @return array<int|string, list<array{id: string|null, orgname: string, path: string, name: string|null}>> List of images of given products
 	 */
 	public static function getProductsImageDetails($recordIdsList = false) {
@@ -504,7 +537,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 				continue;
 			}
 			if ($row['setype'] === 'Leads') {
-				$leadIdsList[] = $row['crmid'];
+				/** @var string $leadId vtiger_crmentity.crmid（主キーなので null にならない） */
+				$leadId = $row['crmid'];
+				$leadIdsList[] = $leadId;
 			}
 		}
 		$convertedInfo = Leads_Module_Model::getConvertedInfo($leadIdsList);
@@ -520,6 +555,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 			}
 			if(Users_Privileges_Model::isPermitted($row['setype'], 'DetailView', $row['crmid'])) {
 				$row['id'] = $row['crmid'];
+				/** @var string $moduleName vtiger_crmentity.setype（NOT NULL の列） */
 				$moduleName = $row['setype'];
 				if(!array_key_exists($moduleName, $moduleModels)) {
 					$moduleModels[$moduleName] = Vtiger_Module_Model::getInstance($moduleName);

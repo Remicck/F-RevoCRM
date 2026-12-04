@@ -80,6 +80,10 @@ class Settings_Vtiger_TaxAjax_View extends Settings_Vtiger_Index_View {
 		$qualifiedModuleName = $request->getModule(false);
 		$chargeId = $request->get('chargeId');
 		$inventoryChargeModel = Inventory_Charges_Model::getChargeModel($chargeId);
+		if ($inventoryChargeModel === null) {
+			// 見つからないときは、以前も下の getSelectedTaxes() の呼び出しの Error で止まっていた
+			throw new Error('Call to a member function getSelectedTaxes() on null');
+		}
 
 		$viewer->assign('QUALIFIED_MODULE', $qualifiedModuleName);
 		$viewer->assign('CHARGE_MODEL', $inventoryChargeModel);

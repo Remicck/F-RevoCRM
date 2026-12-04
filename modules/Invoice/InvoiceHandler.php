@@ -38,11 +38,16 @@ class InvoiceHandler extends VTEventHandler {
             // Trigger from other module (due to indirect save) need to be ignored - to avoid inconsistency.
             if ($currentModule != 'Invoice')
                 return;
+            $recordId = $entityData->getId();
+            if ($recordId === null) {
+                // 保存後のイベントでは必ず id がある（無いときは以前も vtws_retrieve() で止まっていた）
+                throw new Exception('Record id not found');
+            }
             $entityDelta = new VTEntityDelta();
-            $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
-            $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
+            $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $recordId, 'currency_id');
+            $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $recordId, 'currency_id');
             /** @var string|null $oldConversionRate 保存前の換算レート（vtiger_invoice.conversion_rate） */
-            $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'conversion_rate');
+            $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $recordId, 'conversion_rate');
             $db = PearDatabase::getInstance();
             $wsid = vtws_getWebserviceEntityId('Invoice', $entityData->getId());
             $wsrecord = vtws_retrieve($wsid,$current_user);

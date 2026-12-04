@@ -103,9 +103,11 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 	/**
 	 * Function to get region model
 	 * @param int|string|false $taxRegionId
-	 * @return Inventory_TaxRegion_Model
+	 * @return Inventory_TaxRegion_Model|null
 	 */
 	public static function getRegionModel($taxRegionId = false) {
+		// 該当する行が無いときは null を返す（以前も未定義の変数＝null を返していた）
+		$regionModel = null;
 		if ($taxRegionId) {
 			$db = PearDatabase::getInstance();
 			$result = $db->pquery('SELECT * FROM '.self::REGIONS_TABLE_NAME.' WHERE regionid=?', array($taxRegionId));

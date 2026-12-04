@@ -132,6 +132,11 @@ Class Inventory_Edit_View extends Vtiger_Edit_View {
 				$relatedProducts = $serviceRecordModel->getDetailsForInventoryModule($recordModel);
 			} elseif ($sourceRecord && in_array($sourceModule, array('Accounts', 'Contacts', 'Potentials', 'Vendors', 'PurchaseOrder'))) {
 				$parentRecordModel = Vtiger_Record_Model::getInstanceById($sourceRecord, $sourceModule);
+				if (!($parentRecordModel instanceof Accounts_Record_Model || $parentRecordModel instanceof Contacts_Record_Model
+						|| $parentRecordModel instanceof Potentials_Record_Model || $parentRecordModel instanceof Vendors_Record_Model)) {
+					// getInventoryMappingFields() を持たないモジュールは、以前も setParentRecordData() の中で同じ Error で止まっていた
+					throw new Error('Call to undefined method '.get_class($parentRecordModel).'::getInventoryMappingFields()');
+				}
 				$recordModel->setParentRecordData($parentRecordModel);
 				if ($sourceModule !== 'PurchaseOrder') {
 					$relatedProducts = $recordModel->getParentRecordRelatedLineItems($parentRecordModel);

@@ -36,8 +36,21 @@ class Products_MassActionAjax_View extends Vtiger_MassActionAjax_View {
 		$taxDetails = $recordModel->getTaxClassDetails();
 		foreach ($taxDetails as $taxkey => $taxInfo) {
 			$taxInfo['percentage'] = 0;
-			foreach ($taxInfo['regions'] as $regionKey => $regionInfo) {
-				$taxInfo['regions'][$regionKey]['value'] = 0;
+			$taxRegions = $taxInfo['regions'];
+			// regions が配列でないときは、以前も foreach で読み飛ばしていた
+			if (is_array($taxRegions)) {
+				foreach ($taxRegions as $regionKey => $regionInfo) {
+					if (!is_array($regionInfo)) {
+						// 地域ごとの税率は配列。null は以前も書き込みで配列になり、文字列などは以前も Error で止まっていた
+						if ($regionInfo !== null && $regionInfo !== false) {
+							throw new Error('Cannot use a scalar value as an array');
+						}
+						$regionInfo = array();
+					}
+					$regionInfo['value'] = 0;
+					$taxRegions[$regionKey] = $regionInfo;
+				}
+				$taxInfo['regions'] = $taxRegions;
 			}
 			$taxDetails[$taxkey] = $taxInfo;
 		}

@@ -38,11 +38,16 @@ class PurchaseOrderHandler extends VTEventHandler {
         if ($eventName == 'vtiger.entity.aftersave') {
             if ($currentModule != 'PurchaseOrder')
                 return;
+            $recordId = $entityData->getId();
+            if ($recordId === null) {
+                // 保存後のイベントでは必ず id がある（無いときは以前も vtws_retrieve() で止まっていた）
+                throw new Exception('Record id not found');
+            }
             $entityDelta = new VTEntityDelta();
-            $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
+            $oldCurrency = $entityDelta->getOldValue($entityData->getModuleName(), $recordId, 'currency_id');
             /** @var string|null $oldConversionRate 保存前の換算レート（vtiger_purchaseorder.conversion_rate） */
-            $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $entityData->getId(), 'conversion_rate');
-            $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $entityData->getId(), 'currency_id');
+            $oldConversionRate = $entityDelta->getOldValue($entityData->getModuleName(), $recordId, 'conversion_rate');
+            $newCurrency = $entityDelta->getCurrentValue($entityData->getModuleName(), $recordId, 'currency_id');
             $db = PearDatabase::getInstance();
             $wsid = vtws_getWebserviceEntityId('PurchaseOrder', $entityData->getId());
             $wsrecord = vtws_retrieve($wsid,$current_user);

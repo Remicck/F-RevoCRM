@@ -27,7 +27,9 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	function getSearchFilterModel($module, $search) {
-		return Mobile_WS_SearchFilterModel::modelWithCriterias($module, Zend_Json::decode($search));
+		$criterias = Zend_Json::decode($search);
+		// 条件は JSON のオブジェクト。配列でない値からは並び順（_sort）を読めないので、条件が無いのと同じ
+		return Mobile_WS_SearchFilterModel::modelWithCriterias($module, is_array($criterias) ? $criterias : false);
 	}
 	
 	/**
@@ -152,6 +154,10 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		$calendarRecords=$this->fetchRecordLabelsForModule('Calendar', $current_user, $moreMetaFields, false, $pagingModel);
 
 		// Merge the Calendar & Events information
+		if (!is_array($eventsRecords) || !is_array($calendarRecords)) {
+			// 問い合わせに失敗したとき（文字列が返る）は、以前も array_merge() の TypeError で止まっていた
+			throw new TypeError('array_merge(): Argument must be of type array');
+		}
 		$records = array_merge($eventsRecords, $calendarRecords);
 		
 		$modifiedRecords = array();
@@ -163,7 +169,15 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 			$modifiedRecord['eventtype'] = $record['activitytype'];     unset($record['activitytype']);
 			$modifiedRecord['eventlocation'] = $record['location'];     unset($record['location']);
 			
-			$modifiedRecord['label'] = implode(' ',array_values($record));
+			// 残りの項目の値を implode() と同じく文字列にしてつなぐ（配列などは文字列にできないので止める）
+			$labelParts = array();
+			foreach ($record as $labelValue) {
+				if ($labelValue !== null && !is_scalar($labelValue)) {
+					throw new TypeError('The field value must be of type string, '.gettype($labelValue).' given');
+				}
+				$labelParts[] = (string)$labelValue;
+			}
+			$modifiedRecord['label'] = implode(' ', $labelParts);
 			
 			$modifiedRecords[] = $modifiedRecord;
 		}
@@ -227,7 +241,8 @@ class Mobile_WS_ListModuleRecords extends Mobile_WS_Controller {
 		$selectColumnClause = rtrim($selectColumnClause, ',');
 		
 		$query = $filterOrAlertInstance->query();
-		$query = preg_replace("/SELECT.*FROM(.*)/i", "SELECT $selectColumnClause FROM $1", $query);
+		// 問い合わせが無い（false・null）ときは、preg_replace() と同じく空文字として扱う
+		$query = preg_replace("/SELECT.*FROM(.*)/i", "SELECT $selectColumnClause FROM $1", (string)$query);
 		
 		if ($pagingModel !== false) {
 			$query .= sprintf(" LIMIT %s, %s", $pagingModel->currentCount(), $pagingModel->limit());

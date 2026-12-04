@@ -19,6 +19,23 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 
 	const SERVICE_URI = 'http://global.sinfini.com/api/v3';
 
+	/**
+	 * API の応答（json_decode() した値）から添字の値を読む。添字アクセスと同じ動作にする
+	 * （配列ならその値・無ければ null、文字列なら TypeError、それ以外（null など）は null）
+	 * @param mixed $container
+	 * @param int|string $key
+	 * @return mixed
+	 */
+	private static function getResponseValue($container, $key) {
+		if (is_array($container)) {
+			return $container[$key] ?? null;
+		}
+		if (is_string($container)) {
+			throw new TypeError('Cannot access offset of type '.gettype($key).' on string');
+		}
+		return null;
+	}
+
 	/** @var list<array{name: string, label: string, type: string, picklistvalues?: array<int|string, string>}> */
 	private static $REQUIRED_PARAMETERS = array(
 		array('name' => 'api_key', 'label' => 'API Key', 'type' => 'text'),
@@ -123,24 +140,26 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		$results = array();
 		$i = 0;
 
-		if ($rows['status'] != 'OK') {
+		if (self::getResponseValue($rows, 'status') != 'OK') {
 			foreach ($numbers as $number) {
 				$result = array();
 				$result['to'] = $number;
 				$result['error'] = true;
-				$result['statusmessage'] = $rows['message'];
-				$result['id'] = $rows['data'][$i++]['id'];
+				$result['statusmessage'] = self::getResponseValue($rows, 'message');
+				$result['id'] = self::getResponseValue(self::getResponseValue(self::getResponseValue($rows, 'data'), $i++), 'id');
 				$result['status'] = self::MSG_STATUS_ERROR;
 				$results[] = $result;
 			}
 		} else {
-			foreach ($rows['data'] as $value) {
+			$data = self::getResponseValue($rows, 'data');
+			// data が配列でないときは、以前も foreach で読み飛ばしていた
+			foreach (is_array($data) ? $data : array() as $value) {
 				if (is_array($value)) {
 					$result = array();
 					$result['error'] = false;
 					$result['to'] = $value['mobile'];
 					$result['id'] = $value['id'];
-					$result['statusmessage'] = $rows['message'];
+					$result['statusmessage'] = self::getResponseValue($rows, 'message');
 					$result['status'] = $this->checkstatus($value['status']);
 					$results[] = $result;
 				}
@@ -176,16 +195,16 @@ class SMSNotifier_SolutionsInfini_Provider implements SMSNotifier_ISMSProvider_M
 		$response = $httpClient->doGet($params);
 		$rows = json_decode($response, true);
 		$result = array();
-		if ($rows['status'] != 'OK') {
+		if (self::getResponseValue($rows, 'status') != 'OK') {
 			$result['error'] = true;
 			$result['status'] = self::MSG_STATUS_ERROR;
 			$result['needlookup'] = 1;
-			$result['statusmessage'] = $rows['message'];
+			$result['statusmessage'] = self::getResponseValue($rows, 'message');
 		} else {
 			$result['error'] = false;
-			$result['status'] = $this->checkstatus($rows['data']['0']['status']);
+			$result['status'] = $this->checkstatus(self::getResponseValue(self::getResponseValue(self::getResponseValue($rows, 'data'), '0'), 'status'));
 			$result['needlookup'] = 0;
-			$result['statusmessage'] = $rows['message'];
+			$result['statusmessage'] = self::getResponseValue($rows, 'message');
 		}
 		return $result;
 	}

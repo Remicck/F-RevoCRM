@@ -27,7 +27,8 @@ class Contacts_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 				$autofillRecordId = $recordModel->get($autoFillFieldName);
 
 				$autoFillNameArray = getEntityName($autoFillModule, $autofillRecordId);
-				$autoFillName = $autoFillNameArray[$autofillRecordId];
+				// 名前が見つからないときは、以前も（警告を出して）null にしていた
+				$autoFillName = $autoFillNameArray[$autofillRecordId] ?? null;
 
 				$resultData[] = array('id' => $request->get('id'),
 					'name' => decode_html($recordModel->getName()),

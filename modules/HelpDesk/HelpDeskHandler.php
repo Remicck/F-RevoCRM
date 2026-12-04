@@ -103,7 +103,8 @@ function HelpDesk_notifyOnPortalTicketComment($entityData) {
 	if(!empty($ownerIdInfo['Groups'])) {
 		$ownerId = $ownerIdInfo['Groups'];
 		$groupInfo = getGroupName($ownerId);
-		$ownerName = $groupInfo[0];
+		// グループが見つからないときは、以前も（警告を出して）null にしていた
+		$ownerName = $groupInfo[0] ?? null;
 		$to_email = implode(',', getDefaultAssigneeEmailIds($ownerId));
 	}
 	/** @var int|string|null $wsParentId */

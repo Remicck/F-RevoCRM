@@ -47,7 +47,8 @@ class RecurringInvoiceHandler extends VTEventHandler {
 	private function isStartDateAfterNextInvoiceDate()
 	{
 		$startPeriod = new DateTime($this->getStartDate());
-		$nextInvoiceDate = new DateTime($this->getNextInvoiceDate());
+		// 前回の請求日が無い（null）ときは、DateTime と同じく空文字（現在日時）として扱う
+		$nextInvoiceDate = new DateTime((string)$this->getNextInvoiceDate());
 		
 		return $startPeriod > $nextInvoiceDate;
 	}
@@ -65,7 +66,13 @@ class RecurringInvoiceHandler extends VTEventHandler {
 	private function getStartDate()
 	{
 		$data = $this->entityData->getData();
-		return DateTimeField::convertToDBFormat($data['start_period']);
+		$startPeriod = $data['start_period'];
+		if ($startPeriod !== null && !is_scalar($startPeriod)) {
+			// 開始日は日付の文字列。配列などは受け付けない
+			throw new TypeError('start_period must be a string, '.gettype($startPeriod).' given');
+		}
+		// null は文字列関数に渡したときと同じく空文字として扱う
+		return DateTimeField::convertToDBFormat((string)$startPeriod);
 	}
 	
 	/**

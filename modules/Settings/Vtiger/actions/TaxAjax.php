@@ -139,6 +139,10 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 	public function saveTaxRegion(Vtiger_Request $request) {
 		$taxRegionId = $request->get('taxRegionId');
 		$taxRegionModel = Inventory_TaxRegion_Model::getRegionModel($taxRegionId);
+		if ($taxRegionModel === null) {
+			// 見つからないときは、以前も下のメソッド呼び出しの Error で止まっていた
+			throw new Error('Call to a member function set() on null');
+		}
 		$taxRegionModel->set('name', html_entity_decode($request->get('name')));
 
 		$response = new Vtiger_Response();
@@ -148,6 +152,10 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 
 			// getRegionModel() は null と false を同じく扱う（新しい空のモデルを返す）
 			$taxRegionModel = Inventory_TaxRegion_Model::getRegionModel($taxRegionId ?? false);
+			if ($taxRegionModel === null) {
+				// 見つからないときは、以前も下のメソッド呼び出しの Error で止まっていた
+				throw new Error('Call to a member function getName() on null');
+			}
 			$response->setResult(array_merge(array('regionid' => $taxRegionId, 'name' => decode_html($taxRegionModel->getName())),
 					array('_editurl' => $taxRegionModel->getEditRegionUrl(), '_deleteurl' => $taxRegionModel->getDeleteRegionUrl(), 'row_type' => $currentUser->get('rowheight'))));
 
@@ -187,6 +195,10 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 			$chargeModel = new Inventory_Charges_Model();
 		} else {
 			$chargeModel = Inventory_Charges_Model::getChargeModel($chargeId);
+			if ($chargeModel === null) {
+				// 見つからないときは、以前も下のメソッド呼び出しの Error で止まっていた
+				throw new Error('Call to a member function set() on null');
+			}
 		}
 
 		$fields = array('name'=> '', 'format' => '', 'type' => 'Fixed', 'value' => '', 'istaxable'=> 1, 'regions' => array(), 'taxes' => array());
@@ -244,6 +256,10 @@ class Settings_Vtiger_TaxAjax_Action extends Settings_Vtiger_Basic_Action {
 
 			// getChargeModel() は null と false を同じく扱う（新しい空のモデルを返す）
 			$recordModel = Inventory_Charges_Model::getChargeModel($chargeId ?? false);
+			if ($recordModel === null) {
+				// 見つからないときは、以前も下のメソッド呼び出しの Error で止まっていた
+				throw new Error('Call to a member function getData() on null');
+			}
 			$recordData = $recordModel->getData();
 
 			$selectedTaxes = '';

@@ -44,8 +44,9 @@ class Potentials_GroupedBySalesStage_Dashboard extends Vtiger_IndexAjax_View {
                 array_push($conditions,array("assigned_user_id","e",decode_html(urlencode(escapeSlashes(getUserFullName($assignedto))))));
             else{
                 $groupName = getGroupName($assignedto);
-                $groupName = $groupName[0];
-                array_push($conditions,array("assigned_user_id","e",decode_html(urlencode(escapeSlashes($groupName)))));
+                // グループが見つからないときは、以前も（警告を出して）null にし、str_replace() と同じく空文字として扱っていた
+                $groupName = $groupName[0] ?? null;
+                array_push($conditions,array("assigned_user_id","e",decode_html(urlencode(escapeSlashes((string)$groupName)))));
             }
         } 
         if(!empty($dates)) {

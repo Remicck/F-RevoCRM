@@ -95,13 +95,11 @@ class Products_ExportData_Action extends Vtiger_ExportData_Action {
 			$taxValues[$taxName] = $taxPercentageInfo['percentage'];
 
 			if ($taxPercentageInfo['regions']) {
-				foreach ($taxPercentageInfo['regions'] as $regionsTaxInfo) {
-					$allRegions = $this->getAllRegions();
-					foreach (array_fill_keys($regionsTaxInfo['list'], $regionsTaxInfo['value']) as $regionId => $taxPercentage) {
-						if (isset($allRegions[$regionId])) {
-							$regionTaxName = $taxName . '-' . $allRegions[$regionId]->getName();
-							$taxValues[$regionTaxName] = $taxPercentage;
-						}
+				$allRegions = $this->getAllRegions();
+				foreach (Inventory_TaxRecord_Model::getValuesByRegionId($taxPercentageInfo['regions'], false) as $regionId => $taxPercentage) {
+					if (isset($allRegions[$regionId])) {
+						$regionTaxName = $taxName . '-' . $allRegions[$regionId]->getName();
+						$taxValues[$regionTaxName] = $taxPercentage;
 					}
 				}
 			}

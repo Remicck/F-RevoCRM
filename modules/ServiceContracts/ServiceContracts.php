@@ -126,6 +126,14 @@ class ServiceContracts extends CRMEntity {
 		$for_crmid  = $_REQUEST['return_id'];
 		if ($return_action && $for_module && $for_crmid) {
 			if ($for_module == 'HelpDesk') {
+				if (!is_string($for_crmid) && !is_int($for_crmid)) {
+					// 戻り先のレコード ID は画面から文字列で送られる。配列などは受け付けない
+					throw new TypeError('return_id must be a string, '.gettype($for_crmid).' given');
+				}
+				if ($this->id === null) {
+					// 保存した後なので id は必ずある
+					throw new Exception('Record id not found');
+				}
 				$on_focus = CRMEntity::getInstance('HelpDesk');
 				$on_focus->save_related_module('HelpDesk', $for_crmid, $module, $this->id);
 			}
@@ -213,7 +221,7 @@ class ServiceContracts extends CRMEntity {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& ($defaultOrgSharingPermission[$tabid] ?? null) == 3) {
 
 				$sec_query .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN
 					(

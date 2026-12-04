@@ -113,7 +113,7 @@ class PBXManager_ListView_Model extends Vtiger_ListView_Model {
 
         $sourceModule = $this->get('src_module');
         if (!empty($sourceModule)) {
-            if (method_exists($moduleModel, 'getQueryByModuleField')) {
+            if ($moduleModel instanceof Vtiger_Module_Model && method_exists($moduleModel, 'getQueryByModuleField')) {
                 $overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $this->get('src_field'), $this->get('src_record'), $listQuery);
                 if (!empty($overrideQuery)) {
                     $listQuery = $overrideQuery;

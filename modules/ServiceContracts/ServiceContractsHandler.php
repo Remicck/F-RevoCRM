@@ -98,6 +98,10 @@ class ServiceContractsHandler extends VTEventHandler {
 			// Update the Planned Duration, Actual Duration, End Date and Progress based on other field values.			
 			if ($moduleName == 'ServiceContracts') {				
 				$contractId = $entityData->getId();	
+				if ($contractId === null) {
+					// 保存後のイベントでは必ず id がある（無いときは以前もレコードの読み込みで止まっていた）
+					throw new Exception('Record id not found');
+				}
 				$data = $entityData->getData();							
 				/** @var ServiceContracts $scFocus */
 				$scFocus = CRMEntity::getInstance('ServiceContracts');

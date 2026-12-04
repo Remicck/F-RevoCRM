@@ -129,6 +129,50 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 	}
 
 	/**
+	 * 地域ごとの値（regions 列の JSON を戻した配列。[{list: [地域 ID, ...], value: 値}, ...]）を、地域 ID => 値 の配列にする。
+	 * 地域 ID は array_fill_keys() と同じく、整数以外を文字列にする。
+	 * 配列でない $regions は空として扱う（foreach で読み飛ばしていたのと同じ）。
+	 * $skipInvalidList が true のときは、list が配列でない要素を読み飛ばす（呼び出し元で is_array() を確かめていたのと同じ）。
+	 * 文字列の要素は $list['list'] と同じ TypeError、$skipInvalidList が false のときの配列でない list は array_fill_keys() と同じ TypeError で止める
+	 * @param mixed $regions
+	 * @param bool $skipInvalidList
+	 * @return array<int|string, mixed>
+	 */
+	public static function getValuesByRegionId($regions, $skipInvalidList = true) {
+		$valuesByRegionId = array();
+		if (!is_array($regions)) {
+			return $valuesByRegionId;
+		}
+		foreach ($regions as $list) {
+			if (is_string($list)) {
+				throw new TypeError('Cannot access offset of type string on string');
+			}
+			$regionIds = null;
+			$value = null;
+			if (is_array($list)) {
+				$regionIds = $list['list'] ?? null;
+				$value = $list['value'] ?? null;
+			}
+			if (!is_array($regionIds)) {
+				if ($skipInvalidList) {
+					continue;
+				}
+				throw new TypeError('array_fill_keys(): Argument #1 ($keys) must be of type array, '.gettype($regionIds).' given');
+			}
+			foreach ($regionIds as $regionId) {
+				if (!is_int($regionId)) {
+					if ($regionId !== null && !is_scalar($regionId)) {
+						throw new TypeError('The region id must be of type string, '.gettype($regionId).' given');
+					}
+					$regionId = (string)$regionId;
+				}
+				$valuesByRegionId[$regionId] = $value;
+			}
+		}
+		return $valuesByRegionId;
+	}
+
+	/**
 	 * @return list<array{list: list<int|string>, value: int|float|string}>
 	 */
 	public function getRegionTaxes() {

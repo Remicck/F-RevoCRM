@@ -119,7 +119,8 @@ class PriceBooks_RelationListView_Model extends Vtiger_RelationListView_Model {
 		$relatedRecordList = array();
 
 		for($i=0; $i< $db->num_rows($result); $i++ ) {
-			$row = $db->fetch_row($result,$i);
+			// fetch_row() の第 2 引数は使われない（次の行を返す）ので渡さない
+			$row = $db->fetch_row($result);
 			// 行を取得できなかったときは処理しない
 			if (!is_array($row)) {
 				continue;

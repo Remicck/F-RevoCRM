@@ -94,7 +94,8 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 
 			$current_user = Users_Record_Model::getCurrentUserModel();
 			$queryGenerator = new QueryGenerator($referenceModule, $current_user);
-			$queryGenerator->setFields(array_keys($emailFields));
+			// 項目名は文字列（数字だけの名前は配列のキーで整数になるので、文字列に戻す）
+			$queryGenerator->setFields(array_map('strval', array_keys($emailFields)));
 			$query = $queryGenerator->getQuery();
 			$query .= ' AND crmid = ' . $fieldValue;
 

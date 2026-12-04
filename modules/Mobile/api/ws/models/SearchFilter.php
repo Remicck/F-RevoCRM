@@ -12,7 +12,7 @@ include_once dirname(__FILE__) . '/Filter.php';
 
 class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	
-	/** @var array<string, mixed>|false */
+	/** @var array<int|string, mixed>|false */
 	protected $criterias;
 	
 	/**
@@ -37,7 +37,7 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	}
 	
 	/**
-	 * @param array<string, mixed>|false $criterias
+	 * @param array<int|string, mixed>|false $criterias
 	 * @return void
 	 */
 	function setCriterias($criterias) {
@@ -72,7 +72,7 @@ class Mobile_WS_SearchFilterModel extends Mobile_WS_FilterModel {
 	
 	/**
 	 * @param string $moduleName
-	 * @param array<string, mixed>|false $criterias
+	 * @param array<int|string, mixed>|false $criterias
 	 * @return Mobile_WS_SearchFilterModel
 	 */
 	static function modelWithCriterias($moduleName, $criterias = false) {

@@ -76,6 +76,10 @@ class CustomerPortal_API_EntryPoint {
 				$current_user = $operationController->getActiveUser();
 				if(!empty($current_user)) {
 					$portal_language = $request->getLanguage();
+					if ($portal_language !== null && !is_string($portal_language)) {
+						// 言語はポータルから文字列で送られる。配列などは受け付けない
+						throw new InvalidArgumentException('Invalid language');
+					}
 					$current_user->column_fields["language"] = $portal_language;
 					$current_user->language = $portal_language;
 				}

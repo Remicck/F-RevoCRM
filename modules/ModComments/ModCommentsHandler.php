@@ -35,6 +35,10 @@ class ModCommentsHandler extends VTEventHandler {
             $relatedInfo['id'] = $data->focus->id;
 			if ($relatedToId && $data->getModuleName() == 'ModComments') {
 				$moduleName = getSalesEntityType($relatedToId);
+				if ($moduleName === null) {
+					// 関連先のレコードが無いときは、以前も CRMEntity::getInstance() で止まっていた
+					throw new Exception('Related record not found');
+				}
 				$focus = CRMEntity::getInstance($moduleName);
 				$focus->retrieve_entity_info($relatedToId, $moduleName);
 				$focus->id = $relatedToId;
@@ -44,7 +48,12 @@ class ModCommentsHandler extends VTEventHandler {
 				}
 				if($data->isNew()) {
 					// we need to update related to modified and last modified by, whenever a comment is added
-					$focus->trackLinkedInfo($moduleName, $relatedToId, $data->getModuleName(), $data->getId());
+					$commentId = $data->getId();
+					if ($commentId === null) {
+						// 保存後のコメントには必ず id がある
+						throw new Exception('Comment id not found');
+					}
+					$focus->trackLinkedInfo($moduleName, $relatedToId, $data->getModuleName(), $commentId);
 				}
 
 				//if its Internal comment, workflow should not trigger

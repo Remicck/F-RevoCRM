@@ -161,6 +161,8 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 			$recordModel->set('mode', 'edit');
 
 			$fieldModelList = $recordModel->getModule()->getFields();
+			// 最初の項目が uitype 70 のときは未定義のまま使っていた（未定義は null と同じ）
+			$fieldValue = null;
 			foreach ($fieldModelList as $fieldName => $fieldModel) {
 				//For not converting created time and modified time to user format
 				$uiType = $fieldModel->get('uitype');

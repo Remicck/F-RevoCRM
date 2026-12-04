@@ -318,7 +318,7 @@ class SalesOrder extends CRMEntity {
 		$sostatus_access = (getFieldVisibilityPermission('SalesOrder', $current_user->id, 'sostatus') != '0')? 1 : 0;
 		$picklistarray = getAccessPickListValues('SalesOrder');
 
-		$sostatus_array = ($sostatus_access != 1)? $picklistarray['sostatus']: array();
+		$sostatus_array = ($sostatus_access != 1)? ($picklistarray['sostatus'] ?? null): array();
 		//- ==> picklist field is not permitted in profile
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = ($sostatus_access != 1)? 'Not Accessible': '-';
@@ -334,6 +334,10 @@ class SalesOrder extends CRMEntity {
 			// END
 			$entries[] = $row['accountname'];
 			$entries[] = $row['total'];
+			if (!is_array($sostatus_array)) {
+				// 選択できる値が無い（null）ときは、以前も in_array() の TypeError で止まっていた
+				throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, '.gettype($sostatus_array).' given');
+			}
 			$entries[] = (in_array($row['sostatus'], $sostatus_array))? $row['sostatus']: $error_msg;
 			$date = new DateTimeField($row['lastmodified']);
 			$entries[] = $date->getDisplayDateTimeValue();

@@ -11,12 +11,12 @@
 class HelpDesk_OpenTickets_Dashboard extends Vtiger_IndexAjax_View {
     
     /**
-     * @param string|null $value 担当者名
+     * @param string|null $value 担当者名（null は str_replace() と同じく空文字として扱う）
      * @return string
      */
     function getSearchParams($value) {
         $listSearchParams = array();
-        $conditions = array(array('ticketstatus','e','Open'),array('assigned_user_id','e',decode_html(urlencode(escapeSlashes($value)))));
+        $conditions = array(array('ticketstatus','e','Open'),array('assigned_user_id','e',decode_html(urlencode(escapeSlashes((string)$value)))));
         $listSearchParams[] = $conditions;
         return '&search_params='. json_encode($listSearchParams);
     }

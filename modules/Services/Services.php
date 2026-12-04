@@ -202,6 +202,16 @@ class Services extends CRMEntity {
 		$log->debug("Exiting from insertTaxInformation($tablename, $module) method ...");
 	}
 
+	/**
+	 * 価格のリクエスト値として受け付ける値か（画面からは文字列、送られないときは null）
+	 * @param mixed $value
+	 * @return bool
+	 * @phpstan-assert-if-true int|float|string|null $value
+	 */
+	private static function isPriceRequestValue($value) {
+		return $value === null || is_string($value) || is_int($value) || is_float($value);
+	}
+
 	/**	function to save the service price information in vtiger_servicecurrencyrel table
 	 *	@param string $tablename - vtiger_tablename to save the service currency relationship (servicecurrencyrel)
 	 *	@param string $module	 - current module name
@@ -239,8 +249,14 @@ class Services extends CRMEntity {
 			$cur_checkname = 'cur_' . $curid . '_check';
 			$cur_valuename = 'curname' . $curid;
 			$base_currency_check = 'base_currency' . $curid;
-			$requestPrice = CurrencyField::convertToDBFormat($_REQUEST['unit_price'], null, true);
-			$actualPrice = CurrencyField::convertToDBFormat($_REQUEST[$cur_valuename], null, true);
+			$requestUnitPrice = $_REQUEST['unit_price'];
+			$requestCurrencyPrice = $_REQUEST[$cur_valuename];
+			if (!self::isPriceRequestValue($requestUnitPrice) || !self::isPriceRequestValue($requestCurrencyPrice)) {
+				// 価格は画面から文字列で送られる（送られないときは null）。配列などは受け付けない
+				throw new InvalidArgumentException('Invalid price value');
+			}
+			$requestPrice = CurrencyField::convertToDBFormat($requestUnitPrice, null, true);
+			$actualPrice = CurrencyField::convertToDBFormat($requestCurrencyPrice, null, true);
 			$isQuickCreate = false;
 			if($_REQUEST['action']=='SaveAjax' && isset($_REQUEST['base_currency']) && $_REQUEST['base_currency'] == $cur_valuename){
 				$actualPrice = $requestPrice;
@@ -350,7 +366,7 @@ class Services extends CRMEntity {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& ($defaultOrgSharingPermission[$tabid] ?? null) == 3) {
 
 				$sec_query .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN
 					(
@@ -882,6 +898,10 @@ class Services extends CRMEntity {
 
 		global $theme;
 		$pricebook_id = $_REQUEST['record'];
+		if ($pricebook_id !== null && !is_scalar($pricebook_id)) {
+			// 価格表の ID は画面から 1 つだけ送られる。配列のときは処理しない
+			throw new TypeError('record must be a single value, '.gettype($pricebook_id).' given');
+		}
 		$theme_path="themes/".$theme."/";
 		$image_path=$theme_path."images/";
 
@@ -894,21 +914,56 @@ class Services extends CRMEntity {
 		}
 		$module = 'PriceBooks';
 		$relatedmodule = 'Services';
-		if(!$_SESSION['rlvs'][$module][$relatedmodule])
+		// 一覧の状態（$_SESSION['rlvs'][モジュール名][関連モジュール名]）を、入れ子の添字アクセスと同じ動作で読み書きする
+		// （配列ならその値、文字列なら TypeError、それ以外は null）
+		$readSessionOffset = function ($container, $key) {
+			if (is_array($container)) {
+				return $container[$key] ?? null;
+			}
+			if (is_string($container)) {
+				throw new TypeError('Cannot access offset of type string on string');
+			}
+			return null;
+		};
+		// 書き込みの途中の値は、未設定・null・false なら空の配列から作り、それ以外の配列でない値は止める
+		$toWritableArray = function ($value) {
+			if (is_array($value)) {
+				return $value;
+			}
+			if ($value === null || $value === false) {
+				return array();
+			}
+			throw new Error('Cannot use a scalar value as an array');
+		};
+		if(!$readSessionOffset($readSessionOffset($_SESSION['rlvs'] ?? null, $module), $relatedmodule))
 		{
 			$modObj = new ListViewSession();
 			$modObj->sortby = $focus->default_order_by;
 			$modObj->sorder = $focus->default_sort_order;
-			$_SESSION['rlvs'][$module][$relatedmodule] = get_object_vars($modObj);
+			$relatedListState = $toWritableArray($_SESSION['rlvs'] ?? null);
+			$moduleState = $toWritableArray($relatedListState[$module] ?? null);
+			$moduleState[$relatedmodule] = get_object_vars($modObj);
+			$relatedListState[$module] = $moduleState;
+			$_SESSION['rlvs'] = $relatedListState;
 		}
 		if(isset($_REQUEST['relmodule']) && $_REQUEST['relmodule']!='' && $_REQUEST['relmodule'] == $relatedmodule) {
 			$relmodule = vtlib_purify($_REQUEST['relmodule']);
-			if($_SESSION['rlvs'][$module][$relmodule]) {
-				setSessionVar($_SESSION['rlvs'][$module][$relmodule],$noofrows,$list_max_entries_per_page,$module,$relmodule);
+			if (!is_string($relmodule)) {
+				// 'Services' と等しいことを確かめているので文字列
+				throw new TypeError('relmodule must be a string');
+			}
+			$relatedListSession = $readSessionOffset($readSessionOffset($_SESSION['rlvs'] ?? null, $module), $relmodule);
+			if($relatedListSession) {
+				// setSessionVar() は添字に書き込むため、配列でない値は元のコードと同じく止める
+				setSessionVar($toWritableArray($relatedListSession),$noofrows,$list_max_entries_per_page,$module,$relmodule);
 			}
 		}
 		global $relationId;
 		$start = RelatedListViewSession::getRequestCurrentPage($relationId, $query);
+		if (!is_int($start) && !is_float($start) && !is_numeric($start)) {
+			// 開始ページは数値で保存する。数値でないときは下の計算と同じく TypeError で止める
+			throw new TypeError('Unsupported operand types: ' . get_debug_type($start) . ' - int');
+		}
 		$navigation_array =  VT_getSimpleNavigationValues($start, $list_max_entries_per_page,
 				$noofrows);
 
@@ -922,10 +977,10 @@ class Services extends CRMEntity {
 					" LIMIT $limit_start_rec, $list_max_entries_per_page", array());
 
 		$header=array();
-		$header[]=$current_module_strings['LBL_LIST_SERVICE_NAME'];
+		$header[]=$current_module_strings['LBL_LIST_SERVICE_NAME'] ?? null;
 		if(getFieldVisibilityPermission('Services', $current_user->id, 'unit_price') == '0')
-			$header[]=$current_module_strings['LBL_SERVICE_UNIT_PRICE'];
-		$header[]=$current_module_strings['LBL_PB_LIST_PRICE'];
+			$header[]=$current_module_strings['LBL_SERVICE_UNIT_PRICE'] ?? null;
+		$header[]=$current_module_strings['LBL_PB_LIST_PRICE'] ?? null;
 		if(isPermitted("PriceBooks","EditView","") == 'yes' || isPermitted("PriceBooks","Delete","") == 'yes')
 			$header[]=$app_strings['LBL_ACTION'];
 
