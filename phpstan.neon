@@ -45,3 +45,6 @@ parameters:
         # スタブ本体（ParametersApiTestSupport.php）は vtiger と同名のクラスを
         # 定義するため解析対象にしない（本物の定義と食い違う）。
         - tests/Support/ParametersApiTestState.php
+        # レポートの結合テスト（tests/Integration/Reports）が参照するクラス
+        - data/CRMEntity.php
+        - modules/Reports/ReportRun.php
