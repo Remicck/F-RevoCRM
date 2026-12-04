@@ -69,8 +69,9 @@ class Webform_Capture {
 				if (isset($request[$webformField->getFieldName()])) {
 					$webformNeutralizedField = $webformField->getFieldName();
 				}
-				if (is_array(vtlib_purify($request[$webformNeutralizedField]))) {
-					$fieldData = implode(" |##| ", vtlib_purify($request[$webformNeutralizedField]));
+				$purifiedFieldData = vtlib_purify($request[$webformNeutralizedField]);
+				if (is_array($purifiedFieldData)) {
+					$fieldData = implode(" |##| ", $purifiedFieldData);
 				} else {
 					/** @var string $fieldData */
 					$fieldData = vtlib_purify($request[$webformNeutralizedField]);
