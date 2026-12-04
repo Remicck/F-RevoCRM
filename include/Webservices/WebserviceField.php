@@ -32,8 +32,6 @@ class WebserviceField{
 	private $fieldName;
 	/** @var string */
 	private $fieldLabel;
-	/** @var mixed */
-	private $editable;
 	/** @var string */
 	private $fieldType;
 	/** @var int|string|null */
@@ -78,7 +76,7 @@ class WebserviceField{
 
 	/**
 	 * @param PearDatabase $adb
-	 * @param array<string, mixed> $row
+	 * @param array<int|string, mixed> $row vtiger_field の行（DB から読んだときは列番号のキーも含む）
 	 */
 	private function __construct($adb,$row){
 		/** @var int|string|null $uitype */
@@ -142,11 +140,16 @@ class WebserviceField{
 	/**
 	 * @param int $rowNumber
 	 * @param PearDatabase $adb
-	 * @param mixed $result
+	 * @param ADORecordSet|ADORecordSet_empty|false $result PearDatabase::pquery() の結果
 	 * @return WebserviceField
 	 */
 	public static function fromQueryResult($adb,$result,$rowNumber){
-		 return new WebserviceField($adb,$adb->query_result_rowdata($result,$rowNumber));
+		$row = $adb->query_result_rowdata($result,$rowNumber);
+		if ($row === false) {
+			// 呼び出し元は件数の範囲内の行だけを読むため、ここには来ない
+			throw new WebServiceException(WebServiceErrorCode::$DATABASEQUERYERROR, 'Failed to read the field row');
+		}
+		 return new WebserviceField($adb,$row);
 	}
 
 	/**
@@ -490,7 +493,9 @@ class WebserviceField{
 				return null;
 			}
 			$row = WebserviceField::$fieldTypeMapping[$this->getUIType()];
-			return $row['fieldtype'];
+			/** @var string $fieldType vtiger_ws_fieldtype.fieldtype は NOT NULL */
+			$fieldType = $row['fieldtype'];
+			return $fieldType;
 		} else {
 			WebserviceField::$fieldTypeMapping[$this->getUIType()] = false;
 			return null;

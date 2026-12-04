@@ -122,7 +122,7 @@ abstract class WebserviceEntityOperation{
 	 * @param string $relatedModule
 	 * @param string $relatedLabel
 	 * @param mixed $relatedHandler
-	 * @return list<mixed>
+	 * @return list<string>
 	 */
 	public function relatedIds($id, $relatedModule, $relatedLabel, $relatedHandler=null) {
 		throw new WebServiceException(WebServiceErrorCode::$OPERATIONNOTSUPPORTED,

@@ -25,7 +25,8 @@ function vtws_logout($sessionName,$user){
 	$sessionManager = new SessionManager();
 	$sid = $sessionManager->startSession($sessionName);
 	
-	if(!isset($sessionName) || !$sessionManager->isValid()){
+	// $sessionName は OperationManager が文字列にして渡すため、常に設定されている
+	if(!$sessionManager->isValid()){
 		return $sessionManager->getError();
 	}
 

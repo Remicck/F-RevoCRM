@@ -20,8 +20,15 @@ class VtigerProductTaxesOperation extends VtigerActorOperation {
 	public function create($elementType, $element) {
 		$db = PearDatabase::getInstance();
 		$sql = 'SELECT * FROM vtiger_producttaxrel WHERE productid =? AND taxid=?';
-		list($typeId, $productId) = vtws_getIdComponents($element['productid']);
-		list($typeId, $taxId) = vtws_getIdComponents($element['taxid']);
+		$productWsId = $element['productid'];
+		$taxWsId = $element['taxid'];
+		if (($productWsId !== null && !is_scalar($productWsId)) || ($taxWsId !== null && !is_scalar($taxWsId))) {
+			// 文字列にできない値は explode() と同じく TypeError にする
+			throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+		}
+		// explode() と同じく文字列にする（null は空文字）
+		list($typeId, $productId) = vtws_getIdComponents((string)$productWsId);
+		list($typeId, $taxId) = vtws_getIdComponents((string)$taxWsId);
 		$params = array($productId, $taxId);
 		$result = $db->pquery($sql,$params);
 		$rowCount = $db->num_rows($result);

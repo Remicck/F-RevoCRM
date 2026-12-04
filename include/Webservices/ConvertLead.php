@@ -77,6 +77,10 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 	}
 
 	$quoteIds = array();
+	// 取得したレコードの id は "<モジュールID>x<レコードID>" の文字列
+	if (!is_string($leadInfo['id'])) {
+		throw new WebServiceException(WebServiceErrorCode::$RECORDNOTFOUND, "Record you are trying to access is not found");
+	}
 	$leadId = explode('x', $leadInfo['id']);
 	$getQuote = 'SELECT quoteid from vtiger_quotes where contactid=?';
 	$results = $adb->pquery($getQuote, array($leadId[1]));
@@ -160,11 +164,18 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 
 
 	try {
-		$accountIdComponents = vtws_getIdComponents($entityIds['Accounts']);
-		$accountId = $accountIdComponents[1];
+		// 作らなかった（既存も無い）モジュールの ID は null（未定義のまま使っていたときと同じ値）
+		$accountId = null;
+		if(!empty($entityIds['Accounts'])){
+			$accountIdComponents = vtws_getIdComponents($entityIds['Accounts']);
+			$accountId = $accountIdComponents[1];
+		}
 
-		$contactIdComponents = vtws_getIdComponents($entityIds['Contacts']);
-		$contactId = $contactIdComponents[1];
+		$contactId = null;
+		if(!empty($entityIds['Contacts'])){
+			$contactIdComponents = vtws_getIdComponents($entityIds['Contacts']);
+			$contactId = $contactIdComponents[1];
+		}
 
 		// 案件を作らないときは null（未定義のまま使っていたときと同じ値）
 		$potentialId = null;
@@ -192,8 +203,12 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 		}
 		$transfered = vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element);
 
-		$relatedIdComponents = vtws_getIdComponents($entityIds[$element['transferRelatedRecordsTo']]);
-		vtws_getRelatedActivities($leadIdComponents[1], $accountId, $contactId, $relatedIdComponents[1]);
+		$relatedId = null;
+		if(!empty($entityIds[$element['transferRelatedRecordsTo']])){
+			$relatedIdComponents = vtws_getIdComponents($entityIds[$element['transferRelatedRecordsTo']]);
+			$relatedId = $relatedIdComponents[1];
+		}
+		vtws_getRelatedActivities($leadIdComponents[1], $accountId, $contactId, $relatedId);
 		vtws_updateConvertLeadStatus($entityIds, $element['leadId'], $user);
 	} catch (Exception $e) {
 		foreach ($entityIds as $entity => $id) {

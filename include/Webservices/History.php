@@ -195,8 +195,8 @@ function vtws_history($element, $user) {
 // which could pose performance challenge while gathering the changes made
 // this helper function targets to cache and optimize the transformed values.
 /**
- * @param string|null $moduleName
- * @param int|string $id
+ * @param string|false|null $moduleName 空のときは $id から判定する
+ * @param int|string|null $id vtiger_modtracker_basic の whodid・crmid（NULL を許す列）
  * @return string
  */
 function vtws_history_entityIdHelper($moduleName, $id) {

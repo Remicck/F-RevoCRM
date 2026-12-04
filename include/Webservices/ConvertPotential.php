@@ -115,6 +115,10 @@ function vtws_convertPotential($entityvalues, $user) {
 function vtws_populateConvertPotentialEntities($entityvalue, $entity, $entityHandler, $potentialHandler, $potentialinfo) {
 	global $adb, $log;
 	$entityName = $entityvalue['name'];
+	// 呼び出し元で VtigerWebserviceObject::fromName() に渡したモジュール名
+	if (!is_string($entityName)) {
+		throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, 'Permission to perform the operation is denied for name');
+	}
 	$sql = 'SELECT * FROM vtiger_convertpotentialmapping';
 	$result = $adb->pquery($sql, array());
 	if ($adb->num_rows($result)) {

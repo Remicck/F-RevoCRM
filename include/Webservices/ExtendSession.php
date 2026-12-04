@@ -13,7 +13,9 @@
 	 */
 	function vtws_extendSession(){
 		global $adb,$API_VERSION,$application_unique_key;
-		if(isset($_SESSION["authenticated_user_id"]) && $_SESSION["app_unique_key"] == $application_unique_key){
+		// ログイン時にセッションへ入れた利用者 ID（数値または数字の文字列）
+		if(isset($_SESSION["authenticated_user_id"]) && (is_int($_SESSION["authenticated_user_id"]) || is_string($_SESSION["authenticated_user_id"]))
+				&& $_SESSION["app_unique_key"] == $application_unique_key){
 			$userId = $_SESSION["authenticated_user_id"];
 			$sessionManager = new SessionManager();
 			$sessionManager->set("authenticatedUserId", $userId);

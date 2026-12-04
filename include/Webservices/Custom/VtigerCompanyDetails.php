@@ -66,7 +66,9 @@ class VtigerCompanyDetails extends VtigerActorOperation {
 	public function retrieve($id) {
 		$element = parent::retrieve($id);
 		if (empty($element['logo'])) {
-			$element['logo'] = vtws_getCompanyEncodedImage($element['logoname']);
+			// 取得した値は文字列（無いときは null と同じく空文字として扱う）
+			$logoName = $element['logoname'] ?? null;
+			$element['logo'] = vtws_getCompanyEncodedImage(is_string($logoName) ? $logoName : '');
 		}
 		return $element;
 	}

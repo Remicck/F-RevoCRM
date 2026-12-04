@@ -28,6 +28,19 @@ require_once 'modules/Emails/mail.php';
 class VtigerTaxOperation  extends VtigerActorOperation {
 
 	/**
+	 * 値を文字列にする。null は空文字（文字列関数に渡したときと同じ）。
+	 * 文字列にできない値（配列など）は TypeError にする
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toStringValue($value) {
+		if ($value !== null && !is_scalar($value)) {
+			throw new TypeError('The value must be of type string, '.gettype($value).' given');
+		}
+		return (string)$value;
+	}
+
+	/**
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
 	 * @param Logger $log
@@ -156,7 +169,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		}
 
 		$matches = null;
-		if ( preg_match('/tax(\d+)/', $currentTaxName, $matches) != 0 ) {
+		if ( preg_match('/tax(\d+)/', $currentTaxName, $matches) === 1 ) {
 			$taxNumber = (int) $matches[1];
 			$taxNumber++;
 			return 'tax'.$taxNumber;
@@ -172,11 +185,11 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 		//Constructing regions as element fields
 		/** @var list<array{list: list<int|string>, value: mixed}>|null $regions */
-		$regions = Zend_Json::decode(html_entity_decode($element['regions']));
+		$regions = Zend_Json::decode(html_entity_decode(self::toStringValue($element['regions'])));
 		if ($regions) {
 			$allRegions = getAllRegions();
 			foreach ($allRegions as $regionId => $regionInfo) {
-				$regionInfo['name'] = strtolower(str_replace(' ', '_', $regionInfo['name']));
+				$regionInfo['name'] = strtolower(str_replace(' ', '_', self::toStringValue($regionInfo['name'])));
 				$allRegions[$regionId] = $regionInfo;
 			}
 
@@ -190,7 +203,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 		//Constructing compound info as element field
 		/** @var list<int|string>|null $compoundOn */
-		$compoundOn	= Zend_Json::decode(html_entity_decode($element['compoundon']));
+		$compoundOn	= Zend_Json::decode(html_entity_decode(self::toStringValue($element['compoundon'])));
 		if ($compoundOn) {
 			$allTaxes = array();
 			$allItemTaxes = getAllTaxes();
@@ -202,7 +215,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 			foreach ($compoundOn as $taxId) {
 				$compoundInfo = "$compoundInfo+".$allTaxes[$taxId]['taxname'];
 			}
-			$element[$element['taxname'].'_formula'] = ltrim($compoundInfo, '+');
+			$element[self::toStringValue($element['taxname']).'_formula'] = ltrim($compoundInfo, '+');
 		}
 		unset($element['compoundon']);
 
@@ -219,13 +232,13 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$type = 'Fixed';
 		$method = 'Simple';
 
-		$taxFormula = $element[$element['taxname'].'_formula'];
+		$taxFormula = $element[self::toStringValue($element['taxname']).'_formula'];
 		if (!$taxFormula) {
 			$taxFormula = $element['formula'];
 		}
 
 		if ($taxFormula) {
-			$taxFormulaElements = explode('+', $taxFormula);
+			$taxFormulaElements = explode('+', self::toStringValue($taxFormula));
 			$sql = 'SELECT taxid, method FROM vtiger_inventorytaxinfo WHERE taxname IN ('.generateQuestionMarks($taxFormulaElements).')';
 			$params = $taxFormulaElements;
 			$result = $this->pearDB->pquery($sql, $params);
@@ -244,7 +257,7 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 		$regionsList = array();
 		$allRegions = getAllRegions();
 		foreach ($allRegions as $regionId => $regionInfo) {
-			$regionName = strtolower(str_replace(' ', '_', $regionInfo['name']));
+			$regionName = strtolower(str_replace(' ', '_', self::toStringValue($regionInfo['name'])));
 			if (array_key_exists($regionName, $element)) {
 				$regionValue = $element[$regionName];
 				$regionsList[$regionValue][] = $regionId;

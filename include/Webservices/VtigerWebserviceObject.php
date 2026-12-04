@@ -39,27 +39,13 @@ class VtigerWebserviceObject{
 		$this->handlerClass = $handler_class;
 	}
 	
-	/**
-	 * @param int|string $entityId
-	 * @param string $entityName
-	 * @param string $handler_path
-	 * @param string $handler_class
-	 * @return void
-	 */
-	private function VtigerWebserviceObject($entityId,$entityName,$handler_path,$handler_class){
-		// PHP4-style constructor.
-		// This will NOT be invoked, unless a sub-class that extends `foo` calls it.
-		// In that case, call the new-style constructor to keep compatibility.
-		self::__construct($entityId,$entityName,$handler_path,$handler_class);
-	}
-	
 	// Cache variables to enable result re-use
 	/** @var array<string, array<int|string, string|null>> vtiger_ws_entity の行（name => 行） */
 	private static $_fromNameCache = array();
 		
 	/**
 	 * @param PearDatabase $adb
-	 * @param string $entityName
+	 * @param string|null $entityName null や登録の無い名前は WebServiceException を投げる
 	 * @return VtigerWebserviceObject
 	 */
 	static function fromName($adb,$entityName){

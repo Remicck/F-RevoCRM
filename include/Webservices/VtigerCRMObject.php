@@ -27,7 +27,8 @@ class VtigerCRMObject{
 			$this->moduleId = $moduleCredential;
 			$this->moduleName = $this->getObjectTypeName($this->moduleId);
 		}else{
-			$this->moduleName = $moduleCredential;
+			// $isId が false のときはモジュール名を受け取る
+			$this->moduleName = (string)$moduleCredential;
 			$this->moduleId = $this->getObjectTypeId($this->moduleName);
 		}
 		$this->instance = null;
@@ -88,15 +89,6 @@ class VtigerCRMObject{
 			$this->getInstance();
 		}
 		$this->instance->id = $id;
-	}
-	
-	/**
-	 * @param string $str
-	 * @return string
-	 */
-	private function titleCase($str){
-		$first = substr($str, 0, 1);
-		return strtoupper($first).substr($str,1);
 	}
 	
 	/**
@@ -231,7 +223,11 @@ class VtigerCRMObject{
 		//added to fix the issue of utf8 characters
 		foreach($this->instance->column_fields as $key=>$value){
 			if (!is_array($value)) {
-				$value = decode_html($value);
+				if ($value !== null && !is_scalar($value)) {
+					// decode_html() は値を文字列にしてから扱うため、文字列にできない値は処理しない
+					throw new TypeError('The field value must be of type string, '.gettype($value).' given');
+				}
+				$value = decode_html($value === null ? null : (string)$value);
 			}
 			$this->instance->column_fields[$key] = $value;
 		}

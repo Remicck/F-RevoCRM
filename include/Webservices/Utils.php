@@ -340,7 +340,7 @@ function vtws_runQueryAsTransaction($query,$params,&$result){
 }
 
 /**
- * @param int|string $id
+ * @param int|string|null $id null や存在しない ID は 'Calendar' を返す
  * @return string
  */
 function vtws_getCalendarEntityType($id){
@@ -364,7 +364,7 @@ function vtws_getCalendarEntityType($id){
  * Get the webservice reference Id given the entity's id and it's type name
  */
 /**
- * @param string $entityName
+ * @param string|null $entityName null や登録の無い名前は VtigerWebserviceObject::fromName() が WebServiceException を投げる
  * @param int|string|null $id
  * @return string
  */
@@ -657,9 +657,7 @@ function vtws_CreateCompanyLogoFile($fieldname) {
  */
 function vtws_getActorEntityName ($name, $idList) {
 	$db = PearDatabase::getInstance();
-	if (!is_array($idList)) {
-		return array();
-	}
+	// 呼び出し元は常に配列を渡す
 	$entity = VtigerWebserviceObject::fromName($db, $name);
 	return vtws_getActorEntityNameById($entity->getEntityId(), $idList);
 }
@@ -671,9 +669,7 @@ function vtws_getActorEntityName ($name, $idList) {
  */
 function vtws_getActorEntityNameById ($entityId, $idList) {
 	$db = PearDatabase::getInstance();
-	if (!is_array($idList)) {
-		return array();
-	}
+	// 呼び出し元は常に配列を渡す
 	$nameList = array();
 	$webserviceObject = VtigerWebserviceObject::fromId($db, $entityId);
 	$query = "select * from vtiger_ws_entity_name where entity_id = ?";
@@ -868,7 +864,7 @@ function vtws_getFieldfromFieldId($fieldId, $fieldObjectList){
  *	@param int|string $leadId - lead entity id
  *	@param int|string|null $accountId - related account id
  *	@param int|string|null $contactId -  related contact id
- *	@param int|string $relatedId - related entity id to which the records need to be transferred
+ *	@param int|string|null $relatedId - related entity id to which the records need to be transferred
  * @return bool
  */
 function vtws_getRelatedActivities($leadId,$accountId,$contactId,$relatedId) {
@@ -1189,7 +1185,8 @@ function vtws_transferOwnershipForWorkflowTasks($ownerModel, $newOwnerModel) {
 		$unserializeTask = unserialize($task);
 		if(property_exists($unserializeTask, "field_value_mapping")) {
 			/** @var array<int|string, array<string, mixed>>|null $fieldMapping */
-			$fieldMapping = Zend_Json::decode($unserializeTask->field_value_mapping);
+			// false・null は json_decode() に渡したときと同じく空文字として扱う
+			$fieldMapping = Zend_Json::decode((string)$unserializeTask->field_value_mapping);
 			if (!empty($fieldMapping)) {
 				foreach ($fieldMapping as $key => $condition) {
 					if ($condition['fieldname'] == 'assigned_user_id') {
@@ -1499,6 +1496,10 @@ function vtws_validateConvertEntityMandatoryValues($entity, $entityHandler, $mod
 function vtws_getConvertEntityFieldInfo($module, $fieldname) {
 	global $adb, $log, $current_user;
 	$describe = vtws_describe($module, $current_user);
+	if (!is_array($describe['fields'])) {
+		// 項目の一覧が無いときは、見つからなかったときと同じ
+		return false;
+	}
 	foreach ($describe['fields'] as $index => $fieldInfo) {
 		/** @var array{name: string, label: string, mandatory: bool, type: array<string, mixed>, nullable: bool, editable: bool, default?: mixed} $fieldInfo */
 		if ($fieldInfo['name'] == $fieldname) {
@@ -1583,7 +1584,7 @@ function vtws_filedetails($fileData){
 
 /**
  * @param string $attachmentId
- * @return mixed
+ * @return string|false|null 見つからないときは false
  */
 function vtws_getAttachmentRecordId($attachmentId) {
     $db = PearDatabase::getInstance();

@@ -370,7 +370,17 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			$lineItems = array();
 		}
 		foreach ($lineItems as $lineItem) {
-			$productIdComponents = vtws_getIdComponents($lineItem['productid']);
+			if (!is_array($lineItem)) {
+				// 明細は項目名をキーにした配列。それ以外は明細として扱えないため処理しない
+				throw new TypeError('Each line item must be of type array, '.gettype($lineItem).' given');
+			}
+			$productIdValue = $lineItem['productid'];
+			if ($productIdValue !== null && !is_scalar($productIdValue)) {
+				// 文字列にできない値は explode() と同じく TypeError にする
+				throw new TypeError('explode(): Argument #2 ($string) must be of type string');
+			}
+			// explode() と同じく文字列にする（null は空文字）
+			$productIdComponents = vtws_getIdComponents((string)$productIdValue);
 			$productId = $productIdComponents[1];
 
 			$_REQUEST['hdnProductId'.$i] = $productId;
@@ -610,7 +620,12 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 
 					$chargeValue = $chargeInfo['value'];
 					if (array_key_exists('percent', $chargeInfo)) {
-						$chargeValue = $chargeInfo['percent'].'%';
+						$chargePercent = $chargeInfo['percent'];
+						if ($chargePercent !== null && !is_scalar($chargePercent)) {
+							// 保存した JSON の割合は数値か文字列。それ以外は文字列にできないため処理しない
+							throw new TypeError('The charge percent must be of type string, '.gettype($chargePercent).' given');
+						}
+						$chargeValue = $chargePercent.'%';
 					}
 					$chargesElement[$chargeName] = $chargeValue;
 

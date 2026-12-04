@@ -61,7 +61,8 @@ require_once 'include/Webservices/DescribeObject.php';
         // End
     
         
-		if(!isset($elementType) || $elementType=='' || $elementType==null){
+		// == '' は null のときも真になる
+		if($elementType==''){
 			$typed=false;
 		}
 

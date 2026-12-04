@@ -115,7 +115,7 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
      * @param string $relatedModule
      * @param string $relatedLabel
      * @param mixed $relatedHandler
-     * @return list<mixed>
+     * @return list<string>
      */
     public function relatedIds($id, $relatedModule, $relatedLabel, $relatedHandler=null) {
 		$ids = vtws_getIdComponents($id);
@@ -136,7 +136,9 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
         $rs = $this->pearDB->pquery($sql, array());
         $relatedIds = array();
 		while ($row = $this->pearDB->fetch_array($rs)) {
-            $relatedIds[] = $row['wsid'];
+            /** @var string $wsid concat() の結果（crmid は NOT NULL のため null にならない） */
+            $wsid = $row['wsid'];
+            $relatedIds[] = $wsid;
 		}
 		return $relatedIds;
     }

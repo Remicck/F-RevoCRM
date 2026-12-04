@@ -47,7 +47,8 @@ function vtws_query_related($query, $id, $relatedLabel, $user, $filterClause = n
         }
     }
 
-    if (!$found) {
+    // 関連先が見つかったときは $relatedType はモジュール名（null にはならない）
+    if (!$found || $relatedType === null) {
         throw new WebServiceException(WebServiceErrorCode::$UNKOWNENTITY, "Relation specified is incorrect");
     }
     

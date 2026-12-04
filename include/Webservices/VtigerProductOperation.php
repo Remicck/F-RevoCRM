@@ -17,6 +17,18 @@ class VtigerProductOperation extends VtigerModuleOperation {
 	private static $currencyWsId = null;
 
 	/**
+	 * 金額の値を確かめる（数値・文字列・null）。それ以外は金額として扱えないため TypeError にする
+	 * @param mixed $value
+	 * @return int|float|string|null
+	 */
+	private static function toCurrencyValue($value) {
+		if ($value !== null && !is_int($value) && !is_float($value) && !is_string($value)) {
+			throw new TypeError('The currency value must be of type string, '.gettype($value).' given');
+		}
+		return $value;
+	}
+
+	/**
 	 * @param string $elementType
 	 */
 	public function create($elementType, $element) {
@@ -135,9 +147,10 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			$currencyName = "currency$curId";
 			unset($_REQUEST[$currencyName]);
 			unset($_REQUEST["cur_$curId"."_check"]);
-			if (isset($element[$currencyName]) && is_numeric($element[$currencyName])) {
+			$currencyValue = $element[$currencyName] ?? null;
+			if (is_numeric($currencyValue)) {
 				$_REQUEST["cur_$curId"."_check"] = 1;
-				$_REQUEST["curname$curId"] = CurrencyField::convertToUserFormat($element[$currencyName], null, true);
+				$_REQUEST["curname$curId"] = CurrencyField::convertToUserFormat($currencyValue, null, true);
 			}
 		}
 		unset($_REQUEST['base_currency']);
@@ -160,7 +173,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			if ($curId && is_numeric($curId) && in_array($curId, $activeCurrencies)) {
 				$_REQUEST['base_currency'] = "curname$curId";
 				$_REQUEST["cur_$curId"."_check"] = 1;
-				$_REQUEST["curname$curId"] = CurrencyField::convertToUserFormat($element['unit_price'], null, true);
+				$_REQUEST["curname$curId"] = CurrencyField::convertToUserFormat(self::toCurrencyValue($element['unit_price']), null, true);
 			} else {
 				throw new WebServiceException(WebServiceErrorCode::$INACTIVECURRENCY, "Provided Curreny is Inactive");
 			}
@@ -169,7 +182,7 @@ class VtigerProductOperation extends VtigerModuleOperation {
 			$curid = $curidArray['id'];
 			$_REQUEST['base_currency'] = "curname$curid";
 			$_REQUEST["cur_$curid"."_check"] = 1;
-			$_REQUEST["curname$curid"] = CurrencyField::convertToUserFormat($element['unit_price'], null, true);
+			$_REQUEST["curname$curid"] = CurrencyField::convertToUserFormat(self::toCurrencyValue($element['unit_price']), null, true);
 		}
 		$_REQUEST['unit_price'] = $element['unit_price'];
 		return $element;

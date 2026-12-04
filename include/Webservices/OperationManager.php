@@ -29,8 +29,6 @@
 				"postCreate"=>"setBuiltIn"
 			)
 		);
-		/** @var mixed */
-		private $operationMeta = null;
 		/** @var array<string, array{encode: array{object, string}, decode: array{object, string}}> */
 		private $formatObjects ;
 		/** @var array<string, array{object, string}> */

@@ -18,6 +18,31 @@
 		public static $recordSource = 'WEBSERVICE';
 
 		/**
+		 * 項目の値を文字列にする。null は空文字（文字列関数に渡したときと同じ）。
+		 * 文字列にできない値（配列など）は TypeError にする
+		 * @param mixed $value
+		 * @return string
+		 */
+		private static function toStringValue($value){
+			if($value !== null && !is_scalar($value)){
+				throw new TypeError('The field value must be of type string, '.gettype($value).' given');
+			}
+			return (string)$value;
+		}
+
+		/**
+		 * 金額の項目の値を確かめる（数値または文字列。null は空のときだけで、呼び出し側で除いている）
+		 * @param mixed $value
+		 * @return int|float|string|null
+		 */
+		private static function toCurrencyValue($value){
+			if($value !== null && !is_int($value) && !is_float($value) && !is_string($value)){
+				throw new TypeError('The currency value must be of type string, '.gettype($value).' given');
+			}
+			return $value;
+		}
+
+		/**
 		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
@@ -92,7 +117,7 @@
 			$parentTypeId = null;
 			if(strtolower($meta->getEntityName()) == "emails"){
 				if(isset($row['parent_id'])){
-					$components = vtws_getIdComponents($row['parent_id']);
+					$components = vtws_getIdComponents(self::toStringValue($row['parent_id']));
 					$userObj = VtigerWebserviceObject::fromName($adb,'Users');
 					$parentTypeId = $components[0];
 					if($components[0] == $userObj->getEntityId()){
@@ -107,6 +132,10 @@
 					$_REQUEST['mode'] = 'edit';
 
 					$reminder = $row['reminder_time'];
+					if(!is_numeric($reminder)){
+						// 数値でない値は計算と同じく TypeError にする
+						throw new TypeError('Unsupported operand types: '.gettype($reminder).' / int');
+					}
 					$seconds = (int)$reminder%60;
 					$minutes = (int)($reminder/60)%60;
 					$hours = (int)($reminder/(60*60))%24;
@@ -124,39 +153,46 @@
 					$_REQUEST['set_reminder'] = "No";
 				}
 			} elseif(strtolower($meta->getEntityName()) == "calendar") {
-				if(empty($row['sendnotification']) || strtolower($row['sendnotificaiton'])=='no'
+				if(empty($row['sendnotification']) || strtolower(self::toStringValue($row['sendnotificaiton']))=='no'
 						|| $row['sendnotificaiton'] == '0' || $row['sendnotificaiton'] == 'false'
-						|| strtolower($row['sendnotificaiton']) == 'n') {
+						|| strtolower(self::toStringValue($row['sendnotificaiton'])) == 'n') {
 					unset($row['sendnotification']);
 				}
 			}
 			$references = $meta->getReferenceFieldDetails();
 			foreach($references as $field=>$typeList){
-				if(strpos($row[$field],'x')!==false){
-					$row[$field] = vtws_getIdComponents($row[$field]);
+				$referenceId = self::toStringValue($row[$field]);
+				if(strpos($referenceId,'x')!==false){
+					$row[$field] = vtws_getIdComponents($referenceId);
 					$row[$field] = $row[$field][1];
 				}
 			}
 			$ownerFields = $meta->getOwnerFields();
 			foreach($ownerFields as $index=>$field){
 				if(isset($row[$field]) && $row[$field]!=null){
-					$ownerDetails = vtws_getIdComponents($row[$field]);
+					$ownerDetails = vtws_getIdComponents(self::toStringValue($row[$field]));
 					$row[$field] = $ownerDetails[1];
 				}
 			}
 			if(strtolower($meta->getEntityName()) == "emails"){
 				if(isset($row['parent_id'])){
+					// 上で ID の形を確かめた値（文字列にできる値）
+					$parentId = self::toStringValue($row['parent_id']);
 					if($associatedToUser === true){
 						$_REQUEST['module'] = 'Emails';
-						$row['parent_id'] = $row['parent_id']."@-1|";
+						$row['parent_id'] = $parentId."@-1|";
 						$_REQUEST['parent_id'] = $row['parent_id'];
 					}else{
+						if($parentTypeId === null){
+							// parent_id があれば上で必ず設定している
+							throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED,"Permission to perform the operation is denied for id");
+						}
 						$referenceHandler = vtws_getModuleHandlerFromId($parentTypeId,
 								$meta->getUser());
 						/** @var VtigerCRMObjectMeta $referenceMeta メールの関連先は CRM のレコード（Contacts・Accounts など） */
 						$referenceMeta = $referenceHandler->getMeta();
 						$fieldId = getEmailFieldId($referenceMeta, $row['parent_id']);
-						$row['parent_id'] .= "@$fieldId|";
+						$row['parent_id'] = $parentId."@$fieldId|";
 					}
 				}
 			}
@@ -217,19 +253,20 @@
 			}
 
 			if(isset($row['id'])){
-				if(strpos($row['id'],'x')===false){
-					$row['id'] = vtws_getId($meta->getEntityId(),$row['id']);
+				$rowId = self::toStringValue($row['id']);
+				if(strpos($rowId,'x')===false){
+					$row['id'] = vtws_getId($meta->getEntityId(),$rowId);
 				}
 			}
 
 			if(isset($row[$recordString])){
-				$row['id'] = vtws_getId($meta->getEntityId(),$row[$recordString]);
+				$row['id'] = vtws_getId($meta->getEntityId(),self::toStringValue($row[$recordString]));
 				unset($row[$recordString]);
 			}
 
 			if(!isset($row['id'])){
 				if($row[$meta->getObectIndexColumn()] ){
-					$row['id'] = vtws_getId($meta->getEntityId(),$row[$meta->getObectIndexColumn()]);
+					$row['id'] = vtws_getId($meta->getEntityId(),self::toStringValue($row[$meta->getObectIndexColumn()]));
 				}else{
 					//TODO Handle this.
 					//echo 'error id noy set' ;
@@ -239,7 +276,7 @@
 			}
 
 			foreach ($row as $field => $value) {
-				$row[$field] = html_entity_decode($value, ENT_QUOTES, $default_charset);
+				$row[$field] = html_entity_decode(self::toStringValue($value), ENT_QUOTES, $default_charset);
 			}
 			return $row;
 		}
@@ -255,7 +292,7 @@
 			foreach($references as $field=>$typeList){
 				if(strtolower($meta->getEntityName()) == "emails"){
 					if(isset($row['parent_id'])){
-						list($row['parent_id'], $fieldId) = explode('@', $row['parent_id']);
+						list($row['parent_id'], $fieldId) = explode('@', self::toStringValue($row['parent_id']));
 					}
 				}
 				if($row[$field]){
@@ -270,8 +307,9 @@
 						/** @var WebserviceEntityOperation $handler */
 						$handler = new $handlerClass($webserviceObject,$meta->getUser(),$adb,$log);
 						$entityMeta = $handler->getMeta();
-						if($entityMeta->exists($row[$field])){
-							$row[$field] = vtws_getId($webserviceObject->getEntityId(),$row[$field]);
+						$referenceId = self::toStringValue($row[$field]);
+						if($entityMeta->exists($referenceId)){
+							$row[$field] = vtws_getId($webserviceObject->getEntityId(),$referenceId);
 							$found = true;
 							break;
 						}
@@ -300,10 +338,11 @@
 			$ownerFields = $meta->getOwnerFields();
 			foreach($ownerFields as $index=>$field){
 				if(isset($row[$field]) && $row[$field]!=null && $row[$field] != 0){
-					$ownerType = vtws_getOwnerType($row[$field]);
+					$ownerId = self::toStringValue($row[$field]);
+					$ownerType = vtws_getOwnerType($ownerId);
 					if ($ownerType) {
 						$webserviceObject = VtigerWebserviceObject::fromName($adb,$ownerType);
-						$row[$field] = vtws_getId($webserviceObject->getEntityId(),$row[$field]);
+						$row[$field] = vtws_getId($webserviceObject->getEntityId(),$ownerId);
 					}
 				}
 			}
@@ -324,7 +363,7 @@
                 if (in_array($fieldObj->getUIType(), $supportedUITypes)) {
                     //while doing retrieve operation we have record_id and on query operation we have id.
                     $id = $row['record_id'] ? $row['record_id'] : $row['id'];
-                    $ids = Vtiger_Functions::getAttachmentIds($id, (string)$meta->getEntityId());
+                    $ids = Vtiger_Functions::getAttachmentIds(self::toStringValue($id), (string)$meta->getEntityId());
                 if($ids) {
                         foreach($ids as $id){
                             array_push($attachmentIds, $id);
@@ -373,15 +412,15 @@
 					if($fieldObj->getFieldDataType()=="currency") {
 						if($fieldObj->getUIType() == '71') {
 							$row[$fieldName."_raw"] = $row[$fieldName];
-							$row[$fieldName] = CurrencyField::convertToUserFormat($row[$fieldName],$current_user);
+							$row[$fieldName] = CurrencyField::convertToUserFormat(self::toCurrencyValue($row[$fieldName]),$current_user);
 						} else if($fieldObj->getUIType() == '72') {
 							$currencyConversionRate = $row['conversion_rate'];
 							if (!empty($currencyConversionRate)) {
-								$rawBaseCurrencyValue = CurrencyField::convertToDollar($row[$fieldName], $currencyConversionRate);
+								$rawBaseCurrencyValue = CurrencyField::convertToDollar(self::toCurrencyValue($row[$fieldName]), self::toCurrencyValue($currencyConversionRate));
 								$row[$fieldName."_raw"] = $rawBaseCurrencyValue;
 								$row[$fieldName."_raw_converted"] = CurrencyField::convertToUserFormat($rawBaseCurrencyValue, $current_user);
 							}
-							$row[$fieldName] = CurrencyField::convertToUserFormat($row[$fieldName],$current_user,true);
+							$row[$fieldName] = CurrencyField::convertToUserFormat(self::toCurrencyValue($row[$fieldName]),$current_user,true);
 						}
 					}
 				}

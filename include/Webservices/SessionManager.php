@@ -99,7 +99,7 @@
 //				HTTP_Session2::id($sid);
 //			}
 			
-			if(!$sid || strlen($sid) ===0){
+			if(!$sid){
 				$sid = null;
 			}
 			

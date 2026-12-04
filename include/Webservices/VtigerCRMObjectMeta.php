@@ -296,7 +296,8 @@ class VtigerCRMObjectMeta extends EntityMeta {
 		$userId=$idComponents[1];
 		$ownerTypeId = $idComponents[0];
 
-		if($userId == null || $userId =='' || $ownerTypeId == null || $ownerTypeId ==''){
+		// == null は空文字のときも真になる
+		if($userId == null || $ownerTypeId == null){
 			return false;
 		}
 		$webserviceObject = VtigerWebserviceObject::fromId($adb,$ownerTypeId);
