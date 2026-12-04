@@ -53,6 +53,3 @@ parameters:
         - modules/Google/models/Calendar.php
         - modules/WSAPP/synclib/models/BaseModel.php
         - modules/WSAPP/synclib/models/SyncRecordModel.php
-    scanDirectories:
-        # 同梱の Google API クライアント（Google カレンダー同期のテストが参照する）
-        - libraries/google-api-php-client/src

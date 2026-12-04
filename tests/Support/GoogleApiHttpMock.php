@@ -11,6 +11,13 @@
 
 namespace Tests\Support;
 
+use Google\Client;
+use GuzzleHttp\Client as GuzzleClient;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\Psr7\Response;
+use Psr\Http\Message\RequestInterface;
 use RuntimeException;
 
 /**
@@ -18,7 +25,7 @@ use RuntimeException;
  * 決めた応答を返す。送ったリクエストは版によらない形（メソッド・URL・クエリ・JSON 本文・
  * Authorization ヘッダ）で記録する。
  *
- * 同梱の google-api-php-client 1.1.1 では Google_IO_Abstract を差し替える。
+ * google/apiclient v2 では、Google\Client::setHttpClient() に Guzzle のハンドラを差し替えたクライアントを渡す。
  */
 final class GoogleApiHttpMock
 {
@@ -37,72 +44,24 @@ final class GoogleApiHttpMock
     }
 
     /**
-     * ライブラリを読み込む。1.1.1 は composer の autoload に無いため、コネクタと同じファイルを読む。
-     */
-    public static function loadLibrary(): void
-    {
-        $root = dirname(__DIR__, 2);
-        require_once $root . '/libraries/google-api-php-client/src/Google/Client.php';
-        require_once $root . '/libraries/google-api-php-client/src/Google/Service/Calendar.php';
-    }
-
-    /**
      * @param list<array{int, array<mixed>|null}> $responses 返す応答を順に並べたもの。本文が null なら空の本文を返す
      */
-    public static function install(\Google_Client $client, array $responses): self
+    public static function install(Client $client, array $responses): self
     {
         $mock = new self($responses);
-        // 1.1.1 は既定でファイルに応答をキャッシュする。テストの結果がキャッシュに左右されないよう外す。
-        $client->setCache(new \Google_Cache_Null($client));
-        $client->setIo(new class ($client, $mock) extends \Google_IO_Abstract {
-            public function __construct(\Google_Client $client, private GoogleApiHttpMock $mock)
-            {
-                parent::__construct($client);
-            }
-
-            /**
-             * 1.1.1 の PHPDoc は Google_Http_Request を返すと書くが、実際の実装（Google_IO_Curl など）は
-             * 本文・ヘッダ・ステータスの配列を返し、Google_IO_Abstract::makeRequest() もそれを読む。
-             *
-             * @return array{string, array<string, string>, int}
-             */
-            public function executeRequest(\Google_Http_Request $request): array // @phpstan-ignore method.childReturnType
-            {
-                /** @var mixed $authorization PHPDoc は array|bool だが、実際はヘッダの文字列か false */
-                $authorization = $request->getRequestHeader('authorization');
-                [$status, $body] = $this->mock->handle(
-                    (string) $request->getRequestMethod(),
-                    (string) $request->getUrl(),
-                    (string) $request->getPostBody(),
-                    is_string($authorization) ? $authorization : ''
-                );
-                return [$body, ['content-type' => 'application/json; charset=UTF-8'], $status];
-            }
-
-            /**
-             * @param mixed $options
-             */
-            public function setOptions($options): void
-            {
-            }
-
-            /**
-             * @param mixed $timeout
-             */
-            public function setTimeout($timeout): void
-            {
-            }
-
-            public function getTimeout(): int // @phpstan-ignore method.childReturnType (1.1.1 の PHPDoc の型が誤り)
-            {
-                return 0;
-            }
-
-            protected function needsQuirk(): bool
-            {
-                return false;
-            }
-        });
+        // Guzzle のハンドラ（スタックのいちばん内側）で受ける。ライブラリが積むミドルウェア
+        // （アクセストークンの付与など）を通った後の、実際に送られるリクエストを記録できる。
+        $handler = static function (RequestInterface $request) use ($mock): PromiseInterface {
+            $request->getBody()->rewind();
+            [$status, $body] = $mock->handle(
+                $request->getMethod(),
+                (string) $request->getUri(),
+                $request->getBody()->getContents(),
+                $request->getHeaderLine('Authorization')
+            );
+            return Create::promiseFor(new Response($status, ['Content-Type' => 'application/json; charset=UTF-8'], $body));
+        };
+        $client->setHttpClient(new GuzzleClient(['handler' => HandlerStack::create($handler), 'http_errors' => false]));
 
         return $mock;
     }

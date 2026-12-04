@@ -9,8 +9,7 @@
  * *********************************************************************************** */
 
 vimport('~~/modules/WSAPP/synclib/connectors/TargetConnector.php');
-vimport('~~/libraries/google-api-php-client/src/Google/Client.php');
-vimport('~~/libraries/google-api-php-client/src/Google/Service/Calendar.php');
+// Google_Client / Google_Service_Calendar* は composer の google/apiclient（vendor/autoload.php）から読み込む
 
 Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     
@@ -35,7 +34,10 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
         $this->client->setRedirectUri($oauth2Connection->getRedirectUri());
         $this->client->setScopes($oauth2Connection->getScope());
         $this->client->setAccessType($oauth2Connection->getAccessType());
-        $this->client->setApprovalPrompt($oauth2Connection->getApprovalPrompt());
+        // approval_prompt は google/apiclient v2 で非推奨のため、同じ意味の prompt=consent を使う
+        if ($oauth2Connection->getApprovalPrompt() == 'force') {
+            $this->client->setPrompt('consent');
+        }
         try {
             $this->client->setAccesstoken($oauth2Connection->getAccessToken());
         } catch(Exception $e) {} //suppressing invalid access-token exception

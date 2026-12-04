@@ -31,7 +31,7 @@ use WSAPP_SyncRecordModel;
  * そのままでは読み込めない親クラス（WSAPP_TargetConnector）は tests/Support/GoogleCalendarTestStubs.php の
  * スタブに置き換える。
  *
- * 期待値は同梱していた google-api-php-client 1.1.1 の動作で決めた。
+ * 期待値は同梱していた google-api-php-client 1.1.1 の動作で決め、composer の google/apiclient v2 でも同じ結果になることを確かめた。
  */
 #[RunTestsInSeparateProcesses]
 final class CalendarConnectorTest extends TestCase
@@ -55,7 +55,6 @@ final class CalendarConnectorTest extends TestCase
         $root = dirname(__DIR__, 3);
         require_once $root . '/modules/WSAPP/synclib/models/SyncRecordModel.php';
         require_once $root . '/tests/Support/GoogleCalendarTestStubs.php';
-        GoogleApiHttpMock::loadLibrary();
         require_once $root . '/modules/Google/models/Calendar.php';
         // Calendar.php は閉じタグの後に空行があり、読み込むと改行を出力するため捨てる
         ob_start();
