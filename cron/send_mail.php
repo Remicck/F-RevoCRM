@@ -49,17 +49,18 @@ function sendmail($to,$from,$subject,$contents,$mail_server,$mail_server_usernam
 
 	$mail->IsSMTP();                                      // set mailer to use SMTP
 	//$mail->Host = "smtp1.example.com;smtp2.example.com";  // specify main and backup server
-	$mail->Host = $mail_server;  // specify main and backup server
+	// DB の値が NULL のときは空文字として扱う（PHPMailer 内の文字列関数も NULL を空文字として扱う）
+	$mail->Host = (string)$mail_server;  // specify main and backup server
 	if($smtp_auth == 'true')
 		$mail->SMTPAuth = true;
 	else
 		$mail->SMTPAuth = false;
-	$mail->Username = $mail_server_username ;//$smtp_username;  // SMTP username
+	$mail->Username = (string)$mail_server_username ;//$smtp_username;  // SMTP username
 	$mail->Password = Vtiger_Functions::fromProtectedText($mail_server_password);//$smtp_password; // SMTP password
-	$mail->From = $from;
-	$mail->FromName = $initialfrom;
-	$mail->AddAddress($to);                  // name is optional
-	$mail->AddReplyTo($from);
+	$mail->From = (string)$from;
+	$mail->FromName = (string)$initialfrom;
+	$mail->AddAddress((string)$to);                  // name is optional
+	$mail->AddReplyTo((string)$from);
 	$mail->WordWrap = 50;                                 // set word wrap to 50 characters
 	$mail->IsHTML(true);                                  // set email format to HTML
 

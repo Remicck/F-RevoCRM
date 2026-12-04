@@ -30,6 +30,10 @@ class Rss_MakeDefaultAjax_Action extends Vtiger_Action_Controller {
 		$recordId = $request->get('record');
 
 		$recordModel = Rss_Record_Model::getInstanceById($recordId, $moduleName);
+		// 見つからないときは以前も makeDefault() の呼び出しで Error になっていた
+		if ($recordModel === false) {
+			throw new Error('Rss record not found');
+		}
 		$recordModel->makeDefault();
 
 		$response = new Vtiger_Response();

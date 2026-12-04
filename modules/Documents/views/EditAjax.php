@@ -33,6 +33,10 @@ class Documents_EditAjax_View extends Vtiger_QuickCreateAjax_View {
 		$showType = $documentType = $request->get('type');
 
 		$fieldNames = $this->getFields($documentType);
+		// 種類は画面から I・E・W のいずれかで送られる（それ以外は以前も下の in_array() で止まっていた）
+		if ($fieldNames === null) {
+			throw new Exception('Unknown document type');
+		}
 		$allFields = $moduleModel->getFields();
 		if($documentType == 'W') {
 			$documentType = 'I';

@@ -182,6 +182,8 @@ class ProjectMilestone extends CRMEntity {
 		}
 
 		global $current_user;
+		// 追加の条件は無い（以前は未定義の変数を連結していて、空文字と同じだった）
+		$usewhere = '';
 		$query .= $this->getNonAdminAccessControlQuery($module,$current_user);
 		$query .= "	WHERE vtiger_crmentity.deleted = 0 ".$usewhere;
 		return $query;
@@ -209,7 +211,7 @@ class ProjectMilestone extends CRMEntity {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& $defaultOrgSharingPermission[(int) $tabid] == 3) { // キーは数値のタブ ID（数字の文字列のキーは PHP が整数にする）
 
 				$sec_query .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN
 					(

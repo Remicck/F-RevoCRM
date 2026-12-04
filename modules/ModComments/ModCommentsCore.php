@@ -243,7 +243,7 @@ class ModCommentsCore extends CRMEntity {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& $defaultOrgSharingPermission[(int) $tabid] == 3) { // キーは数値のタブ ID（数字の文字列のキーは PHP が整数にする）
 
 				$sec_query .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN
 					(

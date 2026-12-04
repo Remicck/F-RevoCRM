@@ -56,7 +56,8 @@ class PDFTemplates_MassDelete_Action extends Vtiger_Mass_Action {
 			$recordModel->deleteAllRecords();
 		}else{
 			$recordIds = $this->getRecordsListFromRequest($request, $recordModel);
-			foreach($recordIds as $recordId) {
+			// 対象が無い（null）ときは何も削除しない（以前も foreach が何もしなかった）
+			foreach($recordIds ?? array() as $recordId) {
 				$recordModel = PDFTemplates_Record_Model::getInstanceById($recordId);
 				if($recordModel->isSystemTemplate()) {
                     $systemTemplate = true;

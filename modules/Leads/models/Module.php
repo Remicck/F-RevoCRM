@@ -82,6 +82,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 		$recentRecords = array();
 		for($i=0; $i<$noOfRows; ++$i) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$row['id'] = $row['crmid'];
 			$recentRecords[$row['id']] = $this->getRecordFromArray($row);
@@ -119,6 +120,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 		$response = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$response[$i][0] = $row['count'];
 			$response[$i][1] = $row['time'];
@@ -167,6 +169,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 		$response = array();
 		
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$response[$i][0] = $row['count'];
 			$leadStatusVal = $row['leadstatusvalue'];
@@ -219,6 +222,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 		
 		$response = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$response[$i][0] = $row['count'];
 			$leadSourceVal =  $row['leadsourcevalue'];
@@ -271,6 +275,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 		
 		$response = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$response[$i][0] = $row['count'];
 			$industyValue = $row['industryvalue'];
@@ -380,6 +385,7 @@ class Leads_Module_Model extends Vtiger_Module_Model {
 
 			$position = stripos($listQuery, 'where');
 			if($position) {
+				/** @var list<string> $split 固定の正規表現なので分割は失敗しない。WHERE があるので 2 つ以上に分かれる */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {

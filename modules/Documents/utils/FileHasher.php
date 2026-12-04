@@ -25,7 +25,7 @@ class Documents_FileHasher {
     /**
      * ドキュメントIDからファイルのハッシュ値を計算する
      *
-     * @param int|string $notesId ドキュメントID
+     * @param int|string|null $notesId ドキュメントID（null は該当なしとして扱う）
      * @return string|false ハッシュ値、失敗時はfalse
      */
     public static function calculateHashForRecord($notesId) {
@@ -39,7 +39,7 @@ class Documents_FileHasher {
     /**
      * ドキュメントIDに紐づくファイルのパスを取得する
      *
-     * @param int|string $notesId ドキュメントID
+     * @param int|string|null $notesId ドキュメントID（null は該当なしとして扱う）
      * @return string|false ファイルパス、取得失敗時はfalse
      */
     public static function getFilePathForRecord($notesId) {
@@ -67,7 +67,7 @@ class Documents_FileHasher {
     /**
      * 保存済みハッシュ値と実ファイルのハッシュ値を照合する
      *
-     * @param int|string $notesId ドキュメントID
+     * @param int|string|null $notesId ドキュメントID（null は該当なしとして扱う）
      * @return array{valid: bool, stored_hash: string|null, current_hash: string|null, message: string} ['valid' => bool, 'stored_hash' => string|null, 'current_hash' => string|null, 'message' => string]
      */
     public static function verifyHash($notesId) {

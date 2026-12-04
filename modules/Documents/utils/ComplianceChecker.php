@@ -75,6 +75,10 @@ class Documents_ComplianceChecker {
         if ($value === null || $value === false) {
             return 0;
         }
+        // 配列などは数値として解釈できないものとして扱う
+        if (!is_scalar($value)) {
+            throw new InvalidArgumentException('Invalid scan resolution');
+        }
         $value = trim((string) $value);
         if ($value === '') {
             return 0;
@@ -128,7 +132,14 @@ class Documents_ComplianceChecker {
             if (!is_array($modules)) {
                 continue;
             }
-            $categoryModules[$category] = array_values(array_unique(array_map('strval', $modules)));
+            $moduleNames = array();
+            foreach ($modules as $module) {
+                // モジュール名は文字列で保存される（配列などの値は読み飛ばす）
+                if (is_scalar($module) || $module === null) {
+                    $moduleNames[] = strval($module);
+                }
+            }
+            $categoryModules[$category] = array_values(array_unique($moduleNames));
         }
         self::$categoryModules = $categoryModules;
         return self::$categoryModules;

@@ -8,6 +8,7 @@
  */
 
 require_once 'config.inc.php';
+/** @var array<string, string|bool> $dbconfig config.inc.php で定義される接続設定 */
 require_once 'include/database/PearDatabase.php';
 require_once 'modules/Documents/utils/TextExtractor.php';
 

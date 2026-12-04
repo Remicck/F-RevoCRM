@@ -110,6 +110,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 		$response = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$lastName = decode_html($row['last_name']);
 			if(!$lastName) {
@@ -143,12 +144,16 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 						'INNER JOIN vtiger_sales_stage ON vtiger_potential.sales_stage =  vtiger_sales_stage.sales_stage
 						WHERE vtiger_potential.sales_stage IN ('.generateQuestionMarks($picklistvaluesmap).')
 						GROUP BY vtiger_potential.smownerid, sales_stage ORDER BY vtiger_sales_stage.sortorderid', $params);
+		// 行が無いときは、未定義のときと同じく null を返す
+		$data = null;
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
             $row['link'] = decode_html($row['sales_stage']);
-			$row['amount'] = CurrencyField::convertToUserFormat($row['amount'], null, false, true);
             $row['last_name'] = decode_html($row['last_name']);
             $row['sales_stage'] = vtranslate(decode_html($row['sales_stage']),  $this->getName());
+			// 金額は他の列を読み終えてから書式を変える（別の列なので順序を入れ替えても結果は同じ）
+			$row['amount'] = CurrencyField::convertToUserFormat($row['amount'], null, false, true);
 			$data[] = $row;
 		}
 		return $data;
@@ -178,9 +183,11 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 						AND vtiger_crmentity.deleted = 0 '.Users_Privileges_Model::getNonAdminAccessControlQuery($this->getName()).'WHERE sales_stage = ? '.' '.$dateFilterSql.' GROUP BY vtiger_potential.smownerid', $params);
 		$data = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
-			$row['amount'] = CurrencyField::convertToUserFormat($row['amount'], null, false, true);
                         $row['last_name'] = decode_html($row['last_name']);
+			// 金額は他の列を読み終えてから書式を変える（別の列なので順序を入れ替えても結果は同じ）
+			$row['amount'] = CurrencyField::convertToUserFormat($row['amount'], null, false, true);
 			$data[] = $row;
 		}
 		return $data;
@@ -248,6 +255,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 		$forecast = array();
 		for($i=0; $i<$db->num_rows($result); $i++) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$forecast[] = $row;
 		}
@@ -354,6 +362,7 @@ class Potentials_Module_Model extends Vtiger_Module_Model {
 
 			$pos = stripos($listQuery, 'where');
 			if ($pos) {
+				/** @var list<string> $split 固定の正規表現なので分割は失敗しない。WHERE があるので 2 つ以上に分かれる */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {

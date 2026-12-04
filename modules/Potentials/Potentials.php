@@ -457,6 +457,8 @@ class Potentials extends CRMEntity {
 		//Not Accessible - picklist is permitted in profile but picklist value is not permitted
 		$error_msg = 'Not Accessible';
 
+		// 行が無いときは、未定義のときと同じく null のまま返す
+		$entries_list = null;
 		while($row = $adb->fetch_array($result))
 		{
 			$entries = Array();

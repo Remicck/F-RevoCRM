@@ -41,6 +41,8 @@ if($activevalue[0] == 1)
 	$today = date("Ymd"); 
 	$result = $adb->pquery("select vtiger_activity.status,vtiger_activity.activityid,subject,(vtiger_activity.date_start +1),vtiger_activity.smownerid from vtiger_activity inner join vtiger_crmentity on vtiger_crmentity.crmid=vtiger_activity.activityid where vtiger_activity.deleted=0 and vtiger_activity.status <> 'Completed' and activitytype='Task' and ? > (vtiger_activity.date_start+1)", array($today));
 
+	// 担当者が無い行では、未定義のときと同じく空文字で表示する
+	$assigned_user = '';
 	while ($myrow = $adb->fetch_array($result))
 	{
 		$status=$myrow[0];

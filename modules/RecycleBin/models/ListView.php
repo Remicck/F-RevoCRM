@@ -148,6 +148,7 @@ class RecycleBin_ListView_Model extends Vtiger_ListView_Model {
 		$queryGenerator->parseAdvFilterList($searchParams, $glue);
 
 		$listQuery = $queryGenerator->getQuery();
+		/** @var string $listQuery 固定の正規表現なので null にはならない */
 		$listQuery = preg_replace("/.deleted\s*=\s*0/i", '.deleted = 1', $listQuery);
 
 		$position = stripos($listQuery, ' from ');

@@ -539,6 +539,10 @@ class Documents_FolderAPI_Api extends Vtiger_Api_Controller {
 			} else if (empty($targetId)) {
 				continue;
 			}
+			// 対象 ID は数値か文字列で送られる。それ以外の形は読み飛ばす
+			if ($targetId !== null && !is_scalar($targetId)) {
+				continue;
+			}
 
 			$key = $permType . '|' . $targetType . '|' . (string) $targetId;
 			if (isset($seen[$key])) {

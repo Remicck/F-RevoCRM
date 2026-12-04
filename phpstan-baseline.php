@@ -2,48 +2,6 @@
 
 $ignoreErrors = [];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$assigned_user might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/intimateTaskStatus.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addReplyTo\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$From \\(string\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$FromName \\(string\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$Host \\(string\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$Username \\(string\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/cron/send_mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to property \\$assigned_user_id on an unknown class UsersLastImport\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 2,
@@ -4082,12 +4040,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function array_merge\\(\\) on a separate line has no effect\\.$#',
-	'identifier' => 'function.resultUnused',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/actions/TransferOwnership.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -4098,36 +4050,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Accounts/actions/TransferOwnership.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$selectedIds in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/actions/TransferOwnership.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\{\\}\\|array\\{non\\-empty\\-string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 2 might not exist on array\\{\\}\\|array\\{non\\-falsy\\-string, string, string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Accounts\\:\\:getAccountHierarchy\\(\\) expects int, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Accounts/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
@@ -4496,39 +4418,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<mixed\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'\\<div onmouseover\\=…\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'header\' does not exist on array\\{query\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 3,
+	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$related_list of method Campaigns\\:\\:add_status_popup\\(\\) expects array\\{header\\: list\\<string\\>, entries\\: array\\<int\\|string, array\\<int, string\\>\\>\\}, array\\{query\\: string\\} given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
@@ -4536,36 +4434,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$key \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Campaigns/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fieldName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Campaigns/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$tableName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Campaigns/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabId of method Users_Privileges_Model\\:\\:hasModulePermission\\(\\) expects int\\|string, string\\|null given\\.$#',
@@ -4880,66 +4748,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_AuditLogger\\:\\:logCreate\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_AuditLogger\\:\\:logFileReplace\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FileHasher\\:\\:computeAndSave\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Documents_TextExtractor\\:\\:indexRecord\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/Documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/actions/DownloadVersion.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot cast mixed to string\\.$#',
-	'identifier' => 'cast.string',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userId of static method Documents_FolderPermission\\:\\:getOwnedFolderIds\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$userId of static method Documents_FolderPermission\\:\\:canAccessFolder\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$userId of static method Documents_FolderPermission\\:\\:canEditFolder\\(\\) expects int\\|null, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/apis/FolderAPI.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strlen expects string, array\\|float\\|int\\|string\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/EditRecordStructure.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -4958,73 +4766,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$row of static method Documents_Folder_Model\\:\\:getInstanceByArray\\(\\) expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FileHasher\\:\\:verifyHash\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$notesId of static method Documents_FolderPermission\\:\\:assertDocumentAccess\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$dbconfig might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/schema/reindex_documents.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot cast mixed to string\\.$#',
-	'identifier' => 'cast.string',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/ComplianceChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, \'strval\' given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/utils/ComplianceChecker.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int\\<0, max\\>, int\\|string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/views/EditAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$encoding of function html_entity_decode expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
@@ -5274,18 +5016,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_a\\(\\) with \\*NEVER\\* and \'Vtiger_Link_Model\' will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Faq/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$id of static method Google_Module_Model\\:\\:removeSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
@@ -6296,78 +6026,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'count\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'crmid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'industryvalue\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'leadsourcevalue\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'leadstatusvalue\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'time\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'crmid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$element of function vtws_convertlead expects array\\{leadId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, imageAttachmentId\\?\\: mixed, entities\\: array\\<string, array\\<string, mixed\\>\\>\\}, array\\{transferRelatedRecordsTo\\: mixed, assignedTo\\: string, leadId\\: string, imageAttachmentId\\: mixed, entities\\?\\: non\\-empty\\-array\\{Accounts\\?\\: non\\-empty\\-array, Contacts\\?\\: non\\-empty\\-array, Potentials\\?\\: non\\-empty\\-array\\}\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -7268,12 +6926,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModComments.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -7304,22 +6956,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on Vtiger_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<string, array\\{oldValue\\: mixed, currentValue\\: mixed\\}\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/ModTrackerHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Record_Model\\:\\:\\$id\\.$#',
@@ -7352,36 +6992,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\{id\\: string\\|null, name\\: string\\|null, setype\\: string\\}\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string\\|null, name\\: string\\|null, setype\\: string\\|null, fieldname\\: string\\|null\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'setype\' might not exist on array\\{id\\: string\\|null, name\\: string\\|null, setype\\: string\\|null, fieldname\\: string\\|null\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of method PBXManager_Record_Model\\:\\:updateAssignedUser\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getQueryByModuleField\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -7392,18 +7002,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PBXManager/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'fieldname\' might not exist on array\\{\\}\\|array\\{tablename\\: string, fieldname\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<int\\|string\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/actions/MassDelete.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
@@ -7426,12 +7024,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset \'sales_stage\' might not exist on array\\<int\\|string, array\\<int\\|string, mixed\\>\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$entries_list might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
@@ -7464,66 +7056,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'amount\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'count\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'groupname\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'last_name\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'link\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'sales_stage\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$data might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
@@ -8246,18 +7778,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Project/Project.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$image of function imagedestroy expects GdImage, GdImage\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -8294,40 +7814,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$usewhere$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/ProjectMilestone/ProjectMilestone.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Negated boolean expression is always false\\.$#',
-	'identifier' => 'booleanNot.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$usewhere$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ProjectTask/ProjectTask.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
@@ -8450,25 +7940,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function stripos expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sql of method PearDatabase\\:\\:pquery\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_split expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/RecycleBin/models/ListView.php',
@@ -9278,24 +8750,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/views/SaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method delete\\(\\) on Rss_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/actions/DeleteAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on Rss_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/actions/MakeDefaultAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method makeDefault\\(\\) on Rss_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/actions/MakeDefaultAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Feed\\:\\:\\$item\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -9728,28 +9182,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/ExtensionStore/views/ExtensionStore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToUserFormat\\(\\) expects array\\<int, string\\>\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Holidays/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with non\\-falsy\\-string will always evaluate to false\\.$#',
-	'identifier' => 'function.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LayoutEditor/actions/Field.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to private property \\$moduleInstance of parent class Vtiger_ExportData_Action\\.$#',
-	'identifier' => 'property.private',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/LoginHistory/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$imap of class Vtiger_MailRecord constructor expects IMAP\\\\Connection, IMAP\\\\Connection\\|false given\\.$#',

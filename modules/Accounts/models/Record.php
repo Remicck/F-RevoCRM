@@ -20,14 +20,15 @@ class Accounts_Record_Model extends Vtiger_Record_Model {
 		$hierarchy = $focus->getAccountHierarchy($this->getId());
 		$i=0;
 		foreach($hierarchy['entries'] as $accountId => $accountInfo) {
-			preg_match('/<a href="+/', $accountInfo[0], $matches);
+			preg_match('/<a href="+/', (string) $accountInfo[0], $matches);
 			if($matches != null) {
-				preg_match('/[.\s]+/', $accountInfo[0], $dashes);
-				preg_match("/<a(.*)>(.*)<\/a>/i",$accountInfo[0], $name);
+				preg_match('/[.\s]+/', (string) $accountInfo[0], $dashes);
+				preg_match("/<a(.*)>(.*)<\/a>/i", (string) $accountInfo[0], $name);
 
 				$recordModel = Vtiger_Record_Model::getCleanInstance('Accounts');
 				$recordModel->setId($accountId);
-				$hierarchy['entries'][$accountId][0] = $dashes[0]."<a href=".$recordModel->getDetailViewUrl().">".$name[2]."</a>";
+				// リンクの行は必ず一致する（一致しないときは未定義のときと同じく空文字になる）
+				$hierarchy['entries'][$accountId][0] = ($dashes[0] ?? '')."<a href=".$recordModel->getDetailViewUrl().">".($name[2] ?? '')."</a>";
 			}
 		}
 		return $hierarchy;

@@ -100,7 +100,9 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 		}
 
 		$filePath = $fileDetails['path'];
-		$fileName = html_entity_decode($fileDetails['name'], ENT_QUOTES, vglobal('default_charset'));
+		/** @var string|null $defaultCharset config.inc.php の $default_charset */
+		$defaultCharset = vglobal('default_charset');
+		$fileName = html_entity_decode((string) $fileDetails['name'], ENT_QUOTES, $defaultCharset);
 		$storedFileName = $fileDetails['storedname'];
 		if (empty($fileName)) {
 			return;
@@ -263,6 +265,7 @@ class Documents_Record_Model extends Vtiger_Record_Model {
 	function get($key) {
 		$value = parent::get($key);
 		if ($key === 'notecontent') {
+			/** @var string|null $value notecontent 列（テキスト）の値 */
 			return decode_html($value);
 		}
 		return $value;

@@ -42,31 +42,30 @@ class ModTrackerHandler extends VTEventHandler {
 			$newerEntity = $vtEntityDelta->getNewEntity($moduleName, $recordId);
 			$newerColumnFields = $newerEntity->getData();
 
-			if(is_array($delta)) {
-				$inserted = false;
-				foreach($delta as $fieldName => $values) {
-					if($fieldName != 'modifiedtime') {
-						if(!$inserted) {
-							$checkRecordPresentResult = $adb->pquery('SELECT * FROM vtiger_modtracker_basic WHERE crmid = ? AND status = ?', array($recordId, ModTracker::$CREATED));
-							if(!$adb->num_rows($checkRecordPresentResult) && $data->isNew()) {
-								$status = ModTracker::$CREATED;
-							} else {
-								$status = ModTracker::$UPDATED;
-							}
-							$this->id = $adb->getUniqueId('vtiger_modtracker_basic');
-							$changedOn = $newerColumnFields['modifiedtime'];
-							if($moduleName == 'Users') {
-								$date_var = date("Y-m-d H:i:s");
-								$changedOn =  $adb->formatDate($date_var,true);
-							}
-							$adb->pquery('INSERT INTO vtiger_modtracker_basic(id, crmid, module, whodid, changedon, status)
-										VALUES(?,?,?,?,?,?)', Array($this->id, $recordId, $moduleName,
-										$curid, $changedOn, $status));
-							$inserted = true;
+			// getEntityDelta() は常に配列を返す
+			$inserted = false;
+			foreach($delta as $fieldName => $values) {
+				if($fieldName != 'modifiedtime') {
+					if(!$inserted) {
+						$checkRecordPresentResult = $adb->pquery('SELECT * FROM vtiger_modtracker_basic WHERE crmid = ? AND status = ?', array($recordId, ModTracker::$CREATED));
+						if(!$adb->num_rows($checkRecordPresentResult) && $data->isNew()) {
+							$status = ModTracker::$CREATED;
+						} else {
+							$status = ModTracker::$UPDATED;
 						}
-						$adb->pquery('INSERT INTO vtiger_modtracker_detail(id,fieldname,prevalue,postvalue) VALUES(?,?,?,?)',
-							Array($this->id, $fieldName, $values['oldValue'], $values['currentValue']));
+						$this->id = $adb->getUniqueId('vtiger_modtracker_basic');
+						$changedOn = $newerColumnFields['modifiedtime'];
+						if($moduleName == 'Users') {
+							$date_var = date("Y-m-d H:i:s");
+							$changedOn =  $adb->formatDate($date_var,true);
+						}
+						$adb->pquery('INSERT INTO vtiger_modtracker_basic(id, crmid, module, whodid, changedon, status)
+									VALUES(?,?,?,?,?,?)', Array($this->id, $recordId, $moduleName,
+									$curid, $changedOn, $status));
+						$inserted = true;
 					}
+					$adb->pquery('INSERT INTO vtiger_modtracker_detail(id,fieldname,prevalue,postvalue) VALUES(?,?,?,?)',
+						Array($this->id, $fieldName, $values['oldValue'], $values['currentValue']));
 				}
 			}
 		}

@@ -54,7 +54,8 @@ class Documents_EditRecordStructure_Model extends Vtiger_EditRecordStructure_Mod
 							|| (self::$includeReadonlyFields && $fieldModel->isReadonlyEditView())) {
 						$fieldValue = $recordModel->get($fieldName);
 
-						if ((!$fieldValue && strlen($fieldValue) == 0) && !$recordId) {
+						// 値が無い（null・false・空文字）ときは既定値を入れる
+						if (($fieldValue === null || $fieldValue === false || $fieldValue === '') && !$recordId) {
 							$fieldValue = $fieldModel->getDefaultFieldValue();
 						}
 

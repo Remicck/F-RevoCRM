@@ -565,10 +565,10 @@ class Campaigns extends CRMEntity {
 	 * returns true on success
 	 */
 	/**
-	 * @param array<string, mixed> $related_list GetRelatedList() の戻り値
+	 * @param array{header: list<string>, entries: array<int|string, array<int, string>>} $related_list GetRelatedList() の戻り値（一覧の見出しと行）
 	 * @param int $status_column
 	 * @param string $related_module
-	 * @return array<string, mixed>
+	 * @return array{header: list<string>, entries: array<int|string, array<int, string>>}
 	 */
 	function add_status_popup($related_list, $status_column, $related_module)
 	{
@@ -585,7 +585,8 @@ class Campaigns extends CRMEntity {
 		foreach($related_list['entries'] as $key => &$entry)
 		{
 			$popupitemshtml = '';
-			foreach($this->campaignrelstatus as $campaingrelstatus)
+			// ステータスが 1 件も無いときは、未設定（null）のときと同じく何も追加しない
+			foreach($this->campaignrelstatus ?? array() as $campaingrelstatus)
 			{
 				$camprelstatus = getTranslatedString($campaingrelstatus["campaignrelstatus"],'Campaigns');
 				$popupitemshtml .= "<a onmouseover=\"javascript: showBlock('campaignstatus_popup_$key')\" href=\"javascript:updateCampaignRelationStatus('$related_module', '".$this->id."', '$key', '$campaingrelstatus[campaignrelstatusid]', '".addslashes($camprelstatus)."');\">$camprelstatus</a><br />";

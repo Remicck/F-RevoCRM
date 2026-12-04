@@ -68,7 +68,9 @@ class Documents_DownloadVersion_Action extends Vtiger_Action_Controller {
         /** @var array<int|string, string|null> $fileDetails 行は num_rows の範囲内 */
         $fileDetails = $db->query_result_rowdata($attResult, 0);
         $filePath = $fileDetails['path'];
-        $fileName = html_entity_decode(decode_html($fileDetails['name']), ENT_QUOTES, vglobal('default_charset'));
+        /** @var string|null $defaultCharset config.inc.php の $default_charset */
+        $defaultCharset = vglobal('default_charset');
+        $fileName = html_entity_decode(decode_html($fileDetails['name']), ENT_QUOTES, $defaultCharset);
         $storedName = $fileDetails['storedname'];
         $fileType = $fileDetails['type'];
 

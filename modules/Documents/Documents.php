@@ -217,6 +217,10 @@ class Documents extends CRMEntity {
 		try {
 			require_once 'modules/Documents/utils/FileHasher.php';
 			require_once 'modules/Documents/utils/AuditLogger.php';
+			// 保存後なのでレコード ID は必ずある（無いときは記録せずにログに残す）
+			if ($this->id === null) {
+				throw new Exception('Record id is not set');
+			}
 
 			if ($filelocationtype == 'I') {
 				$oldHash = null;
@@ -262,7 +266,8 @@ class Documents extends CRMEntity {
 		// 電帳法の記録より後に行う。抽出はファイルの中身を解析するため、
 		// 大きなPDFなどで memory_limit を超えて処理が中断することがある。
 		// 中断は致命的エラーで catch できないため、先に記録を済ませておく
-		if ($filelocationtype == 'I') {
+		// 保存後なのでレコード ID は必ずある（無いときは抽出しない）
+		if ($filelocationtype == 'I' && $this->id !== null) {
 			try {
 				require_once 'modules/Documents/utils/TextExtractor.php';
 				Documents_TextExtractor::indexRecord($this->id);

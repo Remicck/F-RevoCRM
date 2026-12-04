@@ -9,6 +9,9 @@
  * ***********************************************************************************/
 
 class Settings_LoginHistory_ExportData_Action extends Vtiger_ExportData_Action {
+	// 親クラスの同名プロパティは private で子からは使えず、宣言せずに使っていた（動的プロパティになっていた）ため宣言した
+	/** @var Vtiger_Module_Model|false|null ExportData() で読み込むモジュール */
+	public $moduleInstance;
     
     /**
      * @return array<int, array<string, string>>

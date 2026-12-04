@@ -56,7 +56,9 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
             $storedFileName = $fileDetails['storedname'];
 
 			if ($recordModel->get('filelocationtype') == 'I') {
-				$fileName = html_entity_decode($fileName, ENT_QUOTES, vglobal('default_charset'));
+				/** @var string|null $defaultCharset config.inc.php の $default_charset */
+				$defaultCharset = vglobal('default_charset');
+				$fileName = html_entity_decode($fileName, ENT_QUOTES, $defaultCharset);
 				$savedFile = $fileDetails['attachmentsid']."_".$storedFileName;
 
 				$fileSize = filesize($filePath.$savedFile);

@@ -40,9 +40,11 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 		$moduleModels = array();
 		$matchingRecords = array();
 		for($i=0; $i<$noOfRows; ++$i) {
+			/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 			$row = $db->query_result_rowdata($result, $i);
 			$row['id'] = $row['crmid'];
-			$moduleName = $row['setype'];
+			// setype 列は NOT NULL
+			$moduleName = (string) $row['setype'];
 			if(!array_key_exists($moduleName, $moduleModels)) {
 				$moduleModels[$moduleName] = Vtiger_Module_Model::getInstance($moduleName);
 			}
@@ -241,6 +243,7 @@ class Leads_Record_Model extends Vtiger_Record_Model {
 			$leadFieldInstances = $leadInstance->getFieldsById();
 
 			for($i=0; $i<$numOfRows; $i++) {
+				/** @var array<int|string, string|null> $row 行は num_rows の範囲内 */
 				$row = $db->query_result_rowdata($result,$i);
 				if(empty($row['leadfid'])) continue;
 

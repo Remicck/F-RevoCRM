@@ -43,11 +43,8 @@ class Faq_Module_Model extends Vtiger_Module_Model {
 
 		if($basicListViewLinks) {
 			foreach($basicListViewLinks as $basicListViewLink) {
-				if(is_array($basicListViewLink)) {
-					$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
-				} else if(is_a($basicListViewLink, 'Vtiger_Link_Model')) {
-					$links[] = $basicListViewLink;
-				}
+				// getBasicLinks() はリンクの値の配列だけを返す
+				$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
 			}
 		}
 		return $links;

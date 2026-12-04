@@ -399,6 +399,10 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 			return $customerEmail;
 		} else {
 			$commentedByModel = $this->getCommentedByModel();
+			// 担当者の無いコメントは無い（以前も getName() の呼び出しで Error になっていた）
+			if ($commentedByModel === false) {
+				throw new Error('Commented user not found');
+			}
 			return $commentedByModel->getName();
 		}
 	}

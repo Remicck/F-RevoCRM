@@ -163,8 +163,10 @@ class PBXManager_PBXManager_Connector {
         if ($direction == self::INCOMING_TYPE) {
             // For Incoming call, we should fill the user field if he answered that call 
             $user = PBXManager_Record_Model::getUserInfoWithNumber($answeredby);
-            $params['user'] = $user['id'];
-            $recordModel->updateAssignedUser($user['id']);
+            // ユーザーが見つからないときは、以前と同じく null を使う
+            $userId = is_array($user) ? $user['id'] : null;
+            $params['user'] = $userId;
+            $recordModel->updateAssignedUser($userId);
         } else {
             $user = PBXManager_Record_Model::getUserInfoWithNumber($caller);
             if ($user) {
@@ -256,9 +258,10 @@ class PBXManager_PBXManager_Connector {
         $direction = $details->get('Direction');
 
         // To add customer and user information in params
-        $params['Customer'] = $customerInfo['id'];
-        $params['CustomerType'] = $customerInfo['setype'];
-        $params['User'] = $userInfo['id']; 
+        // 見つからなかったとき（null・false）は、以前と同じく null を入れる
+        $params['Customer'] = $customerInfo['id'] ?? null;
+        $params['CustomerType'] = $customerInfo['setype'] ?? null;
+        $params['User'] = $userInfo['id'] ?? null; 
 
         if ($details->get('from')) {
             $params['CustomerNumber'] = $details->get('from');
@@ -372,10 +375,10 @@ class PBXManager_PBXManager_Connector {
 
         $serviceURL  =  $webappurl;
         $serviceURL .= '/makecall?event=OutgoingCall&';
-        $serviceURL .= 'secret=' . urlencode($vtigerSecretKey) . '&';
+        $serviceURL .= 'secret=' . urlencode((string) $vtigerSecretKey) . '&';
         $serviceURL .= 'from=' . urlencode($extension) . '&';
         $serviceURL .= 'to=' . urlencode($number) . '&';
-        $serviceURL .= 'context='. urlencode($context);
+        $serviceURL .= 'context='. urlencode((string) $context);
 
         $httpClient = new Vtiger_Net_Client($serviceURL);
         $response = $httpClient->doPost(array());

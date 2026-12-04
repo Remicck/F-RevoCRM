@@ -158,7 +158,7 @@ class Documents_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns an instance of Folder Model
-	 * @param array<string, mixed> $row row
+	 * @param array<int|string, mixed> $row row（query_result_rowdata の行。数値のキーも持つ）
 	 * @return Documents_Folder_Model
 	 */
 	public static function getInstanceByArray($row) {

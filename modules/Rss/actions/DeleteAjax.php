@@ -18,6 +18,10 @@ class Rss_DeleteAjax_Action extends Vtiger_Delete_Action {
 		$recordId = $request->get('record');
 
 		$recordModel = Rss_Record_Model::getInstanceById($recordId, $moduleName);
+		// 見つからないときは以前も delete() の呼び出しで Error になっていた
+		if ($recordModel === false) {
+			throw new Error('Rss record not found');
+		}
 		$recordModel->delete();
 
 		$response = new Vtiger_Response();

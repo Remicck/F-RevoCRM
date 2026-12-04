@@ -47,7 +47,7 @@ class Settings_Holidays_Record_Model extends Settings_Vtiger_Record_Model {
 		switch ($key) {
 			case 'holiday_date':
 				// 表示はユーザーの日付フォーマットに合わせる
-				return empty($value) ? '' : DateTimeField::convertToUserFormat($value);
+				return empty($value) ? '' : DateTimeField::convertToUserFormat((string) $value);
 			case 'day_type':
 				$types = Settings_Holidays_Module_Model::getDayTypes();
 				return isset($types[$value]) ? $types[$value] : $value;

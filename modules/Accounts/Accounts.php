@@ -1224,7 +1224,7 @@ class Accounts extends CRMEntity {
 
 	/**
 	* Function to get Account hierarchy of the given Account
-	* @param int $id - accountid
+	* @param int|string|null $id - accountid
 	* returns Account hierarchy in array format
 	* @return array{header: list<string>, entries: array<int|string, list<int|string|null>>}
 	*/

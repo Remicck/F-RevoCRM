@@ -114,7 +114,7 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
     
     /**
      * To update Assigned to with user who answered the call 
-     * @param int|string $userid
+     * @param int|string|null $userid 応答したユーザーが見つからないときは null（担当を空にする）
      * @return bool
      */
     public function updateAssignedUser($userid){
@@ -282,7 +282,8 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
         $entityfields = getEntityField($module);
         $querycolumnnames = implode(',', $lookupcolumns);
-        $entitycolumnnames = $entityfields['fieldname'];
+        // 項目が取れないときは、以前と同じく null（空文字として連結される）
+        $entitycolumnnames = $entityfields['fieldname'] ?? null;
 
         $query = "select id as id, $querycolumnnames, $entitycolumnnames as name ";
         $query .= " FROM vtiger_users";

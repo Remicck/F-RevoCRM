@@ -19,6 +19,9 @@ class Campaigns_Record_Model extends Vtiger_Record_Model {
 	public function getSelectedIdsList($relatedModuleName, $excludedIds = false) {
 		$db = PearDatabase::getInstance();
 
+		// 対象外のモジュールでは、未定義のときと同じく空文字のまま
+		$tableName = '';
+		$fieldName = '';
 		switch($relatedModuleName) {
 			case "Leads"		: $tableName = "vtiger_campaignleadrel";		$fieldName = "leadid";		break;
 			case "Accounts"		: $tableName = "vtiger_campaignaccountrel";		$fieldName = "accountid";	break;

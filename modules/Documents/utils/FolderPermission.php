@@ -52,8 +52,8 @@ class Documents_FolderPermission {
     /**
      * 指定ユーザーがドキュメントを参照できるか
      *
-     * @param int|string $notesId ドキュメントID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $notesId ドキュメントID（null は 0 として扱い、存在しないものとする）
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return bool 存在しない・削除済みのドキュメントは false
      */
     public static function canAccessDocument($notesId, $userId = null) {
@@ -93,7 +93,7 @@ class Documents_FolderPermission {
      * 参照できるドキュメントIDだけを取り出す
      *
      * @param array<int|string, int|string> $notesIds ドキュメントIDの配列
-     * @param int|null $userId
+     * @param int|string|null $userId
      * @return list<int> 参照できるIDの配列（順序は維持する）
      */
     public static function filterAccessibleDocuments($notesIds, $userId = null) {
@@ -114,7 +114,7 @@ class Documents_FolderPermission {
      * 電帳法情報の保存）はできない。
      *
      * @param int|string $notesId ドキュメントID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return bool 存在しない・削除済みのドキュメントは false
      */
     public static function canEditDocument($notesId, $userId = null) {
@@ -137,7 +137,7 @@ class Documents_FolderPermission {
      * 新規登録先・移動先の判定にも使う。
      *
      * @param int $folderId フォルダID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return bool
      */
     public static function canEditFolder($folderId, $userId = null) {
@@ -172,7 +172,7 @@ class Documents_FolderPermission {
      * オーナーはユーザー・役割・グループのいずれでも指定できる。
      *
      * @param int $folderId フォルダID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return bool
      */
     public static function canManageFolderPermissions($folderId, $userId = null) {
@@ -207,7 +207,7 @@ class Documents_FolderPermission {
      * 伴わない処理）で使う。
      *
      * @param int $folderId フォルダID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return bool
      */
     public static function canAccessFolder($folderId, $userId = null) {
@@ -242,8 +242,8 @@ class Documents_FolderPermission {
      * 入口から呼ぶ。可否の判定（can*）と止め方をここに揃えることで、
      * 入口ごとにメッセージや戻り値の扱いがばらつかないようにする。
      *
-     * @param int|string $notesId ドキュメントID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $notesId ドキュメントID（null は存在しないものとして参照できない）
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return void
      * @throws AppException 参照できない場合
      */
@@ -257,7 +257,7 @@ class Documents_FolderPermission {
      * 変更できなければ例外を投げる
      *
      * @param int|string $notesId ドキュメントID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return void
      * @throws AppException 変更できない場合
      */
@@ -274,7 +274,7 @@ class Documents_FolderPermission {
      * フォルダを参照できなければ例外を投げる
      *
      * @param int $folderId フォルダID
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return void
      * @throws AppException 参照できない場合
      */
@@ -337,7 +337,7 @@ class Documents_FolderPermission {
      * 画面から権限を指定して作る場合（FolderAPI）は、そちらの内容を優先する。
      *
      * @param int $folderId フォルダID
-     * @param int|null $userId 作成者。省略時は実行ユーザー
+     * @param int|string|null $userId 作成者。省略時は実行ユーザー
      * @return void
      */
     public static function applyDefaultPermissions($folderId, $userId = null) {
@@ -372,7 +372,7 @@ class Documents_FolderPermission {
      * フォルダ一覧でフォルダごとに問い合わせると件数分のクエリになるため、
      * まとめて取得して突き合わせる。
      *
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return list<int>|null フォルダIDの配列。管理者は null（すべて変更できる）
      */
     public static function getOwnedFolderIds($userId = null) {
@@ -385,7 +385,7 @@ class Documents_FolderPermission {
      * 一覧 API で行ごとに問い合わせると件数分のクエリになるため、
      * まとめて取得して突き合わせる。
      *
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return list<int>|null フォルダIDの配列。管理者は null（すべて変更できる）
      */
     public static function getEditableFolderIds($userId = null) {
@@ -396,7 +396,7 @@ class Documents_FolderPermission {
      * 指定した権限を持つフォルダIDの一覧を返す
      *
      * @param string $permissionType self::TYPE_EDIT または self::TYPE_OWNER
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return list<int>|null フォルダIDの配列。管理者は null（すべて対象）
      */
     private static function getFolderIdsByPermission($permissionType, $userId = null) {
@@ -501,7 +501,7 @@ class Documents_FolderPermission {
      *
      * @param string $folderColumn 判定に使うフォルダIDの列。
      *   SQL にそのまま埋め込むため、呼び出し側が定数で渡すこと（入力値を渡さない）
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return array{sql: string, params: list<int|string|null>} ['sql' => string, 'params' => array]
      *   sql は " AND EXISTS (...)" 形式。制限しない場合は空文字
      */
@@ -596,7 +596,7 @@ class Documents_FolderPermission {
      *
      * @param string $folderColumn 判定に使うフォルダIDの列
      *   （呼び出し側が定数で渡すこと）
-     * @param int|null $userId 省略時は実行ユーザー
+     * @param int|string|null $userId 省略時は実行ユーザー
      * @return string " AND EXISTS (...)" 形式。制限しない場合は空文字
      */
     public static function buildAccessibleConditionSql(
