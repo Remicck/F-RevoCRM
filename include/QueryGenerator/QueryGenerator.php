@@ -337,7 +337,9 @@ class QueryGenerator {
 			if(php7_count($filtercolumns) > 0) {
 				$this->startGroup('');
 				foreach ($filtercolumns as $index=>$filter) {
-					$nameComponents = explode(':',$filter['columnname']);
+					// 条件の列名・演算子は文字列として扱う（組み込み関数に渡したときと同じ変換）
+					$filter['comparator'] = $this->conditionValueToString($filter['comparator']);
+					$nameComponents = explode(':', $this->conditionValueToString($filter['columnname']));
 					// For Events "End Date & Time" field datatype should be DT. But, db will give D for due_date field
 					if($nameComponents[2] == 'due_date' && $nameComponents[3] == 'Events_End_Date_&_Time')
 						$nameComponents[4] = 'DT';
@@ -348,7 +350,7 @@ class QueryGenerator {
 					}
 					if(($nameComponents[4] == 'D' || $nameComponents[4] == 'DT') && in_array($filter['comparator'], $dateSpecificConditions)) {
 						$filter['stdfilter'] = $filter['comparator'];
-						$valueComponents = explode(',',$filter['value']);
+						$valueComponents = explode(',', $this->conditionValueToString($filter['value']));
 						if($filter['comparator'] == 'custom') {
 							if($nameComponents[4] == 'DT') {
 								$startDateTimeComponents = explode(' ',$valueComponents[0]);
@@ -379,7 +381,7 @@ class QueryGenerator {
 						$this->addCondition($name, $value, 'BETWEEN');
 					} else if($nameComponents[4] == 'DT' && ($filter['comparator'] == 'e' || $filter['comparator'] == 'n')) {
 						$filter['stdfilter'] = $filter['comparator'];
-						$dateTimeComponents = explode(' ',$filter['value']);
+						$dateTimeComponents = explode(' ', $this->conditionValueToString($filter['value']));
 						$filter['startdate'] = DateTimeField::convertToDBFormat($dateTimeComponents[0]);
 						$filter['enddate'] = DateTimeField::convertToDBFormat($dateTimeComponents[0]);
 
@@ -403,7 +405,7 @@ class QueryGenerator {
 							$this->addCondition($name, $value, 'BETWEEN');
 						}
 					} else if($nameComponents[4] == 'DT' && ($filter['comparator'] == 'a' || $filter['comparator'] == 'b')) {
-						$dateTime = explode(' ', $filter['value']);
+						$dateTime = explode(' ', $this->conditionValueToString($filter['value']));
 						$date = DateTimeField::convertToDBFormat($dateTime[0]);
 						$value = array();
 						$value[] = $this->fixDateTimeValue($name, $date, false);
@@ -421,13 +423,13 @@ class QueryGenerator {
 					}
 					$columncondition = $filter['column_condition'];
 					if(!empty($columncondition)) {
-						$this->addConditionGlue($columncondition);
+						$this->addConditionGlue($this->conditionValueToString($columncondition));
 					}
 				}
 				$this->endGroup();
-				$groupConditionGlue = $groupcolumns['condition'];
-				if(!empty($groupConditionGlue))
-					$this->addConditionGlue($groupConditionGlue);
+				// 最後のグループには condition が無い（Vtiger_Util_Helper::transferListSearchParamsToFilterCondition() が外す）
+				if(!empty($groupcolumns['condition']))
+					$this->addConditionGlue($groupcolumns['condition']);
 			}
 		}
 	}
@@ -637,6 +639,10 @@ class QueryGenerator {
 					$nameFieldList = explode(',',$nameFields);
 					foreach ($nameFieldList as $index=>$column) {
 						$referenceField = $meta->getFieldByColumnName($column);
+						if ($referenceField === null) {
+							// 名前項目の列が見つからないときは、元のコードと同じく Error で止める
+							throw new Error("Field for column $column not found in module $module");
+						}
 						$referenceTable = $referenceField->getTableName();
 						$tableIndexList = $meta->getEntityTableIndexList();
 						$referenceTableIndex = $tableIndexList[$referenceTable];
@@ -865,6 +871,10 @@ class QueryGenerator {
 									}
 								} else {
 									$referenceField = $meta->getFieldByColumnName($column);
+									if ($referenceField === null) {
+										// 名前項目の列が見つからないときは、元のコードと同じく Error で止める
+										throw new Error("Field for column $column not found in module $module");
+									}
 									$referenceTable = $referenceField->getTableName().$fieldName;
 								}
 								if(isset($moduleTableIndexList[$referenceTable])) {
@@ -906,7 +916,7 @@ class QueryGenerator {
 						$timeFieldColumnName = 'vtiger_activity.time_end';
 					}
 					if($operator == 'bw') {
-						$values = explode(',', $value);
+						$values = explode(',', $this->conditionValueToString($value));
 						$startDateValue = explode(' ', $values[0]);
 						$endDateValue = explode(' ', $values[1]);
 						if(php7_count($startDateValue) == 2 && php7_count($endDateValue) == 2) {
@@ -918,7 +928,7 @@ class QueryGenerator {
 						if(is_array($value)){
 							$value = $value[0];
 						}
-						$values = explode(' ', $value);
+						$values = explode(' ', $this->conditionValueToString($value));
 						if(php7_count($values) == 2) {
 								$fieldSql .= "$fieldGlue CAST(CONCAT($dateFieldColumnName,' ',$timeFieldColumnName) AS DATETIME) $valueSql ";
 						} else {
@@ -929,7 +939,7 @@ class QueryGenerator {
 					$value = $conditionInfo['value'];
 					$operator = strtolower($conditionInfo['operator']);
 					if($operator == 'bw') {
-						$values = explode(',', $value);
+						$values = explode(',', $this->conditionValueToString($value));
 						$startDateValue = explode(' ', $values[0]);
 						$endDateValue = explode(' ', $values[1]);
 						if($startDateValue[1] == '00:00:00' && ($endDateValue[1] == '00:00:00' || $endDateValue[1] == '23:59:59')) {
@@ -940,7 +950,7 @@ class QueryGenerator {
 					} elseif($operator == 'between' || $operator == 'notequal' || $operator == 'a' || $operator == 'b') {
 						$fieldSql .= "$fieldGlue ".$field->getTableName().'.'.$field->getColumnName().' '.$valueSql;
 					} else {
-						$values = explode(' ', $value);
+						$values = explode(' ', $this->conditionValueToString($value));
 						if($values[1] == '00:00:00') {
 							$fieldSql .= "$fieldGlue CAST(".$field->getTableName().'.'.$field->getColumnName()." AS DATE) $valueSql";
 						} else {
@@ -1075,7 +1085,8 @@ class QueryGenerator {
 			if(in_array($operator, array('s', 'ew', 'c', 'k')) || in_array($field->getFieldDataType(), $commaSeparatedFieldTypes) || ($field->getFieldName() == 'salutationtype') || ($field->getFieldDataType()=='reference' && in_array('Users', $field->getReferenceList()))) {
 			$valueArray = explode(',' , $value);
 			if ($field->getFieldDataType() == 'multipicklist' && in_array($operator, array('e', 'n'))) {
-				$valueArray = getCombinations($valueArray);
+				// explode() は要素を 1 つ以上返すため null にはならない（空配列を渡したときだけ null）
+				$valueArray = getCombinations($valueArray) ?? array();
 				foreach ($valueArray as $key => $value) {
 					$valueArray[$key] = ltrim($value, ' |##| ');
 				}
@@ -1093,19 +1104,21 @@ class QueryGenerator {
 		$sqlOperator = '';
 		if($operator == 'between' || $operator == 'bw' || $operator == 'notequal') {
 			if($field->getFieldName() == 'birthday') {
-				$valueArray[0] = getValidDBInsertDateTimeValue($valueArray[0]);
-				$valueArray[1] = getValidDBInsertDateTimeValue($valueArray[1]);
+				$valueArray[0] = getValidDBInsertDateTimeValue($this->conditionValueToString($valueArray[0]));
+				$valueArray[1] = getValidDBInsertDateTimeValue($this->conditionValueToString($valueArray[1]));
 				$sql[] = "BETWEEN DATE_FORMAT(".$db->quote($valueArray[0]).", '%m%d') AND ".
 						"DATE_FORMAT(".$db->quote($valueArray[1]).", '%m%d')";
 			} else {
 				if($this->isDateType($field->getFieldDataType())) {
+					$valueArray[0] = $this->conditionValueToString($valueArray[0]);
+					$valueArray[1] = $this->conditionValueToString($valueArray[1]);
 					$start = explode(' ', $valueArray[0]);
 					$end = explode(' ',$valueArray[1]);
 					if(($operator == 'between' || $operator == 'bw') && php7_count($start) == 2 && php7_count($end) == 2){
 							$valueArray[0] = getValidDBInsertDateTimeValue($start[0].' '.$start[1]);
 
 							if($start[0] == $end[0]){
-								$dateTime = new DateTime($valueArray[0]);
+								$dateTime = new DateTime((string) $valueArray[0]);
 								$nextDay = $dateTime->modify('+1 days');
 								$nextDay = strtotime($nextDay->format('Y-m-d H:i:s'))-1;
 								$nextDay = date('Y-m-d H:i:s', $nextDay);
@@ -1118,12 +1131,12 @@ class QueryGenerator {
 							}
 					}else{
 						$valueArray[0] = getValidDBInsertDateTimeValue($valueArray[0]);
-						$dateTimeStart = explode(' ',$valueArray[0]);
+						$dateTimeStart = explode(' ', (string) $valueArray[0]);
 						if($dateTimeStart[1] == '00:00:00' && $operator != 'between' && $field->getFieldDataType()=='date') {
 							$valueArray[0] = $dateTimeStart[0];
 						}
 						$valueArray[1] = getValidDBInsertDateTimeValue($valueArray[1]);
-						$dateTimeEnd = explode(' ', $valueArray[1]);
+						$dateTimeEnd = explode(' ', (string) $valueArray[1]);
 						if(($dateTimeEnd[1] == '00:00:00' || $dateTimeEnd[1] == '23:59:59') && $field->getFieldDataType()=='date' ) {
 							$valueArray[1] = $dateTimeEnd[0];
 						}
@@ -1142,7 +1155,7 @@ class QueryGenerator {
 		}
 		foreach ($valueArray as $value) {
 			if(!$this->isStringType($field->getFieldDataType())) {
-				$value = trim($value);
+				$value = trim($this->conditionValueToString($value));
 			}
 			if ($operator == 'empty' || $operator == 'y') {
 				if($this->isDateType($field->getFieldDataType())) {
@@ -1160,6 +1173,8 @@ class QueryGenerator {
 				}
 				continue;
 			}
+			// ここから先は文字列関数に渡すため文字列にする（組み込み関数に渡したときと同じ変換）
+			$value = $this->conditionValueToString($value);
 			if((strtolower(trim($value)) == 'null') ||
 					(trim($value) == '' && !$this->isStringType($field->getFieldDataType())) &&
 							($operator == 'e' || $operator == 'n')) {
@@ -1200,7 +1215,7 @@ class QueryGenerator {
 					}
 				}else{
 					$value = getValidDBInsertDateTimeValue($value);
-					$dateTime = explode(' ', $value);
+					$dateTime = explode(' ', (string) $value);
 					if($dateTime[1] == '00:00:00') {
 						$value = $dateTime[0];
 					}
@@ -1218,7 +1233,7 @@ class QueryGenerator {
 					$operator)) {
 				$value = "DATE_FORMAT(".$db->quote($value).", '%m%d')";
 			} else {
-				$value = $db->sql_escape_string($value);
+				$value = $db->sql_escape_string((string) $value);
 			}
 
 			if(trim($value) == '' && ($operator == 's' || $operator == 'ew' || $operator == 'c')
@@ -1303,8 +1318,7 @@ class QueryGenerator {
 				$sql[] = "IS NULL";
 			}
 
-			if( ($field->getFieldName() != 'birthday' || ($field->getFieldName() == 'birthday'
-							&& $this->isRelativeSearchOperators($operator)))){
+			if($field->getFieldName() != 'birthday' || $this->isRelativeSearchOperators($operator)){
 				$value = "'$value'";
 			}
 
@@ -1325,6 +1339,22 @@ class QueryGenerator {
 			}
 		}
 		return $sql;
+	}
+
+	/**
+	 * 条件の値を、文字列を受け取る組み込み関数に渡したときと同じ変換で文字列にする。
+	 * 配列など文字列にできない値は、組み込み関数に渡したときと同じく TypeError で止める
+	 * @param mixed $value
+	 * @return string
+	 */
+	protected function conditionValueToString($value) {
+		if (is_string($value)) {
+			return $value;
+		}
+		if (is_scalar($value) || $value === null || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		throw new TypeError('条件の値は文字列で渡す（' . gettype($value) . ' が渡された）');
 	}
 
 	/**
@@ -1492,7 +1522,10 @@ class QueryGenerator {
 		if(is_string($value)) {
 			$value = trim($value);
 		} elseif(is_array($value)) {
-			$value = array_map('trim', $value);
+			// 要素は trim() に渡したときと同じ変換で文字列にする
+			$value = array_map(function ($element) {
+				return trim($this->conditionValueToString($element));
+			}, $value);
 		}
 		return array('name'=>$fieldname,'value'=>$value,'operator'=>$operator);
 	}
@@ -1593,7 +1626,7 @@ class QueryGenerator {
 			}
 			foreach ($relatedConditionList as $index => $conditionInfo) {
 				$this->addRelatedModuleCondition($conditionInfo['relatedModule'],
-						$conditionInfo['conditionModule'], $conditionInfo['finalValue'],
+						$conditionInfo['conditionModule'], $this->conditionValueToString($conditionInfo['finalValue']),
 						$conditionInfo['SQLOperator']);
 				if($index < $noOfRelatedConditions - 1) {
 					$this->addConditionGlue(self::$AND);
@@ -1603,6 +1636,10 @@ class QueryGenerator {
 		} else {
 			if(isset($input['search_field']) && $input['search_field'] !="") {
 				$fieldName=vtlib_purify($input['search_field']);
+				if (!is_string($fieldName)) {
+					// 項目名が配列のときは、元のコードと同じく配列のキーに使えず TypeError で止める
+					throw new TypeError('Cannot access offset of type array on array');
+				}
 			} else {
 				return ;
 			}
@@ -1619,10 +1656,11 @@ class QueryGenerator {
 			if(isset($input['search_text']) && $input['search_text']!="") {
 				// search other characters like "|, ?, ?" by jagi
 				$value = $input['search_text'];
-				$stringConvert = function_exists("iconv") ? @iconv("UTF-8",$default_charset,$value)
+				$stringConvert = function_exists("iconv") ? @iconv("UTF-8",$default_charset,$this->conditionValueToString($value))
 						: $value;
 				if(!$this->isStringType($type)) {
-					$value=trim($stringConvert);
+					// iconv() が失敗したとき（false）は trim() に渡したときと同じく空文字になる
+					$value=trim($this->conditionValueToString($stringConvert));
 				}
 
 				if($type == 'picklist') {
@@ -1652,8 +1690,8 @@ class QueryGenerator {
 				}
 			}
 			if(!empty($input['operator'])) {
-				$operator = $input['operator'];
-			} elseif(trim(strtolower($value)) == 'null'){
+				$operator = $this->conditionValueToString($input['operator']);
+			} elseif(trim(strtolower($this->conditionValueToString($value))) == 'null'){
 				$operator = 'e';
 			} else {
 				if(!$this->isNumericType($type) && !$this->isDateType($type)) {
@@ -1769,10 +1807,18 @@ class QueryGenerator {
 		$nameFieldList = explode(',',$this->getModuleNameFields($this->module));
 		foreach ($nameFieldList as $nameList) {
 			$field = $this->meta->getFieldByColumnName($nameList);
+			if ($field === null) {
+				// 名前項目の列が見つからないときは、元のコードと同じく Error で止める
+				throw new Error("Field for column $nameList not found in module {$this->module}");
+			}
 			$this->fields[] = $field->getFieldName();
 		}
 		foreach ($fieldList as $index => $field) {
 			$fieldName = $this->meta->getFieldByColumnName($field);
+			if ($fieldName === null) {
+				// 列が見つからないときは、元のコードと同じく Error で止める
+				throw new Error("Field for column $field not found in module {$this->module}");
+			}
 			$this->fields[] = $fieldName->getFieldName();
 			if($index > 0) {
 				$this->addConditionGlue(self::$OR);

@@ -165,6 +165,10 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						$this->addCondition($name, $value, 'BETWEEN');
 					} else if (($nameComponents[4] == 'D' || $nameComponents[4] == 'DT') && in_array($filter['comparator'], $specialDateTimeConditions)) {
 						$values = self::getSpecialDateConditionValue($filter['comparator'], $filter['value'], $nameComponents[4], true);
+						if ($values === '') {
+							// 未知の演算子のときは、元のコードと同じく文字列への添字アクセスと同じ TypeError で止める
+							throw new TypeError('Cannot access offset of type string on string');
+						}
 						$this->addCondition($name, $values['date'], $values['comparator']);
 					} else if ($nameComponents[4] == 'DT' && ($filter['comparator'] == 'e' || $filter['comparator'] == 'n')) {
 						$filter['stdfilter'] = $filter['comparator'];
@@ -221,9 +225,9 @@ class EnhancedQueryGenerator extends QueryGenerator {
 					}
 				}
 				$this->endGroup();
-				$groupConditionGlue = $groupcolumns['condition'];
-				if ($groupConditionGlue) {
-					$this->addConditionGlue($groupConditionGlue);
+				// 最後のグループには condition が無い（Vtiger_Util_Helper::transferListSearchParamsToFilterCondition() が外す）
+				if (!empty($groupcolumns['condition'])) {
+					$this->addConditionGlue($groupcolumns['condition']);
 				}
 			}
 		}
@@ -388,6 +392,10 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						$nameFieldList = explode(',', $nameFields);
 						foreach ($nameFieldList as $index => $column) {
 							$referenceField = $meta->getFieldByColumnName($column);
+							if ($referenceField === null) {
+								// 名前項目の列が見つからないときは、元のコードと同じく Error で止める
+								throw new Error("Field for column $column not found in module $module");
+							}
 							$referenceTable = $referenceField->getTableName();
 							$tableIndexList = $meta->getEntityTableIndexList();
 							$referenceTableIndex = $tableIndexList[$referenceTable];
@@ -761,7 +769,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						$timeFieldColumnName = 'vtiger_activity.time_end';
 					}
 					if ($operator == 'bw') {
-						$values = explode(',', $value);
+						$values = explode(',', $this->conditionValueToString($value));
 						$startDateValue = explode(' ', $values[0]);
 						$endDateValue = explode(' ', $values[1]);
 						if (php7_count($startDateValue) == 2 && php7_count($endDateValue) == 2) {
@@ -773,7 +781,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 						if (is_array($value)) {
 							$value = $value[0];
 						}
-						$values = explode(' ', $value);
+						$values = explode(' ', $this->conditionValueToString($value));
 						if (php7_count($values) == 2) {
 							$fieldSql .= "$fieldGlue CAST(CONCAT($dateFieldColumnName,' ',$timeFieldColumnName) AS DATETIME) $valueSql ";
 						} else {
@@ -783,7 +791,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 				} elseif ($field->getFieldDataType() == 'datetime') {
 					$value = $conditionInfo['value'];
 					if ($operator == 'bw') {
-						$values = explode(',', $value);
+						$values = explode(',', $this->conditionValueToString($value));
 						$startDateValue = explode(' ', $values[0]);
 						$endDateValue = explode(' ', $values[1]);
 						if (empty($startDateValue[1]) && empty($endDateValue[1])) {
@@ -794,7 +802,7 @@ class EnhancedQueryGenerator extends QueryGenerator {
 					} elseif ($operator == 'between' || $operator == 'notequal' || $operator == 'a' || $operator == 'b') {
 						$fieldSql .= "$fieldGlue ".$tableName.'.'.$field->getColumnName().' '.$valueSql;
 					} else {
-						$values = explode(' ', $value);
+						$values = explode(' ', $this->conditionValueToString($value));
 						if ($values[1] == '00:00:00') {
 							$fieldSql .= "$fieldGlue CAST(".$$tableName.'.'.$field->getColumnName()." AS DATE) $valueSql";
 						} else {

@@ -106,8 +106,12 @@ class RelatedListViewSession {
 	public static function getCurrentPage($relationId) {
 		global $currentModule;
 
-		if(!empty($_SESSION['rlvs'][$currentModule][$relationId]['start'])){
-			return $_SESSION['rlvs'][$currentModule][$relationId]['start'];
+		// セッションに保存した開始ページ（$_SESSION['rlvs'][モジュール名][関連 ID]['start']）があれば使う
+		$relatedListState = $_SESSION['rlvs'] ?? null;
+		$moduleState = is_array($relatedListState) ? ($relatedListState[$currentModule] ?? null) : null;
+		$relationState = is_array($moduleState) ? ($moduleState[$relationId] ?? null) : null;
+		if(is_array($relationState) && !empty($relationState['start'])){
+			return $relationState['start'];
 		}
 		return 1;
 	}

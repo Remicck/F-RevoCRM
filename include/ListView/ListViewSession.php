@@ -52,13 +52,26 @@ class ListViewSession {
 	}
 
 	/**
+	 * セッションに保存した、モジュールの一覧の状態（$_SESSION['lvs'][モジュール名]）を返す。無ければ空の配列
+	 * @param string $module
+	 * @return array<mixed>
+	 */
+	private static function getModuleListViewState($module) {
+		$listViewState = $_SESSION['lvs'] ?? null;
+		$moduleState = is_array($listViewState) ? ($listViewState[$module] ?? null) : null;
+		return is_array($moduleState) ? $moduleState : array();
+	}
+
+	/**
 	 * @param string $currentModule
-	 * @param int|string $viewId
+	 * @param int|string|null $viewId CustomView::getViewId() の値（ビューが無ければ null）
 	 * @return mixed セッションに保存した開始ページ（無ければ 1）
 	 */
 	public static function getCurrentPage($currentModule,$viewId){
-		if(!empty($_SESSION['lvs'][$currentModule][$viewId]['start'])){
-			return $_SESSION['lvs'][$currentModule][$viewId]['start'];
+		$moduleState = self::getModuleListViewState($currentModule);
+		$viewState = $moduleState[$viewId] ?? null;
+		if(is_array($viewState) && !empty($viewState['start'])){
+			return $viewState['start'];
 		}
 		return 1;
 	}
@@ -99,10 +112,21 @@ class ListViewSession {
 		$cv = new CustomView();
 		$viewId = $cv->getViewId($currentModule);
 		if(!empty($_SESSION[$currentModule.'_DetailView_Navigation'.$viewId])){
-			$recordNavigationInfo = Zend_Json::decode($_SESSION[$currentModule.'_DetailView_Navigation'.$viewId]);
+			$navigationJson = $_SESSION[$currentModule.'_DetailView_Navigation'.$viewId];
+			if (!is_string($navigationJson)) {
+				// このクラスが JSON 文字列を保存する。文字列でないときは json_decode() と同じく TypeError で止める
+				throw new TypeError('json_decode(): Argument #1 ($json) must be of type string, ' . get_debug_type($navigationJson) . ' given');
+			}
+			$recordNavigationInfo = Zend_Json::decode($navigationJson);
 			$pageNumber =0;
-			if(php7_count($recordNavigationInfo) == 1){
+			if(!is_array($recordNavigationInfo)){
+				// 復元できないときは使い回さない（反復するものが無い）
+			}elseif(php7_count($recordNavigationInfo) == 1){
 				foreach ($recordNavigationInfo as $recordIdList) {
+					if (!is_array($recordIdList)) {
+						// 配列でないときは、元のコードと同じく in_array() と同じ TypeError で止める
+						throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, ' . get_debug_type($recordIdList) . ' given');
+					}
 					if(in_array($currentRecordId,$recordIdList)){
 						$reUseData = true;
 					}
@@ -113,6 +137,10 @@ class ListViewSession {
 				// 現在のレコードが見つからないときは未定義の変数（null）を比較していたため、null で初期化する
 				$searchKey = null;
 				foreach ($recordNavigationInfo as $start=>$recordIdList){
+					if (!is_array($recordIdList)) {
+						// 配列でないときは反復するものが無い
+						continue;
+					}
 					foreach ($recordIdList as $index=>$recordId) {
 						$recordList[] = $recordId;
 						$recordPageMapping[$recordId] = $start;
@@ -131,11 +159,19 @@ class ListViewSession {
 		$list_query = $_SESSION[$currentModule.'_listquery'];
 
 		if($reUseData === false && !empty($list_query)){
+			if (!is_string($list_query)) {
+				// setSessionQuery() が SQL の文字列を保存する。文字列でないときは処理しない
+				throw new TypeError('List query in session must be a string, ' . get_debug_type($list_query) . ' given');
+			}
 			$recordNavigationInfo = array();
 			if(!empty($_REQUEST['start'])){
 				$start = ListViewSession::getRequestStartPage();
 			}else{
 				$start = ListViewSession::getCurrentPage($currentModule,$viewId);
+				if (!is_int($start) && !is_float($start) && !is_numeric($start)) {
+					// 開始ページは getRequestCurrentPage() が整数で保存する。数値でないときは計算と同じく TypeError で止める
+					throw new TypeError('Unsupported operand types: ' . get_debug_type($start) . ' - int');
+				}
 			}
 			$startRecord = (($start - 1) * $list_max_entries_per_page) - $bufferRecordCount;
 			if($startRecord < 0){
@@ -148,7 +184,7 @@ class ListViewSession {
 			if($currentModule=='Documents' && !empty($folderId)){
 				/** @var Documents $instance CRMEntity::getInstance('Documents') は Documents を返す */
 				$list_query = preg_replace("/[\n\r\s]+/"," ",$list_query);
-				$list_query = explode('ORDER BY', $list_query);
+				$list_query = explode('ORDER BY', (string) $list_query);
                 $default_orderby = $list_query[1];
 				$list_query = $list_query[0];
 				$list_query .= " AND vtiger_notes.folderid=$folderId";
@@ -236,8 +272,13 @@ class ListViewSession {
 				$start = 1;
 			}
 			$start = ceil((float) $start);
-		}else if(!empty($_SESSION['lvs'][$currentModule][$viewid]['start'])){
-			$start = $_SESSION['lvs'][$currentModule][$viewid]['start'];
+		}else{
+			// セッションに保存した開始ページがあれば使う
+			$moduleState = self::getModuleListViewState($currentModule);
+			$viewState = $moduleState[$viewid] ?? null;
+			if(is_array($viewState) && !empty($viewState['start'])){
+				$start = $viewState['start'];
+			}
 		}
 		if(!$queryMode) {
 			$_SESSION['lvs'][$currentModule][$viewid]['start'] = intval($start);
@@ -265,9 +306,10 @@ class ListViewSession {
 	 * @return bool
 	 */
 	function hasViewChanged($currentModule) {
-		if(empty($_SESSION['lvs'][$currentModule]['viewname'])) return true;
+		$moduleState = self::getModuleListViewState($currentModule);
+		if(empty($moduleState['viewname'])) return true;
 		if(empty($_REQUEST['viewname'])) return false;
-		if($_REQUEST['viewname'] != $_SESSION['lvs'][$currentModule]['viewname']) return true;
+		if($_REQUEST['viewname'] != $moduleState['viewname']) return true;
 		return false;
 	}
 
@@ -287,8 +329,9 @@ class ListViewSession {
 	 * @return mixed セッションに保存したフィルタ ID（無ければ null）
 	 */
 	public static function getCurrentView($module) {
-		if(!empty($_SESSION['lvs'][$module]['viewname'])) {
-			return $_SESSION['lvs'][$module]['viewname'];
+		$moduleState = self::getModuleListViewState($module);
+		if(!empty($moduleState['viewname'])) {
+			return $moduleState['viewname'];
 		}
 	}
 }
