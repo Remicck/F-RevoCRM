@@ -61,6 +61,10 @@ parameters:
             - modules/Reports/AdvancedFilter.php
             - modules/Invoice/CreatePDF.php
             - modules/Quotes/CreatePDF.php
+            # - include/utils の 2 つは、どこからも読み込まれず関数も呼ばれていない古いエクスポート処理
+            #   （存在しない setCurrentLanguage()・Smarty_setup.php を使う）
+            - include/utils/export.php
+            - include/utils/ExportRecords.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
