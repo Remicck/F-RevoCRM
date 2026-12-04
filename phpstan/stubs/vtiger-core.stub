@@ -4,6 +4,8 @@
 // コア（includes/ vtlib/ modules/Vtiger/）は改変しない方針のため、コアの PHPDoc が
 // 誤っていて解析を誤らせるものは、ここで正しい型を与えて上書きする。
 // 宣言（引数の数・既定値）は本体と同じにし、型の PHPDoc だけを変えること。
+// stub の検証は stub に書いたクラスしか知らないため、stub に無いクラスへの extends は書かない
+// （書くと class.notFound になる。継承関係は本体のものが使われる）。引数の型宣言に使うクラスは下の空の宣言で知らせる。
 
 /**
  * グローバル変数を取得・設定する（includes/runtime/Globals.php）。
@@ -84,11 +86,45 @@ class Vtiger_Functions {
 	public static function getUserSpecificTableName($moduleName) {}
 
 	/**
+	 * $moduleName は strtolower() に渡すだけで（結果は使われない）、null も '' として扱われる
+	 * （getTabModuleName() が null を返す経路から渡される）。
+	 *
 	 * @param string $tableName
-	 * @param string $moduleName
+	 * @param string|null $moduleName
 	 * @return bool
 	 */
 	public static function isUserSpecificFieldTable($tableName, $moduleName) {}
+
+	/**
+	 * 本体に PHPDoc が無い。EmailTemplate でマージタグを置き換えた本文を返す。
+	 * $description は explode()・preg_replace() に渡すだけで、null は '' と同じに扱われる。
+	 * $id は str_replace() とレコードの取得に使うだけで、null のときは該当レコードなしになる。
+	 * $parent_type（モジュール名）は EmailTemplate の処理でモジュールのハンドラを取得するため、null は受け付けない。
+	 *
+	 * @param string|null $description
+	 * @param int|string|null $id
+	 * @param string $parent_type
+	 * @param bool $removeTags
+	 * @return string
+	 */
+	static function getMergedDescription($description, $id, $parent_type, $removeTags = false) {}
+
+	/**
+	 * 本体に PHPDoc が無い。getOwnerRecordLabels() の最初の値（無ければ null）を返す。
+	 *
+	 * @param int|string|array<int|string>|null $id
+	 * @return string|null
+	 */
+	static function getOwnerRecordLabel($id) {}
+
+	/**
+	 * 本体に PHPDoc が無い。ユーザー（無ければグループ）の表示名を ID をキーにして返す。
+	 * 値は computeCRMRecordLabels() が implode() で作る文字列。配列でない ID は array($ids) にする。
+	 *
+	 * @param int|string|array<int|string>|null $ids
+	 * @return array<int|string, string>
+	 */
+	static function getOwnerRecordLabels($ids) {}
 
 	/**
 	 * @param string $value
@@ -140,7 +176,9 @@ class Vtiger_Functions {
 	/**
 	 * 本体の PHPDoc は `@return Array` と `@return Boolean` の 2 行で、型が正しく読まれない。
 	 *
-	 * @param string $string "名前<メールアドレス>" の形式の文字列
+	 * preg_match() に渡すだけで、null は '' と同じに扱われる（形式に合わないので false を返す）。
+	 *
+	 * @param string|null $string "名前<メールアドレス>" の形式の文字列
 	 * @return array{name: string, email: string}|false 形式に合わないときは false
 	 */
 	static function extractNameEmail($string) {}
@@ -165,7 +203,10 @@ class Vtiger_Util_Helper {
 
 class Vtiger_Widget_Model {
 	/**
-	 * @param int|string $reportId
+	 * 値はプレースホルダで DELETE の条件に渡すだけで、null のときは一致する行が無く何もしない
+	 * （Vtiger_Record_Model::getId() の値がそのまま渡される）。
+	 *
+	 * @param int|string|null $reportId
 	 * @return void
 	 */
 	public static function deleteChartReportWidgets($reportId) {}
@@ -208,6 +249,15 @@ class Vtiger_Record_Model extends Vtiger_Base_Model {
 	 * @return $this
 	 */
 	public function setModule($moduleName) {}
+
+	/**
+	 * 本体に PHPDoc が無い。vtiger_attachments と vtiger_seattachmentsrel を結合した行
+	 * （PearDatabase::fetch_array() の値。列名のキーと数値のキーの両方を持つ）の一覧を返す。
+	 *
+	 * @param int|string|false $attachmentId false なら全添付ファイル
+	 * @return list<array<int|string, string|null>>
+	 */
+	public function getFileDetails($attachmentId = false) {}
 }
 
 
@@ -228,6 +278,16 @@ class Vtiger_ListView_Model extends Vtiger_Base_Model {
 	 * @return Vtiger_ListView_Model
 	 */
 	public static function getCleanInstance($moduleName) {}
+
+	/**
+	 * 本体の PHPDoc は `@return array`（値の型が無い）。配列・JSON 文字列・項目名の文字列のどれも受け付け、
+	 * field（trim した文字列）と order（'ASC' か 'DESC'）を持つ配列の一覧に整えて返す。
+	 *
+	 * @param mixed $rawSortConditions
+	 * @param string $defaultOrder
+	 * @return list<array{field: string, order: 'ASC'|'DESC'}>
+	 */
+	public static function cleanSortConditions($rawSortConditions, $defaultOrder = 'ASC') {}
 }
 
 
@@ -242,4 +302,129 @@ class Vtiger_Viewer {
 	 * @return ($fetch is true ? string|false : bool)
 	 */
 	public function view($templateName, $moduleName='', $fetch=false) {}
+}
+
+
+/**
+ * リクエスト（includes/http/Request.php）。型を変えるメソッドは無く、stub の引数の型宣言（本体と同じ）に
+ * 使うために宣言だけを置く。
+ */
+class Vtiger_Request {}
+
+
+class Vtiger_Module_Model {
+	/**
+	 * 本体の PHPDoc は `@return <Array of Vtiger_Field_Model>`（型として読めない）。
+	 * Vtiger_Field_Model::getAllForModule() の項目のうち、ブロックに属するものを項目名をキーにして返す。
+	 * $blockInstance は使われていない。
+	 *
+	 * @param mixed $blockInstance
+	 * @return array<string, Vtiger_Field_Model>
+	 */
+	public function getFields($blockInstance=false) {}
+
+	/**
+	 * 本体の PHPDoc は `@return <Array of Vtiger_Field_Model>`（型として読めない）。
+	 * getFields() のうち、データ型が $type（配列でなければ array($type) にする）に含まれるものを、項目名をキーにして返す。
+	 *
+	 * @param string|array<string> $type
+	 * @return array<string, Vtiger_Field_Model>
+	 */
+	public function getFieldsByType($type) {}
+
+	/**
+	 * 本体の PHPDoc は `@return <String>`。$owner が空でなく管理者のとき、または空でないときは 'smownerid = ...' の条件を返す。
+	 * $owner が空で、モジュールの共有設定が非公開でないか管理者のときは条件の変数が設定されず null を返す
+	 * （呼び出し側は empty() で確かめてから使う）。
+	 *
+	 * @param int|string|null $owner 担当者 ID（空なら絞り込まない）
+	 * @return string|null
+	 */
+	public function getOwnerWhereConditionForDashBoards ($owner) {}
+}
+
+
+class Vtiger_Field_Model {
+	/**
+	 * 本体の PHPDoc は `@param <String>`・`@return <String>`（型として読めない）。
+	 * UIType ごとの getDisplayValue() に処理を任せる。Vtiger_Base_UIType::getDisplayValue() は値をそのまま返すため、
+	 * 値も戻り値も文字列とは限らない（数値・null・配列もありうる）。
+	 *
+	 * @param mixed $value
+	 * @param int|string|bool|null $record レコード ID（コアの UIType では使われない。getId() の null や true も渡される）
+	 * @param Vtiger_Record_Model|false $recordInstance
+	 * @param bool $removeTags
+	 * @return mixed
+	 */
+	public function getDisplayValue($value, $record=false, $recordInstance = false, $removeTags = false) {}
+}
+
+
+class Vtiger_Percentage_UIType {
+	/**
+	 * 本体に PHPDoc が無い。str_replace() で ',' を '.' にし、数値なら decimalFormat()（末尾の 0 を削る）、
+	 * 数値でなければ decimalFormat(null) の '' を返す。戻り値は常に文字列。
+	 *
+	 * @param string|int|float|null $value
+	 * @param int|string|bool|null $record 使われない
+	 * @param Vtiger_Record_Model|false $recordInstance 使われない
+	 * @return string
+	 */
+	public function getDisplayValue($value, $record = false, $recordInstance = false) {}
+}
+
+
+class Vtiger_List_View {
+	/**
+	 * 本体の PHPDoc は `@return total number of pages` で、存在しない total クラスと解釈されていた。
+	 * 実装はページ数と件数を Vtiger_Response で出力するだけで、値を返さない。
+	 *
+	 * @return void
+	 */
+	function getPageCount(Vtiger_Request $request) {}
+}
+
+
+class Vtiger_Popup_View {
+	/**
+	 * 本体の PHPDoc は `@return total number of pages` で、存在しない total クラスと解釈されていた。
+	 * 実装はページ数と件数を Vtiger_Response で出力するだけで、値を返さない。
+	 *
+	 * @return void
+	 */
+	function getPageCount(Vtiger_Request $request) {}
+}
+
+
+class Vtiger_MassActionAjax_View {
+	/**
+	 * 本体の PHPDoc は `@return integer` だが、レコード ID の配列を返す。
+	 * selected_ids（リクエストの値。JSON の配列を decode したもの）が空でなければそのまま返し、
+	 * そうでなければ関連元レコードの getSelectedIdsList() か CustomView_Record_Model::getRecordIds() の値を返す。
+	 * カスタムビューが取得できないときは何も返さない（null）。
+	 * selected_ids はリクエストの値のため、要素の型は決まらない。
+	 *
+	 * @param string|false $module
+	 * @return array<mixed>|null
+	 */
+	function getRecordsListFromRequest(Vtiger_Request $request, $module = false) {}
+}
+
+
+class Vtiger_Cron {
+	/**
+	 * 本体の PHPDoc に型が無い。vtiger_cron_task.name を decode_html() した文字列。
+	 *
+	 * @return string
+	 */
+	function getName() {}
+
+	/**
+	 * 本体の PHPDoc は `@param string|array`・`@return array`。配列でなければ (string) にして ',' で分け、
+	 * 0〜6 の数値だけを整数にして（重複を除き昇順で）返す。null は '' と同じで空の配列になる。
+	 *
+	 * @param array<int|string, int|string|null>|string|int|null $weekdays
+	 * @return list<int>
+	 */
+	static function parseWeekdays($weekdays) {}
 }

@@ -416,6 +416,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$value of method Vtiger_Percentage_UIType\\:\\:getDisplayValue\\(\\) expects float\\|int\\|string\\|null, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/InventoryPDFController.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arg1 of function max expects non\\-empty\\-array, list\\<int\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -662,12 +668,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -795,12 +795,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$viewId of method QueryGenerator\\:\\:initForCustomViewById\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$moduleName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/QueryGenerator/QueryGenerator.php',
@@ -1574,7 +1568,25 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObjectMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fileData of function vtws_filedetails expects array\\<string, string\\|null\\>\\|false\\|null, non\\-empty\\-array\\<mixed, mixed\\> given\\.$#',
+	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, string\\|null\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fileData of function vtws_filedetails expects array\\<string, string\\|null\\>\\|false\\|null, array\\<int\\|string, string\\|null\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fileData of function vtws_filedetails expects array\\<string, string\\|null\\>\\|false\\|null, non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerModuleOperation.php',
@@ -1988,8 +2000,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/BusinessDay.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
+	'message' => '#^Method FR_CronDispatcher\\:\\:getLogBaseName\\(\\) should return string but returns string\\|null\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/CronDispatcher.php',
 ];
@@ -3224,12 +3236,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method CustomView_Record_Model\\:\\:getSortConditions\\(\\) should return list\\<array\\{field\\: string, order\\: \'ASC\'\\|\'DESC\'\\}\\> but returns array\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset int\\<0, max\\> might not exist on list\\<string\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -3245,12 +3251,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method CustomView_Record_Model\\:\\:setModule\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sortConditions of method CustomView_Record_Model\\:\\:filterSortConditionsBySelectableFields\\(\\) expects list\\<array\\{field\\: string, order\\: \'ASC\'\\|\'DESC\'\\}\\>, array given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -3270,6 +3270,12 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$attachmentId of method Vtiger_Record_Model\\:\\:getFileDetails\\(\\) expects int\\|string\\|false, mixed given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/CustomerPortal/apis/DownloadFile.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|null given\\.$#',
@@ -3296,6 +3302,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/Documents.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Documents_Field_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Field.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -3312,6 +3324,60 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/ListView.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Return type \\(array\\<int\\|string, string\\|null\\>\\) of method Documents_Record_Model\\:\\:getFileDetails\\(\\) should be compatible with return type \\(list\\<array\\<int\\|string, string\\|null\\>\\>\\) of method Vtiger_Record_Model\\:\\:getFileDetails\\(\\)$#',
+	'identifier' => 'method.childReturnType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'attachmentsid\' does not exist on list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'attachmentsid\' does not exist on non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'name\' does not exist on list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 2,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'name\' does not exist on non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'path\' does not exist on list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'path\' does not exist on non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'storedname\' does not exist on non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'type\' does not exist on list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
@@ -3458,6 +3524,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Method Faq_Field_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Faq/models/Field.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$scopes of method Google_Client\\:\\:setScopes\\(\\) expects array, string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3530,10 +3602,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/HelpDesk/dashboards/OpenTickets.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and 0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
+	'message' => '#^Method HelpDesk_Field_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/HelpDesk/models/Module.php',
+	'path' => __DIR__ . '/modules/HelpDesk/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of function isToDoPermittedBySharing expects int\\|string, string\\|null given\\.$#',
@@ -3782,12 +3854,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method Import_List_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:deleteFile\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -3902,18 +3968,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:get\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of method Vtiger_Base_Model\\:\\:set\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$keys of function array_fill_keys expects an array of values castable to string, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -3939,12 +3993,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$fieldname of function getFieldVisibilityPermission expects string, int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
@@ -3992,12 +4040,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method Inventory_SubProductsPopup_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'invoicestatus\' might not exist on array\\<int\\|string, array\\<int\\|string, mixed\\>\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -4014,12 +4056,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Invoice/InvoiceHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and 0\\|0\\.0\\|array\\{\\}\\|string\\|false\\|null results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$element of function vtws_convertlead expects array\\{leadId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, imageAttachmentId\\?\\: mixed, entities\\: array\\<string, array\\<string, mixed\\>\\>\\}, array\\{transferRelatedRecordsTo\\: mixed, assignedTo\\: string, leadId\\: string, imageAttachmentId\\: mixed, entities\\?\\: non\\-empty\\-array\\{Accounts\\?\\: non\\-empty\\-array, Contacts\\?\\: non\\-empty\\-array, Potentials\\?\\: non\\-empty\\-array\\}\\} given\\.$#',
@@ -4052,6 +4088,42 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Offset \'attachmentsid\' does not exist on non\\-empty\\-array\\<\'attachment\'\\|\'docid\'\\|\'fileid\'\\|int\\<0, max\\>, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'attachmentsid\' does not exist on non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'crmid\' does not exist on non\\-empty\\-array\\<\'fileid\'\\|int\\<0, max\\>, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'name\' does not exist on non\\-empty\\-array\\<\'attachment\'\\|\'docid\'\\|\'fileid\'\\|int\\<0, max\\>, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'name\' does not exist on non\\-empty\\-array\\<\'docid\'\\|\'fileid\'\\|int\\<0, max\\>, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Offset \'path\' does not exist on non\\-empty\\-array\\<\'attachment\'\\|\'docid\'\\|\'fileid\'\\|int\\<0, max\\>, mixed\\>\\.$#',
+	'identifier' => 'offsetAccess.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Mailer\\:\\:\\$Signature\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -4062,18 +4134,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$items_list of function generateQuestionMarks expects array\\<mixed\\>\\|string\\|null, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$params of method PearDatabase\\:\\:pquery\\(\\) expects array\\<mixed\\>\\|null, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/MassActionAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_flip expects array\\<int\\|string\\>, array\\<string, string\\|null\\> given\\.$#',
@@ -4376,10 +4436,40 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Call to function is_array\\(\\) with array\\<int\\|string, string\\|null\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$fileName of method ModComments_Record_Model\\:\\:trimFileName\\(\\) expects string\\|false, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method ModTracker_Field_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/ModTracker/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Record_Model\\:\\:\\$id\\.$#',
@@ -4422,12 +4512,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Portal/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Return type \\(void\\) of method Portal_ListAjax_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_List_View\\:\\:getPageCount\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Portal/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'sales_stage\' might not exist on array\\<int\\|string, array\\<int\\|string, mixed\\>\\>\\|null\\.$#',
@@ -5198,6 +5282,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/actions/Save.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to int\\.$#',
+	'identifier' => 'cast.int',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Offset \'comparator\' might not exist on array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{columnname\\: string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -5280,12 +5370,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$reportId of static method Vtiger_Widget_Model\\:\\:deleteChartReportWidgets\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<string\\>\\|string results in an error\\.$#',
@@ -5714,18 +5798,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/actions/UpdateSequence.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Settings_CronTasks_Record_Model\\:\\:getRunOnWeekdays\\(\\) should return list\\<int\\> but returns array\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$weekdays of static method Vtiger_Cron\\:\\:parseWeekdays\\(\\) expects array\\|string, array\\<int\\|string, int\\|string\\>\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static call to instance method Settings_EmailTemplates_Module_Model\\:\\:getAll\\(\\)\\.$#',
 	'identifier' => 'method.staticCall',
 	'count' => 1,
@@ -5742,6 +5814,12 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/LayoutEditor/models/Field.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Return type \\(array\\<string, array\\<int\\|string, Settings_Leads_Field_Model\\>\\>\\) of method Settings_Leads_Module_Model\\:\\:getFields\\(\\) should be compatible with return type \\(array\\<string, Vtiger_Field_Model\\>\\) of method Vtiger_Module_Model\\:\\:getFields\\(\\)$#',
+	'identifier' => 'method.childReturnType',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Settings/Leads/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Part \\$enabled \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
@@ -5898,6 +5976,12 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/helpers/MultiFactorAuthentication.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Method Users_Field_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
+	'identifier' => 'return.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/models/Field.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Users_ListView_Model\\:\\:getQuery\\(\\) should return string but returns string\\|null\\.$#',
@@ -6230,6 +6314,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ids of static method Vtiger_Functions\\:\\:getOwnerRecordLabels\\(\\) expects array\\<int\\|string\\>\\|int\\|string\\|null, float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, float\\|int\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6248,14 +6338,20 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
 	'identifier' => 'booleanAnd.alwaysFalse',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'attachmentsid\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
+	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-list\\<array\\<int\\|string, string\\|null\\>\\> will always evaluate to true\\.$#',
+	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
@@ -6266,13 +6362,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of static method Vtiger_Functions\\:\\:extractNameEmail\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$attachmentId of method ModComments_Record_Model\\:\\:uploadAndSaveFile\\(\\) expects int\\|string, mixed given\\.$#',
+	'message' => '#^Parameter \\#2 \\$attachmentId of method ModComments_Record_Model\\:\\:uploadAndSaveFile\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
@@ -6374,6 +6464,12 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Parameter \\#1 \\$ids of static method Vtiger_Functions\\:\\:getOwnerRecordLabels\\(\\) expects array\\<int\\|string\\>\\|int\\|string\\|null, float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string\\|true given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -6440,10 +6536,22 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Possibly invalid array key type float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string\\|true\\.$#',
+	'identifier' => 'offsetAccess.invalidOffset',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$vtEntityDelta might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
+];
+$ignoreErrors[] = [
+	'message' => '#^Cannot cast mixed to string\\.$#',
+	'identifier' => 'cast.string',
+	'count' => 3,
+	'path' => __DIR__ . '/tests/Unit/Vtiger/Models/FieldDisplayValueRemoveTagsTest.php',
 ];
 
 return ['parameters' => ['ignoreErrors' => $ignoreErrors]];
