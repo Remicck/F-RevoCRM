@@ -243,7 +243,7 @@ function setMailerProperties($mail,$subject,$contents,$from_email,$from_name,$to
 	setMailServerProperties($mail);
 
 	//Handle the from name and email for HelpDesk
-	$mail->From = $from_email;
+	$mail->From = (string) $from_email; // null は PHPMailer の中で '' と同じに扱われる
 	$userFullName = trim(VTCacheUtils::getUserFullName($from_name));
 	if ($from_name == $HELPDESK_SUPPORT_NAME) {
 		$userFullName = $HELPDESK_SUPPORT_NAME;

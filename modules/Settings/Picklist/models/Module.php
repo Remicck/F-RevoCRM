@@ -46,7 +46,7 @@ class Settings_Picklist_Module_Model extends Vtiger_Module_Model {
 
 	/**
 	 * @param Vtiger_Field_Model $fieldModel
-	 * @param string $newValue
+	 * @param string|int $newValue 移行スクリプトからは数値も渡る（プレースホルダで渡すだけなので同じに扱える）
 	 * @param list<string> $rolesSelected
 	 * @param string $color
 	 * @return array{picklistValueId: int|false, id: int|false}

@@ -202,12 +202,12 @@ class PBXManager_Record_Model extends Vtiger_Record_Model{
 
      /**
       * * Function to check the customer with number in phonelookup table
-      * @param string $from
+      * @param string|null $from null は空文字と同じに扱う（preg_replace に渡す）
       * @return array{id: string|null, name: string|null, setype: string|null, fieldname: string|null}|null 見つからないときは null
       */
     public static function lookUpRelatedWithNumber($from){
         $db = PearDatabase::getInstance();
-        $fnumber = preg_replace('/[-()\s+]/', '',$from);
+        $fnumber = preg_replace('/[-()\s+]/', '',(string) $from);
         $rnumber = strrev((string) $fnumber);
         $result = $db->pquery('SELECT crmid, fieldname FROM '.self::lookuptableName.' WHERE fnumber LIKE "'. $fnumber . '%" OR rnumber LIKE "'. $rnumber . '%" ', array());
         if($db->num_rows($result)){

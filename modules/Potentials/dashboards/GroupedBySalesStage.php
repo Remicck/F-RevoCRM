@@ -35,6 +35,7 @@ class Potentials_GroupedBySalesStage_Dashboard extends Vtiger_IndexAjax_View {
         array_push($conditions,array("sales_stage","e",decode_html(urlencode(escapeSlashes($stage)))));
         if($assignedto == ''){
             $currenUserModel = Users_Record_Model::getCurrentUserModel();
+			/** @var int|string $assignedto ログイン中のユーザーなので ID がある */
 			$assignedto = $currenUserModel->getId();
         }
         if($assignedto != 'all'){

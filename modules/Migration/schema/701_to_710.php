@@ -34,11 +34,19 @@ if (defined('VTIGER_UPGRADE')) {
 
 	//START::Duplication Prevention
 	$vtigerFieldColumns = $db->getColumnNames('vtiger_field');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($vtigerFieldColumns)) {
+		throw new TypeError('列名を取得できません: vtiger_field');
+	}
 	if (!in_array('isunique', $vtigerFieldColumns)) {
 		$db->pquery('ALTER TABLE vtiger_field ADD COLUMN isunique BOOLEAN DEFAULT 0');
 	}
 
 	$vtigerTabColumns = $db->getColumnNames('vtiger_tab');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($vtigerTabColumns)) {
+		throw new TypeError('列名を取得できません: vtiger_tab');
+	}
 	if (!in_array('issyncable', $vtigerTabColumns)) {
 		$db->pquery('ALTER TABLE vtiger_tab ADD COLUMN issyncable BOOLEAN DEFAULT 0');
 	}
@@ -153,6 +161,10 @@ if (defined('VTIGER_UPGRADE')) {
 
 	//START::Differentiate custom modules from Vtiger modules
 	$vtigerTabColumns = $db->getColumnNames('vtiger_tab');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($vtigerTabColumns)) {
+		throw new TypeError('列名を取得できません: vtiger_tab');
+	}
 	if (!in_array('source', $vtigerTabColumns)) {
 		$db->pquery('ALTER TABLE vtiger_tab ADD COLUMN source VARCHAR(255) DEFAULT "custom"', array());
 	}
@@ -339,6 +351,10 @@ if (defined('VTIGER_UPGRADE')) {
 
 	//START::Supporting to store dashboard size
 	$dashboardWidgetColumns = $db->getColumnNames('vtiger_module_dashboard_widgets');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($dashboardWidgetColumns)) {
+		throw new TypeError('列名を取得できません: vtiger_module_dashboard_widgets');
+	}
 	if (!in_array('size', $dashboardWidgetColumns)) {
 		$db->pquery('ALTER TABLE vtiger_module_dashboard_widgets ADD COLUMN size VARCHAR(50)', array());
 	}

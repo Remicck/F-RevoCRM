@@ -4370,22 +4370,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property PHPMailer\\:\\:\\$From \\(string\\) does not accept string\\|null\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/mail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$fieldValues of function getEntityFieldNameDisplay expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of function getMergedDescription expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Emails/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$parent_type of function getMergedDescription expects string, string\\|null given\\.$#',
@@ -4404,12 +4392,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of static method Google_Module_Model\\:\\:removeSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/actions/Import.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$scopes of method Google_Client\\:\\:setScopes\\(\\) expects array, string given\\.$#',
@@ -4432,18 +4414,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Google_Oauth2_Connector\\:\\:getHttpClient\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$id of static method Google_Module_Model\\:\\:removeSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of static method Google_Module_Model\\:\\:deleteSync\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/views/List.php',
 ];
@@ -5312,12 +5282,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<mixed\\>\\|string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Folder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Mailer\\:\\:\\$Signature\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -5378,12 +5342,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$from of static method PBXManager_Record_Model\\:\\:lookUpRelatedWithNumber\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -5420,28 +5378,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/600_to_610.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$newValue of method Settings_Picklist_Module_Model\\:\\:addPickListValues\\(\\) expects string, int given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/620_to_630.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabid of function getFieldid expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/650_to_660.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between string\\|null and 11 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Settings_Vtiger_Module_Model\\:\\:getModulesList\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
@@ -5450,21 +5390,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'columnindex\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'cvid\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
@@ -5486,12 +5414,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 44,
-	'path' => __DIR__ . '/modules/Migration/schema/660_to_700.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldId might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -5510,32 +5432,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Migration/schema/701_to_710.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/710_to_711.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/711_to_720.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field\\:\\:\\$diplaytype\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/736_to_737.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/736_to_737.php',
 ];
@@ -5546,20 +5444,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/736_to_7381.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/736_to_7381.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field\\:\\:\\$diplaytype\\.$#',
 	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
 ];
@@ -5804,32 +5690,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$with_crmid of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$with_crmid of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset 0 might not exist on array\\{0\\?\\: string, 1\\?\\: int\\|string\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$groupid of function getGroupName expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$ownerId of function vtws_getOwnerType expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/dashboards/GroupedBySalesStage.php',
 ];
@@ -8308,13 +8170,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'type\' on array\\<string, mixed\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [

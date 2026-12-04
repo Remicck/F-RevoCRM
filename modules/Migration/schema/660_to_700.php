@@ -34,6 +34,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_crmentity');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_crmentity');
+	}
 	if (!in_array('smgroupid', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_crmentity ADD COLUMN smgroupid INT(19)', array());
 	}
@@ -98,6 +102,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_relatedlists');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_relatedlists');
+	}
 	if (!in_array('relationfieldid', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_relatedlists ADD COLUMN relationfieldid INT(19)', array());
 	}
@@ -252,19 +260,35 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_products');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_products');
+	}
 	if (!in_array('is_subproducts_viewable', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_products ADD COLUMN is_subproducts_viewable INT(1) DEFAULT 1', array());
 	}
 	$columns = $db->getColumnNames('vtiger_seproductsrel');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_seproductsrel');
+	}
 	if (!in_array('quantity', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_seproductsrel ADD COLUMN quantity INT(19) DEFAULT 1', array());
 	}
 	$columns = $db->getColumnNames('vtiger_inventorysubproductrel');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_inventorysubproductrel');
+	}
 	if (!in_array('quantity', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_inventorysubproductrel ADD COLUMN quantity INT(19) DEFAULT 1', array());
 	}
 
 	$columns = $db->getColumnNames('vtiger_calendar_default_activitytypes');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_calendar_default_activitytypes');
+	}
 	if (!in_array('isdefault', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_calendar_default_activitytypes ADD COLUMN isdefault INT(11) DEFAULT 1', array());
 	}
@@ -299,6 +323,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_import_queue');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_import_queue');
+	}
 	if (!in_array('lineitem_currency_id', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_import_queue ADD COLUMN lineitem_currency_id INT(5)', array());
 	}
@@ -366,6 +394,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_links');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_links');
+	}
 	if (!in_array('parent_link', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_links ADD COLUMN parent_link INT(19)', array());
 	}
@@ -391,6 +423,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_schedulereports');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_schedulereports');
+	}
 	if (!in_array('fileformat', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_schedulereports ADD COLUMN fileformat VARCHAR(10) DEFAULT "CSV"', array());
 	}
@@ -415,6 +451,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_modcomments');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_modcomments');
+	}
 	if (in_array('parent_comments', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_modcomments MODIFY parent_comments INT(19)',array());
 	}
@@ -426,6 +466,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_emailtemplates');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_emailtemplates');
+	}
 	if (!in_array('systemtemplate', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_emailtemplates ADD COLUMN systemtemplate INT(1) NOT NULL DEFAULT 0', array());
 	}
@@ -651,12 +695,14 @@ if(defined('VTIGER_UPGRADE')) {
 	//Start - Add Contact Name to Default filter of project
 	$cvidQuery = $db->pquery('SELECT cvid FROM vtiger_customview where viewname=? AND entitytype=?', array('All', 'Project'));
 	$row = $db->fetch_array($cvidQuery);
-	if ($row['cvid']) {
+	if (is_array($row) && $row['cvid']) {
 		$columnNameCount = $db->pquery('SELECT 1 FROM vtiger_cvcolumnlist WHERE cvid=? and columnname=?', array($row['cvid'], 'vtiger_project:contactid:contactid:Project_Contact_Name:V'));
 		if (!$db->num_rows($columnNameCount)) {
 			$columnIndexQuery = $db->pquery('SELECT MAX(columnindex) AS columnindex FROM vtiger_cvcolumnlist WHERE cvid=?', array($row['cvid']));
 			$colIndex = $db->fetch_array($columnIndexQuery);
-			$db->pquery('INSERT INTO vtiger_cvcolumnlist(cvid,columnindex,columnname) VALUES(?,?,?)', array($row['cvid'], $colIndex['columnindex']+11, 'vtiger_project:contactid:contactid:Project_Contact_Name:V'));
+			// 行が取れないとき・列が NULL のときは 0 として扱う
+			$maxColumnIndex = is_array($colIndex) ? (int)$colIndex['columnindex'] : 0;
+			$db->pquery('INSERT INTO vtiger_cvcolumnlist(cvid,columnindex,columnname) VALUES(?,?,?)', array($row['cvid'], $maxColumnIndex+11, 'vtiger_project:contactid:contactid:Project_Contact_Name:V'));
 		}
 	}
 	//End
@@ -772,6 +818,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 	if (Vtiger_Utils::CheckTable('vtiger_customerportal_fields')) {
 		$columns = $db->getColumnNames('vtiger_customerportal_fields');
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError('列名を取得できません: vtiger_customerportal_fields');
+		}
 		if (!in_array('fieldinfo', $columns)) {
 			$db->pquery('ALTER TABLE vtiger_customerportal_fields CHANGE fieldid fieldinfo TEXT', array());
 		}
@@ -779,6 +829,7 @@ if(defined('VTIGER_UPGRADE')) {
 			$db->pquery('ALTER TABLE vtiger_customerportal_fields CHANGE visible records_visible INT(1)', array());
 		}
 
+		/** @var Settings_CustomerPortal_Module_Model $moduleModel Settings:CustomerPortal を指定したので CustomerPortal の Module モデル */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance('Settings:CustomerPortal');
 		$modules = $moduleModel->getModulesList();
 
@@ -812,6 +863,7 @@ if(defined('VTIGER_UPGRADE')) {
 
 	if (!Vtiger_Utils::CheckTable('vtiger_customerportal_relatedmoduleinfo')) {
 		$db->pquery('CREATE TABLE vtiger_customerportal_relatedmoduleinfo(module INT(11),relatedmodules TEXT) ', array());
+		/** @var Settings_CustomerPortal_Module_Model $moduleModel Settings:CustomerPortal を指定したので CustomerPortal の Module モデル */
 		$moduleModel = Settings_Vtiger_Module_Model::getInstance('Settings:CustomerPortal');
 		$modules = $moduleModel->getModulesList();
 		$oneOperation = array('Invoice', 'Quotes', 'Products', 'Services', 'Documents', 'Assets', 'ProjectMilestone', 'ServiceContracts');
@@ -840,6 +892,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_customerportal_relatedmoduleinfo');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_customerportal_relatedmoduleinfo');
+	}
 	if (in_array('module', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_customerportal_relatedmoduleinfo CHANGE module tabid INT(19)', array());
 		$db->pquery('ALTER TABLE vtiger_customerportal_relatedmoduleinfo ADD PRIMARY KEY(tabid)', array());
@@ -982,6 +1038,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('com_vtiger_workflowtask_queue');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: com_vtiger_workflowtask_queue');
+	}
 	if (!in_array('relatedinfo', $columns)) {
 		$db->pquery('ALTER TABLE com_vtiger_workflowtask_queue ADD COLUMN relatedinfo VARCHAR(255)', array());
 	}
@@ -1096,6 +1156,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 	//Add create and edit to field to vtiger_customerportal_tabs to track Create and Edit permission of a module.
 	$columns = $db->getColumnNames('vtiger_customerportal_tabs');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_customerportal_tabs');
+	}
 	if (!in_array('createrecord', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_customerportal_tabs ADD createrecord BOOLEAN NOT NULL DEFAULT FALSE', array());
 	}
@@ -1231,6 +1295,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 	//Invite users table mod to support status tracking
 	$columns = $db->getColumnNames('vtiger_invitees');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_invitees');
+	}
 	if (!in_array('status', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_invitees ADD COLUMN status VARCHAR(50) DEFAULT NULL', array());
 	}
@@ -1320,6 +1388,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 	//Add column to track public and private for tags
 	$columns = $db->getColumnNames('vtiger_freetags');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_freetags');
+	}
 	if (!in_array('visibility', $columns)) {
 		$db->pquery("ALTER TABLE vtiger_freetags ADD COLUMN visibility VARCHAR(100) NOT NULL DEFAULT 'PRIVATE'", array());
 	}
@@ -1377,6 +1449,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 		//Add column in vtiger_tab which will hold source 
 		$columns = $db->getColumnNames("vtiger_$fieldName");
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError("列名を取得できません: vtiger_$fieldName");
+		}
 		if (!in_array('color', $columns)) {
 			$db->pquery("ALTER TABLE vtiger_$fieldName ADD COLUMN color VARCHAR(10)", array());
 		}
@@ -1393,6 +1469,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 		//Drop color column
 		$columns = $db->getColumnNames("vtiger_$fieldName");
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError("列名を取得できません: vtiger_$fieldName");
+		}
 		if (in_array('color', $columns)) {
 			$db->pquery("ALTER TABLE vtiger_$fieldName DROP COLUMN color", array());
 		}
@@ -1420,6 +1500,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_module_dashboard_widgets');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_module_dashboard_widgets');
+	}
 	if (!in_array('reportid', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_module_dashboard_widgets ADD COLUMN reportid INT(19) DEFAULT NULL', array());
 	}
@@ -1458,6 +1542,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 		//Add column in vtiger_tab which will hold source 
 		$columns = $db->getColumnNames("vtiger_$fieldName");
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError("列名を取得できません: vtiger_$fieldName");
+		}
 		if (!in_array('color', $columns)) {
 			$db->pquery("ALTER TABLE vtiger_$fieldName ADD COLUMN color VARCHAR(10)", array());
 		}
@@ -1538,6 +1626,10 @@ if(defined('VTIGER_UPGRADE')) {
 	
 	//Add enabled column in vtiger_google_sync_settings
 	$colums = $db->getColumnNames('vtiger_google_sync_settings');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($colums)) {
+		throw new TypeError('列名を取得できません: vtiger_google_sync_settings');
+	}
 	if (!in_array('enabled', $colums)) {
 		$query = 'ALTER TABLE vtiger_google_sync_settings ADD COLUMN enabled TINYINT(3) DEFAULT 1';
 		$db->pquery($query, array());
@@ -1615,6 +1707,10 @@ if(defined('VTIGER_UPGRADE')) {
 	$taxTablesList = array('vtiger_inventorytaxinfo', 'vtiger_shippingtaxinfo');
 	foreach ($taxTablesList as $taxTable) {
 		$columns = $db->getColumnNames($taxTable);
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError('列名を取得できません: '.$taxTable);
+		}
 		if (!in_array('method', $columns)) {
 			$db->pquery("ALTER TABLE $taxTable ADD COLUMN method VARCHAR(10)", array());
 		}
@@ -1633,6 +1729,10 @@ if(defined('VTIGER_UPGRADE')) {
 
 	//Updating existing tax tables
 	$columns = $db->getColumnNames('vtiger_producttaxrel');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_producttaxrel');
+	}
 	if (!in_array('regions', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_producttaxrel ADD COLUMN regions TEXT', array());
 	}
@@ -1644,6 +1744,10 @@ if(defined('VTIGER_UPGRADE')) {
 	foreach ($modulesList as $moduleName => $tableName) {
 		//Updating existing inventory tax tables
 		$columns = $db->getColumnNames($tableName);
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError('列名を取得できません: '.$tableName);
+		}
 		if (!in_array('compound_taxes_info', $columns)) {
 			$db->pquery("ALTER TABLE $tableName ADD COLUMN compound_taxes_info TEXT", array());
 		}
@@ -1834,6 +1938,10 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_potential');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_potential');
+	}
 	if (!in_array('converted', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_potential ADD converted INT(1) NOT NULL DEFAULT 0', array());
 	}
@@ -1895,6 +2003,10 @@ if(defined('VTIGER_UPGRADE')) {
 	$db->pquery('DELETE FROM vtiger_links WHERE linktype=? AND handler_class=?', array('DETAILVIEWBASIC', 'Documents'));
 
 	$columns = $db->getColumnNames('vtiger_mailmanager_mailrecord');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_mailmanager_mailrecord');
+	}
 	if (!in_array('mfolder', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_mailmanager_mailrecord ADD COLUMN mfolder VARCHAR(250)', array());
 		$duplicateResult = $db->pquery('SELECT muid FROM vtiger_mailmanager_mailrecord GROUP BY muid HAVING COUNT(muid) > ?', array('1'));
@@ -1910,12 +2022,20 @@ if(defined('VTIGER_UPGRADE')) {
 	}
 
 	$columns = $db->getColumnNames('vtiger_mailscanner');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_mailscanner');
+	}
 	if (!in_array('scanfrom', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_mailscanner ADD COLUMN scanfrom VARCHAR(10) DEFAULT "ALL"', array());
 	}
 
 	if (Vtiger_Utils::CheckTable('vtiger_mailscanner_ids')) {
 		$columns = $db->getColumnNames('vtiger_mailscanner_ids');
+		// 列名を取得できないときは、in_array() と同じく TypeError で止める
+		if (!is_array($columns)) {
+			throw new TypeError('列名を取得できません: vtiger_mailscanner_ids');
+		}
 		if (!in_array('refids', $columns)) {
 			$db->pquery('ALTER TABLE vtiger_mailscanner_ids ADD COLUMN refids MEDIUMTEXT', array());
 		}
@@ -2208,12 +2328,10 @@ if(defined('VTIGER_UPGRADE')) {
 			unset($relatedTables['vtiger_crmentity']);
 
 			if (is_array($relatedTables)) {
-				if ($skippedTables[$moduleName]) {
+				if (!empty($skippedTables[$moduleName])) {
 					$relatedTables = array_diff_key($relatedTables, array_flip($skippedTables[$moduleName]));
 				}
-				if ($skippedTablesForAll) {
-					$relatedTables = array_diff_key($relatedTables, array_flip($skippedTablesForAll));
-				}
+				$relatedTables = array_diff_key($relatedTables, array_flip($skippedTablesForAll));
 
 				//Checking foriegn key with base table
 				foreach ($relatedTables as $tableName => $index) {

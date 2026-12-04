@@ -455,7 +455,8 @@ class Webforms_Model {
 		if ($adb->num_rows($result)) {
 			$defaultvalue = $adb->query_result($result, 0, "defaultvalue");
 			$field = Webforms::getFieldInfo('Leads', $fieldname);
-			if (($field['type']['name'] == 'date') && !empty($defaultvalue)) {
+			// 項目が見つからないとき（false）・type が配列でないときは日付として扱わない（元の比較も一致しない）
+			if (is_array($field) && is_array($field['type']) && ($field['type']['name'] == 'date') && !empty($defaultvalue)) {
 				$defaultvalue = DateTimeField::convertToUserFormat($defaultvalue);
 			}
 			$defaultvalue = explode(' |##| ', $defaultvalue);

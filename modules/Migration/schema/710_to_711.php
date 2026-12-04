@@ -14,6 +14,10 @@ if (defined('VTIGER_UPGRADE')) {
 
 	// Remove unused column from user table
 	$columns = $db->getColumnNames('vtiger_users');
+	// 列名を取得できないときは、in_array() と同じく TypeError で止める
+	if (!is_array($columns)) {
+		throw new TypeError('列名を取得できません: vtiger_users');
+	}
 	if (in_array('user_hash', $columns)) {
 		$db->pquery('ALTER TABLE vtiger_users DROP COLUMN user_hash', array());
 	}

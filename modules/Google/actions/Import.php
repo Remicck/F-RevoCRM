@@ -94,7 +94,9 @@ class Google_Import_Action extends Vtiger_BasicAjax_Action {
 	function removeSynchronization($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$userModel = Users_Record_Model::getCurrentUserModel();
-		Google_Module_Model::removeSync($sourceModule, $userModel->getId());
+		/** @var int|string $currentUserId ログイン中のユーザーなので ID がある */
+		$currentUserId = $userModel->getId();
+		Google_Module_Model::removeSync($sourceModule, $currentUserId);
 	}
 
 }

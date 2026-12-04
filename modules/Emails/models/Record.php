@@ -104,8 +104,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$rawDescription = $this->get('description');
 		/** @var string $rawSubject */
 		$rawSubject = $this->get('subject');
-		$mergedDescription = getMergedDescription($rawDescription, $currentUserModel->getId(), 'Users');
-		$mergedSubject = getMergedDescription($rawSubject,$currentUserModel->getId(), 'Users');
+		/** @var int|string $currentUserId ログイン中（または処理を実行中）のユーザーなので ID がある */
+		$currentUserId = $currentUserModel->getId();
+		$mergedDescription = getMergedDescription($rawDescription, $currentUserId, 'Users');
+		$mergedSubject = getMergedDescription($rawSubject,$currentUserId, 'Users');
         $selectedIds = array();
         
         // push all emails to one single array
@@ -895,8 +897,10 @@ class Emails_Record_Model extends Vtiger_Record_Model {
 		$rawDescription = $this->get('description');
 		/** @var string $rawSubject */
 		$rawSubject = $this->get('subject');
-		$description = getMergedDescription($rawDescription, $currentUserModel->getId(), 'Users');
-		$subject = getMergedDescription($rawSubject, $currentUserModel->getId(), 'Users');
+		/** @var int|string $currentUserId ログイン中（または処理を実行中）のユーザーなので ID がある */
+		$currentUserId = $currentUserModel->getId();
+		$description = getMergedDescription($rawDescription, $currentUserId, 'Users');
+		$subject = getMergedDescription($rawSubject, $currentUserId, 'Users');
 
 		$description = getMergedDescription($description, $id, $entityType);
 		$subject = getMergedDescription($subject, $id, $entityType);

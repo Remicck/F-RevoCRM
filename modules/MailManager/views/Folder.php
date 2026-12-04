@@ -37,6 +37,10 @@ class MailManager_Folder_View extends MailManager_Abstract_View {
 				if(empty($type)) {
 					$type='ALL';
 				}
+				// 検索語と検索の種類（ALL・SUBJECT・ON など）は画面から文字列で送られる
+				if (!is_string($q) || !is_string($type)) {
+					throw new Exception('Invalid search parameters');
+				}
 				if($type == 'ON') {
 					$dateFormat = $currentUserModel->get('date_format');
 					if ($dateFormat == 'mm-dd-yyyy') {

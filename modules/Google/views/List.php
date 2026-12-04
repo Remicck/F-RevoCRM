@@ -187,7 +187,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 	function removeSynchronization($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$userModel = Users_Record_Model::getCurrentUserModel();
-		Google_Module_Model::removeSync($sourceModule, $userModel->getId());
+		/** @var int|string $currentUserId ログイン中のユーザーなので ID がある */
+		$currentUserId = $userModel->getId();
+		Google_Module_Model::removeSync($sourceModule, $currentUserId);
 	}
 
 	/**
@@ -197,7 +199,9 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 	function deleteSync($request) {
 		$sourceModule = $request->get('sourcemodule');
 		$userModel = Users_Record_Model::getCurrentUserModel();
-		Google_Module_Model::deleteSync($sourceModule, $userModel->getId());
+		/** @var int|string $currentUserId ログイン中のユーザーなので ID がある */
+		$currentUserId = $userModel->getId();
+		Google_Module_Model::deleteSync($sourceModule, $currentUserId);
 	}
 
 	/**

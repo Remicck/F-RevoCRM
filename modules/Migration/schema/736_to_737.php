@@ -48,6 +48,10 @@ if (defined('VTIGER_UPGRADE')) {
 
     //製品の価格情報に項目「軽減税率対象」（チェックボックス）を追加、請求書等で表示できるようにする。
     $columns = $db->getColumnNames('vtiger_products');
+    // 列名を取得できないときは、in_array() と同じく TypeError で止める
+    if (!is_array($columns)) {
+        throw new TypeError('列名を取得できません: vtiger_products');
+    }
     $columnName = "reducedtaxrate";
     if(!in_array($columnName,$columns)) {
         // $db->query('ALTER TABLE vtiger_products ADD COLUMN reducedtaxrate int(1) NOT NULL default 0', array());

@@ -35,6 +35,7 @@ class Potentials_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			$sourceRecordId = $request->get('sourceRecord');
 			$focus = CRMEntity::getInstance($sourceModule);
 			$destinationModule = $request->get('module');
+			/** @var int|string $destinationRecordId parent::process() で保存したレコードの ID */
 			$destinationRecordId = $this->savedRecordId;
 			$focus->trackLinkedInfo($sourceModule, $sourceRecordId, $destinationModule, $destinationRecordId);
 		}

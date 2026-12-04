@@ -14,6 +14,10 @@ if (defined('VTIGER_UPGRADE')) {
 
 	// Added column storedname for vtiger_attachments to support reverse mapping.
     $columns = $db->getColumnNames('vtiger_attachments');
+    // 列名を取得できないときは、in_array() と同じく TypeError で止める
+    if (!is_array($columns)) {
+        throw new TypeError('列名を取得できません: vtiger_attachments');
+    }
     $columnName = "storedname";
     if(!in_array($columnName,$columns)) {
         $db->pquery('ALTER TABLE vtiger_attachments ADD COLUMN storedname varchar(255) NULL AFTER path', array());
