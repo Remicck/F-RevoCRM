@@ -4700,84 +4700,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/apis/GetRecord.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:activity_reminder\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method assign\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 27,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method display\\(\\) on an unknown class vtigerCRM_Smarty\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class vtigerCRM_Smarty not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$data of method iCalLastImport\\:\\:setFields\\(\\) expects array\\<string, int\\|string\\>, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Path in require_once\\(\\) "Smarty_setup\\.php" is not a file or it does not exist\\.$#',
-	'identifier' => 'requireOnce.fileNotFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$image_path might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$import_mod_strings might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$last_imported might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$smarty might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$theme might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/iCalImport.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 2,
@@ -5532,12 +5454,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$name$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/DailyreportsHandler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$ts of method vt_DateTime\\:\\:setDateTime\\(\\) expects int\\|string\\|null, int\\|false given\\.$#',
@@ -11430,48 +11346,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'Location\\: index\\.php\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to method user_login\\(\\) on an unknown class LoginHistory\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instantiated class LoginHistory not found\\.$#',
-	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$record of method Users\\:\\:retrieve_entity_info\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user_password of method Users\\:\\:load_user\\(\\) expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of function createUserPrivilegesfile expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Path in require_once\\(\\) "modules/Users/LoginHistory\\.php" is not a file or it does not exist\\.$#',
-	'identifier' => 'requireOnce.fileNotFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Users/Authenticate.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with non\\-empty\\-array will always evaluate to true\\.$#',
