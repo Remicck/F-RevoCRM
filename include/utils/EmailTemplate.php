@@ -197,6 +197,8 @@ class EmailTemplate {
 				$it = new SqlResultIterator($db, $result);
 			//assuming there can only be one row.
 				$values = array();
+				// 通貨 ID は前の項目の値を引き継いで使うことがある（最初は未定義＝null）
+				$currencyId = null;
 				foreach ($it as $row) {
 					foreach ($fieldList as $field) {
 						$moduleModel = Vtiger_Module_Model::getInstance($module);
@@ -253,8 +255,7 @@ s								 */
                     if(!in_array($presence,array(0,2))){
                         continue;
                     }
-					if (isset($values[$fieldName]) &&
-							$values[$fieldName] !== null) {
+					if (isset($values[$fieldName])) {
 						if (strcasecmp($webserviceField->getFieldDataType(), 'reference') === 0) {
 							$details = $webserviceField->getReferenceList();
 							if (php7_count($details) == 1) {

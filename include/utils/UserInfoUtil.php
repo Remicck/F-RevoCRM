@@ -35,7 +35,7 @@ function getMailServerInfo($user)
 }
 
 /** To get the Role of the specified user
-  * @param int|string $userid -- The user Id:: Type integer
+  * @param int|string|null $userid -- The user Id:: Type integer（null は該当なしとして null を返す）
   * @returns  vtiger_roleid :: Type String
   * @return string|null
  */
@@ -621,7 +621,7 @@ function isPermitted($module,$actionname,$record_id='')
 
 /** Function to check if the currently logged in user has Read Access due to Sharing for the specified record
   * @param string $module -- Module Name:: Type varchar
-  * @param int|string $actionid -- Action Id:: Type integer
+  * @param int|string|null $actionid -- Action Id:: Type integer（ログに出すだけで使っていない）
   * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
  * @param int|string $record_id
@@ -764,7 +764,7 @@ function isReadPermittedBySharing($module,$tabid,$actionid,$record_id)
 
 /** Function to check if the currently logged in user has Write Access due to Sharing for the specified record
   * @param string $module -- Module Name:: Type varchar
-  * @param int|string $actionid -- Action Id:: Type integer
+  * @param int|string|null $actionid -- Action Id:: Type integer（ログに出すだけで使っていない）
   * @param int|string $tabid -- Tab Id:: Type integer
   * @returns yes or no. If Yes means this action is allowed for the currently logged in user. If no means this action is not allowed for the currently logged in user
  * @param int|string $record_id
@@ -1093,7 +1093,7 @@ $log->debug("Entering getAllRoleDetails() method ...");
 }
 
 /** Function to get the vtiger_role information of the specified vtiger_role
-  * @param string $roleid -- RoleId :: Type varchar
+  * @param string|null $roleid -- RoleId :: Type varchar（ロールの無いユーザーでは null。該当なしとして値が null の行を返す）
   * @returns $roleInfoArray-- RoleInfoArray in the following format:
   *       $roleInfo=Array($roleId=>Array($rolename,$parentrole,$roledepth,$immediateParent));
   * @return array<string, array{0: string|null, 1: string|null, 2: string|null, 3: string}>
@@ -1670,7 +1670,7 @@ function getCombinedUserActionPermissions($userId)
   * @param $roleid -- The Role Id:: Type varchar
   * @returns  parent vtiger_role array in the following format:
   *     $parentRoleArray=(roleid1,roleid2,.......,roleidn);
- * @param string $roleId
+ * @param string|null $roleId ロールの無いユーザーでは null（空の配列を返す）
  * @return list<string>
  */
 function getParentRole($roleId)
@@ -1879,12 +1879,15 @@ function getListViewSecurityParameter($module)
 
 	$tabid=getTabid($module);
 	global $current_user;
+	// 次の変数は user_privileges_*.php で定義される（管理者のファイルと、読み込まないときは未定義＝null）
+	$current_user_parent_role_seq = null;
+	$current_user_groups = null;
 	if($current_user)
 	{
 			require('user_privileges/user_privileges_'.$current_user->id.'.php');
 			require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
-			/** @var string $current_user_parent_role_seq */
-			/** @var list<int> $current_user_groups */
+			/** @var string|null $current_user_parent_role_seq */
+			/** @var list<int>|null $current_user_groups */
 	}
 	$sec_query = '';
 	if($module == 'Leads')

@@ -14,7 +14,7 @@
  */
 class GetParentGroups { 
 
-	/** @var list<string|null> */
+	/** @var list<string> グループ ID（DB の主キーの列の値） */
 	var $parent_groups=Array();
 
 	/** to get all the parent vtiger_groups of the specified group
@@ -34,6 +34,7 @@ class GetParentGroups {
 		{
 			for($i=0;$i<$num_rows;$i++)
 			{
+				/** @var string $group_id groupid は主キーの列で null にならない */
 				$group_id=$adb->query_result($result,$i,'groupid');
 				if(! in_array($group_id,$this->parent_groups))
 				{

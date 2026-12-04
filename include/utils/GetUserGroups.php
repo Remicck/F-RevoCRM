@@ -17,14 +17,14 @@ require_once('include/utils/GetParentGroups.php');
 
 class GetUserGroups { 
 
-	/** @var list<string|null> */
+	/** @var list<string> グループ ID（DB の主キーの列の値） */
 	var $user_groups=Array();
 	//var $userRole='';
 
 	/** to get all the parent vtiger_groups of the specified group
 	 * @params $groupId --> Group Id :: Type Integer
          * @returns updates the parent group in the varibale $parent_groups of the class
-         * @param int|string $userid
+         * @param int|string|null $userid null（ユーザー ID が未設定）のときは該当なしとして扱われる
          * @return void
          */
 	function getAllUserGroups($userid)
@@ -37,6 +37,7 @@ class GetUserGroups {
 		$num_rows=$adb->num_rows($result);
 		for($i=0;$i<$num_rows;$i++)
 		{
+			/** @var string $now_group_id groupid は主キーの列で null にならない */
 			$now_group_id=$adb->query_result($result,$i,'groupid');
 			if(! in_array($now_group_id,$this->user_groups))
 			{
@@ -53,6 +54,7 @@ class GetUserGroups {
                 $num_rows=$adb->num_rows($result);
                 for($i=0;$i<$num_rows;$i++)
                 {
+                        /** @var string $now_group_id groupid は主キーの列で null にならない */
                         $now_group_id=$adb->query_result($result,$i,'groupid');
 			if(! in_array($now_group_id,$this->user_groups))
 			{
@@ -74,6 +76,7 @@ class GetUserGroups {
         $num_rows=$adb->num_rows($result);
         for($i=0;$i<$num_rows;$i++)
         {
+            /** @var string $now_group_id groupid は主キーの列で null にならない */
             $now_group_id=$adb->query_result($result,$i,'groupid');
  
 			if(! in_array($now_group_id,$this->user_groups))

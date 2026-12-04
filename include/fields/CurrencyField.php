@@ -373,7 +373,8 @@ class CurrencyField {
         $decimalSeparator  = $this->decimalSeparator;
 		if(empty($currencySeparator)) $currencySeparator = ' ';
 		if(empty($decimalSeparator)) $decimalSeparator = ' ';
-        $value = str_replace("$currencySeparator", "", $value);
+        // 数値・null は str_replace() に渡したときと同じく文字列として扱う
+        $value = str_replace("$currencySeparator", "", (string) $value);
         $value = str_replace("$decimalSeparator", ".", $value);
 
 		if($skipConversion == false) {
@@ -470,6 +471,8 @@ class CurrencyField {
 			$user = $current_user;
 		}
 		if($user->truncate_trailing_zeros == true) {
+			// 数値・null は文字列の関数に渡したときと同じく文字列として扱う（この分岐の戻り値はどれも文字列）
+			$value = (string) $value;
 			if(strpos($value, $user->currency_decimal_separator) != 0){
 				/**
 				 * We should trim extra zero's if only the value had decimal separator(Ex :- 1600.00)
@@ -489,10 +492,9 @@ class CurrencyField {
 			if(strlen($fieldValue[1]) <= 1){
 				if(strlen($fieldValue[1]) == 1) {
 					return $value = $fieldValue[0].$decimalSeparator.$fieldValue[1];
-				} else if (!strlen($fieldValue[1])) {
-					return $value = $fieldValue[0];
 				} else {
-					return $value = $fieldValue[0].$decimalSeparator;
+					// 長さは 0（1 以下で 1 でない）
+					return $value = $fieldValue[0];
 				}
 			}else{
 				return preg_replace("/(?<=\\.[0-9])[0]+\$/","",$value);

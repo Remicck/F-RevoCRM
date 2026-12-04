@@ -37,6 +37,30 @@ class DateTimeField {
 		$this->datetime = $value;
 	}
 
+	/**
+	 * 組み込み関数の文字列の引数に渡すときと同じ変換をする（strict_types なし）。
+	 * スカラー・null・__toString() を持つオブジェクトは文字列にし、それ以外は組み込み関数と同じく TypeError にする。
+	 * @param mixed $value
+	 * @return string
+	 */
+	private static function toStringArgument($value) {
+		if (is_string($value)) {
+			return $value;
+		}
+		if (is_scalar($value) || $value === null || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		throw new TypeError('DateTimeField: string expected, ' . get_debug_type($value) . ' given');
+	}
+
+	/**
+	 * コンストラクタに渡された日時を、組み込み関数に渡すときと同じように文字列にして返す
+	 * @return string
+	 */
+	private function getDateTimeString() {
+		return self::toStringArgument($this->datetime);
+	}
+
 	/** Function to set date values compatible to database (YY_MM_DD)
 	 * @param Users|null $user -- value :: Type Users
 	 * @returns $insert_date -- insert_date :: Type string
@@ -44,15 +68,16 @@ class DateTimeField {
 	 */
 	function getDBInsertDateValue($user = null) {
 		global $log;
-		$log->debug("Entering getDBInsertDateValue(" . $this->datetime . ") method ...");
-		$value = explode(' ', $this->datetime);
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDBInsertDateValue(" . $datetime . ") method ...");
+		$value = explode(' ', $datetime);
 		if (php7_count($value) == 2) {
 			$value[0] = self::convertToUserFormat($value[0]);
 		}
 
 		$insert_time = '';
 		if ($value[1] != '') {
-			$date = self::convertToDBTimeZone($this->datetime, $user);
+			$date = self::convertToDBTimeZone($datetime, $user);
 			$insert_date = $date->format('Y-m-d');
 		} else {
 			$insert_date = self::convertToDBFormat($value[0]);
@@ -293,8 +318,12 @@ class DateTimeField {
 		// Need to figure out the root cause for the problem. Till then, disabling caching.
 		//if(empty(self::$cache[$time][$targetTimeZoneName])) {
 			// create datetime object for given time in source timezone
+			// 引数は組み込み関数に渡すときと同じように文字列にする
+			$sourceTimeZoneName = self::toStringArgument($sourceTimeZoneName);
+			$targetTimeZoneName = self::toStringArgument($targetTimeZoneName);
 			$sourceTimeZone = new DateTimeZone($sourceTimeZoneName);
 			if($time == '24:00') $time = '00:00';
+			$time = self::toStringArgument($time);
 			$myDateTime = new DateTime($time, $sourceTimeZone);
 
 			// convert this to target timezone using the DateTimeZone object
@@ -313,8 +342,9 @@ class DateTimeField {
 	 */
 	function getDBInsertTimeValue($user = null) {
 		global $log;
-		$log->debug("Entering getDBInsertTimeValue(" . $this->datetime . ") method ...");
-		$date = self::convertToDBTimeZone($this->datetime, $user);
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDBInsertTimeValue(" . $datetime . ") method ...");
+		$date = self::convertToDBTimeZone($datetime, $user);
 		$log->debug("Exiting getDBInsertTimeValue method ...");
 		return $date->format("H:i:s");
 	}
@@ -328,11 +358,12 @@ class DateTimeField {
 	 */
 	function getDisplayDate( $user = null ) {
 		global $log;
-		$log->debug("Entering getDisplayDate(" . $this->datetime . ") method ...");
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDisplayDate(" . $datetime . ") method ...");
 
-		$date_value = explode(' ',$this->datetime);
+		$date_value = explode(' ',$datetime);
 		if ($date_value[1] != '') {
-			$date = self::convertToUserTimeZone($this->datetime, $user);
+			$date = self::convertToUserTimeZone($datetime, $user);
 			$date_value = $date->format('Y-m-d');
 		}
 
@@ -347,8 +378,9 @@ class DateTimeField {
 	 */
 	function getDisplayTime( $user = null ) {
 		global $log;
-		$log->debug("Entering getDisplayTime(" . $this->datetime . ") method ...");
-		$date = self::convertToUserTimeZone($this->datetime, $user);
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDisplayTime(" . $datetime . ") method ...");
+		$date = self::convertToUserTimeZone($datetime, $user);
 		$time = $date->format("H:i:s");
 		$log->debug("Exiting getDisplayTime method ...");
 		return $time;
@@ -359,8 +391,9 @@ class DateTimeField {
 	 */
 	function getDisplayTimeWithoutSec( $user = null ) {
 		global $log;
-		$log->debug("Entering getDisplayTimeWithoutSec(" . $this->datetime . ") method ...");
-		$date = self::convertToUserTimeZone($this->datetime, $user);
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDisplayTimeWithoutSec(" . $datetime . ") method ...");
+		$date = self::convertToUserTimeZone($datetime, $user);
 		$time = $date->format("H:i");
 		$log->debug("Exiting getDisplayTimeWithoutSec method ...");
 		return $time;
@@ -372,8 +405,9 @@ class DateTimeField {
       */
      function getFullcalenderTime( $user = null ) {
 		global $log;
-		$log->debug("Entering getDisplayTime(" . $this->datetime . ") method ...");
-		$date = self::convertToUserTimeZone($this->datetime, $user);
+		$datetime = $this->getDateTimeString();
+		$log->debug("Entering getDisplayTime(" . $datetime . ") method ...");
+		$date = self::convertToUserTimeZone($datetime, $user);
 		$time = $date->format("H:i:s");
 		$log->debug("Exiting getDisplayTime method ...");
         return $time;
@@ -422,7 +456,7 @@ class DateTimeField {
 		$time = false;
 
 		if($user->date_format) {
-			list($date, $time) = explode(' ', $value);
+			list($date, $time) = explode(' ', self::toStringArgument($value));
 			if(!empty($date)) {
 				switch ($user->date_format) {
 					case 'mm.dd.yyyy': list($m, $d, $y) = explode('.', $date); break;

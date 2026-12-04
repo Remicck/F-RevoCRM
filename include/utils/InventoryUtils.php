@@ -1382,6 +1382,7 @@ function createRecords($obj) {
 		$sql .= ' LIMIT '. $importBatchLimit;
 	} else if ($obj->paging) {
 		$configReader = new Import_Config_Model();
+		/** @var string $pagingLimit Import_Config_Model で定義した値（'10000'） */
 		$pagingLimit = $configReader->get('importPagingLimit');
 		$sql .= ' LIMIT '.$pagingLimit;
 	}

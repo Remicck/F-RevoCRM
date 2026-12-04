@@ -122,10 +122,13 @@ function get_user_array($add_blank=true, $status="Active", $assigned_user="",$pr
 	global $log;
 	$log->debug("Entering get_user_array(".$add_blank.",". $status.",".$assigned_user.",".$private.") method ...");
 	global $current_user;
+	// 次の変数は user_privileges_*.php で定義される（管理者のファイルと、読み込まないときは未定義＝null）
+	$current_user_parent_role_seq = null;
 	if(isset($current_user) && $current_user->id != '')
 	{
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/** @var string|null $current_user_parent_role_seq */
 	}
 	static $user_array = null;
 	if(!$module){
@@ -201,10 +204,17 @@ function get_group_array($add_blank=true, $status="Active", $assigned_user="",$p
 	global $log;
 	$log->debug("Entering get_user_array(".$add_blank.",". $status.",".$assigned_user.",".$private.") method ...");
 	global $current_user;
+	// 次の変数は user_privileges_*.php で定義される（管理者のファイルと、読み込まないときは未定義＝null）
+	$current_user_parent_role_seq = null;
+	$current_user_groups = null;
+	$parent_roles = null;
 	if(isset($current_user) && $current_user->id != '')
 	{
 		require('user_privileges/sharing_privileges_'.$current_user->id.'.php');
 		require('user_privileges/user_privileges_'.$current_user->id.'.php');
+		/** @var string|null $current_user_parent_role_seq */
+		/** @var list<int>|null $current_user_groups */
+		/** @var list<string>|null $parent_roles */
 	}
 	static $group_array = null;
 	if(!$module){
@@ -611,7 +621,7 @@ function getActionid($action)
 }
 
 /** Function to get a action for a given action id
-  * @param int|string $actionid -- action id :: Type integer
+  * @param int|string|null $actionid -- action id :: Type integer（getActionid() が null を返したときは null。該当なしとして null か '' を返す）
     * @returns $actionname-- action name :: Type string
     * @return string|null
        */
@@ -1206,7 +1216,7 @@ function _questionify($v){
 
 /**
 * Function to generate question marks for a given list of items
-  * @param array<mixed>|string $items_list
+  * @param array<mixed>|string|null $items_list null は空文字と同じ（"?" を 1 つ返す）
   * @return string
   */
 function generateQuestionMarks($items_list) {
@@ -1214,7 +1224,7 @@ function generateQuestionMarks($items_list) {
 	if (is_array($items_list)) {
 		return implode(",", array_map("_questionify", $items_list));
 	} else {
-		return implode(",", array_map("_questionify", explode(",", $items_list)));
+		return implode(",", array_map("_questionify", explode(",", (string)$items_list)));
 }
 }
 
@@ -2010,8 +2020,10 @@ function com_vtGetModules($adb) {
 	$it = new SqlResultIterator($adb, $adb->pquery($sql, array()));
 	$modules = array();
 	foreach($it as $row) {
-		if(isPermitted($row->get('name'),'index') == "yes") {
-			$modules[$row->get('name')] = getTranslatedString($row->get('name'));
+		/** @var string $moduleName vtiger_tab.name は NOT NULL */
+		$moduleName = $row->get('name');
+		if(isPermitted($moduleName,'index') == "yes") {
+			$modules[$moduleName] = getTranslatedString($moduleName);
 		}
 	}
 	return $modules;
@@ -2357,6 +2369,7 @@ function getActivityRelatedContacts($activityId) {
 	$noOfContacts = $adb->num_rows($result);
 	$contactsList = array();
 	for ($i = 0; $i < $noOfContacts; ++$i) {
+		/** @var string $contactId vtiger_cntactivityrel.contactid は NOT NULL */
 		$contactId = $adb->query_result($result, $i, 'contactid');
 		$displayValueArray = getEntityName('Contacts', $contactId);
 		if (!empty($displayValueArray)) {
@@ -2783,7 +2796,13 @@ function getRecordGroupId($record) {
  * @return void
  */
 function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleName) {
-	$recordNavigationInfo = Zend_Json::decode($_SESSION[$moduleName . '_DetailView_Navigation' . $cvId]);
+	$navigationJson = $_SESSION[$moduleName . '_DetailView_Navigation' . $cvId];
+	if (!is_string($navigationJson)) {
+		// 保存されていない（null）ときは、デコード結果も空になり何もしない
+		return;
+	}
+	/** @var array<int|string, list<int|string>>|null $recordNavigationInfo ListViewSession::getListViewNavigation() が保存した、ページ番号 => レコード ID の一覧 */
+	$recordNavigationInfo = Zend_Json::decode($navigationJson);
 	if (!empty($recordNavigationInfo) && (php7_count($recordNavigationInfo) != 0)) {
 		foreach ($recordNavigationInfo as $key => $recordIdList) {
 			$recordIdList = array_diff($recordIdList, array($recordId));
