@@ -1559,7 +1559,7 @@ function vtws_isDuplicatesAllowed($webserviceObject){
 }
 
 /**
- * @param array<string, string|null>|false|null $fileData
+ * @param array<int|string, string|null>|false|null $fileData vtiger_attachments と vtiger_seattachmentsrel を結合した 1 行（fetch_array の行は数値のキーも持つ）
  * @return array<string, mixed>
  */
 function vtws_filedetails($fileData){

@@ -102,7 +102,8 @@ final class FieldDisplayValueRemoveTagsTest extends TestCase
 
         $displayValue = $fieldModel->getDisplayValue('see https://example.com/a', 10, false, true);
 
-        $this->assertStringNotContainsString('<a ', (string) $displayValue);
+        $this->assertIsString($displayValue);
+        $this->assertStringNotContainsString('<a ', $displayValue);
     }
 
     /** $removeTags が真のとき単数行テキスト項目もリンク化しない */
@@ -114,7 +115,8 @@ final class FieldDisplayValueRemoveTagsTest extends TestCase
 
         $displayValue = $fieldModel->getDisplayValue('see https://example.com/a', 10, false, true);
 
-        $this->assertStringNotContainsString('<a ', (string) $displayValue);
+        $this->assertIsString($displayValue);
+        $this->assertStringNotContainsString('<a ', $displayValue);
     }
 
     /** $removeTags が偽のときは単数行テキスト項目をリンク化する */
@@ -126,7 +128,8 @@ final class FieldDisplayValueRemoveTagsTest extends TestCase
 
         $displayValue = $fieldModel->getDisplayValue('see https://example.com/a', 10, false);
 
-        $this->assertStringContainsString('<a ', (string) $displayValue);
+        $this->assertIsString($displayValue);
+        $this->assertStringContainsString('<a ', $displayValue);
     }
 
     /**

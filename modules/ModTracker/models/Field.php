@@ -54,7 +54,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get Old value of this Field
-	 * @return string
+	 * @return mixed 項目の表示値（getDisplayValue() の値。文字列とは限らない）
 	 */
 	public function getOldValue() {
 		return $this->getDisplayValue($this->get('prevalue'));
@@ -62,7 +62,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get new(updated) value of this Field
-	 * @return string
+	 * @return mixed 項目の表示値（getDisplayValue() の値。文字列とは限らない）
 	 */
 	public function getNewValue() {
 		return $this->getDisplayValue($this->get('postvalue'));
@@ -80,7 +80,7 @@ class ModTracker_Field_Model extends Vtiger_Record_Model {
 	 * Function to get Display Value
 	 * @param mixed $value
 	 * @param int|string|bool $record
-	 * @return string
+	 * @return mixed Vtiger_Field_Model::getDisplayValue() の値（値をそのまま返すことがあるため文字列とは限らない）
 	 */
 	public function getDisplayValue($value, $record=false) {
 		return $this->getFieldInstance()->getDisplayValue($value);

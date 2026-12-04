@@ -578,7 +578,8 @@ class FR_CronDispatcher {
 	 * @return string
 	 */
 	public static function getLogBaseName($cronTask) {
-		return preg_replace('/[^A-Za-z0-9_\-]/', '_', $cronTask->getName());
+		// u 修飾子の無い固定のパターンなので preg_replace() は null（失敗）を返さない
+		return (string) preg_replace('/[^A-Za-z0-9_\-]/', '_', $cronTask->getName());
 	}
 
 	/**

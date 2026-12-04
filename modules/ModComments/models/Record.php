@@ -69,7 +69,7 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	 * Funtion returns the fi
 	 * @param int|string|false $recordId
 	 * @param int|string|false $attachmentId
-	 * @return array<int, array{rawFileName: mixed, attachmentId: mixed, trimmedFileName: string|false, url: string}>
+	 * @return array<int, array{rawFileName: mixed, attachmentId: mixed, trimmedFileName: string|false|null, url: string}>
 	 */
 	public function getFileNameAndDownloadURL($recordId = false,$attachmentId = false){
 		if(empty($recordId)) {
@@ -80,15 +80,14 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 		$fileDetails = $this->getFileDetails($attachmentId);
 		$attachmentDetails = array();
 		if(!empty($fileDetails)){
-			if(is_array($fileDetails[0])){
-				foreach($fileDetails as $index => $fileDetail){
-					if(!empty($fileDetail)){
-						$rawFileName = $fileDetail['name'];
-						$attachmentDetails[$index]['rawFileName'] = $rawFileName;
-						$attachmentDetails[$index]['attachmentId'] = $fileDetail['attachmentsid'];
-						$attachmentDetails[$index]['trimmedFileName'] = $this->trimFileName($rawFileName);
-						$attachmentDetails[$index]['url'] = 'index.php?module=ModComments&action=DownloadFile&record='. $recordId .'&fileid='. $fileDetail['attachmentsid'];
-					}
+			// getFileDetails() の行は fetch_array() の配列なので、そのまま 1 件ずつ見る
+			foreach($fileDetails as $index => $fileDetail){
+				if(!empty($fileDetail)){
+					$rawFileName = $fileDetail['name'];
+					$attachmentDetails[$index]['rawFileName'] = $rawFileName;
+					$attachmentDetails[$index]['attachmentId'] = $fileDetail['attachmentsid'];
+					$attachmentDetails[$index]['trimmedFileName'] = $this->trimFileName($rawFileName);
+					$attachmentDetails[$index]['url'] = 'index.php?module=ModComments&action=DownloadFile&record='. $recordId .'&fileid='. $fileDetail['attachmentsid'];
 				}
 			}
 		}
@@ -98,8 +97,8 @@ class ModComments_Record_Model extends Vtiger_Record_Model {
 	/**
 	 * Function trims the file name after 15 characters
 	 * given in configuration editor
-	 * @param string|false $fileName
-	 * @return string|false
+	 * @param string|false|null $fileName vtiger_attachments.name（NULL の列もある）。空なら何もせずに返す
+	 * @return string|false|null
 	 */
 	public function trimFileName($fileName = false){
 		if(!empty($fileName)){

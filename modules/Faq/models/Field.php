@@ -18,7 +18,7 @@ class Faq_Field_Model extends Vtiger_Field_Model {
 	 * @param int|string|bool $record
 	 * @param Vtiger_Record_Model|false $recordInstance
 	 * @param bool $removeTags
-	 * @return string - converted display value
+	 * @return mixed - converted display value（親の Vtiger_Field_Model::getDisplayValue() が値をそのまま返すことがあるため文字列とは限らない）
 	 */
 	public function getDisplayValue($value, $record=false, $recordInstance = false, $removeTags = false) {
 		if($this->getName() == 'question' || $this->getName() == 'faq_answer') {

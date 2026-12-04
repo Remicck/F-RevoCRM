@@ -121,8 +121,8 @@ class VTCreateEntityTask extends VTTask {
 						$dataType = $fieldInstance->getFieldDataType();
 						if(in_array($dataType, array('currency', 'double'))) {
 							$fieldValue = CurrencyField::convertToUserFormat($fieldValue, null, true);
-						}
-						if ($fieldInstance->getFieldDataType() == 'reference' && $moduleFieldInstance->getFieldDataType() != 'reference') {
+						// 通貨・小数の項目は参照項目ではないので、2 つの条件は同時には成り立たない（elseif でも動きは同じ）
+						} elseif ($fieldInstance->getFieldDataType() == 'reference' && $moduleFieldInstance->getFieldDataType() != 'reference') {
 							if (!empty($fieldValue)) {
 								// ここは if($fieldInstance) の中なので、項目は必ずある
 								$referenceList = $fieldInstance->getReferenceList();

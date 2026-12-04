@@ -216,7 +216,7 @@ class VTEmailTask extends VTTask{
 			}
 			// $path はコメントの添付ファイルがあるときだけ設定される
 			if($path && $modcommentsRecordModel !== null){
-				if(!empty($fileDetails) && is_array($fileDetails)){
+				if(!empty($fileDetails)){
 					foreach($fileDetails as $fileDetail){
 						$modcommentsRecordModel->uploadAndSaveFile($emailId,$fileDetail['attachmentsid']);
 					}

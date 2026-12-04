@@ -45,6 +45,7 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 		//supported by viewer js
 		$opendocumentFileTypes = array('odt','ods','odp','fodt');
 
+		/** @var Documents_Record_Model $recordModel このビューは module=Documents でだけ呼ばれるので Documents のレコードモデルになる */
 		$recordModel = Vtiger_Record_Model::getInstanceById($recordId,$moduleName);
 		$fileDetails = $recordModel->getFileDetails();
 
@@ -58,7 +59,7 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 			if ($recordModel->get('filelocationtype') == 'I') {
 				/** @var string|null $defaultCharset config.inc.php の $default_charset */
 				$defaultCharset = vglobal('default_charset');
-				$fileName = html_entity_decode($fileName, ENT_QUOTES, $defaultCharset);
+				$fileName = html_entity_decode((string) $fileName, ENT_QUOTES, $defaultCharset);
 				$savedFile = $fileDetails['attachmentsid']."_".$storedFileName;
 
 				$fileSize = filesize($filePath.$savedFile);
@@ -82,7 +83,7 @@ class Documents_FilePreview_View extends Vtiger_IndexAjax_View {
 		$type = $fileDetails['type'];
 		$contents = $fileContent;
 		$filename = $fileDetails['name'];
-		$parts = explode('.',$filename);
+		$parts = explode('.',(string) $filename);
 		// 条件に合わないときは未定義のまま使われていた。null で始めても動きは同じ
 		$downloadUrl = null;
 		if ($recordModel->get('filestatus') && $recordModel->get('filename') && $recordModel->get('filelocationtype') === 'I') {

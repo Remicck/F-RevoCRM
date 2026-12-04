@@ -50,6 +50,10 @@ class MailManager_ComposeEmail_View extends Vtiger_ComposeEmail_View {
 			$attachements = array();
 			foreach ($documentIds as $documentId) {
 				$documentRecordModel = Vtiger_Record_Model::getInstanceById($documentId, $sourceModule);
+				// getFileDetails() は Documents のレコードのときだけ 1 件の添付（連想配列）を返す
+				if (!$documentRecordModel instanceof Documents_Record_Model) {
+					throw new Exception('Not a Documents record');
+				}
 				if ($documentRecordModel->get('filelocationtype') == 'I') {
 					$fileDetails = $documentRecordModel->getFileDetails();
 					if ($fileDetails) {

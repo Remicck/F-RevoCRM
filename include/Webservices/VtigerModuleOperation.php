@@ -415,19 +415,22 @@ class VtigerModuleOperation extends WebserviceEntityOperation {
 		$ids = vtws_getIdComponents($crmid);
 		$crmid = $ids[1];
         $recordModel = Vtiger_Record_Model::getInstanceById($crmid, $elementType);
-        if($attachmentId) {
-            $attachmentDetails = $recordModel->getFileDetails($attachmentId);
-        } else {
-            $attachmentDetails = $recordModel->getFileDetails();
-        }
         $fileDetails = array();
-        if (!empty ($attachmentDetails)) {
-            if(is_array(current(($attachmentDetails)))) {
-                foreach ($attachmentDetails as $key => $attachment) {
-                    $fileDetails[$key] = vtws_filedetails($attachment);
-                }
-            } else if(is_array($attachmentDetails)){
-                $fileDetails[] = vtws_filedetails($attachmentDetails);
+        if ($recordModel instanceof Documents_Record_Model) {
+            // Documents の getFileDetails() は添付 ID を使わず、1 件の添付（連想配列）を返す
+            $attachmentDetail = $recordModel->getFileDetails();
+            if (!empty($attachmentDetail)) {
+                $fileDetails[] = vtws_filedetails($attachmentDetail);
+            }
+        } else {
+            // ほかのモジュールは添付の行の一覧を返す
+            if($attachmentId) {
+                $attachmentDetails = $recordModel->getFileDetails($attachmentId);
+            } else {
+                $attachmentDetails = $recordModel->getFileDetails();
+            }
+            foreach ($attachmentDetails as $key => $attachment) {
+                $fileDetails[$key] = vtws_filedetails($attachment);
             }
         }
         return $fileDetails;

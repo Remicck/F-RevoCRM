@@ -689,7 +689,9 @@ class PieChart extends Base_Chart {
 					} else if($sectorField->getFieldDataType() == 'double') {
 						$value = (float) ($row[$sector]);
 					} else {
-						$value =  (int) $sectorField->getDisplayValue($row[$sector]);
+						$displayValue = $sectorField->getDisplayValue($row[$sector]);
+						// 表示値は文字列・数値・null のどれか。オブジェクトが来たときは (int) と同じく 1 にする
+						$value =  (is_scalar($displayValue) || is_array($displayValue) || $displayValue === null) ? (int) $displayValue : 1;
 					}
 				}
 			}

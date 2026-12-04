@@ -84,7 +84,7 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 				$fileDetails['filecontents'] = base64_encode((string) file_get_contents($filenamewithpath));
 				$response->setResult($fileDetails);
 			} else if ($module == 'ModComments') {
-				$attachmentId = $request->get('attachmentId');
+				$attachmentId = $request->getString('attachmentId');
 				$modCommentsRecordModel = Vtiger_Record_Model::getInstanceById($id, $module);
 				$rawAttachmentDetails = $modCommentsRecordModel->getFileDetails($attachmentId);
 				//construct path for attachment and get file size and type details
