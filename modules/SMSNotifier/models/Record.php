@@ -16,7 +16,7 @@ class SMSNotifier_Record_Model extends Vtiger_Record_Model {
 	 * @param string $moduleName
 	 * @return int|string|null
 	 * @param array<int|string, string> $toNumbers
-	 * @param int|string $currentUserId
+	 * @param int|string|null $currentUserId
 	 * @param array<int|string, int|string> $recordIds
 	 */
 	public static function SendSMS($message, $toNumbers, $currentUserId, $recordIds, $moduleName) {

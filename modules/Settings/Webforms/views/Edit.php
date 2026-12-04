@@ -35,12 +35,20 @@ Class Settings_Webforms_Edit_View extends Settings_Vtiger_Index_View {
 
 		if(!empty($recordId) && $request->get('isDuplicate') == true){
 			$recordModel = Settings_Webforms_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+			// レコードが無いときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+			if ($recordModel === false) {
+				throw new Error('Record not found');
+			}
 			$selectedFieldsList = $recordModel->getSelectedFieldsList();
 			$fileFields = $recordModel->getFileFields();
 
 			$sourceModule = $recordModel->get('targetmodule');
 		}else if ($recordId) {
 			$recordModel = Settings_Webforms_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+			// レコードが無いときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+			if ($recordModel === false) {
+				throw new Error('Record not found');
+			}
 			$selectedFieldsList = $recordModel->getSelectedFieldsList();
 			$fileFields = $recordModel->getFileFields();
 

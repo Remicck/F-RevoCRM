@@ -117,9 +117,12 @@ class SMSNotifier_MyProvider_Provider implements SMSNotifier_ISMSProvider_Model 
 		$serviceURL = $this->getServiceURL(self::SERVICE_SEND);
 		$httpClient = new Vtiger_Net_Client($serviceURL);
 		$response = $httpClient->doPost($params);
+		/** @var list<string> $responseLines 区切りは固定の改行なので分割に失敗しない */
 		$responseLines = split("\n", $response);
 
 		$results = array();
+		// 元は未定義のまま使っていたので、未定義と同じ null で始める
+		$i = null;
 		foreach($responseLines as $responseLine) {
 			$responseLine = trim($responseLine);
 			if(empty($responseLine)) continue;

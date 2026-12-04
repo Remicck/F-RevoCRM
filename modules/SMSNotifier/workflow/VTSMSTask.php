@@ -55,9 +55,9 @@ class VTSMSTask extends VTTask {
 			
 			$et = new VTSimpleTemplate($this->sms_recepient);
 			$recepient = $et->render($entityCache, $ws_id);
-			$recepients = explode(',',$recepient);
+			$recepients = explode(',',(string) $recepient);
 			$relatedIds = $this->getRelatedIdsFromTemplate($this->sms_recepient, $entityCache, $ws_id);
-			$relatedIds = explode(',', $relatedIds);
+			$relatedIds = explode(',', (string) $relatedIds);
 			$relatedIdsArray = array();
 			foreach ($relatedIds as $entityId) {
 				if (!empty($entityId)) {
@@ -82,7 +82,7 @@ class VTSMSTask extends VTTask {
 			}
 
 			//As content could be sent with HTML tags.
-			$content = strip_tags(br2nl($content));
+			$content = strip_tags((string) br2nl((string) $content));
 
 			$this->smsNotifierId = SMSNotifier::sendsms($content, $tonumbers, $current_user->id, $relatedIdsArray);
 			$util->revertUser();
@@ -100,7 +100,7 @@ class VTSMSTask extends VTTask {
 		$this->template = $template;
 		$this->cache = $entityCache;
 		$this->parent = $this->cache->forId($entityId);
-		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), $this->template);
+		return preg_replace_callback('/\\$(\w+|\((\w+) : \(([_\w]+)\) (\w+)\))/', array($this,"matchHandler"), (string) $this->template);
 	}
 
 	/**

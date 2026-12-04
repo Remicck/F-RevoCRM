@@ -90,7 +90,7 @@ class SMSNotifier_IndiaSms_Provider implements SMSNotifier_ISMSProvider_Model {
 	}
 
 	/**
-	 * @return array<string, string|false>
+	 * @return array<string, int|string|false|null>
 	 */
 	protected function prepareParameters() {
 		$params = array('username' => $this->_username, 'password' => $this->_password);
@@ -117,6 +117,8 @@ class SMSNotifier_IndiaSms_Provider implements SMSNotifier_ISMSProvider_Model {
 			$tonumbers = array($tonumbers);
 		}
 
+		// 宛先が無いときの $i は未定義と同じ null
+		$i = null;
 		foreach ($tonumbers as $i => $tonumber) {
 			$tonumbers[$i] = str_replace(array('(', ')', ' ', '+', '-'), '', $tonumber);
 		}
@@ -131,6 +133,7 @@ class SMSNotifier_IndiaSms_Provider implements SMSNotifier_ISMSProvider_Model {
 		$httpClient = new Vtiger_Net_Client($serviceURL);
 
 		$response = $httpClient->doGet($params);
+		/** @var list<string> $responseLines 区切りは固定の改行なので分割に失敗しない */
 		$responseLines = split("\n", $response);
 
 		$results = array();

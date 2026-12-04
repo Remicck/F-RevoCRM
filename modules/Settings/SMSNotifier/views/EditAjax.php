@@ -19,6 +19,10 @@ class Settings_SMSNotifier_EditAjax_View extends Settings_Vtiger_IndexAjax_View 
 
 		$providerModel = SMSNotifier_Provider_Model::getInstance($providerName);
 		$templateName = Settings_SMSNotifier_ProviderField_Model::getEditFieldTemplateName($providerName);
+		// プロバイダ名が空のときは getEditFieldTemplateName() が先に例外を投げるので、ここには来ない
+		if ($providerModel === false) {
+			throw new Error('SMS provider is not specified.');
+		}
 
 		$viewer = $this->getViewer($request);
 		$viewer->assign('RECORD_MODEL', new Vtiger_Base_Model());

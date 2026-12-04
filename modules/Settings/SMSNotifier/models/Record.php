@@ -98,9 +98,10 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 	/**
 	 * Function to getDisplay value of every field
 	 * @param string $key field name
-	 * @return string field value
+	 * @return string|null field value
 	 */
 	public function getDisplayValue($key) {
+		/** @var string|null $value vtiger_smsnotifier_servers の列の値、または parameters の JSON の値 */
 		$value = $this->get($key);
 		if ($key === 'isactive') {
 			if ($value) {
@@ -161,6 +162,10 @@ class Settings_SMSNotifier_Record_Model extends Settings_Vtiger_Record_Model {
 			/** @var Settings_SMSNotifier_Module_Model $moduleModel 'Settings:SMSNotifier' を渡す */
 			$moduleModel = Settings_Vtiger_Module_Model::getInstance($qualifiedModuleName);
 			$rowData = $db->query_result_rowdata($result, 0);
+			// 行を取得できないときはレコードが無いときと同じ扱い
+			if ($rowData === false) {
+				return false;
+			}
 
 			$recordModel = new self();
 			$recordModel->setData($rowData)->setModule($moduleModel);

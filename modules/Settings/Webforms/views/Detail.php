@@ -31,6 +31,10 @@ class Settings_Webforms_Detail_View extends Settings_Vtiger_Index_View {
 		$qualifiedModuleName = $request->getModule(false);
 
 		$recordModel = Settings_Webforms_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+		// レコードが無いときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+		if ($recordModel === false) {
+			throw new Error('Record not found');
+		}
 		/** @var string $siteUrl */
 		$siteUrl = vglobal('site_URL');
 		$postUrl = $siteUrl;
@@ -57,7 +61,9 @@ class Settings_Webforms_Detail_View extends Settings_Vtiger_Index_View {
 		$viewer->assign('NO_PAGINATION',true);
 
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
-		$userCurrencyInfo = getCurrencySymbolandCRate($currentUserModel->get('currency_id'));
+		/** @var int|string|null $currencyId vtiger_users.currency_id */
+		$currencyId = $currentUserModel->get('currency_id');
+		$userCurrencyInfo = getCurrencySymbolandCRate($currencyId);
 		$viewer->assign('USER_CURRENCY_SYMBOL', $userCurrencyInfo['symbol']);
 
 		$viewer->view('DetailView.tpl', $qualifiedModuleName);

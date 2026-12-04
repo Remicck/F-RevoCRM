@@ -110,9 +110,13 @@ class SMSNotifierBase extends CRMEntity {
 		global $currentModule;
 
 		$sortorder = $this->default_sort_order;
-		if($_REQUEST['sorder']) $sortorder = $_REQUEST['sorder'];
-		else if($_SESSION[$currentModule.'_Sort_Order']) 
+		if($_REQUEST['sorder']) {
+			/** @var string $sortorder */
+			$sortorder = $_REQUEST['sorder'];
+		} else if($_SESSION[$currentModule.'_Sort_Order']) {
+			/** @var string $sortorder */
 			$sortorder = $_SESSION[$currentModule.'_Sort_Order'];
+		}
 
 		return $sortorder;
 	}
@@ -120,9 +124,13 @@ class SMSNotifierBase extends CRMEntity {
 	function getOrderBy() {
 		global $currentModule;
 		$orderby = $this->default_order_by;
-		if($_REQUEST['order_by']) $orderby = $_REQUEST['order_by'];
-		else if($_SESSION[$currentModule.'_Order_By'])
+		if($_REQUEST['order_by']) {
+			/** @var string $orderby */
+			$orderby = $_REQUEST['order_by'];
+		} else if($_SESSION[$currentModule.'_Order_By']) {
+			/** @var string $orderby */
 			$orderby = $_SESSION[$currentModule.'_Order_By'];
+		}
 		return $orderby;
 	}
 
@@ -175,12 +183,14 @@ class SMSNotifierBase extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 		
 		for($i=0; $i<$linkedFieldsCount; $i++) {
+			/** @var string $related_module vtiger_fieldmodulerel.relmodule（NOT NULL） */
 			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 			
 			checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 			require_once("modules/$related_module/$related_module.php");
+			/** @var CRMEntity $other modules/<モジュール名>/<モジュール名>.php のメインクラス */
 			$other = new $related_module();
 			vtlib_setup_modulevars($related_module, $other);
 			
@@ -214,7 +224,7 @@ class SMSNotifierBase extends CRMEntity {
 		$tabid = getTabid($module);
 
 		if($is_admin==false && $profileGlobalPermission[1] == 1 && $profileGlobalPermission[2] == 1
-			&& $defaultOrgSharingPermission[$tabid] == 3) {
+			&& ($defaultOrgSharingPermission[$tabid] ?? null) == 3) {
 
 				$sec_query .= " AND (vtiger_crmentity.smownerid in($current_user->id) OR vtiger_crmentity.smownerid IN
 					(
@@ -255,6 +265,7 @@ class SMSNotifierBase extends CRMEntity {
 	function create_export_query($where)
 	{
 		global $current_user;
+		/** @var string $thismodule */
 		$thismodule = $_REQUEST['module'];
 		
 		include("include/utils/ExportUtils.php");
@@ -281,12 +292,14 @@ class SMSNotifierBase extends CRMEntity {
 		$linkedFieldsCount = $this->db->num_rows($linkedModulesQuery);
 
 		for($i=0; $i<$linkedFieldsCount; $i++) {
+			/** @var string $related_module vtiger_fieldmodulerel.relmodule（NOT NULL） */
 			$related_module = $this->db->query_result($linkedModulesQuery, $i, 'relmodule');
 			$fieldname = $this->db->query_result($linkedModulesQuery, $i, 'fieldname');
 			$columnname = $this->db->query_result($linkedModulesQuery, $i, 'columnname');
 			
 			checkFileAccessForInclusion("modules/$related_module/$related_module.php");
 			require_once("modules/$related_module/$related_module.php");
+			/** @var CRMEntity $other modules/<モジュール名>/<モジュール名>.php のメインクラス */
 			$other = new $related_module();
 			vtlib_setup_modulevars($related_module, $other);
 			
@@ -337,23 +350,19 @@ class SMSNotifierBase extends CRMEntity {
 		$from_clause .= "	INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
 
 		// Consider custom table join as well.
-		if(isset($this->customFieldTable)) {
-			$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
-				      " = $this->table_name.$this->table_index"; 
-		}
+		$from_clause .= " INNER JOIN ".$this->customFieldTable[0]." ON ".$this->customFieldTable[0].'.'.$this->customFieldTable[1] .
+			      " = $this->table_name.$this->table_index"; 
 		$from_clause .= " LEFT JOIN vtiger_users ON vtiger_users.id = vtiger_crmentity.smownerid
 						LEFT JOIN vtiger_groups ON vtiger_groups.groupid = vtiger_crmentity.smownerid";
 		
 		$where_clause = "	WHERE vtiger_crmentity.deleted = 0";
 		$where_clause .= $this->getListViewSecurityParameter($module);
 					
-		if (isset($select_cols) && trim($select_cols) != '') {
+		if (trim($select_cols) != '') {
 			$sub_query = "SELECT $select_cols FROM  $this->table_name AS t " .
 				" INNER JOIN vtiger_crmentity AS crm ON crm.crmid = t.".$this->table_index;
 			// Consider custom table join as well.
-			if(isset($this->customFieldTable)) {
-				$sub_query .= " LEFT JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
-			}
+			$sub_query .= " LEFT JOIN ".$this->customFieldTable[0]." tcf ON tcf.".$this->customFieldTable[1]." = t.$this->table_index";
 			$sub_query .= " WHERE crm.deleted=0 GROUP BY $select_cols HAVING COUNT(*)>1";	
 		} else {
 			$sub_query = "SELECT $table_cols $from_clause $where_clause GROUP BY $table_cols HAVING COUNT(*)>1";

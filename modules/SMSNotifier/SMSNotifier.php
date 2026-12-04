@@ -29,7 +29,7 @@ class SMSNotifier extends SMSNotifierBase {
 	 *
 	 * @param String $message
 	 * @param string|array<int|string, string> $tonumbers
-	 * @param int|string|false $ownerid User id to assign the SMS record User id to assign the SMS record
+	 * @param int|string|false|null $ownerid User id to assign the SMS record User id to assign the SMS record
 	 * @param array<int|string, int|string>|false $linktoids List of CRM record id to link SMS record List of CRM record id to link SMS record List of CRM record id to link SMS record
 	 * @param string|false $linktoModule Modulename of CRM record to link with (if not provided lookup it will be calculated) Modulename of CRM record to link with (if not provided lookup it will be calculated)
 	 * @return int|string|null
@@ -52,17 +52,19 @@ class SMSNotifier extends SMSNotifierBase {
 		$focus->column_fields['message'] = $message;
 		$focus->column_fields['assigned_user_id'] = $ownerid;
 		$focus->save($moduleName);
+		/** @var int|string $smsnotifierId save() で採番したレコード ID */
+		$smsnotifierId = $focus->id;
 
 		if($linktoids !== false) {
 
 			if($linktoModule !== false) {
-				relateEntities($focus, $moduleName, $focus->id, $linktoModule, $linktoids);
+				relateEntities($focus, $moduleName, $smsnotifierId, $linktoModule, $linktoids);
 			} else {
 				// Link modulename not provided (linktoids can belong to mix of module so determine proper modulename)
 				$linkidsetypes = $adb->pquery( "SELECT setype,crmid FROM vtiger_crmentity WHERE crmid IN (".generateQuestionMarks($linktoids) . ")", array($linktoids) );
 				if($linkidsetypes && $adb->num_rows($linkidsetypes)) {
 					while($linkidsetypesrow = $adb->fetch_array($linkidsetypes)) {
-						relateEntities($focus, $moduleName, $focus->id, $linkidsetypesrow['setype'], $linkidsetypesrow['crmid']);
+						relateEntities($focus, $moduleName, $smsnotifierId, $linkidsetypesrow['setype'], $linkidsetypesrow['crmid']);
 					}
 				}
 			}
@@ -70,9 +72,12 @@ class SMSNotifier extends SMSNotifierBase {
 		$responses = self::fireSendSMS($message, $tonumbers);
 
 		$status = ISMSProvider::MSG_STATUS_DISPATCHED;
-		foreach ($responses as $response) {
-			if ($response['error']) {
-				$status = ISMSProvider::MSG_STATUS_FAILED;
+		// 有効なプロバイダが無いときは送信結果が無い
+		if ($responses !== null) {
+			foreach ($responses as $response) {
+				if ($response['error']) {
+					$status = ISMSProvider::MSG_STATUS_FAILED;
+				}
 			}
 		}
 
@@ -231,6 +236,9 @@ class SMSNotifier extends SMSNotifierBase {
 				if ($resultrow['needlookup'] == 1) {
 					$messageid = $resultrow['smsmessageid'];
 
+					if ($provider === false) {
+						throw new Error('No active SMS provider is configured.');
+					}
 					$response = $provider->query($messageid);
 
 					if ($response['error']) {
@@ -307,6 +315,9 @@ class SMSNotifierManager {
 		if($result && $adb->num_rows($result)) {
 			$resultrow = $adb->fetch_array($result);
 			$provider = SMSProvider::getInstance($resultrow['providertype']);
+			if ($provider === false) {
+				throw new Error('SMS provider type is not set.');
+			}
 			$parameters = array();
 			if(!empty($resultrow['parameters'])) $parameters = Zend_Json::decode(decode_html($resultrow['parameters']));
 			/** @var array<string, string> $parameters 設定画面で保存した JSON（項目名 => 値） */

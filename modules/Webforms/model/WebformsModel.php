@@ -165,63 +165,81 @@ class Webforms_Model {
 	 * @return string
 	 */
 	function getId() {
-		return vtlib_purify($this->data["id"]);
+		/** @var int|string $value vtiger_webforms.id */
+		$value = $this->data["id"];
+		return vtlib_purify($value);
 	}
 
 	/**
 	 * @return string
 	 */
 	function getName() {
-		return html_entity_decode(vtlib_purify($this->data["name"]));
+		/** @var string $value vtiger_webforms.name（NOT NULL） */
+		$value = $this->data["name"];
+		return html_entity_decode(vtlib_purify($value));
 	}
 
 	/**
 	 * @return string
 	 */
 	function getTargetModule() {
-		return vtlib_purify($this->data["targetmodule"]);
+		/** @var string $value vtiger_webforms.targetmodule（NOT NULL） */
+		$value = $this->data["targetmodule"];
+		return vtlib_purify($value);
 	}
 
 	/**
 	 * @return string
 	 */
 	function getPublicId() {
-		return vtlib_purify($this->data["publicid"]);
+		/** @var string $value vtiger_webforms.publicid（NOT NULL） */
+		$value = $this->data["publicid"];
+		return vtlib_purify($value);
 	}
 
 	/**
 	 * @return string
 	 */
 	function getEnabled() {
-		return vtlib_purify($this->data["enabled"]);
+		/** @var int|string $value setData() が 1 / 0 を設定する */
+		$value = $this->data["enabled"];
+		return vtlib_purify($value);
 	}
     
 	/**
 	 * @return string
 	 */
 	function getDescription() {
-		return vtlib_purify($this->data["description"]);
+		/** @var string|null $value vtiger_webforms.description */
+		$value = $this->data["description"];
+		return vtlib_purify($value);
 	}
 
 	/**
 	 * @return string
 	 */
 	function getReturnUrl() {
-		return vtlib_purify($this->data["returnurl"]);
+		/** @var string|null $value vtiger_webforms.returnurl */
+		$value = $this->data["returnurl"];
+		return vtlib_purify($value);
 	}
 
 	/**
 	 * @return string
 	 */
 	function getOwnerId() {
-		return vtlib_purify($this->data["ownerid"]);
+		/** @var int|string $value vtiger_webforms.ownerid（NOT NULL） */
+		$value = $this->data["ownerid"];
+		return vtlib_purify($value);
 	}
     
     /**
      * @return string
      */
     function getRoundrobin() {
-        return vtlib_purify($this->data["roundrobin"]);
+        /** @var int|string $value vtiger_webforms.roundrobin（NOT NULL） */
+        $value = $this->data["roundrobin"];
+        return vtlib_purify($value);
     }
     
     /**
@@ -229,11 +247,21 @@ class Webforms_Model {
      */
     function getRoundrobinOwnerId() {
         global $adb;
-        $roundrobin_userid = vtlib_purify($this->data["roundrobin_userid"]);
-        $roundrobin_logic = vtlib_purify($this->data["roundrobin_logic"]);
+        /** @var string|null $roundrobinUseridValue vtiger_webforms.roundrobin_userid（ユーザー ID の JSON） */
+        $roundrobinUseridValue = $this->data["roundrobin_userid"];
+        /** @var int|string $roundrobinLogicValue vtiger_webforms.roundrobin_logic（NOT NULL の整数列） */
+        $roundrobinLogicValue = $this->data["roundrobin_logic"];
+        $roundrobin_userid = vtlib_purify($roundrobinUseridValue);
+        // 整数列の値なので、整数にしても比較・添字の結果は変わらない
+        $roundrobin_logic = (int) vtlib_purify($roundrobinLogicValue);
         $useridList = json_decode($roundrobin_userid,true);
+        if (!is_array($useridList)) {
+            // 以前もこの先の count() で同じ TypeError になっていた
+            throw new TypeError('count(): Argument #1 ($value) must be of type Countable|array, '.get_debug_type($useridList).' given');
+        }
         if($roundrobin_logic >= count($useridList))
             $roundrobin_logic=0;
+        /** @var int|string $roundrobinOwnerId 担当者に選んだユーザーの ID */
         $roundrobinOwnerId = $useridList[$roundrobin_logic];
         $nextRoundrobinLogic = ($roundrobin_logic+1)%count($useridList);
         $adb->pquery("UPDATE vtiger_webforms SET roundrobin_logic = ? WHERE id = ?", array($nextRoundrobinLogic,$this->getId()));
@@ -488,6 +516,10 @@ class Webforms_Model {
 			}
 
 			$recordModel = Settings_Webforms_Record_Model::getInstanceById($this->getId(), 'Settings:Webforms');
+			// 取得できないときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+			if ($recordModel === false) {
+				throw new Error('Webform not found');
+			}
 			$allowedFilesSize = $recordModel->getModule()->allowedAllFilesSize();
 			if ($allFileSize > $allowedFilesSize) {
 				throw new Exception('Allowed files size exceeded. Allowed file size including all files is 50MB.');
@@ -497,8 +529,10 @@ class Webforms_Model {
 			$fileFieldsArray = array();
 			$fileFieldsNameArray = array();
 			foreach ($fileFields as $fileField) {
-				$fileFieldsArray[$fileField['fieldname']] = $fileField['fieldlabel'];
-				$fileFieldsNameArray[] = $fileField['fieldname'];
+				/** @var string $fileFieldName vtiger_webform_file_fields.fieldname */
+				$fileFieldName = $fileField['fieldname'];
+				$fileFieldsArray[$fileFieldName] = $fileField['fieldlabel'];
+				$fileFieldsNameArray[] = $fileFieldName;
 			}
 
 			$uploadedFiles = $postedFiles;
@@ -521,7 +555,9 @@ class Webforms_Model {
 			}
 
 			if (!empty($createdDocumentRecords)) {
-				vtws_add_related($wsRecord['id'], $createdDocumentRecords);
+				/** @var string $wsRecordId vtws_create() が返す Webservice ID */
+				$wsRecordId = $wsRecord['id'];
+				vtws_add_related($wsRecordId, $createdDocumentRecords);
 			}
 		}
 	}

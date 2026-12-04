@@ -68,7 +68,9 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	 */
     public function get($propertyName) {
 		if($propertyName == 'fieldvalue' && $this->name == 'roundrobin_userid') {
-            $value = str_replace('&quot;', '"', $this->$propertyName);
+            /** @var string|null $fieldValue vtiger_webforms.roundrobin_userid（JSON 文字列。未設定なら null） */
+            $fieldValue = $this->$propertyName;
+            $value = str_replace('&quot;', '"', (string) $fieldValue);
 			return json_decode($value,true);
 		}
 		return parent::get($propertyName);
@@ -133,13 +135,15 @@ class Settings_Webforms_Field_Model extends Vtiger_Field_Model {
 	 */
 	public function getFieldInfo() {
 		$currentUser = Users_Record_Model::getCurrentUserModel();
+		/** @var string $fieldName vtiger_field.fieldname */
+		$fieldName = $this->get('name');
 		$fieldInfo =  array(
 			'mandatory' => $this->isMandatory(),
 			'type' => $this->getFieldDataType(),
 			'name' => $this->getFieldName(),
 			'label' => vtranslate($this->get('label'), $this->getModuleName()),
 			'defaultValue' => $this->getEditViewDisplayValue($this->getDefaultFieldValue()),
-			'customField' => Settings_Webforms_Record_Model::isCustomField($this->get('name')),
+			'customField' => Settings_Webforms_Record_Model::isCustomField($fieldName),
 			'specialValidator' => $this->getValidator()
 		);
 		$pickListValues = $this->getPicklistValues();

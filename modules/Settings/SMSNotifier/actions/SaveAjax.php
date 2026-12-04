@@ -19,6 +19,10 @@ class Settings_SMSNotifier_SaveAjax_Action extends Settings_Vtiger_Index_Action 
 
 		if ($recordId) {
 			$recordModel = Settings_SMSNotifier_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+			// レコードが無いときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+			if ($recordModel === false) {
+				throw new Error('Record not found');
+			}
 		} else {
 			$recordModel = Settings_SMSNotifier_Record_Model::getCleanInstance($qualifiedModuleName);
 		}
@@ -41,6 +45,9 @@ class Settings_SMSNotifier_SaveAjax_Action extends Settings_Vtiger_Index_Action 
 		$selectedProvider = $request->get('providertype');
 		$allProviders = $recordModel->getModule()->getAllProviders();
 		foreach ($allProviders as $provider) {
+			if ($provider === false) {
+				throw new Error('Invalid SMS provider file name.');
+			}
 			if ($provider->getName() === $selectedProvider) {
 				$fieldsInfo = Settings_SMSNotifier_ProviderField_Model::getInstanceByProvider($provider); 
 				foreach ($fieldsInfo as $fieldInfo) { 

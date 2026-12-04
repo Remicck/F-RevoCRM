@@ -31,10 +31,19 @@ class Webform_CheckCaptcha {
         $resp = null;
 
         if ($request["recaptcha_response_field"]) {
+                $challenge = $request["recaptcha_challenge_field"];
+                $responseField = $request["recaptcha_response_field"];
+                // フォームからは文字列で送られる。文字列でないときは認証できなかったものとして扱う
+                if (!is_string($challenge) || !is_string($responseField)) {
+                        $this->sendResponse(false, $request['callId']);
+                        return;
+                }
+                /** @var string $remoteAddr Web サーバーが設定する接続元の IP アドレス */
+                $remoteAddr = $_SERVER["REMOTE_ADDR"];
                 $resp = recaptcha_check_answer ($privatekey,
-                                                $_SERVER["REMOTE_ADDR"],
-                                                $request["recaptcha_challenge_field"],
-                                                $request["recaptcha_response_field"]);
+                                                $remoteAddr,
+                                                $challenge,
+                                                $responseField);
 
                 if ($resp->is_valid) {
                         $this->sendResponse(true, $request['callId']);

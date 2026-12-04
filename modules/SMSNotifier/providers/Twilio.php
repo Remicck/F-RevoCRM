@@ -47,7 +47,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 	 */
 	public function getServiceURL($type = false) {
 		$accountSID = $this->getParameter('AccountSID');
-		$this->SERVICE_URI = str_replace('{sid}', $accountSID, $this->SERVICE_URI);
+		$this->SERVICE_URI = str_replace('{sid}', (string) $accountSID, $this->SERVICE_URI);
 		if($type) {
 			switch(strtoupper($type)) {
 				case self::SERVICE_AUTH:	return $this->SERVICE_URI . '/http/auth';
@@ -125,7 +125,8 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 			
 			$xmlObject = simplexml_load_string($xmlResponse);
 			$result = array();
-			if($xmlObject->SMSMessage) {
+			// 応答を XML として読めないときは失敗として扱う
+			if($xmlObject !== false && $xmlObject->SMSMessage) {
 				$result['id'] = (string)$xmlObject->SMSMessage->Sid;
 				$status = (string)$xmlObject->SMSMessage->Status;
 				$result['status'] = (string)$xmlObject->SMSMessage->Status;
@@ -146,7 +147,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 				$results[] = $result;
 			} else {
 				$result['error'] = true;
-				$result['statusmessage'] = (string)$xmlObject->RestException->Message;
+				$result['statusmessage'] = $xmlObject !== false ? (string)$xmlObject->RestException->Message : '';
 				$result['to'] = $toNumber;
 				$results[] = $result;
 			}
@@ -172,7 +173,7 @@ class SMSNotifier_Twilio_Provider implements SMSNotifier_ISMSProvider_Model {
 
 		$result = array();
 		$result['error'] = false;
-		$status = (string)$xmlObject->Message->Status;
+		$status = $xmlObject !== false ? (string)$xmlObject->Message->Status : '';
 
 		switch($status) {
 			case 'queued'		:

@@ -184,6 +184,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 				for($i=0; $i<$numOfRows; $i++) {
 					/** @var array<string, string|null> $fieldData */
 					$fieldData = $db->query_result_rowdata($result, $i);
+					/** @var string $fieldName vtiger_webforms_field.fieldname（NOT NULL） */
 					$fieldName = $fieldData['fieldname'];
 					if (array_key_exists($fieldName, $allFields)) {
 						$fieldModel = $allFields[$fieldName];
@@ -191,7 +192,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 						//Check for hidden fields made as mandatory from layout editor,to unset hidden option
 						$mandatoryStatus = $fieldModel->isMandatory(true);
 						$hiddenStatus = $fieldData['hidden'];
-						$fieldValue = trim($fieldData['defaultvalue']);
+						$fieldValue = trim((string) $fieldData['defaultvalue']);
 						$fieldType = $fieldModel->getFieldDataType();
 						if(($mandatoryStatus == 1) and ($hiddenStatus == 1) and ($fieldValue == "") and ($fieldType != "boolean")){
 							$fieldData['hidden'] = 0;
@@ -322,6 +323,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 		foreach ($selectedFieldsData as $fieldName => $fieldDetails) {
 			$params = array($this->getId());
 			$neutralizedField = $fieldName;
+			/** @var string|array<int|string, string>|null $fieldDefaultValue 編集画面が送る既定値（複数選択は文字列の配列） */
 			$fieldDefaultValue = $fieldDetails['defaultvalue'];
 
 			$fieldModel = Vtiger_Field_Model::getInstance($fieldName, $sourceModuleModel);
@@ -347,6 +349,7 @@ class Settings_Webforms_Record_Model extends Settings_Vtiger_Record_Model {
 			}
 
 			if ($dataType === 'reference') {
+				/** @var string $referenceModule 編集画面が送る参照先モジュール名 */
 				$referenceModule = $fieldDetails['referenceModule'];
 				$referenceObject = VtigerWebserviceObject::fromName($db,$referenceModule);
 				$referenceEntityId = $referenceObject->getEntityId();

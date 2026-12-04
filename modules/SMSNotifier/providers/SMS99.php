@@ -87,7 +87,7 @@ class SMSNotifier_SMS99_Provider implements SMSNotifier_ISMSProvider_Model {
 	}
 
 	/**
-	 * @return array<string, string|false>
+	 * @return array<string, string|false|null>
 	 */
 	protected function prepareParameters() {
 		$params = array('username' => $this->_username, 'password' => $this->_password);

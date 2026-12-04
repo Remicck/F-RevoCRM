@@ -19,6 +19,10 @@ class Settings_SMSNotifier_Edit_View extends Settings_Vtiger_IndexAjax_View {
 
 		if ($recordId) {
 			$recordModel = Settings_SMSNotifier_Record_Model::getInstanceById($recordId, $qualifiedModuleName);
+			// レコードが無いときは処理しない（以前もこの先のメソッド呼び出しで Error になっていた）
+			if ($recordModel === false) {
+				throw new Error('Record not found');
+			}
 		} else {
 			$recordModel = Settings_SMSNotifier_Record_Model::getCleanInstance($qualifiedModuleName);
 		}

@@ -18,6 +18,9 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 		$providers = SMSNotifier_Provider_Model::getAll();
 		$providersFieldModelsList = array();
 		foreach($providers as $provider){
+			if ($provider === false) {
+				throw new Error('Invalid SMS provider file name.');
+			}
 			$fieldsInfo = self::getInstanceByProvider($provider);
 			$fieldModelsList = array();
 			foreach ($fieldsInfo as $fieldRow) {
@@ -35,15 +38,16 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	 */
 	public static function getInstanceByProvider($provider) {
 		$fieldsInfo = $provider->getRequiredParams();
-		if(!is_array($fieldsInfo[0])){
-			$newFieldInfo = array();
-			foreach($fieldsInfo as $key) {
-				array_push($newFieldInfo,array('name' => $key, 'label' => ucfirst($key), 'type' => 'text'));
+		// 項目名だけの一覧は項目定義の形にそろえ、項目定義の一覧はそのまま返す（プロバイダごとにどちらか一方の形で返す）
+		$newFieldInfo = array();
+		foreach($fieldsInfo as $fieldInfo) {
+			if (is_array($fieldInfo)) {
+				$newFieldInfo[] = $fieldInfo;
+			} else {
+				array_push($newFieldInfo,array('name' => $fieldInfo, 'label' => ucfirst($fieldInfo), 'type' => 'text'));
 			}
-			return $newFieldInfo;
-		} else {
-			return $fieldsInfo;
 		}
+		return $newFieldInfo;
 	}
 
 	/**
@@ -66,6 +70,9 @@ class Settings_SMSNotifier_ProviderField_Model extends Settings_SMSNotifier_Fiel
 	 */
 	public static function getEditFieldTemplateName($providerName) {
 		$providerInstance = SMSNotifier_Provider_Model::getInstance($providerName);
+		if ($providerInstance === false) {
+			throw new TypeError('method_exists(): Argument #1 ($object_or_class) must be of type object|string, bool given');
+		}
 		if(method_exists($providerInstance,'getProviderEditFieldTemplateName')) {
 			return $providerInstance->getProviderEditFieldTemplateName();
 		} else{

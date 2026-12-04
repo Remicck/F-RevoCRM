@@ -92,7 +92,7 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 	}
 
 	/**
-	 * @return array<string, string|false>
+	 * @return array<string, string|false|null>
 	 */
 	protected function prepareParameters() {
 		$params = array('USERNAME' => $this->_username, 'PASSWORD' => $this->_password);
@@ -136,7 +136,7 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 	 * * field to the mobile number stored in user_info.phone_1
 	 * * *************************************************************************
 	 * @return bool
-	 * @param array<string, mixed> $d
+	 * @param array<string, string|false|null> $d prepareParameters() の値に MESSAGE_TEXT を加えたもの。失敗時は error に追記する
 	 * @param string $mobile
 	 */
 
@@ -144,7 +144,9 @@ class SMSNotifier_MobileMessenger_Provider implements SMSNotifier_ISMSProvider_M
 		$request = "USER_NAME=" . $this->_username;
 		$request .= "&PASSWORD=" . $this->_password;
 		$request .= "&RECIPIENT=" . $mobile;
-		$request .= "&MESSAGE_TEXT=" . urlencode(stripslashes($d["MESSAGE_TEXT"]));
+		/** @var string $messageText send() で設定した本文 */
+		$messageText = $d["MESSAGE_TEXT"];
+		$request .= "&MESSAGE_TEXT=" . urlencode(stripslashes($messageText));
 		$ch = curl_init("http://www.dmssms.com/servlet/HttpSMS");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_TIMEOUT, 60);

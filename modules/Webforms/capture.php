@@ -71,6 +71,7 @@ class Webform_Capture {
 				}
 				$purifiedFieldData = vtlib_purify($request[$webformNeutralizedField]);
 				if (is_array($purifiedFieldData)) {
+					/** @var array<int|string, string> $purifiedFieldData 複数選択の値（フォームから文字列の配列で送られる） */
 					$fieldData = implode(" |##| ", $purifiedFieldData);
 				} else {
 					/** @var string $fieldData */
@@ -93,11 +94,13 @@ class Webform_Capture {
 			if ($roundrobin) {
 				$ownerId = $webform->getRoundrobinOwnerId();
 				$ownerType = vtws_getOwnerType($ownerId);
-				$parameters['assigned_user_id'] = vtws_getWebserviceEntityId($ownerType, $ownerId);
+				// 担当者が見つからないとき（false）は空文字として渡し、以前と同じく例外にする
+				$parameters['assigned_user_id'] = vtws_getWebserviceEntityId((string) $ownerType, $ownerId);
 			} else {
 				$ownerId = $webform->getOwnerId();
 				$ownerType = vtws_getOwnerType($ownerId);
-				$parameters['assigned_user_id'] = vtws_getWebserviceEntityId($ownerType, $ownerId);
+				// 担当者が見つからないとき（false）は空文字として渡し、以前と同じく例外にする
+				$parameters['assigned_user_id'] = vtws_getWebserviceEntityId((string) $ownerType, $ownerId);
 			}
 
 			$moduleModel = Vtiger_Module_Model::getInstance($webform->getTargetModule());

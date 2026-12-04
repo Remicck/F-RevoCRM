@@ -128,7 +128,13 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
         $decodedResponse = Zend_Json::decode($response);
         $results = array();
 
-        foreach ($decodedResponse['messages'] as $index => $responseMessage) {
+        // 応答に messages が無いときは結果なし
+        $responseMessages = array();
+        if (is_array($decodedResponse) && isset($decodedResponse['messages']) && is_array($decodedResponse['messages'])) {
+            $responseMessages = $decodedResponse['messages'];
+        }
+        foreach ($responseMessages as $index => $responseMessage) {
+            /** @var array<string, mixed> $responseMessage ClickATell の応答の 1 件（accepted / apiMessageId / to / error） */
             $result = array();
             if ($responseMessage['accepted'] == 1) {
                 $result['id'] = $responseMessage['apiMessageId'];
@@ -173,7 +179,7 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 	
 	/**
 	 * @param string $messageId
-	 * @return array<int|string, string|null>|false
+	 * @return array<int|string, string|null>
 	 */
 	function getMessageStatus($messageId) {
 		$db = PearDatabase::getInstance();
@@ -181,7 +187,10 @@ class SMSNotifier_ClickATellNew_Provider implements SMSNotifier_ISMSProvider_Mod
 		$result = $db->pquery($query, array($messageId));
 		
 		if($db->num_rows($result) > 0) {
-			return $db->query_result_rowdata($result, 0);
+			$row = $db->query_result_rowdata($result, 0);
+			if ($row !== false) {
+				return $row;
+			}
 		}
 		return array();
 	}

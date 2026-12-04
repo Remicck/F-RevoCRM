@@ -111,6 +111,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	 * @return array<string, mixed>
 	 */
 	public function query($messageid) {
+		/** @var list<string> $messageidSplit 区切りは固定の文字列なので分割に失敗しない */
 		$messageidSplit = split('--', $messageid);
 		$clientMessageReference = trim($messageidSplit[0]);
 		$number = trim($messageidSplit[1]);
@@ -181,7 +182,7 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 	/**
 	 * @return int
-	 * @param string|false $originator
+	 * @param string $originator
 	 */
 	private function getReplyMethodID($originator) {
 		if (substr($originator, 0, 1) === '+' && is_numeric(substr($originator, 1))) {
@@ -200,7 +201,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	 * @return string|false Vtiger_Net_Client::doPost() の応答（失敗時は false）
 	 */
 	private function sendMessage($clientMessageReference, $message, $tonumbers) {
-		$originator = $this->getParameter('Originator', '');
+		// 既定値に '' を渡しているので false にはならない
+		$originator = (string) $this->getParameter('Originator', '');
 		$replyMethodID = $this->getReplyMethodID($originator);
 
 		$replyData = '';
@@ -216,8 +218,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 
 		$serviceURL = $this->getServiceURL(self::SERVICE_SEND);
 		$serviceURL = $serviceURL . 'returnCSVString=' . 'true' . '&';
-		$serviceURL = $serviceURL . 'externalLogin=' . urlencode($this->userName) . '&';
-		$serviceURL = $serviceURL . 'password=' . urlencode($this->password) . '&';
+		$serviceURL = $serviceURL . 'externalLogin=' . urlencode((string) $this->userName) . '&';
+		$serviceURL = $serviceURL . 'password=' . urlencode((string) $this->password) . '&';
 		$serviceURL = $serviceURL . 'clientBillingReference=' . urlencode('vTiger' . '-' . $current_user->user_name) . '&';
 		$serviceURL = $serviceURL . 'clientMessageReference=' . urlencode($clientMessageReference) . '&';
 		$serviceURL = $serviceURL . 'originator=' . urlencode($originator) . '&';
@@ -242,12 +244,15 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	private function processSendMessageResult($response, $clientMessageReference, $tonumbers) {
 		$results = array();
 
-		$responseLines = split("\n", $response);
+		/** @var list<string> $responseLines 区切りは固定の改行なので分割に失敗しない（失敗時の応答 false は空文字として分割する） */
+		$responseLines = split("\n", (string) $response);
 
 		if (trim($responseLines[0]) === '#1#') {
 			//Successful transaction
+			/** @var list<string> $numberResults 区切りは固定の文字なので分割に失敗しない */
 			$numberResults = split(",", $responseLines[1]);
 			foreach ($numberResults as $numberResult) {
+				/** @var list<string> $numberResultSplit 区切りは固定の文字なので分割に失敗しない */
 				$numberResultSplit = split(":", $numberResult);
 				$number = trim($numberResultSplit[0]);
 				$code = trim($numberResultSplit[1]);
@@ -285,8 +290,8 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	private function queryMessage($clientMessageReference) {
 		$serviceURL = $this->getServiceURL(self::SERVICE_QUERY);
 		$serviceURL = $serviceURL . 'returnCSVString=' . 'true' . '&';
-		$serviceURL = $serviceURL . 'externalLogin=' . urlencode($this->userName) . '&';
-		$serviceURL = $serviceURL . 'password=' . urlencode($this->password) . '&';
+		$serviceURL = $serviceURL . 'externalLogin=' . urlencode((string) $this->userName) . '&';
+		$serviceURL = $serviceURL . 'password=' . urlencode((string) $this->password) . '&';
 		$serviceURL = $serviceURL . 'clientMessageReference=' . urlencode($clientMessageReference);
 
 		$httpClient = new Vtiger_Net_Client($serviceURL);
@@ -301,12 +306,15 @@ class SMSNotifier_TextAnywhere_Provider implements SMSNotifier_ISMSProvider_Mode
 	private function processQueryMessageResult($response, $number) {
 		$result = array();
 
-		$responseLines = split("\n", $response);
+		/** @var list<string> $responseLines 区切りは固定の改行なので分割に失敗しない（失敗時の応答 false は空文字として分割する） */
+		$responseLines = split("\n", (string) $response);
 
 		if (trim($responseLines[0]) === '#1#') {
 			//Successful transaction
+			/** @var list<string> $numberResults 区切りは固定の文字なので分割に失敗しない */
 			$numberResults = split(",", $responseLines[1]);
 			foreach ($numberResults as $numberResult) {
+				/** @var list<string> $numberResultSplit 区切りは固定の文字なので分割に失敗しない */
 				$numberResultSplit = split(":", $numberResult);
 				$thisNumber = trim($numberResultSplit[0]);
 				$code = (int) trim($numberResultSplit[1]);

@@ -9332,36 +9332,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Rss/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, array\\<string, mixed\\>\\>\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method query\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setAuthParameters\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method setParameter\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$sourceRecordId of function relateEntities expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Part \\$v \\(array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
@@ -9372,120 +9342,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifier.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getOrderBy\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifierBase\\:\\:getSortOrder\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset numeric\\-string\\|null might not exist on array\\<int, int\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getListViewSecurityParameter expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getPermittedFieldsQuery expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function vtlib_setup_modulevars expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property SMSNotifierBase\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$select_cols in isset\\(\\) always exists and is not nullable\\.$#',
-	'identifier' => 'isset.variable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/SMSNotifierBase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$currentUserId of static method SMSNotifier_Record_Model\\:\\:SendSMS\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/actions/MassSaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATell.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'accepted\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'apiMessageId\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'messages\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'status\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'statusmessage\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'to\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/ClickATellNew.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
@@ -9500,58 +9356,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_IndiaSms_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, 2\\|string\\|false\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$i might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/IndiaSms.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\.\\=" between mixed and non\\-falsy\\-string results in an error\\.$#',
-	'identifier' => 'assignOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_MobileMessenger_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, string\\|false\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function stripslashes expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$matches$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/MobileMessenger.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$i might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/MyProvider.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method SMSNotifier_SMS99_Provider\\:\\:prepareParameters\\(\\) should return array\\<string, string\\|false\\> but returns non\\-empty\\-array\\<string, string\\|false\\|null\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/SMS99.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -9608,72 +9416,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/SolutionsInfini.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 7,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$email of method SMSNotifier_TextAnywhere_Provider\\:\\:validEmail\\(\\) expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function substr expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function split expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/TextAnywhere.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$Message on SimpleXMLElement\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$RestException on SimpleXMLElement\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$SMSMessage on SimpleXMLElement\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$replace of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SMSNotifier_Twilio_Provider\\:\\:\\$password is never read, only written\\.$#',
 	'identifier' => 'property.onlyWritten',
 	'count' => 1,
@@ -9684,30 +9426,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.onlyWritten',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/SMSNotifier/providers/Twilio.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function br2nl expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strip_tags expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function explode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function preg_replace_callback expects array\\<float\\|int\\|string\\>\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SMSNotifier/workflow/VTSMSTask.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
@@ -10268,108 +9986,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Roles/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method getEditableFields\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/actions/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getName\\(\\) on SMSNotifier_ISMSProvider_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) should return list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\> but returns non\\-empty\\-list\\<array\\{name\\: array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string, label\\: string, type\\: \'text\'\\}\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) should return list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\> but returns non\\-empty\\-list\\<array\\{name\\: string, label\\: string, type\\: string, picklistvalues\\?\\: array\\<int\\|string, string\\>, value\\?\\: string, helpText\\?\\: string\\}\\|string\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$object_or_class of function method_exists expects object\\|string, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function ucfirst expects string, array\\<string, array\\<int\\|string, string\\>\\|string\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/ProviderField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Settings_SMSNotifier_Record_Model\\:\\:getDisplayValue\\(\\) should return string but returns mixed\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getEditableFields\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_SMSNotifier_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$provider of static method Settings_SMSNotifier_ProviderField_Model\\:\\:getFieldInstanceByProvider\\(\\) expects SMSNotifier_ISMSProvider_Model, SMSNotifier_ISMSProvider_Model\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/SMSNotifier/views/EditAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_SharingAccess_Rule_Model\\:\\:getIdComponents\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -10398,222 +10014,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.defaultValue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Vtiger/models/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$remoteip of function recaptcha_check_answer expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$challenge of function recaptcha_check_answer expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$response of function recaptcha_check_answer expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckCaptcha.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method checkDuplicate\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckDuplicate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/CheckDuplicate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method delete\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Delete.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method checkDuplicate\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getDetailViewUrl\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method save\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Webforms/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldName of static method Settings_Webforms_Record_Model\\:\\:isCustomField\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$entityName of static method VtigerWebserviceObject\\:\\:fromName\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getDetailViewLinks\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method set\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of function getCurrencySymbolandCRate expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getAllFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method get\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getAllFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/GetSourceModuleFields.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getSelectedFieldsList\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Webforms/views/ShowForm.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Result of && is always false\\.$#',
@@ -10916,24 +10316,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/capture.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$entityName of function vtws_getWebserviceEntityId expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/capture.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$values of function sprintf expects bool\\|float\\|int\\|string\\|null, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -10944,18 +10326,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between 0\\|array\\<mixed\\>\\|string and 1 results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
@@ -10982,78 +10352,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0\\|array\\<mixed\\>\\|string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFileFields\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getModule\\(\\) on Settings_Webforms_Record_Model\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getDescription\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getEnabled\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getOwnerId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getPublicId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getReturnUrl\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getRoundrobin\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getRoundrobinOwnerId\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method Webforms_Model\\:\\:getTargetModule\\(\\) should return string but returns array\\<mixed\\>\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$date of static method DateTimeField\\:\\:convertToDBFormat\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -11063,30 +10361,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$fieldNames of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<int\\|string, string\\>, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$json of function json_decode expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$sourceRecordId of function vtws_add_related expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, array\\<mixed\\>\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
@@ -11104,12 +10378,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$value of method Webforms_Model\\:\\:setFields\\(\\) expects array\\<string, mixed\\>, array\\<mixed\\>\\|string given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];

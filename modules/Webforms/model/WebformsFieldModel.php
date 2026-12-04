@@ -52,7 +52,7 @@ class Webforms_Field_Model {
 	 * @return void
 	 */
 	function setNeutralizedField($fieldname, $fieldlabel=false) {
-		$fieldlabel = str_replace(" ", "_", $fieldlabel);
+		$fieldlabel = str_replace(" ", "_", (string) $fieldlabel);
 		if (Webforms_Model::isCustomField($fieldname)) {
 			$this->data["neutralizedfield"] = 'label:' . $fieldlabel;
 		} else {
@@ -132,9 +132,10 @@ class Webforms_Field_Model {
 	}
 
 	/**
-	 * @return mixed
+	 * @return string|null
 	 */
 	function getDefaultValue() {
+		/** @var string|null $data vtiger_webforms_field.defaultvalue */
 		$data=$this->data["defaultvalue"];
 		return $data;
 	}
