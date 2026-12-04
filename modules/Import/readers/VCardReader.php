@@ -39,7 +39,7 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 
 		$data = null;
 		$matches = array();
-        preg_match_all($this->vCardPattern, $fileContents, $matches);
+        preg_match_all($this->vCardPattern, (string)$fileContents, $matches);
 
 		$row = $matches[0][0];
 		$fieldValueMappings = explode("\r\n", $row);
@@ -74,7 +74,7 @@ class Import_VCardReader_Reader extends Import_FileReader_Reader {
 		$fileContents = self::$fileContents;
 
 		$matches = array();
-        preg_match_all($this->vCardPattern, $fileContents, $matches);
+        preg_match_all($this->vCardPattern, (string)$fileContents, $matches);
 		for($i=0; $i<count($matches[0]); ++$i) {
 			$row = $matches[0][$i];
 			$fieldValueMappings = explode("\r\n", $row);

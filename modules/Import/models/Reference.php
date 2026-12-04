@@ -140,6 +140,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 		if (empty($entityInfo) || empty($entityInfo['fieldname'])) {
 			return false;
 		}
+		/** @var list<string> $fieldNames vtiger_entityname.fieldname（名前項目の列名。複数ならカンマ区切りを配列にしたもの） */
 		$fieldNames = is_array($entityInfo['fieldname'])
 				? $entityInfo['fieldname'] : array($entityInfo['fieldname']);
 
@@ -281,6 +282,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 			if (empty($entityInfo) || empty($entityInfo['fieldname'])) {
 				continue;
 			}
+			/** @var list<string> $fieldNames vtiger_entityname.fieldname（名前項目の列名。複数ならカンマ区切りを配列にしたもの） */
 			$fieldNames = is_array($entityInfo['fieldname'])
 					? $entityInfo['fieldname'] : array($entityInfo['fieldname']);
 			$needed[$referenceModule] = $fieldNames;
@@ -354,7 +356,9 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	private static function matchLabelInDb($label, $fieldGroups, $entityInfo) {
 		$adb = PearDatabase::getInstance();
 
+		/** @var string|null $tableName vtiger_entityname.tablename */
 		$tableName = $entityInfo['tablename'];
+		/** @var string|null $entityIdField vtiger_entityname.entityidfield */
 		$entityIdField = $entityInfo['entityidfield'];
 		if (empty($tableName) || empty($entityIdField)) {
 			return array();

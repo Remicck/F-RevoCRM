@@ -45,8 +45,8 @@ class PriceBooks_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function updates ListPrice for PriceBook-Product/Service relation
-	 * @param int $relatedRecordId - Product/Service Id
-	 * @param int $price - listprice
+	 * @param int|string $relatedRecordId - Product/Service Id
+	 * @param float|int|string|null $price - listprice
 	 * @return void
 	 */
 	function updateListPrice($relatedRecordId, $price) {

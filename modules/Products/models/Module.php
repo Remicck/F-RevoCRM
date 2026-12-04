@@ -47,6 +47,7 @@ class Products_Module_Model extends Vtiger_Module_Model {
 
 			$pos = stripos($listQuery, 'where');
 			if ($pos) {
+				/** @var list<string> $split 固定の正規表現で分割するため false にならない */
 				$split = preg_split('/where/i', $listQuery);
 				$overRideQuery = $split[0] . ' WHERE ' . $split[1] . ' AND ' . $condition;
 			} else {
@@ -138,10 +139,12 @@ class Products_Module_Model extends Vtiger_Module_Model {
 	 */
 	public function getExportQuery($focus, $query) {
 		$baseTableName = $focus->table_name;
+		/** @var list<string> $splitQuery 固定の正規表現で分割するため false にならない */
 		$splitQuery = preg_split('/ FROM /i', $query);
 		$columnFields = explode(',', $splitQuery[0]);
         $columnFields[] = ' vtiger_currency_info.currency_name AS currency_id, crmid';
 
+		/** @var list<string> $joinSplit 固定の正規表現で分割するため false にならない */
 		$joinSplit = preg_split('/ WHERE /i',$splitQuery[1]);
 		$joinSplit[0] .= " LEFT JOIN vtiger_currency_info ON vtiger_currency_info.id = $baseTableName.currency_id";
 		$splitQuery[1] = $joinSplit[0].' WHERE ' .$joinSplit[1];

@@ -140,7 +140,7 @@ class Products_PriceBookProductPopup_View extends Vtiger_Popup_View {
 		if(empty($searchParams) || !is_array($searchParams)) {
 			$searchParams = array();
 		}
-		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
+		/** @var array<int|string, array<int, array{0: string, 1: string, 2: mixed}>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 		//To make smarty to get the details easily accesible
 		foreach($searchParams as $fieldListGroup){
 			foreach($fieldListGroup as $fieldSearchInfo){

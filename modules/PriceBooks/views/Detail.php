@@ -38,7 +38,7 @@ class PriceBooks_Detail_View extends Vtiger_Detail_View {
                 $whereCondition = array();
                 $relatedModuleModel = Vtiger_Module_Model::getInstance($relatedModuleName);
 		$moduleFields = $relatedModuleModel->getFields();
-                /** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
+                /** @var array<int|string, array<int, array{0: string, 1: string, 2: mixed, 3: string}>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値, 項目の型], ...] のグループの配列） */
                 foreach($searchParams as $fieldListGroup){
                     foreach($fieldListGroup as $fieldSearchInfo){
                         $fieldModel = $moduleFields[$fieldSearchInfo[0]];

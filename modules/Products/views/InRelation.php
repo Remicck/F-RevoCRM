@@ -34,7 +34,7 @@ class Products_InRelation_View extends Vtiger_RelatedList_View {
 
 		$whereCondition = array();
 
-		/** @var array<int|string, array<int, array<int, mixed>>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
+		/** @var array<int|string, array<int, array{0: string, 1: string, 2: mixed}>> $searchParams リクエストの search_params（[[項目名, 比較演算子, 値], ...] のグループの配列） */
 		foreach ($searchParams as $fieldListGroup) {
 			foreach ($fieldListGroup as $fieldSearchInfo) {
 				$fieldModel = $moduleFields[$fieldSearchInfo[0]];

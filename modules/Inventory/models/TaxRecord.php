@@ -331,6 +331,10 @@ class Inventory_TaxRecord_Model extends Vtiger_Base_Model {
 		$taxRecordModel = new self();
 		if($db->num_rows($result) > 0) {
 			$row = $db->query_result_rowdata($result,0);
+			// 行を取得できなかったときは空のモデルを返す
+			if ($row === false) {
+				return $taxRecordModel;
+			}
 			$taxRecordModel->setData($row)->setType($type)->set('taxType', $row['type']);
 		}
 		return $taxRecordModel;

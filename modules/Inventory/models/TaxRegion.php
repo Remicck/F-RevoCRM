@@ -151,7 +151,9 @@ class Inventory_TaxRegion_Model extends Vtiger_Base_Model {
 
 			foreach ($chargeModelsList as $chargeModel) {
 				$chargeModel->set('isChargeModel', true);
-				$chargeModel->set('taxes', Zend_Json::decode(html_entity_decode($chargeModel->get('taxes'))));
+				/** @var string|null $chargeTaxes vtiger_inventorycharges.taxes の JSON 文字列 */
+				$chargeTaxes = $chargeModel->get('taxes');
+				$chargeModel->set('taxes', Zend_Json::decode(html_entity_decode((string)$chargeTaxes)));
 			}
 
 			$recordModelsList = array_merge($taxRecordModelsList, $chargeModelsList);

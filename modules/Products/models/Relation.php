@@ -21,6 +21,7 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 		$relatedModuleModel = $this->getRelationModuleModel();
 		$relatedModuleName = $relatedModuleModel->get('name');
 		$parentModuleName = $parentModuleModel->get('name');
+		/** @var string $functionName vtiger_relatedlists.name（関連を取得する関数名） */
 		$functionName = $this->get('name');
 		$focus = CRMEntity::getInstance($parentModuleName);
 		$focus->id = $recordModel->getId();
@@ -43,16 +44,19 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 			$queryGenerator = new QueryGenerator($relatedModuleName, $currentUser);
 			$queryGenerator->setFields($relatedListFields);
 			$selectColumnSql = $queryGenerator->getSelectClauseColumnSQL();
+			/** @var list<string> $newQuery 固定の正規表現で分割するため false にならない */
 			$newQuery = preg_split('/FROM/i', $query);
 			$selectColumnSql = 'SELECT DISTINCT vtiger_crmentity.crmid, '.$selectColumnSql;
 			$query = $selectColumnSql.' FROM '.$newQuery[1];
 		}
 		if($functionName == 'get_product_pricebooks'){
+			/** @var list<string> $newQuery 固定の正規表現で分割するため false にならない */
 			$newQuery = preg_split('/FROM/i', $query);
 			$selectColumnSql = $newQuery[0].' ,vtiger_pricebookproductrel.listprice, vtiger_pricebook.currency_id, vtiger_products.unit_price';
 			$query = $selectColumnSql.' FROM '.$newQuery[1];
 		}
 		if($functionName == 'get_service_pricebooks'){
+			/** @var list<string> $newQuery 固定の正規表現で分割するため false にならない */
 			$newQuery = preg_split('/FROM/i', $query);
 			$selectColumnSql = $newQuery[0].' ,vtiger_pricebookproductrel.listprice, vtiger_pricebook.currency_id, vtiger_service.unit_price';
 			$query = $selectColumnSql.' FROM '.$newQuery[1];
@@ -135,9 +139,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 	
 	/**
 	 * Function to add Products/Services-PriceBooks Relation
-	 * @param int $sourceRecordId
-	 * @param int $destinationRecordId
-	 * @param int $listPrice
+	 * @param int|string $sourceRecordId
+	 * @param int|string $destinationRecordId
+	 * @param float|int|string|null $listPrice
 	 * @return void
 	 */
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {
@@ -147,7 +151,9 @@ class Products_Relation_Model extends Vtiger_Relation_Model {
 		
 		/** @var Products_Record_Model $productModel */
 		$productModel = Vtiger_Record_Model::getInstanceById($sourceRecordId, $sourceModuleName);
-		$productModel->updateListPrice($destinationRecordId, $listPrice, $relationModuleModel->get('currency_id'));
+		/** @var string|null $priceBookCurrencyId 価格表の currency_id 項目 */
+		$priceBookCurrencyId = $relationModuleModel->get('currency_id');
+		$productModel->updateListPrice($destinationRecordId, $listPrice, $priceBookCurrencyId);
 	}
 
 	/**

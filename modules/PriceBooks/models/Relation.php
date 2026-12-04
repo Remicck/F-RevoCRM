@@ -21,6 +21,8 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 		$relatedModuleModel = $this->getRelationModuleModel();
 		$relatedModuleName = $relatedModuleModel->get('name');
 		$parentModuleName = $parentModuleModel->get('name');
+		/** @var string $functionName vtiger_relatedlists.name（関連を取得する関数名） */
+		/** @var string $functionName vtiger_relatedlists.name（関連を取得する関数名） */
 		$functionName = $this->get('name');
 		$focus = CRMEntity::getInstance($parentModuleName);
 		$focus->id = $recordModel->getId();
@@ -33,12 +35,14 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 		}
 
 		//modify query if any module has summary fields, those fields we are displayed in related list of that module
+		$selectColumnSql = '';
 		$relatedListFields = $relatedModuleModel->getConfigureRelatedListFields();
 		if(php7_count($relatedListFields) > 0) {
 			$currentUser = Users_Record_Model::getCurrentUserModel();
 			$queryGenerator = new QueryGenerator($relatedModuleName, $currentUser);
 			$queryGenerator->setFields($relatedListFields);
 			$selectColumnSql = $queryGenerator->getSelectClauseColumnSQL();
+			/** @var list<string> $newQuery 固定の正規表現で分割するため false にならない */
 			$newQuery = preg_split('/FROM/i', $query);
 			$selectColumnSql = 'SELECT DISTINCT vtiger_crmentity.crmid,'.$selectColumnSql;
 		}
@@ -68,9 +72,9 @@ class PriceBooks_Relation_Model extends Vtiger_Relation_Model{
 
 	/**
 	 * Function to add PriceBook-Products/Services Relation
-	 * @param int $sourceRecordId
-	 * @param int $destinationRecordId
-	 * @param int $listPrice
+	 * @param int|string $sourceRecordId
+	 * @param int|string $destinationRecordId
+	 * @param float|int|string|null $listPrice
 	 * @return void
 	 */
 	public function addListPrice($sourceRecordId, $destinationRecordId, $listPrice) {

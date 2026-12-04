@@ -72,6 +72,7 @@ class Products_RelationListView_Model extends Vtiger_RelationListView_Model {
 		$quantityField = $parentModule->getField('qty_per_unit');
 
 		if ($parentModuleName === $relatedModuleName && $this->tab_label === 'Product Bundles' && $quantityField->isActiveField()) {//Products && Child Products
+			/** @var list<string> $queryComponents 固定の正規表現で分割するため false にならない */
 			$queryComponents = preg_split('/ FROM /i', $query);
 			$count = php7_count($queryComponents);
 

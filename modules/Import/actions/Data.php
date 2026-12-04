@@ -37,13 +37,13 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	var $user;
 	/** @var string|null */
 	var $module;
-	/** @var mixed field_mapping（JSON をデコードした値） */
+	/** @var array<string, int>|null field_mapping（項目名 => 列番号） */
 	var $fieldMapping;
 	/** @var string|null */
 	var $mergeType;
-	/** @var mixed merge_fields（JSON をデコードした値。空なら array()） */
+	/** @var array<string, string>|string merge_fields（項目名 => 表示名。空なら array()） */
 	var $mergeFields;
-	/** @var mixed default_values（JSON をデコードした値） */
+	/** @var array<string, mixed>|string|null default_values（項目名 => 既定値。JSON 文字列のままのときもある） */
 	var $defaultValues;
 	/** @var string|null */
 	var $lineitem_currency_id;
@@ -115,7 +115,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$defaultValues = array();
 		if (!empty($this->defaultValues)) {
 			if (!is_array($this->defaultValues)) {
-				$this->defaultValues = Zend_Json::decode($this->defaultValues);
+				/** @var array<string, mixed>|null $decodedDefaultValues 「項目名 => 既定値」の JSON */
+				$decodedDefaultValues = Zend_Json::decode($this->defaultValues);
+				$this->defaultValues = $decodedDefaultValues;
 			}
 			if ($this->defaultValues != null) {
 				$defaultValues = $this->defaultValues;
@@ -197,7 +199,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			// スケジュールインポートにより、同一ユーザーでも前回のインポートが完了していない場合もインポートしない
 			// ※処理済みのレコードが$pagingLimitの倍数でない場合を前回のインポートが完了していないとみなす
 			$configReader = new Import_Config_Model();
-			$pagingLimit = intval($configReader->get('importPagingLimit'));
+			/** @var string $importPagingLimit Import_Config_Model で定義した値 */
+			$importPagingLimit = $configReader->get('importPagingLimit');
+			$pagingLimit = intval($importPagingLimit);
 			$importTable = Import_Utils_Helper::getDbTableName($this->user, $this->id);
 			$finishedImportQuery = 'SELECT count(*) AS imported FROM '.$importTable.' WHERE `status` != ?';
 			$finishedImportResult = $adb->pquery($finishedImportQuery, array(Import_Data_Action::$IMPORT_RECORD_NONE));
@@ -325,15 +329,20 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$mergedRecords = array();
 		for ($i = 0; $i < $numberOfRecords; ++$i) {
 			$row = $adb->raw_query_result_rowdata($result, $i);
+			// 行を取得できなかったときは処理しない
+			if ($row === false) {
+				continue;
+			}
 			$rowId = $row['id'];
 			$entityInfo = null;
 			$fieldData = array();
-			foreach ($fieldMapping as $fieldName => $index) {
-				$fieldData[$fieldName] = trim($row[$fieldName]);
+			// 項目の対応が無いときは、値を取り出さない
+			foreach ($fieldMapping ?? array() as $fieldName => $index) {
+				$fieldData[$fieldName] = trim((string)$row[$fieldName]);
 				if($fieldData[$fieldName]==''){
 					$ColumnNamekey = $fieldColumnMapping[$fieldName];
-					if(!empty(trim($row[$ColumnNamekey]))){
-						$fieldData[$fieldName] = trim($row[$ColumnNamekey]);
+					if(!empty(trim((string)$row[$ColumnNamekey]))){
+						$fieldData[$fieldName] = trim((string)$row[$ColumnNamekey]);
 					}
 				}
 			}
@@ -341,7 +350,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			$mergeType = $this->mergeType;
 			$createRecord = false;
 
-			if ($createRecordExists) {
+			if ($createRecordExists && method_exists($focus, 'importRecord')) {
 				$entityInfo = $focus->importRecord($this, $fieldData);
 				if ($entityInfo) {
 					$entityIdComponents = vtws_getIdComponents($entityInfo['id']);
@@ -672,6 +681,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				// Importで指定されたデフォルト値のみを取得（項目定義のデフォルト値は使用しない）
 				$importDefaultValues = array();
 				if (!empty($this->defaultValues)) {
+					/** @var array<string, mixed>|null $importDefaultValues 「項目名 => 既定値」 */
 					$importDefaultValues = is_array($this->defaultValues) ? $this->defaultValues : Zend_Json::decode($this->defaultValues);
 				}
 
@@ -1019,7 +1029,8 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$importRecords = array();
 		if ($result) {
 			$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
-			$headers = array_slice($adb->getColumnNames($tableName), 3);
+			// 列名を取得できなかったときは見出しなしとして扱う
+			$headers = array_slice($adb->getColumnNames($tableName) ?? array(), 3);
 			foreach($headers as $fieldName) {
 				$fieldModel = $moduleModel->getField($fieldName);
 				if($fieldModel) {
@@ -1029,6 +1040,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			$noOfRows = $adb->num_rows($result);
 			for ($i = 0; $i < $noOfRows; ++$i) {
 				$row = $adb->fetchByAssoc($result, $i);
+				// 行を取得できなかったときは処理しない
+				if (!is_array($row)) {
+					continue;
+				}
 				$record = new Vtiger_Base_Model();
 				foreach ($importRecords['headers'] as $header) {
 					$record->set($header->getName(), $row[$header->getName()]);
@@ -1326,6 +1341,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$columnsForCache = array();
 		for ($i = 0; $i < $numberOfRecords; ++$i) {
 			$row = $adb->raw_query_result_rowdata($result, $i);
+			// 行を取得できなかったときは処理しない
+			if ($row === false) {
+				continue;
+			}
 			foreach($referenceColumns as $referenceColumn) {
 				$referencevalue = $row[$referenceColumn];
 				if (!empty($referencevalue)){
@@ -1368,6 +1387,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 			$noOfRows = $adb->num_rows($result);
 			for ($i = 0; $i < $noOfRows; ++$i) {	
 				$row = $adb->query_result_rowdata($result, $i);
+				// 行を取得できなかったときは処理しない
+				if ($row === false) {
+					continue;
+				}
 				$recordId = $row[$entityidfield];
 				$recordModel = array();
 				$recordModel[$entityidfield] = $recordId;

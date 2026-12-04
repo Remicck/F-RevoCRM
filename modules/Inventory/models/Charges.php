@@ -95,7 +95,7 @@ class Inventory_Charges_Model extends Vtiger_Base_Model {
 		if ($this->get('format') === 'Flat') {
 			$value = CurrencyField::convertToUserFormat($value, null, true);
 		} else {
-			$value = number_format($value, getCurrencyDecimalPlaces(), '.', '') . '%';
+			$value = number_format((float)$value, getCurrencyDecimalPlaces(), '.', '') . '%';
 		}
 		return $value;
 	}

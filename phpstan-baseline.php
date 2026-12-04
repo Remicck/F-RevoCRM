@@ -8810,69 +8810,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Home/views/DashBoard.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type array\\<string, string\\>\\|string supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:importRecord\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'status\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'userid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset string\\|null on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -8888,21 +8834,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Data_Action\\:\\:getDefaultFieldValues\\(\\) should return array\\<mixed\\> but returns mixed\\.$#',
-	'identifier' => 'return.type',
+	'message' => '#^Offset \'headers\' might not exist on array\\{\\}\\|array\\{headers\\?\\: non\\-empty\\-list\\<mixed\\>, failed\\?\\: non\\-empty\\-list\\<Vtiger_Base_Model\\>, skipped\\?\\: non\\-empty\\-list\\<Vtiger_Base_Model\\>\\}\\.$#',
+	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset mixed might not exist on array\\<mixed\\>\\|null\\.$#',
+	'message' => '#^Offset mixed might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_slice expects array, array\\<int, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -8927,24 +8867,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$elementid of function vtws_getIdComponents expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 5,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldname of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$lockInfo of static method Import_Utils_Helper\\:\\:showImportLockedError\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -8978,12 +8900,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method Import_Lock_Action\\:\\:isLockedForModule\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -9002,12 +8918,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabId of method Users_Privileges_Model\\:\\:hasModuleActionPermission\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -9021,12 +8931,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function getValidDBInsertDateTimeValue expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|GMP\\|int\\|resource\\|SimpleXMLElement\\|string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -9051,12 +8955,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$module of method CustomView\\:\\:getViewIdByName\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of static method Import_Lock_Action\\:\\:lock\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -9088,11 +8986,11 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 9,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\|TrackableObject\\) does not accept array\\<mixed\\>\\|null\\.$#',
+	'message' => '#^Property CRMEntity\\:\\:\\$column_fields \\(array\\<string, mixed\\>\\|TrackableObject\\) does not accept array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -9104,9 +9002,21 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
+	'message' => '#^Variable \\$mergeFields might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
 	'message' => '#^Variable \\$picklistDetails might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/actions/Data.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Variable \\$queryGenerator might not be defined\\.$#',
+	'identifier' => 'variable.undefined',
+	'count' => 4,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -9122,100 +9032,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/ExportHistory.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between string and 10\\|\\(non\\-falsy\\-string&numeric\\-string\\) results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'importid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$encodedValue of static method Zend_Json\\:\\:decode\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$rowData of static method Import_Queue_Action\\:\\:getImportInfoFromResult\\(\\) expects array\\<int\\|string, string\\|null\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Users\\:\\:\\$id \\(int\\|string\\|null\\) does not accept int\\|string\\|Users\\|Users_Record_Model\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Queue.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'error\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'size\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tmp_name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$error_code of static method Import_Utils_Helper\\:\\:fileUploadErrorMessage\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$filename of function is_uploaded_file expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$from of function move_uploaded_file expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fgetcsv expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fputcsv expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$uploadedFileName of static method Import_Utils_Helper\\:\\:neutralizeAndMoveFile\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/helpers/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$current_user$#',
@@ -9236,43 +9056,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/HistoryView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Left side of && is always true\\.$#',
 	'identifier' => 'booleanAnd.leftAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$advFilterList of method EnhancedQueryGenerator\\:\\:parseAdvFilterList\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int\\|string, array\\<string, mixed\\>\\>, condition\\?\\: string\\|null\\}\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldName of method EnhancedQueryGenerator\\:\\:getOrderByColumn\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldName of method QueryGenerator\\:\\:addWhereField\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
@@ -9284,22 +9074,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Right side of && is always true\\.$#',
 	'identifier' => 'booleanAnd.rightAlwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Map.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\>" between int\\<1, max\\> and 0 is always true\\.$#',
@@ -9332,45 +9110,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Import_Reference_Model\\:\\:getCacheColumns\\(\\) should return array\\<string, list\\<string\\>\\> but returns array\\<non\\-empty\\-array\\<mixed\\>\\>\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$col of method PearDatabase\\:\\:query_result\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$fieldGroups of static method Import_Reference_Model\\:\\:matchLabel\\(\\) expects list\\<list\\<string\\>\\>, array\\{non\\-empty\\-array\\<mixed\\>\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$fieldGroups of static method Import_Reference_Model\\:\\:matchLabel\\(\\) expects list\\<list\\<string\\>\\>, non\\-empty\\-list\\<array\\{mixed\\}\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$entityIdField \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/models/Reference.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$tableName \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/models/Reference.php',
 ];
 $ignoreErrors[] = [
@@ -9383,12 +9125,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fgetcsv expects resource, bool\\|resource given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
 $ignoreErrors[] = [
@@ -9422,52 +9158,40 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$haystack of function strpos expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function htmlspecialchars_decode expects string, bool\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function mb_convert_encoding expects array\\|string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$string of function iconv expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$newField might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/FileReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$subject of function preg_match_all expects string, string\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/readers/VCardReader.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Return type \\(void\\) of method Import_List_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/List.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:deleteFile\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:getErrorMessage\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:getNumberOfRecordsRead\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:getStatus\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Call to an undefined method Import_FileReader_Reader\\|Import_ICSReader_Reader\\:\\:read\\(\\)\\.$#',
+	'identifier' => 'method.notFound',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined static method Import_Map_Model\\:\\:updateMap\\(\\)\\.$#',
@@ -9476,43 +9200,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method deleteFile\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getErrorMessage\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getNumberOfRecordsRead\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getStatus\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method read\\(\\) on Import_FileReader_Reader\\|Import_ICSReader_Reader\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
+	'message' => '#^Offset \'id\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'module\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
+	'message' => '#^Offset \'module\' might not exist on array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
@@ -9524,7 +9218,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$importInfo of class Import_Data_Action constructor expects array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}, array\\{id\\: string, module\\: string\\|null, field_mapping\\: mixed, default_values\\: mixed, merge_type\\: string\\|null, merge_fields\\: mixed, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null given\\.$#',
+	'message' => '#^Parameter \\#1 \\$importInfo of class Import_Data_Action constructor expects array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}, array\\{id\\: string, module\\: string\\|null, field_mapping\\: array\\<string, int\\>\\|null, default_values\\: array\\<string, mixed\\>\\|null, merge_type\\: string\\|null, merge_fields\\: array\\<string, string\\>\\|string\\|null, user_id\\: string, status\\: string\\|null, \\.\\.\\.\\}\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
@@ -9740,46 +9434,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/actions/GetTaxes.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Charges.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$chargeRecordModel might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Charges.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset 0 to list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAssign.dimType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type list\\<string\\>\\|false supplied for foreach, only iterables are supported\\.$#',
@@ -9854,39 +9512,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'chargesAndItsTaxes\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'compoundon\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'deductTaxes\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'deductTaxesTotalAmount\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'discountTotal_final\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'discount_amount_final\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -9899,12 +9533,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'discount_type_final\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'hdnSubTotal\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -9926,31 +9554,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'preTaxTotal\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'sh_taxes\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'shipping_handling_charge\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'shtax_totalamount\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'tax_totalamount\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
@@ -9965,18 +9569,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'taxid\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'taxtype\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'totalAfterDiscount\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10000,7 +9592,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',
 	'identifier' => 'cast.double',
-	'count' => 16,
+	'count' => 8,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10011,12 +9603,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$currencyid of function getPricesForProducts expects int\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
@@ -10060,19 +9646,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$decimals of function number_format expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10114,7 +9688,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 27,
+	'count' => 26,
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -10148,24 +9722,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'type\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of method Vtiger_Base_Model\\:\\:setData\\(\\) expects array\\<int\\|string, mixed\\>, array\\<int\\|string, string\\|null\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/TaxRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/models/TaxRegion.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$regionModel might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -10193,12 +9749,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to float\\.$#',
 	'identifier' => 'cast.double',
 	'count' => 4,
-	'path' => __DIR__ . '/modules/Inventory/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/views/Detail.php',
 ];
 $ignoreErrors[] = [
@@ -10244,18 +9794,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/ProductsPopup.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/ProductsPopup.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \' AND crmid \\= \' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Inventory_Record_Model\\:\\:getPDFFileName\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -10268,24 +9806,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SubProductsPopup.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Return type \\(void\\) of method Inventory_SubProductsPopup_View\\:\\:getPageCount\\(\\) should be compatible with return type \\(total\\) of method Vtiger_Popup_View\\:\\:getPageCount\\(\\)$#',
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
@@ -10294,12 +9814,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset \'invoicestatus\' might not exist on array\\<int\\|string, array\\<int\\|string, mixed\\>\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$cache of function importRecord expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
 ];
@@ -13586,12 +13100,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^If condition is always true\\.$#',
 	'identifier' => 'if.alwaysTrue',
 	'count' => 1,
@@ -13628,18 +13136,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$relatedRecordId of method PriceBooks_Record_Model\\:\\:updateListPrice\\(\\) expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of static method Import_Reference_Model\\:\\:parse\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -13647,12 +13143,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$price of method PriceBooks_Record_Model\\:\\:updateListPrice\\(\\) expects int, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
@@ -13666,7 +13156,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 3,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
@@ -13718,25 +13208,13 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/actions/RelationAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$price of method PriceBooks_Record_Model\\:\\:updateListPrice\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'src_record\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'start\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<1, max\\> on list\\<string\\>\\|false\\.$#',
+	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
@@ -13744,25 +13222,13 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
+	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getQueryByModuleField\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$advFilterList of method QueryGenerator\\:\\:parseAdvFilterList\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int\\|string, array\\<string, mixed\\>\\>, condition\\?\\: string\\|null\\}\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/ListView.php',
 ];
 $ignoreErrors[] = [
@@ -13774,36 +13240,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to function is_array\\(\\) with array\\<string, string\\> will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset 0 to list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAssign.dimType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
 ];
@@ -13826,56 +13262,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/Module.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$newQuery might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$selectColumnSql might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, string\\|null\\>\\|false\\|null supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method PriceBooks_RelationListView_Model\\:\\:getReferenceFieldJoinClause\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'crmid\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'listprice\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
 ];
@@ -13892,12 +13286,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$string of function split expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$operator of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -13906,19 +13294,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/PriceBooks/views/Detail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/views/Popup.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/PriceBooks/views/ProductPriceBookPopup.php',
 ];
 $ignoreErrors[] = [
@@ -14036,12 +13412,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/actions/RelationAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$price of method PriceBooks_Record_Model\\:\\:updateListPrice\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/actions/RelationAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$fieldValue might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 2,
@@ -14072,13 +13442,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<1, max\\> on list\\<string\\>\\|false\\.$#',
+	'message' => '#^Cannot access offset int\\|string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
@@ -14086,36 +13450,12 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset mixed on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset 0 to list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAssign.dimType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call method getQueryByModuleField\\(\\) on class\\-string\\|object\\.$#',
 	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$advFilterList of method QueryGenerator\\:\\:parseAdvFilterList\\(\\) expects array\\<int\\|string, array\\{columns\\: array\\<int\\|string, array\\<string, mixed\\>\\>, condition\\?\\: string\\|null\\}\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/ListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Part \\$productId \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
-	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/ListView.php',
 ];
@@ -14140,36 +13480,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'setype\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot assign offset 0 to list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAssign.dimType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Module.php',
 ];
@@ -14222,12 +13532,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'crmid\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'grandTotal\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
@@ -14235,12 +13539,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'hdnSubTotal\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'id\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -14255,12 +13553,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'percentage\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'setype\' on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -14306,12 +13598,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$currencyId of method Products_Module_Model\\:\\:getPricesForProducts\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of function fetchCurrency expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -14354,21 +13640,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -14393,12 +13667,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$decimals of function number_format expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
@@ -14444,52 +13712,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$method of function method_exists expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$currencyId of method Products_Record_Model\\:\\:updateListPrice\\(\\) expects int, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Relation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<1, max\\> on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/RelationListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$taxPercentage might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Products/views/InRelation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
@@ -14520,18 +13746,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/views/MoreCurrenciesList.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/views/PriceBookProductPopup.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between \'curname\' and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/views/QuickCreateAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to method addMilestone\\(\\) on an unknown class BURAK_Gantt\\.$#',
@@ -14714,12 +13928,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$cache of function importRecord expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Possibly invalid array key type mixed\\.$#',
 	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 4,
@@ -14756,30 +13964,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrderHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \' \' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function html_entity_decode expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/PurchaseOrder/actions/CompanyDetails.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\*" between string\\|null and float results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -14806,12 +13990,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Offset \'quotestage\' might not exist on array\\<int\\|string, array\\<int\\|string, mixed\\>\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$cache of function importRecord expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
 ];
@@ -16178,12 +15356,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$cache of function importRecord expects array\\<string, list\\<array\\<string, string\\|null\\>\\>\\>\\|null, array\\<string, mixed\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 1,
@@ -16434,18 +15606,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on non\\-empty\\-list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/models/Module.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_Response\\:\\:setError\\(\\) invoked with 0 parameters, 1\\-3 required\\.$#',
@@ -17456,9 +16616,15 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
+	'message' => '#^Argument of an invalid type array\\<string, int\\>\\|null supplied for foreach, only iterables are supported\\.$#',
 	'identifier' => 'foreach.nonIterable',
-	'count' => 2,
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Users/Users.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Argument of an invalid type array\\<string, mixed\\>\\|string\\|null supplied for foreach, only iterables are supported\\.$#',
+	'identifier' => 'foreach.nonIterable',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
@@ -17534,7 +16700,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
+	'message' => '#^Cannot access offset string on array\\<int\\|string, string\\|null\\>\\|false\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/Users.php',
@@ -17764,12 +16930,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Part \\$usr_name \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Users/Users.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Users/Users.php',
 ];

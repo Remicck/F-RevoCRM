@@ -55,12 +55,25 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
      */
     function getCompanyDetails($request){
         $companyModel = Vtiger_CompanyDetails_Model::getInstanceById();
+        // 値は vtiger_organizationdetails の列（文字列）
+        /** @var string|null $organizationName */
+        $organizationName = $companyModel->get('organizationname');
+        /** @var string|null $address */
+        $address = $companyModel->get('address');
+        /** @var string|null $city */
+        $city = $companyModel->get('city');
+        /** @var string|null $state */
+        $state = $companyModel->get('state');
+        /** @var string|null $code */
+        $code = $companyModel->get('code');
+        /** @var string|null $country */
+        $country = $companyModel->get('country');
         $companyDetails = array(
-            'street' => decode_html($companyModel->get('organizationname') .' '.$companyModel->get('address')),
-            'city' => decode_html($companyModel->get('city')),
-            'state' => decode_html($companyModel->get('state')),
-            'code' => decode_html($companyModel->get('code')),
-            'country' =>  decode_html($companyModel->get('country')),
+            'street' => decode_html($organizationName .' '.$address),
+            'city' => decode_html($city),
+            'state' => decode_html($state),
+            'code' => decode_html($code),
+            'country' =>  decode_html($country),
             );
 		$response = new Vtiger_Response();
 		$response->setResult($companyDetails);
@@ -87,13 +100,26 @@ class PurchaseOrder_CompanyDetails_Action extends Vtiger_Action_Controller {
 		} else {
 			$addressType = $addressType.'_';
 		}
+		// 値は住所の項目（文字列の項目）
+		/** @var string|null $street */
+		$street = $recordModel->get($addressType.'street');
+		/** @var string|null $city */
+		$city = $recordModel->get($addressType.'city');
+		/** @var string|null $state */
+		$state = $recordModel->get($addressType.'state');
+		/** @var string|null $postalCode */
+		$postalCode = $recordModel->get($addressType.$code);
+		/** @var string|null $pobox */
+		$pobox = $recordModel->get($addressType.'pobox');
+		/** @var string|null $country */
+		$country = $recordModel->get($addressType.'country');
 		$addressDetails = array(
-			'street'	=> html_entity_decode($recordModel->get($addressType.'street'),	ENT_COMPAT, 'UTF-8'),
-			'city'		=> html_entity_decode($recordModel->get($addressType.'city'),	ENT_COMPAT, 'UTF-8'), 
-			'state'		=> html_entity_decode($recordModel->get($addressType.'state'),	ENT_COMPAT, 'UTF-8'), 
-			'code'		=> html_entity_decode($recordModel->get($addressType.$code),	ENT_COMPAT, 'UTF-8'),
-			'pobox'		=> html_entity_decode($recordModel->get($addressType.'pobox'),	ENT_COMPAT, 'UTF-8'),
-			'country'	=> html_entity_decode($recordModel->get($addressType.'country'),ENT_COMPAT, 'UTF-8'),
+			'street'	=> html_entity_decode((string)$street,	ENT_COMPAT, 'UTF-8'),
+			'city'		=> html_entity_decode((string)$city,	ENT_COMPAT, 'UTF-8'), 
+			'state'		=> html_entity_decode((string)$state,	ENT_COMPAT, 'UTF-8'), 
+			'code'		=> html_entity_decode((string)$postalCode,	ENT_COMPAT, 'UTF-8'),
+			'pobox'		=> html_entity_decode((string)$pobox,	ENT_COMPAT, 'UTF-8'),
+			'country'	=> html_entity_decode((string)$country,ENT_COMPAT, 'UTF-8'),
 		);
 		$response = new Vtiger_Response();
 		$response->setResult($addressDetails);

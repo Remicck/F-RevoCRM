@@ -76,7 +76,9 @@ class Products_RelationAjax_Action extends Vtiger_RelationAjax_Action {
 				$recordModel = Vtiger_Record_Model::getInstanceById($relatedRecordId);
 				if ($sourceRecordId && ($sourceModule === 'Products' || $sourceModule === 'Services')) {
 					$parentRecordModel = Vtiger_Record_Model::getInstanceById($sourceRecordId, $sourceModule);
-					$recordModel->updateListPrice($sourceRecordId, $parentRecordModel->get('unit_price'));
+					/** @var string|null $unitPrice 商品・サービスの unit_price 項目 */
+					$unitPrice = $parentRecordModel->get('unit_price');
+					$recordModel->updateListPrice($sourceRecordId, $unitPrice);
 				}
 			}
 		}

@@ -139,7 +139,8 @@ class Import_Utils_Helper {
 		}
 		if (empty($importId)) {
 			$importInfo = Import_Queue_Action::getUserCurrentImportInfo($user);
-			$importId = $importInfo['id'];
+			// 実行中のインポートが無いときは、元と同じく ID なし（null）で表名を作る
+			$importId = $importInfo === null ? null : $importInfo['id'];
 		}
 		$tableName .= '_';
 		$tableName .= $importId;
@@ -280,15 +281,22 @@ class Import_Utils_Helper {
 		$importDirectory = self::getImportDirectory();
 		$temporaryFileName = self::getImportFilePath($current_user);
 
-		if($_FILES['import_file']['error']) {
-			$request->set('error_message', self::fileUploadErrorMessage($_FILES['import_file']['error']));
-			return false;
-		}
-		if(!is_uploaded_file($_FILES['import_file']['tmp_name'])) {
+		/** @var array{name: string, type: string, tmp_name: string, error: int, size: int}|null $importFile アップロードされたファイル（単一ファイルの input） */
+		$importFile = $_FILES['import_file'] ?? null;
+		// ファイルが送られていないときは、アップロード失敗として扱う
+		if (!is_array($importFile)) {
 			$request->set('error_message', vtranslate('LBL_FILE_UPLOAD_FAILED', 'Import'));
 			return false;
 		}
-		if ($_FILES['import_file']['size'] > $uploadMaxSize) {
+		if($importFile['error']) {
+			$request->set('error_message', self::fileUploadErrorMessage($importFile['error']));
+			return false;
+		}
+		if(!is_uploaded_file($importFile['tmp_name'])) {
+			$request->set('error_message', vtranslate('LBL_FILE_UPLOAD_FAILED', 'Import'));
+			return false;
+		}
+		if ($importFile['size'] > $uploadMaxSize) {
 			$request->set('error_message', vtranslate('LBL_IMPORT_ERROR_LARGE_FILE', 'Import').
 												 $uploadMaxSize.' '.vtranslate('LBL_IMPORT_CHANGE_UPLOAD_SIZE', 'Import'));
 			return false;
@@ -299,9 +307,9 @@ class Import_Utils_Helper {
 		}
 
 		if ($request->get('type') == "ics" || $request->get('type') == "vcf") {
-			$fileCopied = move_uploaded_file($_FILES['import_file']['tmp_name'], $temporaryFileName);
+			$fileCopied = move_uploaded_file($importFile['tmp_name'], $temporaryFileName);
 		}else{
-			$fileCopied = self::neutralizeAndMoveFile($_FILES['import_file']['tmp_name'], $temporaryFileName, $request->get('delimiter'));
+			$fileCopied = self::neutralizeAndMoveFile($importFile['tmp_name'], $temporaryFileName, $request->get('delimiter'));
 		}
 		if(!$fileCopied) {
 			$request->set('error_message', vtranslate('LBL_IMPORT_FILE_COPY_FAILED', 'Import'));
@@ -333,6 +341,10 @@ class Import_Utils_Helper {
 	public static function neutralizeAndMoveFile($uploadedFileName, $temporaryFileName, $delimiter = ','){
 		$file_read = fopen($uploadedFileName,'r');
 		$file_write = fopen($temporaryFileName,'w+');
+		// ファイルを開けなかったときは処理しない
+		if ($file_read === false || $file_write === false) {
+			return false;
+		}
 		while($data = fgetcsv($file_read, 0, $delimiter)){
 			fputcsv($file_write, $data, $delimiter);
 		}

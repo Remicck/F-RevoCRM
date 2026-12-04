@@ -27,7 +27,7 @@ class Import_Map_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @param array<int|string, string|null>|false $row vtiger_import_maps の 1 行
+	 * @param array<int|string, string|null> $row vtiger_import_maps の 1 行
 	 * @param Users|Users_Record_Model $user
 	 * @return Import_Map_Model
 	 */
@@ -132,7 +132,12 @@ class Import_Map_Model extends Vtiger_Base_Model {
 
 		$savedMaps = array();
 		for($i=0; $i<$noOfMaps; ++$i) {
-			$importMap = Import_Map_Model::getInstanceFromDb($db->query_result_rowdata($result, $i), $current_user);
+			$row = $db->query_result_rowdata($result, $i);
+			// 行を取得できなかったときは処理しない
+			if ($row === false) {
+				continue;
+			}
+			$importMap = Import_Map_Model::getInstanceFromDb($row, $current_user);
 			$savedMaps[$importMap->getId()] = $importMap;
 		}
 

@@ -38,8 +38,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$taxes = array();
 		while ($rowData = $db->fetch_array($result)) {
 			$taxName					= $rowData['taxname'];
-			$rowData['regions']			= Zend_Json::decode(html_entity_decode($rowData['regions']));
-			$rowData['compoundOn']		= Zend_Json::decode(html_entity_decode($rowData['compoundon']));
+			$compoundOn					= Zend_Json::decode(html_entity_decode((string)$rowData['compoundon']));
+			$rowData['regions']			= Zend_Json::decode(html_entity_decode((string)$rowData['regions']));
+			$rowData['compoundOn']		= $compoundOn;
 			$taxes[$taxName]			= $rowData;
 		}
 
@@ -162,23 +163,28 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 		//updating list price details
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var string|null $userCurrencyDecimals ユーザー設定の通貨の小数点以下の桁数（vtiger_users.no_of_currency_decimals） */
+		$userCurrencyDecimals = $currentUserModel->get('no_of_currency_decimals');
+		$numOfCurrencyDecimals = (int)$userCurrencyDecimals;
+		/** @var string $userCurrencyId ユーザー設定の通貨 ID（vtiger_users.currency_id） */
+		$userCurrencyId = $currentUserModel->get('currency_id');
 		/** @var Products_Module_Model $moduleModel Products / Services */
 		$moduleModel = $this->getModule();
-		$convertedPriceDetails = $moduleModel->getPricesForProducts($currentUserModel->get('currency_id'), array($productId));
-		$productDetails[1]['listPrice1'] = number_format((int)$convertedPriceDetails[$productId], $currentUserModel->get('no_of_currency_decimals'),'.','');
+		$convertedPriceDetails = $moduleModel->getPricesForProducts($userCurrencyId, array($productId));
+		$productDetails[1]['listPrice1'] = number_format((int)$convertedPriceDetails[$productId], $numOfCurrencyDecimals,'.','');
 
 		//updating total after discount details
 		$totalAfterDiscount = (float)$productDetails[1]['listPrice1'] - (float)$productDetails[1]['discountTotal1'];
-		$productDetails[1]['totalAfterDiscount1'] = number_format($totalAfterDiscount, $currentUserModel->get('no_of_currency_decimals'), '.', '');
+		$productDetails[1]['totalAfterDiscount1'] = number_format($totalAfterDiscount, $numOfCurrencyDecimals, '.', '');
 
 		//updating cost price details
 		$currencyInfo = Vtiger_Util_Helper::getUserCurrencyInfo();
 		$purchaseCost = (float)$currencyInfo['conversion_rate'] * (float)$productDetails[1]['purchaseCost1'];
-		$productDetails[1]['purchaseCost1'] = number_format((float)$purchaseCost, $currentUser->get('no_of_currency_decimals'), '.', '');
+		$productDetails[1]['purchaseCost1'] = number_format((float)$purchaseCost, $numOfCurrencyDecimals, '.', '');
 
 		//updating margin details
 		$margin = (float)$productDetails[1]['totalAfterDiscount1'] - (float)$productDetails[1]['purchaseCost1'];
-		$productDetails[1]['margin1'] = number_format($margin, $currentUser->get('no_of_currency_decimals'), '.', '');
+		$productDetails[1]['margin1'] = number_format($margin, $numOfCurrencyDecimals, '.', '');
 
 		//Image detail
 		if ($this->getModuleName() === 'Products') {
@@ -208,13 +214,13 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 		for ($i=1; $i<=php7_count($productDetails); $i++) {
 			$productId = $productDetails[$i]['hdnProductId'.$i];
-			$productPrices = $moduleModel->getPricesForProducts($currentUser->get('currency_id'), array($productId), $this->getModuleName());
-			$productDetails[$i]['listPrice'.$i] = number_format($productPrices[$productId], $currentUser->get('no_of_currency_decimals'),'.','');
+			$productPrices = $moduleModel->getPricesForProducts($userCurrencyId, array($productId), $this->getModuleName());
+			$productDetails[$i]['listPrice'.$i] = number_format($productPrices[$productId], $numOfCurrencyDecimals,'.','');
 		}
 		
 		$moduleName = $focus->getModuleName();
 		if($moduleName == 'PurchaseOrder') {
-			$productDetails[1]['listPrice1'] = number_format((float)$purchaseCost, $currentUserModel->get('no_of_currency_decimals'),'.','');
+			$productDetails[1]['listPrice1'] = number_format((float)$purchaseCost, $numOfCurrencyDecimals,'.','');
 		}
 		return $productDetails;
 	}
@@ -324,10 +330,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 	/**
 	 * Function to get base currency details
-	 * @return array<string, mixed>
+	 * @return array{currencyid: int|string|null, rate: numeric-string|int, symbol: string}
 	 */
 	public function getBaseCurrencyDetails() {
-		/** @var array<string, mixed>|null $baseCurrencyDetails この関数で前回求めた値 */
+		/** @var array{currencyid: int|string|null, rate: numeric-string|int, symbol: string}|null $baseCurrencyDetails この関数で前回求めた値 */
 		$baseCurrencyDetails = $this->get('baseCurrencyDetails');
 		if (!empty($baseCurrencyDetails)) {
 			return $baseCurrencyDetails;
@@ -479,6 +485,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$moduleModels = $matchingRecords = $leadIdsList = array();
 		for($i=0; $i<$noOfRows; ++$i) {
 			$row = $db->query_result_rowdata($result, $i);
+			// 行を取得できなかったときは処理しない
+			if ($row === false) {
+				continue;
+			}
 			if ($row['setype'] === 'Leads') {
 				$leadIdsList[] = $row['crmid'];
 			}
@@ -487,6 +497,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 
 		for($i=0, $recordsCount = 0; $i<$noOfRows && $recordsCount<100; ++$i) {
 			$row = $db->query_result_rowdata($result, $i);
+			// 行を取得できなかったときは処理しない
+			if ($row === false) {
+				continue;
+			}
 			if ($row['setype'] === 'Leads' && $convertedInfo[$row['crmid']]) {
 				continue;
 			}
@@ -526,9 +540,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 	
 	/**
 	 * Function updates ListPrice for Product/Service-PriceBook relation
-	 * @param int $relatedRecordId - PriceBook Id
-	 * @param int $price - listprice
-	 * @param int $currencyId - currencyId
+	 * @param int|string $relatedRecordId - PriceBook Id
+	 * @param float|int|string|null $price - listprice
+	 * @param int|string|null $currencyId - currencyId
 	 * @return void
 	 */
 	function updateListPrice($relatedRecordId, $price, $currencyId) {
@@ -612,6 +626,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$subProductsCostInfo = array();
 		if ($this->isBundle()) {
 			$currentUserModel = Users_Record_Model::getCurrentUserModel();
+			/** @var string $currencyId ユーザー設定の通貨 ID（vtiger_users.currency_id） */
 			$currencyId = $currentUserModel->get('currency_id');
 
 			$subProducts = $this->getSubProducts();
@@ -624,7 +639,9 @@ class Products_Record_Model extends Vtiger_Record_Model {
 				$quantityInBundle = $subProductModel->get('quantityInBundle');
 				$subProductCost	= (int)$quantityInBundle * (float)$pricesForProducts[$subProductId];
 
-				$subProductsCostInfo[$subProductId]['productName']		= decode_html($subProductModel->get('productname'));
+				/** @var string|null $subProductName vtiger_products.productname / vtiger_service.servicename */
+				$subProductName = $subProductModel->get('productname');
+				$subProductsCostInfo[$subProductId]['productName']		= decode_html($subProductName);
 				$subProductsCostInfo[$subProductId]['quantityInBundle'] = $quantityInBundle;
 				$subProductsCostInfo[$subProductId]['actualPrice']		= CurrencyField::convertToUserFormat($pricesForProducts[$subProductId], '', true, true);
 				$subProductsCostInfo[$subProductId]['priceInUserFormat']= CurrencyField::convertToUserFormat($subProductCost, '', true, true);

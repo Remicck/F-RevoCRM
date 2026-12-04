@@ -95,7 +95,7 @@ class Import_FileReader_Reader {
 	}
 
 	/**
-	 * @return bool|resource
+	 * @return resource|false 開けなかったときは status・errorMessage を設定して false
 	 */
 	public function getFileHandler() {
 		$filePath = $this->getFilePath();
@@ -122,9 +122,9 @@ class Import_FileReader_Reader {
 	 */
 	public function convertCharacterEncoding($value, $fromCharset, $toCharset) {
 		if (function_exists("mb_convert_encoding")) {
-			$value = mb_convert_encoding($value, $toCharset, $fromCharset);
+			$value = mb_convert_encoding((string)$value, $toCharset, $fromCharset);
 		} else {
-			$value = iconv($fromCharset, $toCharset, $value);
+			$value = iconv($fromCharset, $toCharset, (string)$value);
 		}
 		return $value;
 	}
@@ -186,8 +186,9 @@ class Import_FileReader_Reader {
 	 */
 	public function addRecordToDB($columnNames, $fieldValues) { 
 		$db = PearDatabase::getInstance(); 
+		$newField = array();
 		foreach($fieldValues as $key => $fieldVal){ 
-			$newField[$key] = htmlspecialchars_decode($fieldVal, ENT_QUOTES); 
+			$newField[$key] = htmlspecialchars_decode((string)$fieldVal, ENT_QUOTES); 
 		} 
 		$fieldValues = $newField; 
 		$tableName = Import_Utils_Helper::getDbTableName($this->user);
@@ -210,8 +211,8 @@ class Import_FileReader_Reader {
 		} elseif(in_array($dataType, $skipDataType)){
 			$columnsListQuery .= ','.$fieldName.' varchar(250)';
 		} else {
-			if (strpos($fieldTypes[$fieldObject->get('column')], 'varchar') !== false) {
-				preg_match('/(?<=\().*?(?=\))/', $fieldTypes[$fieldObject->get('column')], $match);
+			if (strpos((string)$fieldTypes[$fieldObject->get('column')], 'varchar') !== false) {
+				preg_match('/(?<=\().*?(?=\))/', (string)$fieldTypes[$fieldObject->get('column')], $match);
 				if (intval($match[0]) > 200) {
 					$columnsListQuery .= ',' . $fieldName . ' text';
 				} else {

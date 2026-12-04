@@ -70,6 +70,7 @@ class Inventory_SendEmail_View extends Vtiger_ComposeEmail_View {
 			if(!$fieldModel->isViewable()) {
 				continue;
 			}
+			/** @var int|string|null $fieldValue 関連先のレコード ID（取引先・顧客担当者・仕入先） */
 			$fieldValue = $recordModel->get($fieldName);
 			if(empty($fieldValue)) {
 				continue;

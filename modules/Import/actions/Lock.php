@@ -22,7 +22,7 @@ class Import_Lock_Action extends Vtiger_Action_Controller {
 
 	/**
 	 * @param int|string $importId
-	 * @param string $module
+	 * @param string|null $module
 	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
@@ -63,8 +63,8 @@ class Import_Lock_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
-	 * @param string $module
-	 * @return array<int|string, string|null>|false|null vtiger_import_locks の行。ロックが無ければ null
+	 * @param string|null $module
+	 * @return array<int|string, string|null>|null vtiger_import_locks の行。ロックが無ければ null
 	 */
 	public static function isLockedForModule($module) {
 		$adb = PearDatabase::getInstance();
@@ -74,6 +74,10 @@ class Import_Lock_Action extends Vtiger_Action_Controller {
 
 			if($lockResult && $adb->num_rows($lockResult) > 0) {
 				$lockInfo = $adb->query_result_rowdata($lockResult, 0);
+				// 行を取得できなかったときはロック無しとして扱う
+				if ($lockInfo === false) {
+					return null;
+				}
 				return $lockInfo;
 			}
 		}

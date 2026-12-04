@@ -97,7 +97,8 @@ class PriceBooks_RelationListView_Model extends Vtiger_RelationListView_Model {
                             $queryGenerator->addCondition($fieldName, $searchValue, $comparator, "AND");
                         }
                     }
-                    $whereQuerySplit = split("WHERE", $queryGenerator->getWhereClause());
+                    /** @var list<string> $whereQuerySplit 固定の正規表現で分割するため false にならない */
+                    $whereQuerySplit = split("WHERE", (string)$queryGenerator->getWhereClause());
                     $query.=" AND " . $whereQuerySplit[1];
                 }
 
@@ -116,6 +117,10 @@ class PriceBooks_RelationListView_Model extends Vtiger_RelationListView_Model {
 
 		for($i=0; $i< $db->num_rows($result); $i++ ) {
 			$row = $db->fetch_row($result,$i);
+			// 行を取得できなかったときは処理しない
+			if (!is_array($row)) {
+				continue;
+			}
 			$newRow = array();
 			foreach($row as $col=>$val){
 				if(array_key_exists($col,$relatedColumnFieldMapping))

@@ -39,12 +39,16 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 
 	/**
 	 * @param bool $hasHeader
-	 * @return array<int|string, bool|string>
+	 * @return array<int|string, bool|string>|false ファイルを開けなかったときは false
 	 */
 	public function getFirstRowData($hasHeader=true) {
 		global $default_charset;
 
 		$fileHandler = $this->getFileHandler();
+		// ファイルを開けなかったときは処理しない
+		if ($fileHandler === false) {
+			return false;
+		}
 		$fileEncoding = $this->request->get('file_encoding');
 
 		$headers = array();
@@ -93,6 +97,10 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 		$fileHandler = $this->getFileHandler();
 		$status = $this->createTable();
 		if(!$status) {
+			return false;
+		}
+		// ファイルを開けなかったときは処理しない（status・errorMessage は getFileHandler() で設定済み）
+		if ($fileHandler === false) {
 			return false;
 		}
 

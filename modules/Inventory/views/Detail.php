@@ -178,7 +178,7 @@ class Inventory_Detail_View extends Vtiger_Detail_View {
 					$amount = $calculatedOn = $chargeInfo['value'];
 
 					if ($shippingTaxes[$taxId]['method'] === 'Compound') {
-						$compoundTaxes = Zend_Json::decode(html_entity_decode($shippingTaxes[$taxId]['compoundon']));
+						$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 						if (is_array($compoundTaxes)) {
 							foreach ($compoundTaxes as $comTaxId) {
 								$calculatedOn += ((float)$amount * (float)$chargeInfo['taxes'][$comTaxId]) / 100;

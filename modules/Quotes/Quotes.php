@@ -533,7 +533,7 @@ class Quotes extends CRMEntity {
 	 * @param Import_Data_Action $obj
 	 * @param array<string, mixed> $inventoryFieldData
 	 * @param list<array<string, mixed>> $lineItemDetails
-	 * @param array<string, mixed> $cache
+	 * @param array<string, list<array<string, string|null>>>|null $cache Import_Data_Action::createCacheForReference() が作った関連項目のキャッシュ
 	 * @return array<string, mixed>|null
 	 */
 	function importRecord($obj, $inventoryFieldData, $lineItemDetails, $cache) {

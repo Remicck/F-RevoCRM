@@ -49,6 +49,7 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 		/** @var ListViewController $listViewContoller getInstanceWith() で設定 */
 		$listViewContoller = $this->get('listview_controller');
 
+		/** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
 		$searchParams = $this->get('search_params');
 		if(empty($searchParams)) {
 			$searchParams = array();
@@ -65,7 +66,9 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 			$queryGenerator->addUserSearchConditions(array('search_field' => $searchKey, 'search_text' => $searchValue, 'operator' => 'c'));
 		}
 
+		/** @var string|null $orderBy リクエストの並び替え項目名 */
 		$orderBy = $this->get('orderby');
+		/** @var string|null $sortOrder リクエストの並び順（ASC / DESC） */
 		$sortOrder = $this->get('sortorder');
 		if(!empty($orderBy)) {
 			$fieldModels = $queryGenerator->getModuleFields();

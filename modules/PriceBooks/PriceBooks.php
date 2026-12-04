@@ -444,7 +444,8 @@ class PriceBooks extends CRMEntity {
 				$productList[$j]['relatedto'] = $subjectRow['relatedto'];
 				$productList[$j]['listprice'] = $subjectRow['listprice'];
 			}
-			foreach ($fieldMapping as $fieldName => $index) {
+			// 項目の対応が無いときは、値を取り出さない
+			foreach ($fieldMapping ?? array() as $fieldName => $index) {
 				$fieldData[$fieldName] = $row[strtolower($fieldName)];
 			}
 

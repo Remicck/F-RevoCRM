@@ -27,6 +27,7 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		/** @var ListViewController $listViewContoller */
 		$listViewContoller = $this->get('listview_controller');
 
+         /** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
          $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -57,7 +58,7 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		$sourceModule = $this->get('src_module');
 		$sourceField = $this->get('src_field');
 		if(!empty($sourceModule)) {
-			if(method_exists($moduleModel, 'getQueryByModuleField')) {
+			if($moduleModel && method_exists($moduleModel, 'getQueryByModuleField')) {
 				$overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $sourceField, $this->get('src_record'), $listQuery);
 				if(!empty($overrideQuery)) {
 					$listQuery = $overrideQuery;
@@ -70,8 +71,10 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 
 		$listQuery .= $this->getOrderBySql($queryGenerator, $sortConditions, $moduleFocus);
 
+		/** @var int|string|null $viewid */
 		$viewid = ListViewSession::getCurrentView($moduleName);
         if(empty($viewid)){
+            /** @var int|string $viewid */
             $viewid = $pagingModel->get('viewid');
         }
         $_SESSION['lvs'][$moduleName][$viewid]['start'] = $pagingModel->get('page');
@@ -109,8 +112,10 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 	 * @param string $listQuery
 	 */
 	public function addSubProductsQuery($listQuery){
+		/** @var string $productId 親の商品 ID（SubProductsPopup がリクエストの productid を設定） */
 		$productId = $this->get('productId');
 
+		/** @var list<string> $splitQuery 固定の正規表現で分割するため false にならない */
 		$splitQuery = split('WHERE', $listQuery);
 		$splitQuery[0] .= " LEFT JOIN vtiger_seproductsrel ON vtiger_seproductsrel.crmid = vtiger_products.productid AND vtiger_seproductsrel.setype='Products'";
 		$splitQuery[1] .= " AND vtiger_seproductsrel.productid = $productId AND vtiger_products.discontinued = 1";
@@ -150,6 +155,7 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		/** @var QueryGenerator $queryGenerator */
 		$queryGenerator = $this->get('query_generator');
 
+        /** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
         $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -188,6 +194,7 @@ class Products_ListView_Model extends Vtiger_ListView_Model {
 		}
 		$position = stripos($listQuery, ' from ');
 		if ($position) {
+			/** @var list<string> $split 固定の正規表現で分割するため false にならない */
 			$split = preg_split('/ from /i', $listQuery);
 			$splitCount = php7_count($split);
 			$listQuery = 'SELECT count(*) AS count ';

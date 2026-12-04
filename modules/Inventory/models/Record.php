@@ -45,9 +45,11 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			$taxDetailsFromDB = getAllTaxes('available', '', $this->getEntity()->mode, $this->getId());
 			$taxDetails = array();
 			foreach ($taxDetailsFromDB as $key => $taxInfo) {
-				$taxInfo['regions'] = Zend_Json::decode(html_entity_decode($taxInfo['regions']));
-				$taxInfo['compoundon'] = Zend_Json::decode(html_entity_decode($taxInfo['compoundon']));
-				$taxDetails[$taxInfo['taxid']] = $taxInfo;
+				$taxId = $taxInfo['taxid'];
+				$compoundOn = Zend_Json::decode(html_entity_decode((string)$taxInfo['compoundon']));
+				$taxInfo['regions'] = Zend_Json::decode(html_entity_decode((string)$taxInfo['regions']));
+				$taxInfo['compoundon'] = $compoundOn;
+				$taxDetails[$taxId] = $taxInfo;
 			}
 		}
 
@@ -91,9 +93,11 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		$numOfCurrencyDecimalPlaces = getCurrencyDecimalPlaces();
 		$relatedProducts = getAssociatedProducts($this->getModuleName(), $this->getEntity());
 		$productsCount = php7_count($relatedProducts);
+		/** @var array{taxtype: string|null, hdnSubTotal: string, shipping_handling_charge: string, discountTotal_final: string, tax_totalamount: int|string, discount_amount_final: float|int|string, ...<string, mixed>} $finalDetails getAssociatedProducts() が 1 行目の final_details に入れた合計欄の値（最後に戻す） */
+		$finalDetails = $relatedProducts[1]['final_details'];
 
 		//Updating Tax details
-		$taxtype = $relatedProducts[1]['final_details']['taxtype'];
+		$taxtype = $finalDetails['taxtype'];
 		$productIdsList = array();
 		for ($i=1;$i<=$productsCount; $i++) {
 			$product = $relatedProducts[$i];
@@ -148,27 +152,27 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 		}
 
 		//Updating Pre tax total
-		$preTaxTotal = (float)$relatedProducts[1]['final_details']['hdnSubTotal']
-						+ (float)$relatedProducts[1]['final_details']['shipping_handling_charge']
-						- (float)$relatedProducts[1]['final_details']['discountTotal_final'];
+		$preTaxTotal = (float)$finalDetails['hdnSubTotal']
+						+ (float)$finalDetails['shipping_handling_charge']
+						- (float)$finalDetails['discountTotal_final'];
 
-		$relatedProducts[1]['final_details']['preTaxTotal'] = number_format($preTaxTotal, $numOfCurrencyDecimalPlaces,'.','');
+		$finalDetails['preTaxTotal'] = number_format($preTaxTotal, $numOfCurrencyDecimalPlaces,'.','');
 		
 		//Updating Total After Discount
-		$totalAfterDiscount = (float)$relatedProducts[1]['final_details']['hdnSubTotal'] - (float)$relatedProducts[1]['final_details']['discountTotal_final'];
+		$totalAfterDiscount = (float)$finalDetails['hdnSubTotal'] - (float)$finalDetails['discountTotal_final'];
 		// 消費税が個別のときには、追加で消費税を引く
 		if($taxtype == 'individual'){
-			$totalAfterDiscount -=  (float)$relatedProducts[1]['final_details']['tax_totalamount'];
+			$totalAfterDiscount -=  (float)$finalDetails['tax_totalamount'];
 		}
-		$relatedProducts[1]['final_details']['totalAfterDiscount'] = number_format($totalAfterDiscount, $numOfCurrencyDecimalPlaces,'.','');
-		$relatedProducts[1]['final_details']['discount_amount_final'] = number_format((float)$relatedProducts[1]['final_details']['discount_amount_final'], $numOfCurrencyDecimalPlaces,'.','');
+		$finalDetails['totalAfterDiscount'] = number_format($totalAfterDiscount, $numOfCurrencyDecimalPlaces,'.','');
+		$finalDetails['discount_amount_final'] = number_format((float)$finalDetails['discount_amount_final'], $numOfCurrencyDecimalPlaces,'.','');
 
 		//charge value setting to related products array
 		$selectedChargesAndItsTaxes = $this->getCharges();
 		if (!$selectedChargesAndItsTaxes) {
 			$selectedChargesAndItsTaxes = array();
 		}
-		$relatedProducts[1]['final_details']['chargesAndItsTaxes'] = $selectedChargesAndItsTaxes;
+		$finalDetails['chargesAndItsTaxes'] = $selectedChargesAndItsTaxes;
 
 		$allChargeTaxes = array();
 		foreach ($selectedChargesAndItsTaxes as $chargeId => $chargeInfo) {
@@ -191,7 +195,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$amount = $calculatedOn = $chargeInfo['value'];
 
 				if ($shippingTaxes[$taxId]['method'] === 'Compound') {
-					$compoundTaxes = Zend_Json::decode(html_entity_decode($shippingTaxes[$taxId]['compoundon']));
+					$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 					if (is_array($compoundTaxes)) {
 						foreach ($compoundTaxes as $comTaxId) {
 							if ($shippingTaxes[$comTaxId]) {
@@ -203,10 +207,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$totalAmount += ((float)$calculatedOn * (float)$taxPercent) / 100;
 			}
 		}
-		$relatedProducts[1]['final_details']['shtax_totalamount'] = number_format($totalAmount, $numOfCurrencyDecimalPlaces, '.', '');
+		$finalDetails['shtax_totalamount'] = number_format($totalAmount, $numOfCurrencyDecimalPlaces, '.', '');
 
 		//deduct tax values setting to related products
-		$totalAfterDiscount = (float) $relatedProducts[1]['final_details']['totalAfterDiscount'];
+		$totalAfterDiscount = (float) $finalDetails['totalAfterDiscount'];
 		$deductedTaxesTotalAmount = 0.00;
 
 		$deductTaxes = $this->getDeductTaxes();
@@ -218,8 +222,10 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 			}
 		}
 
-		$relatedProducts[1]['final_details']['deductTaxes'] = $deductTaxes;
-		$relatedProducts[1]['final_details']['deductTaxesTotalAmount'] = number_format($deductedTaxesTotalAmount, $numOfCurrencyDecimalPlaces,'.','');
+		$finalDetails['deductTaxes'] = $deductTaxes;
+		$finalDetails['deductTaxesTotalAmount'] = number_format($deductedTaxesTotalAmount, $numOfCurrencyDecimalPlaces,'.','');
+
+		$relatedProducts[1]['final_details'] = $finalDetails;
 
 		if ($productIdsList) {
 			$imageDetailsList = Products_Record_Model::getProductsImageDetails($productIdsList);
@@ -301,8 +307,11 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 	public function getParentRecordRelatedLineItems($parentRecordModel) {
 		$userCurrencyInfo = Vtiger_Util_Helper::getUserCurrencyInfo();
 		$currentUserModel = Users_Record_Model::getCurrentUserModel();
+		/** @var string $currencyId ユーザー設定の通貨 ID（vtiger_users.currency_id） */
 		$currencyId = $currentUserModel->get('currency_id');
-		$numOfCurrencyDecimals = $currentUserModel->get('no_of_currency_decimals');
+		/** @var string|null $userCurrencyDecimals ユーザー設定の通貨の小数点以下の桁数（vtiger_users.no_of_currency_decimals） */
+		$userCurrencyDecimals = $currentUserModel->get('no_of_currency_decimals');
+		$numOfCurrencyDecimals = (int)$userCurrencyDecimals;
 
 		$moduleName = $this->getModuleName();
 		$productDetails = getAssociatedProducts($parentRecordModel->getModuleName(), $parentRecordModel->getEntity(), $parentRecordModel->getId(), $this->getModuleName());
@@ -363,7 +372,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$result = $db->pquery('SELECT * FROM vtiger_inventorychargesrel WHERE recordid = ?', array($recordId));
 				while ($rowData = $db->fetch_array($result)) {
 					/** @var array<int|string, array<string, mixed>> $charges vtiger_inventorychargesrel.charges に保存した JSON */
-					$charges = Zend_Json::decode(html_entity_decode($rowData['charges']));
+					$charges = Zend_Json::decode(html_entity_decode((string)$rowData['charges']));
 					$this->chargesAndItsTaxes = $charges;
 				}
 			}
@@ -889,7 +898,7 @@ class Inventory_Record_Model extends Vtiger_Record_Model {
 				$amount = $calculatedOn = $chargeInfo['value'];
 
 				if ($shippingTaxes[$taxId]['method'] === 'Compound') {
-					$compoundTaxes = Zend_Json::decode(html_entity_decode($shippingTaxes[$taxId]['compoundon']));
+					$compoundTaxes = Zend_Json::decode(html_entity_decode((string)$shippingTaxes[$taxId]['compoundon']));
 					if (is_array($compoundTaxes)) {
 						foreach ($compoundTaxes as $comTaxId) {
 							if ($shippingTaxes[$comTaxId]) {

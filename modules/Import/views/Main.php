@@ -46,7 +46,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 		$importController = new Import_Main_View($request, $user);
 		Import_Queue_Action::add($request, $user);
 		$importInfo = Import_Queue_Action::getUserCurrentImportInfo($importController->user);
-		$importId = $importInfo['id'];
+		// キューを取得できなかったときは、元と同じく ID なし（null）で続ける
+		$importId = $importInfo === null ? null : $importInfo['id'];
 
 		$importController->saveMap();
 		$fileReadStatus = $importController->copyFromFileToDB();
@@ -240,6 +241,11 @@ class Import_Main_View extends Vtiger_View_Controller{
 	 */
 	public function copyFromFileToDB() {
 		$fileReader = Import_Utils_Helper::getFileReader($this->request, $this->user);
+		// 対応する読み込み処理が無いときは、読み込みに失敗したとして扱う
+		if ($fileReader === null) {
+			Import_Utils_Helper::showErrorPage(vtranslate('ERR_FILE_READ_FAILED', 'Import'));
+			return false;
+		}
 		$fileReader->read();
 		$fileReader->deleteFile();
 		if($fileReader->getStatus() == 'success') {
@@ -280,7 +286,7 @@ class Import_Main_View extends Vtiger_View_Controller{
 	}
 
 	/**
-	 * @param int|string $importId
+	 * @param int|string|null $importId
 	 * @return void
 	 */
 	public function updateQueueData($importId) {

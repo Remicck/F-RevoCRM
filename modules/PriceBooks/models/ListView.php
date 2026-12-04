@@ -60,6 +60,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		/** @var ListViewController $listViewContoller */
 		$listViewContoller = $this->get('listview_controller');
 
+         /** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
          $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -86,7 +87,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		$sourceModule = $this->get('src_module');
 		$sourceField = $this->get('src_field');
 		if(!empty($sourceModule)) {
-			if(method_exists($moduleModel, 'getQueryByModuleField')) {
+			if($moduleModel && method_exists($moduleModel, 'getQueryByModuleField')) {
 				$overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $this->get('src_field'), $this->get('src_record'), $listQuery, $this->get('currency_id'));
 				if(!empty($overrideQuery)) {
 					$listQuery = $overrideQuery;
@@ -99,8 +100,10 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 
 		$listQuery .= $this->getOrderBySql($queryGenerator, $sortConditions, $moduleFocus);
 
+		/** @var int|string|null $viewid */
 		$viewid = ListViewSession::getCurrentView($moduleName);
         if(empty($viewid)){
+            /** @var int|string $viewid */
             $viewid = $pagingModel->get('viewid');
         }
         $_SESSION['lvs'][$moduleName][$viewid]['start'] = $pagingModel->get('page');
@@ -128,6 +131,10 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		$index = 0;
 		foreach($listViewEntries as $recordId => $record) {
 			$rawData = $db->query_result_rowdata($listResult, $index++);
+			// 行を取得できなかったときは処理しない
+			if ($rawData === false) {
+				continue;
+			}
 			$record['id'] = $recordId;
 
 			// Pass through the src_record state to dependent model
@@ -154,6 +161,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		$moduleName = $this->getModule()->get('name');
 		$moduleModel = Vtiger_Module_Model::getInstance($moduleName);
 
+        /** @var array<int|string, array{columns: array<int|string, array<string, mixed>>, condition?: string|null}>|null $searchParams */
         $searchParams = $this->get('search_params');
         if(empty($searchParams)) {
             $searchParams = array();
@@ -177,7 +185,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		$listQuery = $this->getQuery();
 		$sourceModule = $this->get('src_module');
 		if(!empty($sourceModule)) {
-			if(method_exists($moduleModel, 'getQueryByModuleField')) {
+			if($moduleModel && method_exists($moduleModel, 'getQueryByModuleField')) {
 				$overrideQuery = $moduleModel->getQueryByModuleField($sourceModule, $this->get('src_field'), $this->get('src_record'), $listQuery, $this->get('currency_id'));
 				if(!empty($overrideQuery)) {
 					$listQuery = $overrideQuery;
@@ -186,6 +194,7 @@ class PriceBooks_ListView_Model extends Vtiger_ListView_Model {
 		}
 		$position = stripos($listQuery, ' from ');
 		if ($position) {
+			/** @var list<string> $split 固定の正規表現で分割するため false にならない */
 			$split = preg_split('/ from /i', $listQuery);
 			$splitCount = php7_count($split);
 			$listQuery = 'SELECT count(*) AS count ';

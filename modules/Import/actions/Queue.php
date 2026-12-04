@@ -10,8 +10,10 @@
 
 /**
  * vtiger_import_queue の 1 行を getImportInfoFromResult() で変換した配列。
- * field_mapping・default_values・merge_fields は JSON をデコードした値。
- * @phpstan-type ImportInfo array{id: string, module: string|null, field_mapping: mixed, default_values: mixed, merge_type: string|null, merge_fields: mixed, user_id: string, status: string|null, lineitem_currency_id: string|null, paging: string|null}
+ * field_mapping・default_values・merge_fields は add() で保存した JSON をデコードした値
+ * （field_mapping: 項目名 => 列番号、default_values: 項目名 => 既定値、merge_fields: 項目名 => 表示名。
+ *   merge_fields は重複の処理をしないときは空文字）。
+ * @phpstan-type ImportInfo array{id: string, module: string|null, field_mapping: array<string, int>|null, default_values: array<string, mixed>|null, merge_type: string|null, merge_fields: array<string, string>|string|null, user_id: string, status: string|null, lineitem_currency_id: string|null, paging: string|null}
  */
 class Import_Queue_Action extends Vtiger_Action_Controller {
 
@@ -121,7 +123,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		$tabid = $db->query_result($queueResult, 0, 'tabid');
 
 		$queueList = $db->pquery("SELECT COUNT(*) AS count FROM vtiger_import_queue WHERE userid = ? AND tabid = ? AND status = ?", array($userId, $tabid, self::$IMPORT_STATUS_COMPLETED));
-		$queueCount = $db->query_result($queueList, 0, 'count');
+		$queueCount = (int)$db->query_result($queueList, 0, 'count');
 
 		if ($queueCount > $importLogLimit){
 			$deleteCount = max($queueCount - $importLogLimit, 0);
@@ -183,6 +185,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 			if($queueResult && $db->num_rows($queueResult) > 0) {
 				$rowData = $db->raw_query_result_rowdata($queueResult, 0);
+				if ($rowData === false) {
+					return null;
+				}
 				return self::getImportInfoFromResult($rowData);
 			}
 		}
@@ -203,6 +208,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 			if($queueResult && $db->num_rows($queueResult) > 0) {
 				$rowData = $db->raw_query_result_rowdata($queueResult, 0);
+				if ($rowData === false) {
+					return null;
+				}
 				return self::getImportInfoFromResult($rowData);
 			}
 		}
@@ -221,6 +229,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 
 			if($queueResult && $db->num_rows($queueResult) > 0) {
 				$rowData = $db->raw_query_result_rowdata($queueResult, 0);
+				if ($rowData === false) {
+					return null;
+				}
 				return self::getImportInfoFromResult($rowData);
 			}
 		}
@@ -247,6 +258,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		$scheduledImports = array();
 		for ($i = 0; $i < $noOfImports; ++$i) {
 			$rowData = $db->raw_query_result_rowdata($result, $i);
+			if ($rowData === false) {
+				continue;
+			}
 			$scheduledImports[$rowData['importid']] = self::getImportInfoFromResult($rowData);
 		}
 		return $scheduledImports;
@@ -261,13 +275,19 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 		$importId = $rowData['importid'];
 		/** @var string $userId vtiger_import_queue.userid（NOT NULL） */
 		$userId = $rowData['userid'];
+		/** @var array<string, int>|null $fieldMapping 画面（Import.js）で作った「項目名 => 列番号」 */
+		$fieldMapping = Zend_Json::decode((string)$rowData['field_mapping']);
+		/** @var array<string, mixed>|null $defaultValues 画面（Import.js）で作った「項目名 => 既定値」 */
+		$defaultValues = Zend_Json::decode((string)$rowData['default_values']);
+		/** @var array<string, string>|string|null $mergeFields 「項目名 => 表示名」。重複の処理をしないときは空文字 */
+		$mergeFields = Zend_Json::decode((string)$rowData['merge_fields']);
 		return array(
 			'id' => $importId,
 			'module' => getTabModuleName($rowData['tabid']),
-			'field_mapping' => Zend_Json::decode($rowData['field_mapping']),
-			'default_values' => Zend_Json::decode($rowData['default_values']),
+			'field_mapping' => $fieldMapping,
+			'default_values' => $defaultValues,
 			'merge_type' => $rowData['merge_type'],
-			'merge_fields' => Zend_Json::decode($rowData['merge_fields']),
+			'merge_fields' => $mergeFields,
 			'user_id' => $userId,
 			'status' => $rowData['status'],
 			'lineitem_currency_id' => $rowData['lineitem_currency_id'],
@@ -286,7 +306,7 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
-	 * @param int|string $importId
+	 * @param int|string|null $importId
 	 * @param Vtiger_Request $request
 	 * @return void
 	 */
@@ -318,6 +338,9 @@ class Import_Queue_Action extends Vtiger_Action_Controller {
 			$queueResult = $db->pquery('SELECT tabid FROM vtiger_import_queue WHERE importid=?', array($importid));
 			if($queueResult && $db->num_rows($queueResult) > 0) {
 				$rowData = $db->raw_query_result_rowdata($queueResult, 0);
+				if ($rowData === false) {
+					return null;
+				}
 				$rowdata = self::getImportInfoFromResult($rowData);
 				return $rowdata['module'];
 			}
