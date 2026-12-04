@@ -20,16 +20,20 @@ class CustomerPortal_FetchModules extends CustomerPortal_API_Abstract {
 
 		if ($current_user) {
 			$result = array();
-			$customerId = vtws_getWebserviceEntityId('Contacts', $this->getActiveCustomer()->id);
+			$customerId = vtws_getWebserviceEntityId('Contacts', $this->getAuthenticatedCustomerId());
 			$accountId = $this->getParent($customerId);
 			$user_id = CustomerPortal_Settings_Utils::getDefaultAssignee();
+			if ($user_id === null) {
+				// 既定の担当者が無いときは、vtws_getName() に null を渡したときと同じ例外にする
+				throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for id");
+			}
 			$result['contact_id'] = array('value' => $customerId, 'label' => Vtiger_Util_Helper::fetchRecordLabelForId($customerId));
 
 			if (!empty($accountId)) {
 				$result['account_id'] = array('value' => $accountId, 'label' => Vtiger_Util_Helper::fetchRecordLabelForId($accountId));
 			}
 
-			$result['user_id'] = array('value' => $user_id, 'label' => decode_html(trim(vtws_getName($user_id, $current_user))));
+			$result['user_id'] = array('value' => $user_id, 'label' => decode_html(trim((string) vtws_getName($user_id, $current_user))));
 			$sql = "SELECT vtiger_relatedlists.label, vtiger_customerportal_tabs.tabid, vtiger_customerportal_tabs.sequence,
                     vtiger_customerportal_tabs.createrecord,vtiger_customerportal_tabs.editrecord,vtiger_customerportal_fields.records_visible 
                     FROM vtiger_customerportal_tabs INNER JOIN vtiger_tab on vtiger_tab.tabid = vtiger_customerportal_tabs.tabid 

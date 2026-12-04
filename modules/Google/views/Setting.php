@@ -79,7 +79,7 @@ class Google_Setting_View extends Vtiger_PopupAjax_View {
 	}
 
 	/**
-	 * @return mixed 描画した HTML（Vtiger_Viewer::view() の戻り値）
+	 * @return string|false 描画した HTML（Vtiger_Viewer::view() の戻り値。描画に失敗すると false）
 	 */
 	public function intializeContactsSyncSettingParameters(Vtiger_Request $request) {
 		$user = Users_Record_Model::getCurrentUserModel();

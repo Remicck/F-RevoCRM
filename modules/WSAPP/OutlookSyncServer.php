@@ -107,15 +107,17 @@ class OutlookSyncServer extends SyncServer{
                 if ($db->num_rows($lookupResult))
                     $lookupRecordId = $db->query_result($lookupResult, 0, 'serverid');
                 if (empty($lookupRecordId) && $record['mode'] != "delete") {
-                    $createRecords[$clientRecordId] = $record['values'];
+                    // 削除以外は values がある（無いときも module だけのレコードになる）
+                    $values = $record['values'] ?? array();
+                    $createRecords[$clientRecordId] = $values;
                     $createRecords[$clientRecordId]['module'] = $record['module'];
-                    $clientModifiedTimeList[$clientRecordId] = $record['values']['modifiedtime'];
+                    $clientModifiedTimeList[$clientRecordId] = $values['modifiedtime'] ?? null;
                 } else {
                     if (empty($record['values']) && !(empty($lookupRecordId))) {
                         $deleteRecords[$clientRecordId] = $lookupRecordId;
                     } else if (!(empty($lookupRecordId))) {
                         $clientLastModifiedTime = $db->query_result($lookupResult, 0, 'clientmodifiedtime');
-                        if ($clientLastModifiedTime >= $record['values']['modifiedtime'])
+                        if ($clientLastModifiedTime >= ($record['values']['modifiedtime'] ?? null))
                             continue;
                         $record['values']['id'] = $lookupRecordId;
                         $updateRecords[$clientRecordId] = $record['values'];
@@ -140,12 +142,12 @@ class OutlookSyncServer extends SyncServer{
 
         $nextSyncDeleteRecords = $this->destHandler->getAssignToChangedRecords();
         foreach ($result['created'] as $clientRecordId => $record) {
-            parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId], $record['modifiedtime'], $serverAppId, $this->create);
+            parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId] ?? null, $record['modifiedtime'], $serverAppId, $this->create);
             $responseRecord = $record;
             $responseRecord['_id'] = $record['id'];
             $responseRecord['id'] = $clientRecordId;
             $responseRecord['_modifiedtime'] = $record['modifiedtime'];
-            $responseRecord['modifiedtime'] = $clientModifiedTimeList[$clientRecordId];
+            $responseRecord['modifiedtime'] = $clientModifiedTimeList[$clientRecordId] ?? null;
             $response['created'][] = $responseRecord;
         }
         foreach ($result['updated'] as $clientRecordId => $record) {
@@ -154,15 +156,15 @@ class OutlookSyncServer extends SyncServer{
              * updating
              */
             if($record['duplicate']){
-                parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId], $record['modifiedtime'], $serverAppId, $this->create);
+                parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId] ?? null, $record['modifiedtime'], $serverAppId, $this->create);
             }else{
-                parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId], $record['modifiedtime'], $serverAppId, $this->update);
+                parent::idmap_put($appid, $record['id'], $clientRecordId, $clientModifiedTimeList[$clientRecordId] ?? null, $record['modifiedtime'], $serverAppId, $this->update);
             }
             $responseRecord = $record;
             $responseRecord['_id'] = $record['id'];
             $responseRecord['id'] = $clientRecordId;
             $responseRecord['_modifiedtime'] = $record['modifiedtime'];
-            $responseRecord['modifiedtime'] = $clientModifiedTimeList[$clientRecordId];
+            $responseRecord['modifiedtime'] = $clientModifiedTimeList[$clientRecordId] ?? null;
             $response['updated'][] = $responseRecord;
         }
         foreach ($result['deleted'] as $clientRecordId => $record) {

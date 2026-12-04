@@ -43,6 +43,20 @@ class CustomerPortal_API_Request {
 	}
 
 	/**
+	 * 文字列で送られる値を取り出す。配列など文字列でない値が来たときは処理しない
+	 * @param string $key
+	 * @param string $defvalue
+	 * @return string
+	 */
+	function getString($key, $defvalue = '') {
+		$value = $this->get($key, $defvalue);
+		if (!is_string($value)) {
+			throw new Exception("Invalid value for ".$key, 1412);
+		}
+		return $value;
+	}
+
+	/**
 	 * @param string $key
 	 * @return bool
 	 */

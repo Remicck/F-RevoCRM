@@ -8,7 +8,23 @@
  * All Rights Reserved.
  * ***********************************************************************************/
 
+/**
+ * vtws_describe() の fields の 1 項目（VtigerModuleOperation::getDescribeFieldArray() が作る）
+ * @phpstan-type DescribeField array{name: string, mandatory: bool, type: array{name: string, ...<string, mixed>}, ...<string, mixed>}
+ */
 class CustomerPortal_Utils {
+
+	/**
+	 * vtws_query() / vtws_query_related() の結果を返す。クエリの解析に失敗すると文字列（エラー内容）が返るので、そのときは処理しない
+	 * @param list<array<string, mixed>>|string $result
+	 * @return list<array<string, mixed>>
+	 */
+	static function ensureQueryResult($result) {
+		if (!is_array($result)) {
+			throw new Exception($result, 1412);
+		}
+		return $result;
+	}
 
 	/**
 	 * @param string $module
@@ -54,7 +70,7 @@ class CustomerPortal_Utils {
 		global $root_directory;
 		$image = $root_directory.'/'.$imageDetails['path'].'_'.$imageDetails['name'];
 		$image_data = file_get_contents($image);
-		$encoded_image = base64_encode($image_data);
+		$encoded_image = base64_encode((string) $image_data);
 		$encodedImageData = array();
 		$encodedImageData['imagetype'] = $imageDetails['type'];
 		$encodedImageData['imagedata'] = $encoded_image;
@@ -69,6 +85,7 @@ class CustomerPortal_Utils {
 		$activeModules = Vtiger_Cache::get('CustomerPortal', 'activeModules'); // need to flush cache when modules updated at CRM settings
 
 		if (empty($activeModules)) {
+			$activeModules = array();
 			global $adb;
 			$sql = "SELECT vtiger_tab.name FROM vtiger_customerportal_tabs INNER JOIN vtiger_tab 
 						ON vtiger_customerportal_tabs.tabid= vtiger_tab.tabid AND vtiger_tab.presence= ? WHERE vtiger_customerportal_tabs.visible = ? ";
@@ -121,7 +138,7 @@ class CustomerPortal_Utils {
 		$fieldnamesToResolve = Vtiger_Util_Helper::detectFieldnamesToResolve($module);
 		$activeFields = self::getActiveFields($module);
 
-		if (is_array($activeFields) && $module !== 'ModComments') {
+		if ($module !== 'ModComments') {
 			foreach ($fieldnamesToResolve as $key => $field) {
 				if (!in_array($field, $activeFields)) {
 					unset($fieldnamesToResolve[$key]);
@@ -133,10 +150,11 @@ class CustomerPortal_Utils {
 			foreach ($fieldnamesToResolve as $resolveFieldname) {
 
 				if (isset($record[$resolveFieldname]) && !empty($record[$resolveFieldname])) {
+					/** @var string $fieldvalueid 参照・担当者の項目は webservice の ID（例: 19x1） */
 					$fieldvalueid = $record[$resolveFieldname];
 
 					if (in_array($resolveFieldname, $userTypeFields)) {
-						$fieldvalue = decode_html(trim(vtws_getName($fieldvalueid, $user)));
+						$fieldvalue = decode_html(trim((string) vtws_getName($fieldvalueid, $user)));
 					} else {
 						$fieldvalue = Vtiger_Util_Helper::fetchRecordLabelForId($fieldvalueid);
 					}
@@ -177,13 +195,14 @@ class CustomerPortal_Utils {
 	/**
 	 * @param bool $withPermissions
 	 * @param string $module
-	 * @return array<int|string, mixed>
+	 * @return ($withPermissions is true ? array<string, mixed> : list<string>)
 	 */
 	static function getActiveFields($module, $withPermissions = false) {
 		/** @var array<string, string>|false|null $activeFields */
 		$activeFields = Vtiger_Cache::get('CustomerPortal', 'activeFields'); // need to flush cache when fields updated at CRM settings
 
 		if (empty($activeFields)) {
+			$activeFields = array();
 			global $adb;
 			$sql = "SELECT name, fieldinfo FROM vtiger_customerportal_fields INNER JOIN vtiger_tab ON vtiger_customerportal_fields.tabid=vtiger_tab.tabid";
 			$sqlResult = $adb->pquery($sql, array());
@@ -201,13 +220,13 @@ class CustomerPortal_Utils {
 		$data = Zend_Json::decode(decode_html($fieldsJSON));
 		$fields = array();
 
-		if (!empty($data)) {
+		if (!empty($data) && is_array($data)) {
 			foreach ($data as $key => $value) {
 				if (self::isViewable($key, $module)) {
 					if ($withPermissions) {
-						$fields[$key] = $value;
+						$fields[(string) $key] = $value;
 					} else {
-						$fields[] = $key;
+						$fields[] = (string) $key;
 					}
 				}
 			}
@@ -230,7 +249,7 @@ class CustomerPortal_Utils {
 	}
 
 	/**
-	 * @param string $fieldName
+	 * @param int|string $fieldName
 	 * @param string $module
 	 * @return bool|null
 	 */
@@ -292,6 +311,7 @@ class CustomerPortal_Utils {
 	 * @return mixed
 	 */
 	static function getFieldType($fieldName, $describe) {
+		/** @var list<DescribeField> $fields */
 		$fields = $describe['fields'];
 
 		foreach ($fields as $field) {
@@ -304,10 +324,11 @@ class CustomerPortal_Utils {
 
 	/**
 	 * @param array<string, mixed> $describe
-	 * @return array<string, mixed>
+	 * @return array<string, array{name: string, ...<string, mixed>}> 必須項目の項目名 => type
 	 */
 	static function getMandatoryFields($describe) {
 
+		/** @var list<DescribeField> $fields */
 		$fields = $describe["fields"];
 		$mandatoryFields = array();
 		foreach ($fields as $field) {
@@ -349,14 +370,19 @@ class CustomerPortal_Utils {
 	/**
 	 * @param string $module
 	 * @param Users $current_user
-	 * @return list<mixed>
+	 * @return list<string> webservice の ID（例: 14x5）
 	 */
 	static function getAllRecordIds($module, $current_user) {
 		$relatedIds = array();
 		$sql = sprintf('SELECT id FROM %s;', $module);
 		$result = vtws_query($sql, $current_user);
-		foreach ($result as $resultArray) {
-			$relatedIds[] = $resultArray['id'];
+		// クエリの解析に失敗したとき（文字列が返る）は空のまま返す
+		if (is_array($result)) {
+			foreach ($result as $resultArray) {
+				/** @var string $id */
+				$id = $resultArray['id'];
+				$relatedIds[] = $id;
+			}
 		}
 		return $relatedIds;
 	}

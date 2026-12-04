@@ -18,14 +18,14 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 		global $adb;
 		$response = new CustomerPortal_API_Response();
 		$current_user = $this->getActiveUser();
-		$pageLimit = (int) $request->get('pageLimit');
+		$pageLimit = (int) $request->getString('pageLimit');
 
 		if (empty($pageLimit))
 			$pageLimit = CustomerPortal_Config::$DEFAULT_PAGE_LIMIT;
 
 		if ($current_user) {
-			$module = $request->get('module');
-			$recordId = $request->get('record');
+			$module = $request->getString('module');
+			$recordId = $request->getString('record');
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("History not available for this module", 1412);
@@ -36,7 +36,7 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 			}
 
 			//Incase of ProjectTask and Milestones parent will be Project
-			$parentId = $request->get('parentId');
+			$parentId = $request->getString('parentId');
 			if (!empty($parentId)) {
 				if (!$this->isRecordAccessible($parentId)) {
 					throw new Exception("Parent record not accessible", 1412);
@@ -124,11 +124,15 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 				foreach ($activeFields as $field) {
 					$params[] = $field;
 				}
-				$page = $request->get('page');
+				$page = $request->getString('page');
 
 				if (empty($page)) {
 					$params[] = 0;
 				} else {
+					// ページ番号は数値で送られる
+					if (!is_numeric($page)) {
+						throw new Exception("Invalid page", 1412);
+					}
 					$params[] = $page * $pageLimit;
 				}
 				$params[] = $pageLimit;
@@ -166,8 +170,8 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 
 	/**
 	 * @param string $module
-	 * @param list<array<string, mixed>> $items
-	 * @param Users|false $user
+	 * @param list<array{modifieduser: string, id: string, modifiedtime: string|null, values: array<string, array{previous: string, current: string}>, status: string|null}> $items
+	 * @param Users $user
 	 * @return void
 	 */
 	protected function resolveReferences(&$items, $module, $user) {
@@ -194,14 +198,14 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 					$current = $value['current'];
 
 					if (!empty($previous)) {
-						$previousOwnerType = vtws_getOwnerType($previous);
+						$previousOwnerType = self::ownerTypeOf($previous);
 						$previousWSId = vtws_getWebserviceEntityId($previousOwnerType, $previous);
-						$value['previous'] = trim(vtws_getName($previousWSId, $user));
+						$value['previous'] = trim((string) vtws_getName($previousWSId, $user));
 					}
 
-					$currentOwnerType = vtws_getOwnerType($current);
+					$currentOwnerType = self::ownerTypeOf($current);
 					$currentWSId = vtws_getWebserviceEntityId($currentOwnerType, $current);
-					$value['current'] = trim(vtws_getName($currentWSId, $user));
+					$value['current'] = trim((string) vtws_getName($currentWSId, $user));
 				}
 
 				if (CustomerPortal_Utils::isReferenceType($field, $describe)) {
@@ -224,13 +228,27 @@ class CustomerPortal_FetchHistory extends CustomerPortal_FetchRecord {
 	}
 
 	/**
-	 * @param int|string $id
-	 * @param Users|false $user
-	 * @return array<string, int|string>
+	 * @param string $id
+	 * @param Users $user
+	 * @return array{value: string, label: string}
 	 */
 	protected function fetchLabelForUserId($id, $user) {
-		$label = trim(vtws_getName($id, $user));
+		$label = trim((string) vtws_getName($id, $user));
 		return array('value' => $id, 'label' => $label);
+	}
+
+	/**
+	 * 担当者の ID が ユーザー・グループ のどちらかを返す
+	 * @param string $ownerId
+	 * @return 'Groups'|'Users'
+	 */
+	protected static function ownerTypeOf($ownerId) {
+		$ownerType = vtws_getOwnerType($ownerId);
+		if ($ownerType === false) {
+			// どちらでもない ID は、vtws_getWebserviceEntityId() に渡したときと同じ例外にする
+			throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for name : ");
+		}
+		return $ownerType;
 	}
 
 }

@@ -11,12 +11,12 @@
 class CustomerPortal_FetchRecord extends CustomerPortal_API_Abstract {
 
 	/**
-	 * @return array<string, mixed>
+	 * @return array<string, mixed>|null
 	 */
 	protected function processRetrieve(CustomerPortal_API_Request $request) {
 		global $adb;
-		$parentId = $request->get('parentId');
-		$recordId = $request->get('recordId');
+		$parentId = $request->getString('parentId');
+		$recordId = $request->getString('recordId');
 		$module = VtigerWebserviceObject::fromId($adb, $recordId)->getEntityName();
 
 		if (!CustomerPortal_Utils::isModuleActive($module)) {
@@ -40,8 +40,9 @@ class CustomerPortal_FetchRecord extends CustomerPortal_API_Abstract {
 
 		$fields = implode(',', CustomerPortal_Utils::getActiveFields($module));
 		$sql = sprintf('SELECT %s FROM %s WHERE id=\'%s\';', $fields, $module, $recordId);
-		$result = vtws_query($sql, $this->getActiveUser());
-		return $result[0];
+		$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql, $this->getAuthenticatedUser()));
+		// 該当するレコードが無いときは null
+		return $result[0] ?? null;
 	}
 
 	/**

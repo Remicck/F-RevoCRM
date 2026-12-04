@@ -121,6 +121,7 @@ class vtigerCRMHandler extends SyncHandler {
 			$crmIds[] = $recordIdComp[1];
 		}
 		$assignedRecordIds = array();
+		$groupIds = array();
 		if ($this->isClientUserSyncType()|| $this->isClientUserAndGroupSyncType()) {
 			$assignedRecordIds = wsapp_checkIfRecordsAssignToUser($crmIds, $this->user->id);
 		// To check if the record assigned to group
@@ -392,8 +393,10 @@ class vtigerCRMHandler extends SyncHandler {
 				$fieldInstance = $moduleFields[$fieldName];
 				if (empty($recordDetails[$fieldName]) &&
 						($fieldInstance->getFieldDataType() == "multipicklist" || $fieldInstance->getFieldDataType() == "picklist")) {
-					if($fieldInstance->hasDefault() && trim($fieldInstance->getDefault())) {
-						$defaultValue = decode_html($fieldInstance->getDefault());
+					$fieldDefault = $fieldInstance->getDefault();
+					// 初期値は DB の文字列（無いときは null）
+					if($fieldInstance->hasDefault() && is_string($fieldDefault) && trim($fieldDefault)) {
+						$defaultValue = decode_html($fieldDefault);
 					} else {
 						$pickListDetails = $fieldInstance->getPicklistDetails();
 						$defaultValue = $pickListDetails[0]['value'];
@@ -549,7 +552,7 @@ class vtigerCRMHandler extends SyncHandler {
 	}
 
 	/**
-	 * @param array{module: string, ...<string, mixed>} $recordData 作る・更新するレコード（webservice 形式）
+	 * @param array{module: string, ...<string, mixed>} $recordData 作る・更新するレコード（webservice 形式。作るレコードには id が無い）
 	 * @param non-empty-array<int|string> $duplicateRecordIds 重複と判定されたレコードの ID（DuplicateException は 1 件以上で投げる）
 	 * @return array<string, mixed>
 	 */
@@ -564,7 +567,8 @@ class vtigerCRMHandler extends SyncHandler {
 			$webSeviceModuleModel = VtigerWebserviceObject::fromName($db, $moduleName);
 			$moduleId = $webSeviceModuleModel->getEntityId();
 
-			$recordId = $recordData['id'];
+			/** @var string $recordId webservice 形式の ID（作るレコードには無いので空文字） */
+			$recordId = $recordData['id'] ?? '';
 			$recordIdComponents = vtws_getIdComponents($recordId);
 			if (count($recordIdComponents) == 2 && in_array($moduleId, $recordIdComponents)) {
 				return array();
@@ -582,7 +586,7 @@ class vtigerCRMHandler extends SyncHandler {
 			switch ($moduleModel->syncActionForDuplicate) {
 				case 1	:	//Prefer latest record
 							$finalRecordData = $vtigerRecordData;
-							if ($recordData['modifiedtime'] > $vtigerRecordData['modifiedtime']) {
+							if (($recordData['modifiedtime'] ?? null) > $vtigerRecordData['modifiedtime']) {
 								$finalRecordData = $recordData;
 								$finalRecordData['id'] = $recordId;
 								$finalRecordData = vtws_revise($finalRecordData, $user);
@@ -599,6 +603,7 @@ class vtigerCRMHandler extends SyncHandler {
 									unset($recordData[$fieldName]);
 								}
 							}
+							/** @var array{id: string, ...<string, mixed>} $recordData id は空でないので残っている */
 							$result = vtws_revise($recordData, $user);
 							break;
 				case 2	:	//Prefer internal record

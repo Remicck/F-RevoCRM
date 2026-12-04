@@ -33,6 +33,10 @@ class WSAPPAssignToTracker extends VTEventHandler{
 		}	 
 		
 		$recordId = $entityData->getId();
+		// 保存後のイベントなので ID はある。無いときは処理しない
+		if ($recordId === null) {
+			return;
+		}
 		$vtEntityDelta = new VTEntityDelta ();
 		$newEntityData = $vtEntityDelta->getNewEntity($moduleName,$recordId);
 		$recordValues = $newEntityData->getData();
@@ -54,7 +58,7 @@ class WSAPPAssignToTracker extends VTEventHandler{
 
 	/**
 	 * @param string $moduleName
-	 * @param int|string|null $recordId
+	 * @param int|string $recordId
 	 * @param Users $user
 	 * @return bool
 	 */

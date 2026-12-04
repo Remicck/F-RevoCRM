@@ -84,6 +84,42 @@ abstract class CustomerPortal_API_Abstract {
 	}
 
 	/**
+	 * 認証済みのユーザーを返す（api.php で認証してから process() を呼ぶので、process() の中では設定済み）
+	 * @return Users
+	 */
+	protected function getAuthenticatedUser() {
+		$user = $this->getActiveUser();
+		if ($user === false) {
+			throw new Exception("Login Required", 1412);
+		}
+		return $user;
+	}
+
+	/**
+	 * 認証済みの顧客（担当者）を返す（api.php で認証してから process() を呼ぶので、process() の中では設定済み）
+	 * @return Contacts
+	 */
+	protected function getAuthenticatedCustomer() {
+		$customer = $this->getActiveCustomer();
+		if ($customer === false) {
+			throw new Exception("Login Required", 1412);
+		}
+		return $customer;
+	}
+
+	/**
+	 * 認証済みの顧客（担当者）の crmid を返す（認証のときに設定している）
+	 * @return int|string
+	 */
+	protected function getAuthenticatedCustomerId() {
+		$customerId = $this->getAuthenticatedCustomer()->id;
+		if ($customerId === null) {
+			throw new Exception("Login Required", 1412);
+		}
+		return $customerId;
+	}
+
+	/**
 	 * @param string $username
 	 * @param string $password
 	 * @return bool
@@ -103,6 +139,7 @@ abstract class CustomerPortal_API_Abstract {
 		$num_rows = $adb->num_rows($result);
 
 		$isAuthenticated = false;
+		$support_end_date = null;
 		if ($num_rows >= 0) {
 			for ($i = 0; $i < $num_rows; ++$i) {
 				$customerId = $adb->query_result($result, $i, 'id');
@@ -131,7 +168,7 @@ abstract class CustomerPortal_API_Abstract {
 					$this->setActiveUser($current_user);
 					$isAuthenticated = true;
 				}
-			} else if ($isActive && $support_end_date <= $current_date) {
+			} else if ($isActive) {
 				$module = Users_Module_Model::getInstance('Users');
 				$module->saveLoginErrorHistory($username, true);
 				throw new Exception("Access to the portal was disabled on ".$support_end_date, 1413);
@@ -146,31 +183,33 @@ abstract class CustomerPortal_API_Abstract {
 
 	/**
 	 * @param string $contactId
-	 * @return mixed
+	 * @return string|null
 	 */
 	protected function getParent($contactId) {
 		$sql = sprintf("SELECT account_id FROM Contacts WHERE id = '%s';", $contactId);
-		$result = vtws_query($sql, $this->getActiveUser());
-		return $result[0]['account_id'];
+		$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql, $this->getAuthenticatedUser()));
+		/** @var string|null $accountId 参照項目は webservice の ID（例: 11x5）か null */
+		$accountId = $result[0]['account_id'];
+		return $accountId;
 	}
 
 	/**
 	 * @param string $module
 	 * @param string|false|null $moduleLabel
-	 * @param mixed $parentId
-	 * @return list<mixed>
+	 * @param string|null $parentId
+	 * @return list<string> webservice の ID（例: 12x34）
 	 */
 	protected function relatedRecordIds($module, $moduleLabel, $parentId = null) {
 		global $adb, $log;
 		$relatedIds = array();
 		$mode = CustomerPortal_Settings_Utils::getDefaultMode($module);
 		if ($parentId == null) {
-			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $this->getActiveCustomer()->id);
+			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $this->getAuthenticatedCustomerId());
 			if ($mode == 'mine') {
 				$parentId = $contactWebserviceId;
 			} else {
 				if (in_array($module, array('Products', 'Services'))) {
-					$relatedIds = CustomerPortal_Utils::getAllRecordIds($module, $this->getActiveUser());
+					$relatedIds = CustomerPortal_Utils::getAllRecordIds($module, $this->getAuthenticatedUser());
 					return $relatedIds;
 				} else {
 					$parentId = $this->getParent($contactWebserviceId);
@@ -186,7 +225,8 @@ abstract class CustomerPortal_API_Abstract {
 		require_once $handlerPath;
 		/** @var WebserviceEntityOperation $handler */
 		$handler = new $handlerClass($webserviceObject, $this->getActiveUser(), $adb, $log);
-		$relatedIds = $handler->relatedIds($parentId, $module, $moduleLabel);
+		/** @var list<string> $relatedIds 関連レコードの webservice の ID */
+		$relatedIds = $handler->relatedIds($parentId, $module, (string) $moduleLabel);
 		return $relatedIds;
 	}
 
@@ -222,7 +262,7 @@ abstract class CustomerPortal_API_Abstract {
 	 */
 	protected function isFaqPublished($recordId) {
 		$sql = sprintf('SELECT faqstatus FROM %s WHERE id=\'%s\';', 'Faq', $recordId);
-		$result = vtws_query($sql, $this->getActiveUser());
+		$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql, $this->getAuthenticatedUser()));
 		if ($result[0]['faqstatus'] == 'Published') {
 			return true;
 		} else {

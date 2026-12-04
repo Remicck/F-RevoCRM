@@ -18,14 +18,15 @@ class CustomerPortal_FetchProfile extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$contactId = vtws_getWebserviceEntityId('Contacts', $this->getActiveCustomer()->id);
-			$encodedContactImage = CustomerPortal_Utils::getImageDetails($this->getActiveCustomer()->id, 'Contacts');
+			$contactId = vtws_getWebserviceEntityId('Contacts', $this->getAuthenticatedCustomerId());
+			$encodedContactImage = CustomerPortal_Utils::getImageDetails($this->getAuthenticatedCustomerId(), 'Contacts');
 			$accountId = $this->getParent($contactId);
 
 			$contact = vtws_retrieve($contactId, $current_user);
 			$contact = CustomerPortal_Utils::resolveRecordValues($contact);
-			$contact['imagedata'] = $encodedContactImage['imagedata'];
-			$contact['imagetype'] = $encodedContactImage['imagetype'];
+			// 画像が無いときは null
+			$contact['imagedata'] = $encodedContactImage['imagedata'] ?? null;
+			$contact['imagetype'] = $encodedContactImage['imagetype'] ?? null;
 			$response->addToResult('customer_details', $contact);
 
 			if (!empty($accountId)) {
@@ -33,8 +34,8 @@ class CustomerPortal_FetchProfile extends CustomerPortal_API_Abstract {
 				$encodedAccountImage = CustomerPortal_Utils::getImageDetails($idComponents[1], 'Accounts');
 				$account = vtws_retrieve($accountId, $current_user);
 				$account = CustomerPortal_Utils::resolveRecordValues($account);
-				$account['imagedata'] = $encodedAccountImage['imagedata'];
-				$account['imagetype'] = $encodedAccountImage['imagetype'];
+				$account['imagedata'] = $encodedAccountImage['imagedata'] ?? null;
+				$account['imagetype'] = $encodedAccountImage['imagetype'] ?? null;
 				$response->addToResult('company_details', $account);
 			}
 		}

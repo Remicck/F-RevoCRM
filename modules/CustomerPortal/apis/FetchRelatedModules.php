@@ -18,7 +18,7 @@ class CustomerPortal_FetchRelatedModules extends CustomerPortal_API_Abstract {
 		$response = new CustomerPortal_API_Response();
 
 		if ($current_user) {
-			$module = $request->get("module");
+			$module = $request->getString("module");
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
@@ -30,6 +30,7 @@ class CustomerPortal_FetchRelatedModules extends CustomerPortal_API_Abstract {
 			$result = $adb->pquery($sql, array($module));
 			if ($adb->num_rows($result) > 0) {
 				$relatedModulesJSON = $adb->query_result($result, 0, 'relatedmodules');
+				/** @var list<array{name: string, value: mixed}> $data ポータルの設定画面で保存した関連モジュールの JSON */
 				$data = Zend_Json::decode(decode_html($relatedModulesJSON));
 				$relatedModules = array();
 				foreach ($data as $module) {

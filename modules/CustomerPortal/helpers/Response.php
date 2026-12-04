@@ -60,7 +60,13 @@ class CustomerPortal_API_Response {
 	 * @return void
 	 */
 	function addToResult($key, $value) {
-		$this->result[$key] = $value;
+		// 結果が未設定（null）のときは配列を作って加える
+		if ($this->result === null) {
+			$this->result = array();
+		}
+		if (is_array($this->result)) {
+			$this->result[$key] = $value;
+		}
 	}
 
 	/**
@@ -90,7 +96,7 @@ class CustomerPortal_API_Response {
 	 */
 	function emitHTML() {
 		if ($this->result === NULL)
-			return (is_string($this->error)) ? $this->error : var_export($this->error, true);
+			return var_export($this->error, true);
 		return $this->result;
 	}
 

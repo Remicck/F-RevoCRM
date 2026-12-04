@@ -23,6 +23,7 @@ class CustomerPortal_FetchRecentRecords extends CustomerPortal_API_Abstract {
 			$result = $adb->pquery($sql, array());
 			$widgetsJSON = $adb->query_result($result, 0, 'widgets');
 			$data = array();
+			/** @var array{widgets: array<string, mixed>} $data ポータルの設定画面で保存した「モジュール名 => 表示するか」の JSON */
 			$data = Zend_Json::decode(decode_html($widgetsJSON));
 			$widgets = $data['widgets'];
 			$activeModules = array();
@@ -32,7 +33,7 @@ class CustomerPortal_FetchRecentRecords extends CustomerPortal_API_Abstract {
 					$activeModules[] = $key;
 			}
 			$result = array();
-			$customerId = $this->getActiveCustomer()->id;
+			$customerId = $this->getAuthenticatedCustomerId();
 			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $customerId);
 
 			foreach ($activeModules as $module) {
@@ -51,7 +52,7 @@ class CustomerPortal_FetchRecentRecords extends CustomerPortal_API_Abstract {
 				$filterClause = sprintf('ORDER BY modifiedtime DESC LIMIT %s', $limit);
 
 				if ($module == 'Faq') {
-					$queryResult = vtws_query($sql . "WHERE faqstatus='Published' " . $filterClause . ';', $current_user);
+					$queryResult = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql . "WHERE faqstatus='Published' " . $filterClause . ';', $current_user));
 				} else if ($module == 'HelpDesk') {
 					$fields = array("ticketstatus", "description");
 					$moduleModel = Vtiger_Module_Model::getInstance($module);
@@ -68,13 +69,13 @@ class CustomerPortal_FetchRecentRecords extends CustomerPortal_API_Abstract {
 						$fieldsSql = implode(",", $allowedFields);
 						$sql = sprintf("SELECT id, %s FROM %s", $fieldsSql, $module);
 					}
-					$queryResult = vtws_query_related($sql, $parentId, CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user, $filterClause);
+					$queryResult = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($sql, $parentId, (string) CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user, $filterClause));
 				} else if ($mode == 'all' && in_array($module, array('Products', 'Services'))) {
 					$sql = sprintf("SELECT id FROM %s", $module);
 					$filterClause = sprintf("ORDER BY modifiedtime DESC LIMIT %s;", $limit);
-					$queryResult = vtws_query($sql . ' ' . $filterClause, $current_user);
+					$queryResult = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql . ' ' . $filterClause, $current_user));
 				} else {
-					$queryResult = vtws_query_related($sql, $parentId, CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user, $filterClause);
+					$queryResult = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($sql, $parentId, (string) CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user, $filterClause));
 				}
 				$num_rows = sizeof($queryResult);
 				$records = array();
@@ -98,7 +99,9 @@ class CustomerPortal_FetchRecentRecords extends CustomerPortal_API_Abstract {
 						if ($module == 'HelpDesk') {
 							$record['status'] = $queryResult[$i]['ticketstatus'];
 							$record['statuslabel'] = decode_html(vtranslate($queryResult[$i]['ticketstatus'], $module));
-							$record['description'] = decode_html($queryResult[$i]['description']);
+							/** @var string|null $description */
+							$description = $queryResult[$i]['description'];
+							$record['description'] = decode_html($description);
 						}
 						$record['id'] = $id;
 						$records[] = $record;

@@ -25,6 +25,7 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 		foreach ($referenceFieldDetails as $referenceFieldName => $referenceModuleDetails) {
 			if($module == 'Events' && $referenceFieldName == "contact_id"){
 				// to set all related Contacts of Event records
+				$recordIds = array();
 				foreach($records as $index => $record){
 					// webservice 形式の ID（"モジュールの番号x レコード ID"）
 					/** @var string $id */
@@ -33,7 +34,11 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 				   $recordIds[] =  $idComp[1];
 				}
 				$eventRecordModel = new Events_Record_Model();
-				$contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
+				// レコードが無いときは関連する顧客担当者も無い
+				$contactsInfos = array();
+				if (!empty($recordIds)) {
+					$contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
+				}
 
 				foreach($records as $index => $record){
 					// webservice 形式の ID（"モジュールの番号x レコード ID"）
@@ -148,6 +153,7 @@ class Google_Vtiger_Handler extends vtigerCRMHandler {
 			$crmIds[] = $recordIdComp[1];
 		}
 		$assignedRecordIds = array();
+		$groupIds = array();
 		if ($this->isClientUserSyncType()|| $this->isClientUserAndGroupSyncType()) {
 			$assignedRecordIds = wsapp_checkIfRecordsAssignToUser($crmIds, $this->user->id);
 			// To check if the record assigned to group

@@ -360,16 +360,18 @@ class SyncServer {
 			$lookupResult = $db->pquery("SELECT serverid,clientmodifiedtime FROM vtiger_wsapp_recordmapping WHERE appid=? AND CAST(clientid AS CHAR CHARACTER SET utf8mb4) COLLATE utf8mb4_bin =?", array($appid, $clientRecordId));
 			if ($db->num_rows($lookupResult)) $lookupRecordId = $db->query_result($lookupResult, 0, 'serverid');
 			if (empty($lookupRecordId) && $record['mode'] !="delete") {
-				$createRecords[$clientRecordId] = $record['values'];
+				// 削除以外は values がある（無いときも module だけのレコードになる）
+				$values = $record['values'] ?? array();
+				$createRecords[$clientRecordId] = $values;
 				$createRecords[$clientRecordId]['module'] = $record['module'];
-				$clientModifiedTimeList[$clientRecordId] = $record['values']['modifiedtime'];
+				$clientModifiedTimeList[$clientRecordId] = $values['modifiedtime'] ?? null;
 			} else {
 				if (empty($record['values']) && !(empty($lookupRecordId)) ) {
 					$deleteRecords[$clientRecordId] = $lookupRecordId;
 				}
 				else if (!(empty($lookupRecordId))) {
 					$clientLastModifiedTime = $db->query_result($lookupResult,0,'clientmodifiedtime');
-					if($clientLastModifiedTime >= $record['values']['modifiedtime'])
+					if($clientLastModifiedTime >= ($record['values']['modifiedtime'] ?? null))
 						continue;
 					$record['values']['id'] = $lookupRecordId;
 					$updateRecords[$clientRecordId] = $record['values'];
@@ -519,7 +521,7 @@ class SyncServer {
 	/**
 	 * Update the missing serverid-clientid map as requested from application
 	 * @param string $key
-	 * @param array{create: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, update: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, delete: list<int|string>} $element
+	 * @param array{create: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, update: array<array{serverid: mixed, modifiedtime: mixed, _modifiedtime: mixed}>, delete: list<int|string>}|array{} $element 対応付けが無いときは空の配列
 	 * @param mixed $user
 	 * @return void
 	 */

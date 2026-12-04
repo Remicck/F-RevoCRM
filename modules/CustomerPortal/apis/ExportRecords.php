@@ -21,13 +21,17 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 		$db = PearDatabase::getInstance();
 		if ($current_user) {
-			$customerId = $this->getActiveCustomer()->id;
+			$customerId = $this->getAuthenticatedCustomerId();
 			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $customerId);
 			$accountId = $this->getParent($contactWebserviceId);
-			$mode = $request->get('mode');
-			$module = $request->get('module');
-			$fieldsArray = $request->get('fields');
+			$mode = $request->getString('mode');
+			$module = $request->getString('module');
+			$fieldsArray = $request->getString('fields');
 			$fieldsArray = Zend_Json::decode($fieldsArray);
+			// 検索条件は「項目名 => 値」の JSON で送られる
+			if ($fieldsArray !== null && !is_array($fieldsArray)) {
+				throw new Exception("Invalid fields", 1412);
+			}
 
 			//validate module with portal settings
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
@@ -50,7 +54,8 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 			}
 			if ($mode == 'all' && in_array($module, array('Products', 'Services'))) {
 				$countSql = sprintf('SELECT count(*) FROM %s;', $module);
-				$countResult = vtws_query($countSql, $current_user);
+				$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query($countSql, $current_user));
+				/** @var int|numeric-string $count 件数（count(*)） */
 				$count = $countResult[0]['count'];
 			} else {
 				//setting parentId based on mode
@@ -68,7 +73,7 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 						$parentId = $contactWebserviceId;
 					}
 				}
-				$groupConditionsBy = $request->get('groupConditions');
+				$groupConditionsBy = $request->getString('groupConditions');
 				if (empty($groupConditionsBy))
 					$groupConditionsBy = 'AND';
 				$countSql = sprintf('SELECT count(*) FROM %s', $module);
@@ -76,14 +81,22 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 				if (!empty($fieldsArray)) {
 					$countSql = sprintf('SELECT count(*) FROM %s WHERE ', $module);
 					foreach ($fieldsArray as $key => $value) {
-						$value = preg_replace('/[\']/', "''", $value);
-						$value = preg_replace('/["]/', '""', $value);
+						if (!is_scalar($value) && $value !== null) {
+							throw new Exception("Invalid fields", 1412);
+						}
+						$value = (string) preg_replace('/[\']/', "''", (string) $value);
+						$value = (string) preg_replace('/["]/', '""', $value);
 						$countSql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 					}
 					$countSql = CustomerPortal_Utils::str_replace_last($groupConditionsBy, '', $countSql);
 				}
-				$moduleLabel = CustomerPortal_Utils::getRelatedModuleLabel($module);
-				$countResult = vtws_query_related($countSql, $parentId, $moduleLabel, $current_user);
+				$moduleLabel = (string) CustomerPortal_Utils::getRelatedModuleLabel($module);
+				if ($parentId === null) {
+					// mode が mine・all 以外のときは、vtws_query_related() に null を渡したときと同じ例外にする
+					throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for id");
+				}
+				$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($countSql, $parentId, $moduleLabel, $current_user));
+				/** @var int|numeric-string $count 件数（count(*)） */
 				$count = $countResult[0]['count'];
 			}
 			//vtws_query gives max of 100 records per request.loop for records if more than 100
@@ -95,19 +108,23 @@ class CustomerPortal_ExportRecords extends CustomerPortal_API_Abstract {
 				if (!empty($fieldsArray)) {
 					$sql = sprintf('SELECT %s FROM %s WHERE ', $fields, $module);
 					foreach ($fieldsArray as $key => $value) {
-						$value = preg_replace('/[\']/', "''", $value);
-						$value = preg_replace('/["]/', '""', $value);
+						if (!is_scalar($value) && $value !== null) {
+							throw new Exception("Invalid fields", 1412);
+						}
+						$value = (string) preg_replace('/[\']/', "''", (string) $value);
+						$value = (string) preg_replace('/["]/', '""', $value);
 						$sql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 					}
-					$sql = CustomerPortal_Utils::str_replace_last($groupConditionsBy, '', $sql);
+					$sql = CustomerPortal_Utils::str_replace_last((string) $groupConditionsBy, '', $sql);
 				} else {
 					$sql = sprintf('SELECT %s FROM %s', $fields, $module);
 				}
 				$filterClause = sprintf(" LIMIT %s,%s", $i * $pageLimit, $pageLimit);
 				if ($mode == 'all' && in_array($module, array('Products', 'Services'))) {
-					$result = vtws_query($sql.' '.$filterClause.';', $current_user);
+					$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql.' '.$filterClause.';', $current_user));
 				} else {
-					$result = vtws_query_related($sql, $parentId, $moduleLabel, $current_user, $filterClause);
+					// この分岐では、件数を数えたときに $parentId・$moduleLabel を設定済み
+					$result = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($sql, (string) $parentId, (string) $moduleLabel, $current_user, $filterClause));
 				}
 				// process result
 				foreach ($result as $key => $recordValues) {

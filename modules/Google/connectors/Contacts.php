@@ -361,7 +361,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		$feed = $this->fetchContactsFeed($query);
 		// 連絡先の一覧（GData の JSON。連絡先が無いときは entry が無い）
 		/** @var array{feed: array{'openSearch$totalResults': array{'$t': numeric-string}, entry?: list<GoogleContactEntry>}} $decoded_feed */
-		$decoded_feed = json_decode($feed,true);
+		$decoded_feed = json_decode((string) $feed,true);
 		return $decoded_feed['feed'];
 	}
 
@@ -729,10 +729,14 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			$this->addRetrieveContactEntry($atom, $entity, $user);
 		}
 
-		$payLoad = html_entity_decode($atom->asXML(), ENT_QUOTES, $default_charset);
+		$payLoad = html_entity_decode((string) $atom->asXML(), ENT_QUOTES, $default_charset);
 		$response = $this->sendBatchRequest($payLoad);
 		if($response) {
 			$responseXml = simplexml_load_string($response);
+			if ($responseXml === false) {
+				// Google の応答が XML でないときは、元もここで同じ Error になっていた
+				throw new Error('Call to a member function registerXPathNamespace() on false');
+			}
 			$responseXml->registerXPathNamespace('gd', $this->NS['gd']);
 			$responseXml->registerXPathNamespace('gContact', $this->NS['gContact']);
 			$responseXml->registerXPathNamespace('batch', $this->NS['batch']);
@@ -740,7 +744,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 			foreach($responseXml->entry as $entry) {
 				$entryXML = $entry->asXML();
 				$p = xml_parser_create();
-				xml_parse_into_struct($p, $entryXML, $xmlList, $index);
+				xml_parse_into_struct($p, (string) $entryXML, $xmlList, $index);
 				xml_parser_free($p);
 
 				if(count($xmlList)) {
@@ -801,9 +805,9 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 				continue;
 			}
 		}
-		$payLoad = html_entity_decode($atom->asXML(), ENT_QUOTES, $default_charset);
+		$payLoad = html_entity_decode((string) $atom->asXML(), ENT_QUOTES, $default_charset);
 		$response = $this->sendBatchRequest($payLoad);
-		$responseXml = simplexml_load_string($response);
+		$responseXml = simplexml_load_string((string) $response);
 		if($responseXml) {
 			$responseXml->registerXPathNamespace('gd', $this->NS['gd']);
 			$responseXml->registerXPathNamespace('gContact', $this->NS['gContact']);
@@ -945,7 +949,7 @@ Class Google_Contacts_Connector extends WSAPP_TargetConnector {
 		$response = $this->fireRequest(self::CONTACTS_GROUP_URI, $headers,$query,'GET');
 		// グループの一覧（GData の JSON。グループが無いときは entry が無い）
 		/** @var array{feed: array{title: array{'$t': string}, entry?: list<array{id: array{'$t': string}, title: array{'$t': string}}>}} $decoded_resp */
-		$decoded_resp = json_decode($response,true);
+		$decoded_resp = json_decode((string) $response,true);
 		$feed = $decoded_resp['feed'];
 		$entries = $feed['entry'] ?? null;
 		$groups = array(

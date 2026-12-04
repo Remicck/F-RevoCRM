@@ -24,7 +24,7 @@ class CustomerPortal_SearchFaqs extends CustomerPortal_API_Abstract {
 				throw new Exception($module." not accessible", 1412);
 			}
 
-			$searchKey = $request->get('searchKey');
+			$searchKey = $request->getString('searchKey');
 			$searchKey = decode_html(htmlspecialchars_decode($searchKey));
 			$searchKey = addslashes(addslashes($searchKey));
 			$searchFields = array('question', 'answer');

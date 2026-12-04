@@ -18,19 +18,19 @@ class CustomerPortal_FilterRecords extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$customerId = $this->getActiveCustomer()->id;
+			$customerId = $this->getAuthenticatedCustomerId();
 			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $customerId);
-			$module = $request->get('module');
+			$module = $request->getString('module');
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
 			}
 
-			$moduleLabel = $request->get('moduleLabel');
+			$moduleLabel = $request->getString('moduleLabel');
 			$mode = CustomerPortal_Settings_Utils::getDefaultMode($module);
-			$orderByfield = $request->get('field');
-			$order = $request->get('orderBy');
-			$limit = $request->get('limit');
+			$orderByfield = $request->getString('field');
+			$order = $request->getString('orderBy');
+			$limit = $request->getString('limit');
 
 			if (empty($limit))
 				$limit = CustomerPortal_Config::$DEFAULT_PAGE_LIMIT;
@@ -61,10 +61,13 @@ class CustomerPortal_FilterRecords extends CustomerPortal_API_Abstract {
 				$filterClause.= ' LIMIT '.$limit;
 			}
 
-			$result = vtws_query_related($sql, $relatedId, $moduleLabel, $this->getActiveUser(), $filterClause);
+			$result = vtws_query_related($sql, $relatedId, $moduleLabel, $current_user, $filterClause);
 
-			foreach ($result as $key => $recordValues) {
-				$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+			// クエリの解析に失敗したとき（文字列が返る）は、そのまま結果として返す
+			if (is_array($result)) {
+				foreach ($result as $key => $recordValues) {
+					$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+				}
 			}
 
 			$response->setResult($result);

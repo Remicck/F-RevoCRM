@@ -23,10 +23,12 @@ class WSAPP_SyncRecordModel extends WSAPP_BaseModel{
 	protected $mode;
 
 	/**
-	 * @return mixed
+	 * @return int|string|null レコードの ID（vtiger は webservice 形式、Google は Google の ID。無いときは null）
 	 */
 	public function getId(){
-		return $this->get('id');
+		/** @var int|string|null $id */
+		$id = $this->get('id');
+		return $id;
 	}
 	
 	/**

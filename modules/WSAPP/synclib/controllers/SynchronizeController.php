@@ -194,8 +194,8 @@ abstract class WSAPP_SynchronizeController {
 
 	/**
 	 * @param bool $pullTargetFirst
-	 * @param bool|string $push 真偽として使う（Google の同期方向の設定 '1'・'0' の 1 文字を渡すこともある）
-	 * @param bool|string $pull 同上
+	 * @param bool|string|null $push 真偽として使う（Google の同期方向の設定 '1'・'0' の 1 文字を渡すこともある。設定が無いときは null）
+	 * @param bool|string|null $pull 同上
 	 * @return SyncRecords
 	 */
 	public function synchronize($pullTargetFirst = true, $push = true, $pull = true) {

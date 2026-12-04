@@ -19,7 +19,7 @@ class CustomerPortal_DescribeModule extends CustomerPortal_API_Abstract {
 		$response = new CustomerPortal_API_Response();
 
 		if ($current_user) {
-			$module = $request->get('module');
+			$module = $request->getString('module');
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception('Module not accessible', 1412);
@@ -29,19 +29,24 @@ class CustomerPortal_DescribeModule extends CustomerPortal_API_Abstract {
 			// Get active fields with read, write permissions
 			$activeFields = CustomerPortal_Utils::getActiveFields($module, true);
 			$activeFieldKeys = array_keys($activeFields);
-			foreach ($describeInfo['fields'] as $key => $value) {
+			/** @var array<int, array{name: string, label: string, default?: string|null, type: array{name: string, picklistValues?: list<array{label: string, value: string}>, ...<string, mixed>}, ...<string, mixed>}> $describeFields VtigerModuleOperation::getDescribeFieldArray() が作る項目の情報 */
+			$describeFields = $describeInfo['fields'];
+			foreach ($describeFields as $key => $value) {
 				if (!in_array($value['name'], $activeFieldKeys)) {
-					unset($describeInfo['fields'][$key]);
+					unset($describeFields[$key]);
 				} else {
 					// Handling UTF-8 charecters in Picklist values
-					$value['default'] = decode_html($value['default']);
+					// default は初期値がある項目だけに入る（無いときは null）
+					$value['default'] = decode_html($value['default'] ?? null);
 					if ($value['type']['name'] === 'picklist' || $value['type']['name'] === 'metricpicklist') {
-						$pickList = $value['type']['picklistValues'];
+						$pickList = $value['type']['picklistValues'] ?? null;
 
-						foreach ($pickList as $pickListKey => $pickListValue) {
-							$pickListValue['label'] = decode_html(vtranslate($pickListValue['value'], $module));
-							$pickListValue['value'] = decode_html($pickListValue['value']);
-							$pickList[$pickListKey] = $pickListValue;
+						if (is_array($pickList)) {
+							foreach ($pickList as $pickListKey => $pickListValue) {
+								$pickListValue['label'] = decode_html(vtranslate($pickListValue['value'], $module));
+								$pickListValue['value'] = decode_html($pickListValue['value']);
+								$pickList[$pickListKey] = $pickListValue;
+							}
 						}
 						$value['type']['picklistValues'] = $pickList;
 					} else if ($value['type']['name'] === 'time') {
@@ -53,12 +58,13 @@ class CustomerPortal_DescribeModule extends CustomerPortal_API_Abstract {
 					} else {
 						$value['editable'] = false;
 					}
-					$describeInfo['fields'][$key] = $value;
+					$describeFields[$key] = $value;
 
 					$position = array_search($value['name'], $activeFieldKeys);
-					$fieldList[$position] = $describeInfo['fields'][$key];
+					$fieldList[$position] = $describeFields[$key];
 				}
 			}
+			$describeInfo['fields'] = $describeFields;
 			if ($fieldList) {
 				unset($describeInfo['fields']);
 				$describeInfo['fields'] = $fieldList;

@@ -99,7 +99,9 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 			$nativeRecord['modifiedtime'] = $record['_modifiedtime'];
 			$nativeRecord['_modifiedtime'] = $record['modifiedtime'];
 			//restoring the synckey which will help synchronize controller to identify the record
-			$nativeRecord['_syncidentificationkey'] = $this->putOperationClientIdAndSyncKeyMapping[$nativeRecord['_id']];
+			/** @var int|string $clientRecordId クライアント側の ID（SyncServer::put() が id に入れる） */
+			$clientRecordId = $record['id'];
+			$nativeRecord['_syncidentificationkey'] = $this->putOperationClientIdAndSyncKeyMapping[$clientRecordId];
 			$nativeFormatRecordList[] = $nativeRecord;
         }
         return $nativeFormatRecordList;
@@ -127,10 +129,14 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 	  */
 	 public function storeClientIdAndSynkeyMapping($records){
 		 foreach($records as $record){
+             /** @var int|string|null $clientRecordId クライアント側の ID（WSAPP_SyncRecordModel::getId()） */
+             $clientRecordId = $record['id'];
              if(!empty($record['values'])){
-                $this->putOperationClientIdAndSyncKeyMapping[$record['id']] = $record['values']['_syncidentificationkey'];
+                /** @var array<string, mixed> $recordValues */
+                $recordValues = $record['values'];
+                $this->putOperationClientIdAndSyncKeyMapping[$clientRecordId] = $recordValues['_syncidentificationkey'];
              } else{
-                $this->putOperationClientIdAndSyncKeyMapping[$record['id']] = $record['_syncidentificationkey']; 
+                $this->putOperationClientIdAndSyncKeyMapping[$clientRecordId] = $record['_syncidentificationkey']; 
              }
 		 }
 	 }
@@ -143,7 +149,9 @@ class WSAPP_VtigerSyncEventHandler extends SyncHandler{
 		$nativeSkippedRecordFormat = array();
 		foreach ($skippedRecords as $skippedRecord) {
 			$skippedRecordResponse = $skippedRecord;
-			$skippedRecordResponse['_syncidentificationkey'] = $skippedRecord['record']['_syncidentificationkey'];
+			/** @var array<string, mixed> $skippedSourceRecord 同期できなかったレコード */
+			$skippedSourceRecord = $skippedRecord['record'];
+			$skippedRecordResponse['_syncidentificationkey'] = $skippedSourceRecord['_syncidentificationkey'];
 			$nativeSkippedRecordFormat[] = $skippedRecordResponse;
 		}
 		return $nativeSkippedRecordFormat;

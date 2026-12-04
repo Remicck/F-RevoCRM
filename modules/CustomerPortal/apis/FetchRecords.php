@@ -19,15 +19,15 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$customerId = $this->getActiveCustomer()->id;
+			$customerId = $this->getAuthenticatedCustomerId();
 			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $customerId);
 			$accountId = $this->getParent($contactWebserviceId);
-			$mode = $request->get('mode');
-			$module = $request->get('module');
-			$moduleLabel = $request->get('moduleLabel');
-			$fieldsArray = $request->get('fields');
-			$orderBy = $request->get('orderBy');
-			$order = $request->get('order');
+			$mode = $request->getString('mode');
+			$module = $request->getString('module');
+			$moduleLabel = $request->getString('moduleLabel');
+			$fieldsArray = $request->getString('fields');
+			$orderBy = $request->getString('orderBy');
+			$order = $request->getString('order');
 			$activeFields = CustomerPortal_Utils::getActiveFields($module);
 
 			if (empty($orderBy)) {
@@ -46,15 +46,24 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 				}
 			}
 			$fieldsArray = Zend_Json::decode($fieldsArray);
-			$groupConditionsBy = $request->get('groupConditions');
-			$page = $request->get('page');
+			// 検索条件は「項目名 => 値」の JSON で送られる
+			if ($fieldsArray !== null && !is_array($fieldsArray)) {
+				throw new Exception("Invalid fields", 1412);
+			}
+			$groupConditionsBy = $request->getString('groupConditions');
+			$page = $request->getString('page');
 			if (empty($page))
 				$page = 0;
 
-			$pageLimit = $request->get('pageLimit');
+			$pageLimit = $request->getString('pageLimit');
 
 			if (empty($pageLimit))
 				$pageLimit = CustomerPortal_Config::$DEFAULT_PAGE_LIMIT;
+
+			// ページ番号・件数は数値で送られる
+			if (!is_numeric($page) || !is_numeric($pageLimit)) {
+				throw new Exception("Invalid page", 1412);
+			}
 
 			if (empty($groupConditionsBy))
 				$groupConditionsBy = 'AND';
@@ -83,8 +92,11 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 					$sql = sprintf('SELECT %s FROM Faq WHERE faqstatus=\'Published\' AND ', $fields);
 
 					foreach ($fieldsArray as $key => $value) {
-						$value = preg_replace('/[\']/', "''", $value);
-						$value = preg_replace('/["]/', '""', $value);
+						if (!is_scalar($value) && $value !== null) {
+							throw new Exception("Invalid fields", 1412);
+						}
+						$value = (string) preg_replace('/[\']/', "''", (string) $value);
+						$value = (string) preg_replace('/["]/', '""', $value);
 						$countSql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 						$sql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 					}
@@ -94,16 +106,16 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 					$countSql = "SELECT COUNT(*) FROM Faq WHERE faqstatus='Published';";
 					$sql = sprintf('SELECT %s FROM Faq WHERE faqstatus=\'Published\'', $fields);
 				}
-				$countResult = vtws_query($countSql, $current_user);
+				$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query($countSql, $current_user));
 				$count = $countResult[0]['count'];
 
 				$sql = sprintf('%s ORDER BY %s %s LIMIT %s,%s ;', $sql, $orderBy, $order, ($page * $pageLimit), $pageLimit);
-				$result = vtws_query($sql, $current_user);
+				$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql, $current_user));
 			} else if ($module == 'Contacts') {
-				$result = vtws_query(sprintf("SELECT %s FROM %s WHERE id='%s';", $fields, $module, $contactWebserviceId), $current_user);
+				$result = CustomerPortal_Utils::ensureQueryResult(vtws_query(sprintf("SELECT %s FROM %s WHERE id='%s';", $fields, $module, $contactWebserviceId), $current_user));
 			} else if ($module == 'Accounts') {
 				if (!empty($accountId))
-					$result = vtws_query(sprintf("SELECT %s FROM %s WHERE id='%s';", $fields, $module, $accountId), $current_user);
+					$result = CustomerPortal_Utils::ensureQueryResult(vtws_query(sprintf("SELECT %s FROM %s WHERE id='%s';", $fields, $module, $accountId), $current_user));
 			} else {
 				$relatedId = null;
 				$defaultMode = CustomerPortal_Settings_Utils::getDefaultMode($module);
@@ -112,8 +124,11 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 					$sql = sprintf('SELECT %s FROM %s WHERE ', $fields, $module);
 
 					foreach ($fieldsArray as $key => $value) {
-						$value = preg_replace('/[\']/', "''", $value);
-						$value = preg_replace('/["]/', '""', $value);
+						if (!is_scalar($value) && $value !== null) {
+							throw new Exception("Invalid fields", 1412);
+						}
+						$value = (string) preg_replace('/[\']/', "''", (string) $value);
+						$value = (string) preg_replace('/["]/', '""', $value);
 						$countSql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 						$sql.= $key.'=\''.$value."' ".$groupConditionsBy." ";
 					}
@@ -126,19 +141,19 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 				}
 				if ($mode == 'mine') {
 					$relatedId = $contactWebserviceId;
-					$countResult = vtws_query_related($countSql, $relatedId, $moduleLabel, $current_user);
+					$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($countSql, $relatedId, $moduleLabel, $current_user));
 					$count = $countResult[0]['count'];
 
 					$limitClause = sprintf('ORDER BY %s %s LIMIT %s,%s', $orderBy, $order, ($page * $pageLimit), $pageLimit);
-					$result = vtws_query_related($sql, $relatedId, $moduleLabel, $current_user, $limitClause);
+					$result = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($sql, $relatedId, $moduleLabel, $current_user, $limitClause));
 				} else if ($mode == 'all') {
 					if (in_array($module, array('Products', 'Services'))) {
 						$countSql = sprintf('SELECT count(*) FROM %s;', $module);
 						$sql = sprintf('SELECT %s FROM %s', $fields, $module);
 						$limitClause = sprintf('ORDER BY %s %s LIMIT %s,%s;', $orderBy, $order, ($page * $pageLimit), $pageLimit);
 						$sql = $sql.' '.$limitClause;
-						$result = vtws_query($sql, $current_user);
-						$countResult = vtws_query($countSql, $current_user);
+						$result = CustomerPortal_Utils::ensureQueryResult(vtws_query($sql, $current_user));
+						$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query($countSql, $current_user));
 						$count = $countResult[0]['count'];
 					} else {
 						if (!empty($accountId)) {
@@ -151,17 +166,19 @@ class CustomerPortal_FetchRecords extends CustomerPortal_API_Abstract {
 							$relatedId = $contactWebserviceId;
 						}
 
-						$countResult = vtws_query_related($countSql, $relatedId, $moduleLabel, $current_user);
+						$countResult = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($countSql, $relatedId, $moduleLabel, $current_user));
 						$count = $countResult[0]['count'];
 
 						$limitClause = sprintf('ORDER BY %s %s LIMIT %s,%s', $orderBy, $order, ($page * $pageLimit), $pageLimit);
-						$result = vtws_query_related($sql, $relatedId, $moduleLabel, $current_user, $limitClause);
+						$result = CustomerPortal_Utils::ensureQueryResult(vtws_query_related($sql, $relatedId, $moduleLabel, $current_user, $limitClause));
 					}
 				}
 			}
 
-			foreach ($result as $key => $recordValues) {
-				$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+			if ($result !== null) {
+				foreach ($result as $key => $recordValues) {
+					$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+				}
 			}
 
 			$response->setResult($result);

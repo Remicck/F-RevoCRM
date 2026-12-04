@@ -229,6 +229,10 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
             Google_Utils_Helper::updateSyncTime('Calendar', false, $user);
         }
         if(count($googleEventIds)) {
+            if ($user === false) {
+                // 呼び出し元（SynchronizeController）は常に $user を渡す。無いときは元も putGoogleEventCalendarMap() の中で同じ Error になっていた
+                throw new Error('Call to a member function getId() on false');
+            }
             $this->putGoogleEventCalendarMap($googleEventIds, $calendarId, $user);
         }
         return $googleRecords;
@@ -362,6 +366,10 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
                 }
                 try {
                     $calendarId = 'primary';
+                    if ($user === false) {
+                        // 呼び出し元（SynchronizeController）は常に $user を渡す。無いときは元も getGoogleEventCalendarMap() の中で同じ Error になっていた
+                        throw new Error('Call to a member function getId() on false');
+                    }
                     $eventCalendarMap = $this->getGoogleEventCalendarMap($user);
                     // 同期済みの Google の予定の ID
                     /** @var string $googleEventId */

@@ -106,6 +106,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
         foreach ($referenceFieldDetails as $referenceFieldName => $referenceModuleDetails) {
             if($module == 'Events' && $referenceFieldName == "contact_id"){
                 // to set all related Contacts of Event records
+                $recordIds = array();
                 foreach($records as $index => $record){
                     /** @var string $id webservice 形式の ID */
                     $id = $record['id'];
@@ -113,7 +114,11 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
                    $recordIds[] =  $idComp[1];
                 }
                 $eventRecordModel = new Events_Record_Model();
-                $contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
+                // レコードが無いときは関連する顧客担当者も無い
+                $contactsInfos = array();
+                if (!empty($recordIds)) {
+                    $contactsInfos =  $eventRecordModel->getRelatedContactInfoFromIds($recordIds);
+                }
 
                 foreach($records as $index => $record){
                     /** @var string $id webservice 形式の ID */
@@ -214,6 +219,7 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
             if($record['module'] == "Events" && isset($record['attendees'])){
                 $record = $this->relateEventandContacts($record);
             }
+			/** @var array{module: string, ...<string, mixed>} $record */
 			try {
 				$createdRecords[$index] = vtws_create($record['module'], $record, $this->user);
 			} catch (Exception $e) {
@@ -254,7 +260,10 @@ class OutlookVtigerCRMHandler extends vtigerCRMHandler{
             if($record['module'] == "Events" && isset($record['attendees'])){
                 $record = $this->relateEventandContacts($record);
             }
-			/** @var string $webserviceRecordId webservice 形式の ID */
+			/**
+			 * @var array{id: string, module: string, ...<string, mixed>} $record 更新するレコード（webservice 形式。id は webservice 形式の ID）
+			 * @var string $webserviceRecordId webservice 形式の ID
+			 */
 			$webserviceRecordId = $record["id"];
 			$recordIdComp = vtws_getIdComponents($webserviceRecordId);
 			try {

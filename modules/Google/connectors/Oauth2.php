@@ -133,11 +133,12 @@ class Google_Oauth2_Connector {
     }
     
     /**
-     * @return bool|string
+     * @return string
      */
     public function getAccessToken() {
         // トークンが無いときは、元も警告を出して null を JSON にしていた
-        return json_encode($this->token['access_token'] ?? null);
+        // JSON にできないとき（false）は、Google_Client::setAccessToken() の json_decode() で空文字と同じに扱われる
+        return (string) json_encode($this->token['access_token'] ?? null);
     }
     
     /**
@@ -178,7 +179,8 @@ class Google_Oauth2_Connector {
         $callbackUri = rtrim($site_URL, '/') . '/index.php?module=Google&view=List&operation=sync&sourcemodule='.$this->source_module . '&service=' . $source;
         $stateDetails['url'] = $callbackUri;
         $parse = parse_url($site_URL);
-        $ipAddr = getHostByName($parse['host']);
+        // ホスト名を取れないときは、元も警告を出して null（空文字）を渡していた
+        $ipAddr = getHostByName($parse['host'] ?? '');
         // to prevent domain name forgery
         $stateDetails['dnf'] = md5($ipAddr);
         $state = json_encode($stateDetails,JSON_FORCE_OBJECT);
@@ -238,7 +240,7 @@ class Google_Oauth2_Connector {
     }
     
     /**
-     * @param string $token
+     * @param string|false|null $token exchangeCodeForToken() の戻り値
      * @return void
      */
     protected function storeToken($token) {
@@ -246,7 +248,7 @@ class Google_Oauth2_Connector {
         if(!isset($this->db)) $this->db = PearDatabase::getInstance(); 
         // Google のトークン応答（access_token・refresh_token・expires_in など）
         /** @var array<string, mixed> $decodedToken */
-        $decodedToken = json_decode($token,true);
+        $decodedToken = json_decode((string) $token,true);
         $refresh_token = $decodedToken['refresh_token'];
         unset($decodedToken['refresh_token']);
         $decodedToken['created'] = time();
@@ -264,6 +266,7 @@ class Google_Oauth2_Connector {
      */
     protected function retreiveToken() {
         if(!$this->user_id) $this->user_id = Users_Record_Model::getCurrentUserModel()->getId();
+        if(!isset($this->db)) $this->db = PearDatabase::getInstance();
         $query = 'SELECT access_token,refresh_token FROM ' . $this->table_name . ' WHERE userid=? AND service =?';
         $params = array($this->user_id, $this->service_name);
         $result = $this->db->pquery($query, $params);
@@ -325,8 +328,8 @@ class Google_Oauth2_Connector {
         );
         $encodedToken = $this->fireRequest(self::OAUTH2_TOKEN_URI,array(),$params);
         // Google のトークン応答。失敗したときは error を持つ
-        /** @var array<string, mixed> $decodedToken */
-        $decodedToken = json_decode($encodedToken,true);
+        /** @var array{access_token: string, token_type: string, expires_in: int, scope?: string, id_token?: string}|array{error: string, error_description?: string} $decodedToken */
+        $decodedToken = json_decode((string) $encodedToken,true);
         if(!isset($decodedToken['error'])) {
 			$decodedToken['created'] = time();
 			$token['access_token'] = $decodedToken;
@@ -349,6 +352,10 @@ class Google_Oauth2_Connector {
         } else {
             if($_REQUEST['service'] && $_REQUEST['code']) {
                 $authCode = $_REQUEST['code'];
+                // Google から認可コードは文字列で返る
+                if (!is_string($authCode)) {
+                    throw new AppException('Invalid authorization code');
+                }
                 $token = $this->exchangeCodeForToken($authCode);
                 $this->storeToken($token);
                 echo '<script>window.opener.sync();window.close();</script>'; exit;

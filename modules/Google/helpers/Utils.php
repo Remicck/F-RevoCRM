@@ -350,6 +350,10 @@ class Google_Utils_Helper {
             $error.= "\t#".$i++.'  File : '.($value['file'] ?? '').' || Line : '.($value['line'] ?? '').' || Class : '.($value['class'] ?? '').' || Function : '.$value['function']."\n";
         }
         $fp = fopen('logs/googleErrorLog.txt','a+');
+        // ログのファイルを開けないときは書かない
+        if ($fp === false) {
+            return;
+        }
         fwrite($fp, "Debug traced ON ".date('Y-m-d H:i:s')."\n\n");
         fwrite($fp, $error);
         fwrite($fp, "\n\n");

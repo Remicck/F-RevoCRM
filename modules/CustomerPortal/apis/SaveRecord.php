@@ -19,7 +19,7 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 	 * @return bool|int
 	 */
 	protected function isNewRecordRequest(CustomerPortal_API_Request $request) {
-		$recordid = $request->get('recordId');
+		$recordid = $request->getString('recordId');
 		return (preg_match("/([0-9]+)x0/", $recordid));
 	}
 
@@ -32,9 +32,9 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$module = $request->get('module');
+			$module = $request->getString('module');
 
-                        $recordId = $request->get('recordId');
+                        $recordId = $request->getString('recordId');
                         if($recordId){
                             $module = VtigerWebserviceObject::fromId($adb, $recordId)->getEntityName();
                         }
@@ -45,7 +45,7 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 
 
 			if (in_array($module, array('HelpDesk', 'Documents', 'Assets', 'Quotes', 'Contacts', 'Accounts'))) {
-				$recordId = $request->get('recordId');
+				$recordId = $request->getString('recordId');
 				if (!empty($recordId)) {
 					//Stop edit record if edit is disabled
 					if (!CustomerPortal_Utils::isModuleRecordEditable($module)) {
@@ -63,6 +63,10 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 					$values = Zend_Json::decode($valuesJSONString);
 				} else {
 					$values = $valuesJSONString; // Either empty or already decoded.
+				}
+				// 値は「項目名 => 値」の配列。それ以外は値が無いものとして扱う
+				if (!is_array($values)) {
+					$values = array();
 				}
 				//Avoiding fetching fields from customerportal_fields for Accounts and Contacts
 				if ($module !== 'Contacts' && $module !== 'Accounts') {
@@ -111,7 +115,7 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						}
 						// set contact , Organization for Helpdesk record
 						if ($module == 'HelpDesk') {
-							$contactId = vtws_getWebserviceEntityId('Contacts', $this->getActiveCustomer()->id);
+							$contactId = vtws_getWebserviceEntityId('Contacts', $this->getAuthenticatedCustomerId());
 							$this->recordValues['contact_id'] = $contactId;
 							$this->recordValues['from_portal'] = true;
 							$accountId = $this->getParent($contactId);
@@ -120,6 +124,7 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						}
 
 						if ($module == 'Documents' && php7_count($_FILES)) {
+							/** @var array{name: string, type: string, tmp_name: string, error: int, size: int} $file */
 							$file = $_FILES['file'];
 							$this->recordValues['notes_title'] = $request->get('filename');
 							$this->recordValues['filelocationtype'] = 'I'; // location type is internal
@@ -136,7 +141,9 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 							if (!isset($this->recordValues[$fieldName])) {
 								if ($type['name'] == 'reference') {
 									$crmId = Vtiger_Util_Helper::fillMandatoryFields($fieldName, $module);
-									$wsId = vtws_getWebserviceEntityId($type['refersTo'][0], $crmId);
+									/** @var list<string> $refersTo 参照項目の type には参照先のモジュール名が入る */
+									$refersTo = $type['refersTo'] ?? array();
+									$wsId = vtws_getWebserviceEntityId($refersTo[0], $crmId);
 									$this->recordValues[$fieldName] = $wsId;
 								} else {
 									$this->recordValues[$fieldName] = Vtiger_Util_Helper::fillMandatoryFields($fieldName, $module);
@@ -145,8 +152,10 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						}
 						// Update or Create
 						if (isset($this->recordValues['id'])) {
+							/** @var array{id: string, ...<string, mixed>} $element 保存済みのレコードの ID（例: 12x34）を持つ */
+							$element = $this->recordValues;
 							if ($module == 'Contacts' || $module == 'Accounts') {
-								$updatedStatus = vtws_update($this->recordValues, $current_user);
+								$updatedStatus = vtws_update($element, $current_user);
 								if ($updatedStatus['id'] == $recordId) {
 									$response = new CustomerPortal_API_Response();
 									$response->setResult($updatedStatus);
@@ -162,7 +171,9 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 									}
 								}
 							}
-							$this->recordValues = vtws_update($this->recordValues, $current_user);
+							$element = $this->recordValues;
+							/** @var array{id: string, ...<string, mixed>} $element */
+							$this->recordValues = vtws_update($element, $current_user);
 						} else {
 							$this->mode = 'create';
 							//Setting source to customer portal
@@ -171,8 +182,10 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						}
 
 						// Update the record id
-						$request->set('recordId', $this->recordValues['id']);
-						$idComponents = explode('x', $this->recordValues['id']);
+						/** @var string $savedId 保存したレコードの webservice の ID */
+						$savedId = $this->recordValues['id'];
+						$request->set('recordId', $savedId);
+						$idComponents = explode('x', $savedId);
 						$recordId = $idComponents[1];
 
 						//Adding relation to Service Contracts
@@ -180,19 +193,23 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 						if ($module == 'HelpDesk' && !empty($values['serviceid'])) {
 							$contact = new Contacts();
 							$serviceId = $values['serviceid'];
+							if (!is_string($serviceId)) {
+								throw new Exception("Invalid serviceid", 1412);
+							}
 							$ids = explode('x', $serviceId);
-							$crmId = explode('x', $this->recordValues['id']);
+							$crmId = explode('x', $savedId);
 							$contact->save_related_module('HelpDesk', $crmId[1], 'ServiceContracts', array($ids[1]));
 						}
 
 						if ($module == 'Documents') {
 							$contact = new Contacts();
-							$contact->save_related_module('Contacts', $this->getActiveCustomer()->id, 'Documents', array($recordId));
+							$contact->save_related_module('Contacts', $this->getAuthenticatedCustomerId(), 'Documents', array($recordId));
 
 							//relate Document with a Ticket OR Project
-							$parentId = $request->get('parentId');
+							$parentId = $request->getString('parentId');
 
 							if (!empty($parentId) && $this->isRecordAccessible($parentId)) {
+								/** @var Documents $focus */
 								$focus = CRMEntity::getInstance('Documents');
 								$parentIdComponents = explode('x', $parentId);
 								$focus->insertintonotesrel($parentIdComponents[1], $recordId);
@@ -201,9 +218,11 @@ class CustomerPortal_SaveRecord extends CustomerPortal_FetchRecord {
 
 						if (php7_count($_FILES)) {
 							$_FILES = Vtiger_Util_Helper::transformUploadedFiles($_FILES, true);
-							$attachmentType = $request->get('attachmentType');
+							$attachmentType = $request->getString('attachmentType');
 							$focus = CRMEntity::getInstance($module);
-							$focus->uploadAndSaveFile($recordId, $module, $_FILES['file'], $attachmentType);
+							/** @var array{name: string, type: string, tmp_name: string, error: int, size: int} $uploadedFile */
+							$uploadedFile = $_FILES['file'];
+							$focus->uploadAndSaveFile($recordId, $module, $uploadedFile, $attachmentType);
 						}
 
 						// Gather response with full details

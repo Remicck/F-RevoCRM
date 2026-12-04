@@ -23,6 +23,7 @@ class CustomerPortal_FetchShortcuts extends CustomerPortal_API_Abstract {
 			$sql = "SELECT shortcuts FROM vtiger_customerportal_settings LIMIT 1";
 			$result = $adb->pquery($sql, array());
 			$shortcutsJSON = $adb->query_result($result, 0, 'shortcuts');
+			/** @var array<string, mixed> $data ポータルの設定画面で保存した「モジュール名 => 操作」の JSON */
 			$data = Zend_Json::decode(decode_html($shortcutsJSON));
 
 			foreach ($data as $module => $value) {

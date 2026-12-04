@@ -19,16 +19,17 @@ class CustomerPortal_FetchReferenceRecords extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$customerId = $this->getActiveCustomer()->id;
+			$customerId = $this->getAuthenticatedCustomerId();
 			$contactWebserviceId = vtws_getWebserviceEntityId('Contacts', $customerId);
-			$module = $request->get('module');
-			$searchKey = $request->get('searchKey');
+			$module = $request->getString('module');
+			$searchKey = $request->getString('searchKey');
 
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				throw new Exception("Module not accessible", 1412);
 			}
 
 			$describe = vtws_describe($module, $current_user);
+			/** @var string $labelFields ラベルに使う項目名をカンマでつないだもの */
 			$labelFields = $describe['labelFields'];
 			$sql = sprintf("SELECT %s FROM %s ", $labelFields, $module);
 			$labelFieldsArray = explode(',', $labelFields);
@@ -46,7 +47,7 @@ class CustomerPortal_FetchReferenceRecords extends CustomerPortal_API_Abstract {
 			$referenceRecords = array();
 			if ($mode == 'mine') {
 				$relatedId = $contactWebserviceId;
-				$result = vtws_query_related($sql, $relatedId, CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user);
+				$result = vtws_query_related($sql, $relatedId, (string) CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user);
 			} else if ($mode == 'all') {
 				if (in_array($module, array('Products', 'Services'))) {
 					$sql = $sql . ';';
@@ -57,17 +58,24 @@ class CustomerPortal_FetchReferenceRecords extends CustomerPortal_API_Abstract {
 					} else {
 						$relatedId = $contactWebserviceId;
 					}
-					$result = vtws_query_related($sql, $relatedId, CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user);
+					$result = vtws_query_related($sql, $relatedId, (string) CustomerPortal_Utils::getRelatedModuleLabel($module), $current_user);
 				}
 			}
 
-			foreach ($result as $value) {
-				$record = array();
-				foreach ($labelFieldsArray as $labelField) {
-					$record['label'].= ' ' . decode_html($value[$labelField]);
-					$record['id'] = decode_html($value['id']);
+			// クエリの解析に失敗したとき（文字列が返る）や mode が無いときは空のまま返す
+			if (is_array($result)) {
+				foreach ($result as $value) {
+					$record = array('label' => '');
+					foreach ($labelFieldsArray as $labelField) {
+						/** @var string|null $labelValue */
+						$labelValue = $value[$labelField];
+						/** @var string $recordId */
+						$recordId = $value['id'];
+						$record['label'].= ' ' . decode_html($labelValue);
+						$record['id'] = decode_html($recordId);
+					}
+					$referenceRecords[] = $record;
 				}
-				$referenceRecords[] = $record;
 			}
 			$response->setResult($referenceRecords);
 		}

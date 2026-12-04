@@ -19,10 +19,10 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 		$response = new CustomerPortal_API_Response();
 
 		if ($current_user) {
-			$parentId = $request->get('parentId');
-			$recordId = $request->get('recordId');
-			$module = $request->get('module');
-			$parentModule = $request->get('parentModule');
+			$parentId = $request->getString('parentId');
+			$recordId = $request->getString('recordId');
+			$module = $request->getString('module');
+			$parentModule = $request->getString('parentModule');
 			if (!CustomerPortal_Utils::isModuleActive($module)) {
 				$response->setError(1404, 'Module is disabled.');
 				return $response;
@@ -81,7 +81,7 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
                                 $fileDetails['filename'] = $realfilename;
 				$fileDetails['filetype'] = $filetype;
 				$fileDetails['filesize'] = $filesize;
-				$fileDetails['filecontents'] = base64_encode(file_get_contents($filenamewithpath));
+				$fileDetails['filecontents'] = base64_encode((string) file_get_contents($filenamewithpath));
 				$response->setResult($fileDetails);
 			} else if ($module == 'ModComments') {
 				$attachmentId = $request->get('attachmentId');
@@ -108,7 +108,7 @@ class CustomerPortal_DownloadFile extends CustomerPortal_API_Abstract {
 				$fileDetails['filename'] = $realfilename;
 				$fileDetails['filetype'] = $filetype;
 				$fileDetails['filesize'] = $filesize;
-				$fileDetails['filecontents'] = base64_encode(file_get_contents($filenamewithpath));
+				$fileDetails['filecontents'] = base64_encode((string) file_get_contents($filenamewithpath));
 				$response->setResult($fileDetails);
 			} else {
 				throw new Exception("Download not supported.", 1412);

@@ -16,6 +16,10 @@ class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 	function process(CustomerPortal_API_Request $request) {
 		global $adb, $PORTAL_URL, $current_user;
 		$userId = $this->getCurrentPortalUser();
+		if ($userId === false || $userId === null) {
+			// ポータルのユーザーが設定されていないときは処理しない
+			throw new Exception("Portal user is not configured", 1412);
+		}
 		$user = new Users();
 		$current_user = $user->retrieveCurrentUserInfoFromFile($userId);
 
@@ -42,6 +46,7 @@ class CustomerPortal_ForgotPassword extends CustomerPortal_API_Abstract {
 				$user_name = $adb->query_result($res, 0, 'user_name');
 				$contactId = $adb->query_result($res, 0, 'id');
 
+				$password = '';
 				if (!empty($adb->query_result($res, 0, 'cryptmode'))) {
 					$password = makeRandomPassword();
 					$enc_password = Vtiger_Functions::generateEncryptedPassword($password);

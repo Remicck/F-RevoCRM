@@ -24,7 +24,8 @@ class CustomerPortal_FetchCompanyDetails extends CustomerPortal_API_Abstract {
 			$companyDetailsModel->set('logoname', $companyDetails['logoname']);
 			$filePath = $companyDetailsModel->getLogoPath();
 			$imageInfo = getimagesize($filePath);
-			$companyDetails['mime'] = $imageInfo['mime'];
+			// 画像を読めないときは null
+			$companyDetails['mime'] = $imageInfo['mime'] ?? null;
 			$response->setResult($companyDetails);
 		}
 		return $response;

@@ -133,6 +133,8 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 			$user = Users_Record_Model::getCurrentUserModel();
 		else {
 			$user = new Users();
+			// $userId は空でないので、retrieve_entity_info() は null を返さない
+			/** @var Users $user */
 			$user = $user->retrieve_entity_info($userId, 'Users');
 			$user = Users_Record_Model::getInstanceFromUserObject($user);
 		}
@@ -140,7 +142,8 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		$syncDirection = Google_Utils_Helper::getSyncDirectionForUser($user);
 		$records = array();
 		if(Google_Utils_Helper::checkSyncEnabled('Contacts', $user)) {
-			$records = $controller->synchronize(true,$syncDirection[0],$syncDirection[1]);
+			// 同期の方向は 2 文字（'11' など）。設定が無いときは null
+			$records = $controller->synchronize(true,$syncDirection[0] ?? null,$syncDirection[1] ?? null);
 		}
 		$syncRecords = $this->getSyncRecordsCount($records);
 		$syncRecords['vtiger']['more'] = $controller->targetConnector->moreRecordsExits();
@@ -158,6 +161,8 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 			$user = Users_Record_Model::getCurrentUserModel();
 		else {
 			$user = new Users();
+			// $userId は空でないので、retrieve_entity_info() は null を返さない
+			/** @var Users $user */
 			$user = $user->retrieve_entity_info($userId, 'Users');
 			$user = Users_Record_Model::getInstanceFromUserObject($user);
 		}
@@ -165,7 +170,8 @@ class Google_List_View extends Vtiger_PopupAjax_View {
 		$syncDirection = Google_Utils_Helper::getSyncDirectionForUser($user,'Calendar');
 		$records = array();
 		if(Google_Utils_Helper::checkSyncEnabled('Calendar', $user)) {
-			$records = $controller->synchronize(true,$syncDirection[0],$syncDirection[1]);
+			// 同期の方向は 2 文字（'11' など）。設定が無いときは null
+			$records = $controller->synchronize(true,$syncDirection[0] ?? null,$syncDirection[1] ?? null);
 		}
 		$syncRecords = $this->getSyncRecordsCount($records);
 		$syncRecords['vtiger']['more'] = $controller->targetConnector->moreRecordsExits();

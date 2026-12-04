@@ -29,11 +29,23 @@ class CustomerPortal_AddComment extends CustomerPortal_SaveRecord {
 			} else {
 				$element = $valuesJSONString; // Either empty or already decoded.
 			}
+			// 値は「項目名 => 値」の配列で送られる
+			if ($element === null) {
+				$element = array();
+			}
+			if (!is_array($element)) {
+				throw new Exception("Invalid values", 1412);
+			}
+			/** @var array<string, mixed> $element */
 
 			$element['assigned_user_id'] = vtws_getWebserviceEntityId('Users', $current_user->id);
-			$parentId = $request->get('parentId');
+			$parentId = $request->getString('parentId');
 
-			$relatedRecordId = $element['related_to'];
+			$relatedRecordId = $element['related_to'] ?? null;
+			if (!is_string($relatedRecordId) && !is_int($relatedRecordId)) {
+				// 関連先が無いときは、VtigerWebserviceObject::fromId() に null を渡したときと同じ例外にする
+				throw new WebServiceException(WebServiceErrorCode::$ACCESSDENIED, "Permission to perform the operation is denied for id");
+			}
 			$relatedModule = VtigerWebserviceObject::fromId($adb, $relatedRecordId)->getEntityName();
 
 			if (!CustomerPortal_Utils::isModuleActive($relatedModule)) {
@@ -60,10 +72,14 @@ class CustomerPortal_AddComment extends CustomerPortal_SaveRecord {
 				}
 			}
 			// Always set the customer to Portal user when comment is added from portal 
-			$customerId = vtws_getWebserviceEntityId('Contacts', $this->getActiveCustomer()->id);
+			$customerId = vtws_getWebserviceEntityId('Contacts', $this->getAuthenticatedCustomerId());
 			$element['customer'] = $customerId;
 			$element['from_portal'] = true;
-			$element['commentcontent'] = nl2br($element['commentcontent']);
+			$commentContent = $element['commentcontent'] ?? null;
+			if (!is_scalar($commentContent) && $commentContent !== null) {
+				throw new Exception("Invalid commentcontent", 1412);
+			}
+			$element['commentcontent'] = nl2br((string) $commentContent);
 			//comment_added_from_portal added to check workflow condition "is added from portal" for comments.
 			//Cannot use from_portal as Mailroom also sets to TRUE.
 			$element['comment_added_from_portal'] = true;

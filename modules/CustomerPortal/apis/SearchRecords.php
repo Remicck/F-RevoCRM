@@ -47,7 +47,8 @@ class CustomerPortal_SearchRecords extends CustomerPortal_API_Abstract {
 							}
 
 							$describe = vtws_describe($module, $current_user);
-							$labelFields = $describe['labelFields'];
+							/** @var string $labelFields ラベルに使う項目名をカンマでつないだもの */
+						$labelFields = $describe['labelFields'];
 
 							//generate query using Query Generator
 							$queryGenerator = new QueryGenerator($module, $current_user);

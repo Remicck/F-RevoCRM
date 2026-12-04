@@ -19,9 +19,9 @@ class CustomerPortal_ChangePassword extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$current_customer = $this->getActiveCustomer();
-			$username = $this->getActiveCustomer()->username;
-			$password = $request->get('password');
+			$current_customer = $this->getAuthenticatedCustomer();
+			$username = $current_customer->username;
+			$password = $request->getString('password');
 
 			if (!$this->authenticatePortalUser($username, $password)) {
 				throw new Exception("Wrong password.Please try again", 1412);

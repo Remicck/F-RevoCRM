@@ -29,7 +29,9 @@ class CustomerPortal_FetchLabelFields extends CustomerPortal_API_Abstract {
 				$moduleId = $adb->query_result($sqlResult, $i, 'tabid');
 				$module = Vtiger_Functions::getModuleName($moduleId);
 				$describe = vtws_describe($module, $current_user);
-				$labelFields = explode(',', $describe['labelFields']);
+				/** @var string $labelFieldNames ラベルに使う項目名をカンマでつないだもの */
+				$labelFieldNames = $describe['labelFields'];
+				$labelFields = explode(',', $labelFieldNames);
 				$result[] = array($module => $labelFields);
 			}
 		}

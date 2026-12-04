@@ -19,19 +19,23 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 		$current_user = $this->getActiveUser();
 
 		if ($current_user) {
-			$recordId = $request->get('recordId');
-			$parentId = $request->get('parentId');
-			$parentModule = $request->get('module');
-			$module = $request->get('relatedModule');
-			$moduleLabel = $request->get('relatedModuleLabel');
-			$page = $request->get('page');
-			$pageLimit = $request->get('pageLimit');
+			$recordId = $request->getString('recordId');
+			$parentId = $request->getString('parentId');
+			$parentModule = $request->getString('module');
+			$module = $request->getString('relatedModule');
+			$moduleLabel = $request->getString('relatedModuleLabel');
+			$page = $request->getString('page');
+			$pageLimit = $request->getString('pageLimit');
 			$mode = CustomerPortal_Settings_Utils::getDefaultMode($moduleLabel);
 			if (empty($pageLimit))
 				$pageLimit = CustomerPortal_Config::$DEFAULT_PAGE_LIMIT;
 
 			if (empty($page)) {
 				$page = 0;
+			}
+			// ページ番号・件数は数値で送られる
+			if (!is_numeric($page) || !is_numeric($pageLimit)) {
+				throw new Exception("Invalid page", 1412);
 			}
 
 			if ($module != 'ModComments' && !CustomerPortal_Utils::isModuleActive($module)) {
@@ -49,7 +53,7 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 					throw new Exception("Record not Accessible", 1412);
 				}
 			} else if ($parentModule !== 'Faq') {
-				if (!$this->isRecordAccessible($recordId) && $prentModule !== 'Faq') {
+				if (!$this->isRecordAccessible($recordId)) {
 					throw new Exception("Record not accessible", 1412);
 				}
 			} else {
@@ -69,29 +73,32 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 				$result = vtws_query(sprintf("SELECT * FROM ModComments WHERE related_to = '%s' AND is_private='%s' ORDER BY %s DESC LIMIT %s,%s;", $recordId, 0, 'modifiedtime', ($page * $pageLimit), $pageLimit), $current_user);
 
 				$fileIds = array();
-				$$relatedEmailIds = array();
+				$relatedEmailIds = array();
 				if (is_array($result)) {
 					foreach ($result as $index => $value) {
+						/** @var string|null $fileId 添付ファイルの ID をカンマでつないだもの */
 						$fileId = $value['filename'];
-						$attachmentIds = explode(',', $fileId);
+						$attachmentIds = explode(',', (string) $fileId);
 						//Fetching all attachments and its properties and appending to each comment.
-						if (!empty($attachmentIds)) {
-							$attachmentsResult = $adb->pquery('SELECT attachmentsid,name FROM vtiger_attachments WHERE attachmentsid IN ('.generateQuestionMarks($attachmentIds).')', $attachmentIds);
-							$result[$index]['attachments'] = array();
-							$noOfAttachments = $adb->num_rows($attachmentsResult);
-							$attachments = array();
-							for ($i = 0; $i < $noOfAttachments; $i++) {
-								$attachments[$i]['filename'] = decode_html($adb->query_result($attachmentsResult, $i, 'name'));
-								$attachments[$i]['attachmentid'] = $adb->query_result($attachmentsResult, $i, 'attachmentsid');
-							}
+						$attachmentsResult = $adb->pquery('SELECT attachmentsid,name FROM vtiger_attachments WHERE attachmentsid IN ('.generateQuestionMarks($attachmentIds).')', $attachmentIds);
+						$result[$index]['attachments'] = array();
+						$noOfAttachments = $adb->num_rows($attachmentsResult);
+						$attachments = array();
+						for ($i = 0; $i < $noOfAttachments; $i++) {
+							$attachments[$i]['filename'] = decode_html($adb->query_result($attachmentsResult, $i, 'name'));
+							$attachments[$i]['attachmentid'] = $adb->query_result($attachmentsResult, $i, 'attachmentsid');
 						}
 						$result[$index]['attachments'] = $attachments;
 						$relatedEmailId = $value['related_email_id'];
 						if (!empty($relatedEmailId)) {
-							$relatedEmailIds[$value['id']] = $relatedEmailId;
+							/** @var string $commentId */
+							$commentId = $value['id'];
+							$relatedEmailIds[$commentId] = $relatedEmailId;
 						}
-						if ($value['commentcontent']) {
-							$result[$index]['commentcontent'] = trim(decode_html(strip_tags($value['commentcontent'])));
+						/** @var string|null $commentContent */
+						$commentContent = $value['commentcontent'];
+						if ($commentContent) {
+							$result[$index]['commentcontent'] = trim(decode_html(strip_tags($commentContent)));
 						}
 					}
 				}
@@ -100,7 +107,8 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 						$attachmentsResult = $adb->pquery('SELECT * FROM vtiger_attachments
                             INNER JOIN vtiger_seattachmentsrel ON vtiger_attachments.attachmentsid = vtiger_seattachmentsrel.attachmentsid
                             WHERE vtiger_seattachmentsrel.crmid = ?', array($emailId));
-						if ($row = $adb->fetch_row($attachmentsResult)) {
+						// $relatedEmailIds があるのは $result が配列のときだけ
+						if (is_array($result) && $row = $adb->fetch_row($attachmentsResult)) {
 							foreach ($result as $index => $value) {
 								if ($id == $value['id'])
 									$result[$index]['attachmentName'] = decode_html($row['name']);
@@ -121,8 +129,11 @@ class CustomerPortal_FetchRelatedRecords extends CustomerPortal_API_Abstract {
 				}
 			}
 
-			foreach ($result as $key => $recordValues) {
-				$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+			// クエリの解析に失敗したとき（文字列が返る）は、そのまま結果として返す
+			if (is_array($result)) {
+				foreach ($result as $key => $recordValues) {
+					$result[$key] = CustomerPortal_Utils::resolveRecordValues($recordValues);
+				}
 			}
 
 			$response->setResult($result);

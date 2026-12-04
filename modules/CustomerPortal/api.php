@@ -20,7 +20,8 @@ class CustomerPortal_API_EntryPoint {
 	protected static function authenticate(CustomerPortal_API_Abstract $controller, CustomerPortal_API_Request $request) {
 		// Fix: https://bugs.php.net/bug.php?id=35752
 		if (!isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['HTTP_AUTHORIZATION'])) {
-			if (preg_match('/Basic\s+(.*)$/i', $_SERVER['Authorization'], $matches)) {
+			$authorization = $_SERVER['Authorization'] ?? '';
+			if (is_string($authorization) && preg_match('/Basic\s+(.*)$/i', $authorization, $matches)) {
 				list($name, $password) = explode(':', base64_decode($matches[1]));
 				$_SERVER['PHP_AUTH_USER'] = strip_tags($name);
 				$_SERVER['PHP_AUTH_PW']    = strip_tags($password);
@@ -39,7 +40,7 @@ class CustomerPortal_API_EntryPoint {
 				throw new Exception("Contacts module is disabled", 1412);
 			}
 
-			$ok = $controller->authenticatePortalUser($request->get('username'), $request->get('password'));
+			$ok = $controller->authenticatePortalUser($request->getString('username'), $request->getString('password'));
 			if (!$ok) {
 				$module = Users_Module_Model::getInstance('Users');
 				$module->saveLoginErrorHistory($request->get('username'), true);
@@ -57,7 +58,7 @@ class CustomerPortal_API_EntryPoint {
 	static function process(CustomerPortal_API_Request $request) {
 		$operation = $request->getOperation();
 		$response = false;
-		if (!preg_match("/[0-9a-zA-z]*/", $operation, $match)) {
+		if (!is_string($operation) || !preg_match("/[0-9a-zA-z]*/", $operation, $match)) {
 			throw new Exception("Invalid entry", 1412);
 		}
 
@@ -89,7 +90,7 @@ class CustomerPortal_API_EntryPoint {
 			$response->setError(1404, 'Operation not found: '.$operation);
 		}
 
-		if ($response !== false) {
+		if ($response instanceof CustomerPortal_API_Response) {
 			echo $response->emitJSON();
 		}
 	}
@@ -99,10 +100,11 @@ class CustomerPortal_API_EntryPoint {
 /**
  * Take care of stripping the slashes
  * @param mixed $value
- * @return mixed
+ * @return ($value is array ? array<mixed> : mixed)
  */
 function stripslashes_recursive($value) {
-	$value = is_array($value) ? array_map('stripslashes_recursive', $value) : stripslashes($value);
+	// $_POST の値は文字列か配列
+	$value = is_array($value) ? array_map('stripslashes_recursive', $value) : (is_string($value) ? stripslashes($value) : $value);
 	return $value;
 }
 

@@ -15,7 +15,7 @@ class CustomerPortal_UpdateLoginDetails extends CustomerPortal_API_Abstract {
 	 */
 	function process(CustomerPortal_API_Request $request) {
 		$response = new CustomerPortal_API_Response();
-		$customer = $this->getActiveCustomer();
+		$customer = $this->getAuthenticatedCustomer();
 		$status = $request->get('status');
 		global $adb;
 		$currentTime = $adb->formatDate(date('YmdHis'), true);
