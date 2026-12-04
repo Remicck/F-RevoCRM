@@ -84,6 +84,11 @@ parameters:
             - modules/Dailyreports/DailyreportsHandler.php
             # - SMSNotifier の ext/providers/TextAnywhere.php は、プロバイダの読み込み先（providers/）に同名の新しい実装があり、どこからも参照されない古い複製
             - modules/SMSNotifier/ext/providers/TextAnywhere.php
+            # - どこからも読み込まれない vtiger 5 形式のファイル（UtilitiesAjax.php は存在しない include/Ajax/CommonAjax.php を読む。
+            #   ModCommentsWidgetHandler.php が使うウィジェットは同梱されていない）
+            - modules/Utilities/Merge.php
+            - modules/Utilities/UtilitiesAjax.php
+            - modules/ModComments/ModCommentsWidgetHandler.php
         # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。

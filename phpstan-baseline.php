@@ -7304,12 +7304,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:getWidget\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/ModCommentsWidgetHandler.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method getName\\(\\) on Vtiger_Record_Model\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
@@ -10200,36 +10194,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.nonObject',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Users/views/Login.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'/test…\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Utilities/Merge.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fclose expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Utilities/Merge.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$stream of function fwrite expects resource, resource\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Utilities/Merge.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\(mixed\\) of echo cannot be converted to string\\.$#',
-	'identifier' => 'echo.nonString',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Utilities/Merge.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Path in require_once\\(\\) "include/Ajax/CommonAjax\\.php" is not a file or it does not exist\\.$#',
-	'identifier' => 'requireOnce.fileNotFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Utilities/UtilitiesAjax.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'create\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
