@@ -1652,12 +1652,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Variable \\$current_user might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchModuleFilters.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot call method setUser\\(\\) on Mobile_WS_AlertModel\\|false\\.$#',
 	'identifier' => 'method.nonObject',
 	'count' => 1,
