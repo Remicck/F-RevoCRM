@@ -20,7 +20,7 @@
         "dg/rss-php": "^1.5",
         "ezyang/htmlpurifier": "^4.19.1",
         "tecnickcom/tcpdf": "^6.11.4",
-        "monolog/monolog": "^2.9",
+        "monolog/monolog": "^2.11.1",
         "pragmarx/google2fa": "^8.0",
         "web-auth/webauthn-lib": "^5.3.18",
         "nyholm/psr7": "^1.8.3",
