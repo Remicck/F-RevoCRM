@@ -2150,18 +2150,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Property SalesOrder\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$query$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\>" between 3 and 0 is always true\\.$#',
 	'identifier' => 'greater.alwaysTrue',
 	'count' => 1,
@@ -2172,18 +2160,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/ServiceContracts/ServiceContracts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Services\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
-	'identifier' => 'isset.property',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$query$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'discontinued\' given\\.$#',

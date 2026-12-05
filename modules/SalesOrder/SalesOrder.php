@@ -617,10 +617,6 @@ class SalesOrder extends CRMEntity {
 		}
         $selectClause = "SELECT " . $this->table_name . "." . $this->table_index . " AS recordid," . $tableColumnsString;
 
-        // Select Custom Field Table Columns if present
-        if (isset($this->customFieldTable))
-            $query .= ", " . $this->customFieldTable[0] . ".* ";
-
         $fromClause = " FROM $this->table_name";
 
         $fromClause .= " INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid = $this->table_name.$this->table_index";
