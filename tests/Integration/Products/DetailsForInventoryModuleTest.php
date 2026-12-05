@@ -157,18 +157,17 @@ final class DetailsForInventoryModuleTest extends TestCase
 
         $line = $this->firstLine();
 
-        // 今の動作: 単価の欄は通貨ごとの価格を使わずに単価を換算した値、
-        // 値引き後の合計は通貨ごとの価格の小数を切り捨てた値になっていて、食い違う
-        $this->assertSame($this->format((float) self::UNIT_PRICE), $line['listPrice1']);
-        $this->assertSame($this->format(1200.0), $line['totalAfterDiscount1']);
+        // 単価の欄も値引き後の合計も、通貨ごとの価格（小数も含む）
+        $this->assertSame($this->format((float) self::ACTUAL_PRICE), $line['listPrice1']);
+        $this->assertSame($this->format((float) self::ACTUAL_PRICE), $line['totalAfterDiscount1']);
     }
 
     public function test_通貨ごとの価格が無い製品(): void
     {
         $line = $this->firstLine();
 
-        // 今の動作: 単価の欄は単価を換算した値、値引き後の合計は小数を切り捨てた値
+        // 単価の欄も値引き後の合計も、単価を換算した値（小数も含む）
         $this->assertSame($this->format((float) self::UNIT_PRICE), $line['listPrice1']);
-        $this->assertSame($this->format(1000.0), $line['totalAfterDiscount1']);
+        $this->assertSame($this->format((float) self::UNIT_PRICE), $line['totalAfterDiscount1']);
     }
 }

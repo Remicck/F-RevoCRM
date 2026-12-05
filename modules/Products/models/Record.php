@@ -167,7 +167,8 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		/** @var Products_Module_Model $moduleModel Products / Services */
 		$moduleModel = $this->getModule();
 		$convertedPriceDetails = $moduleModel->getPricesForProducts($userCurrencyId, array($productId));
-		$productDetails[1]['listPrice1'] = number_format((int)$convertedPriceDetails[$productId], $numOfCurrencyDecimals,'.','');
+		// 単価の項目を見る権限が無いときは '' が返る（0 として扱う）。小数は切り捨てない
+		$productDetails[1]['listPrice1'] = number_format((float)$convertedPriceDetails[$productId], $numOfCurrencyDecimals,'.','');
 
 		//updating total after discount details
 		/** @var numeric-string|null $lineDiscountTotal getAssociatedProducts() が number_format() で入れた値（製品が見つからないときは無い） */
@@ -224,8 +225,10 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		for ($i=1; $i<=php7_count($productDetails); $i++) {
 			/** @var string $productId getAssociatedProducts() が入れた製品 ID（vtiger_inventoryproductrel.productid） */
 			$productId = $productDetails[$i]['hdnProductId'.$i];
-			$productPrices = $moduleModel->getPricesForProducts($userCurrencyId, array($productId), $this->getModuleName());
-			$productDetails[$i]['listPrice'.$i] = number_format($productPrices[$productId], $numOfCurrencyDecimals,'.','');
+			// 第 3 引数は skipActualPrice（モジュール名は getPricesForProducts() が自分で渡す）。
+			// 上の 1 行目の価格・明細で製品を選んだとき（Inventory_Record_Model）と同じく、通貨ごとの価格を使う
+			$productPrices = $moduleModel->getPricesForProducts($userCurrencyId, array($productId));
+			$productDetails[$i]['listPrice'.$i] = number_format((float)$productPrices[$productId], $numOfCurrencyDecimals,'.','');
 		}
 		
 		$moduleName = $focus->getModuleName();

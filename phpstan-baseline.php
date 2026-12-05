@@ -1790,12 +1790,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Products/actions/MassSave.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'discontinued\' given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
