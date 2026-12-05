@@ -25,7 +25,7 @@ class Settings_CronTasks_UpdateSequence_Action extends Settings_Vtiger_Index_Act
 			$moduleModel->updateSequence($sequencesList);
 			$response->setResult(array(true));
 		} else {
-			$response->setError();
+			$response->setError(vtranslate('FAILED', $qualifiedModuleName));
 		}
 
 		$response->emit();
