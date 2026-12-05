@@ -631,7 +631,8 @@ class PieChart extends Base_Chart {
 			$picklistvaluesmap = getAllPickListValues($legendField->getName(),$currentUserModel->getRole());
 		}
 
-		$sector = trim($sector, '`'); // remove backticks from sector
+		// 集計する項目が無い（null）ときは、trim() と同じく空文字として扱う
+		$sector = trim((string) $sector, '`'); // remove backticks from sector
 		for($i = 0; $i < $rows; $i++) {
 			/** @var array<int|string, string|null> $row 行の範囲内なので false にはならない */
 			$row = $db->query_result_rowdata($result, $i);
@@ -640,6 +641,10 @@ class PieChart extends Base_Chart {
 			// $legendField は上で null でないことを確かめている
 			$fieldDataType = $legendField->getFieldDataType();
 			if ($fieldDataType == 'picklist') {
+				// 選択肢の値は上で同じ項目の型（picklist）を見て取得している。無ければ in_array() と同じ TypeError にする
+				if ($picklistvaluesmap === null) {
+					throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, null given');
+				}
 				if(vtws_isRoleBasedPicklist($legendField->getName()) && !in_array($row[1], $picklistvaluesmap)) continue;
 				$label = vtranslate($row[strtolower($legend)], $legendField->getModuleName());
 			} else if ($fieldDataType == 'multipicklist') {
@@ -752,6 +757,10 @@ class VerticalbarChart extends Base_Chart {
 					if ($fieldDataType == 'picklist') {
 						$picklistValue=$row[strtolower($gFieldModel->get('reportlabel'))];
 						if(vtws_isRoleBasedPicklist($gFieldModel->getName())){
+							// 選択肢の値は上で同じ項目（picklist）について取得している。無ければ in_array() と同じ TypeError にする
+							if (!isset($picklistValueMap[$gFieldModel->getName()])) {
+								throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, null given');
+							}
 							if(!in_array(decode_html($picklistValue), $picklistValueMap[$gFieldModel->getName()])){
 								continue;
 							}

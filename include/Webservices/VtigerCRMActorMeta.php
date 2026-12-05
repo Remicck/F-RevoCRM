@@ -8,6 +8,9 @@
  * All Rights Reserved.
  *************************************************************************************/
 
+/**
+ * @phpstan-import-type DbColumn from WebserviceField
+ */
 class VtigerCRMActorMeta extends EntityMeta {
 	/** @var PearDatabase */
 	protected $pearDB;
@@ -123,7 +126,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
-	 * @param ADOFieldObject $dbField
+	 * @param DbColumn $dbField
 	 * @param string $tableName
 	 * @return array<string, mixed>
 	 */
@@ -156,7 +159,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
-	 * @param ADOFieldObject $dbField
+	 * @param DbColumn $dbField
 	 * @param string $tableName
 	 * @return list<string>
 	 */
@@ -197,7 +200,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	}
 	
 	/**
-	 * @param ADOFieldObject $dbField
+	 * @param DbColumn $dbField
 	 * @param string $tableName
 	 * @return string|null
 	 */

@@ -29,10 +29,10 @@ require_once 'include/utils/VTCacheUtils.php';
   * @param string|null $to_email null は trim() で '' になり、宛先なしとして扱う
   * @param string|null $from_name null は '' と同じく扱われる（ユーザー名・署名が見つからない）
   * @param string|null $from_email null は '' と同じく、$from_name のユーザーのメールアドレスに置き換える
-  * @param string $subject
+  * @param string|null $subject null は件名なし（PHPMailer では '' と同じ）
   * @param string $contents
-  * @param string $cc
-  * @param string $bcc
+  * @param string|null $cc null は '' と同じく CC なし（setCCAddress() は '' と比べて飛ばす）
+  * @param string|null $bcc null は '' と同じく BCC なし
   * @param string $attachment
   * @param string $emailid
   * @param string|int $logo
@@ -89,7 +89,8 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 	}
 	$mail = new PHPMailer();
 
-	setMailerProperties($mail,$subject,$contents,$from_email,$from_name,trim((string) $to_email,","),$attachment,$emailid,$module,$logo);
+	// 件名が null のときは PHPMailer が '' と同じく扱うので、'' にして渡す
+	setMailerProperties($mail,$subject ?? '',$contents,$from_email,$from_name,trim((string) $to_email,","),$attachment,$emailid,$module,$logo);
 	setCCAddress($mail,'cc',$cc);
 	setCCAddress($mail,'bcc',$bcc);
 	if(!empty($replyToEmail)) {
@@ -438,7 +439,7 @@ function addAllAttachments($mail,$record)
   *	$cc_val -- addresss with comma seperated to set as CC or BCC in the mail
   * @param PHPMailer $mail
   * @param string $cc_mod
-  * @param string $cc_val
+  * @param string|null $cc_val null は '' と同じく何もしない
   * @return void
   */
 function setCCAddress($mail,$cc_mod,$cc_val)

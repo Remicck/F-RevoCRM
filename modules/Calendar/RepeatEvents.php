@@ -249,7 +249,7 @@ class Calendar_RepeatEvents {
 	 * 保存前データを保存後の値で上書きするため、差分が空になり他の回へ何も
 	 * 反映されなくなる。保存前にここで控えた値を使う。
 	 *
-	 * @param int|string $recordId
+	 * @param int|string|null $recordId 空（新規）のときは null を返す
 	 * @return array<string, mixed>|null
 	 */
 	static function captureEntitySnapshot($recordId) {

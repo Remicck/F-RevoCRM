@@ -33,7 +33,7 @@ require_once 'includes/main/WebUI.php';
 /**
  * Take care of stripping the slashes
  * @param mixed $value
- * @return mixed
+ * @return ($value is array ? array<mixed> : mixed)
  */
 function stripslashes_recursive($value) {
        $value = is_array($value) ? array_map('stripslashes_recursive', $value) : (is_string($value) ? stripslashes($value) : $value);

@@ -35,6 +35,7 @@ use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
  * @property string $currency_grouping_separator
  * @property string $currency_decimal_separator
  * @property string $currency_grouping_pattern '123,456,789' など
+ * @property int|string $no_of_currency_decimals 通貨の小数の桁数
  *
  * 動的プロパティを前提にしていることを明示する（PHP 8.2 以降の非推奨警告も出なくなる。PHPStan はこれが無いと @property を読まない）
  */

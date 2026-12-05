@@ -95,6 +95,7 @@ class CurrencyField {
     public function initialize($user=null) {
         global $current_user,$default_charset;
         if(empty($user)) {
+            /** @var Users $user 空のときはログイン中のユーザー */
             $user = $current_user;
         }
 

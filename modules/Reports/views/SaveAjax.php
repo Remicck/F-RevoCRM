@@ -57,7 +57,8 @@ class Reports_SaveAjax_View extends Vtiger_IndexAjax_View {
 		$viewer->assign('RECORD_ID', $record);
 		$viewer->assign('PAGING_MODEL', $pagingModel);
 		$viewer->assign('MODULE', $moduleName);
-		$viewer->assign('NEW_COUNT',$reportData['count']);
+		// モードが save・generate 以外のときは $reportData が null。以前も null を読んでいた（警告のみ）
+		$viewer->assign('NEW_COUNT',$reportData['count'] ?? null);
 		$viewer->assign('REPORT_RUN_INSTANCE', ReportRun::getInstance($record));
 		$viewer->assign('REPORT_MODEL', $reportModel);
 		$viewer->view('ReportContents.tpl', $moduleName);

@@ -799,7 +799,7 @@ function addToProductStock($productId,$qty)
     }
 
 /**	This Function adds the specified product quantity to the Product Quantity in Demand in the Warehouse
-  *	@param int $productId - ProductId
+  *	@param int|string $productId - ProductId（DB の値・リクエストの値は文字列）
   *	@param int $qty - Quantity to be added
   * @return void
   */
@@ -835,7 +835,7 @@ function deductFromProductStock($productId,$qty)
 }
 
 /**	This Function subtract the specified product quantity to the Product Quantity in Demand in the Warehouse
-  *	@param int $productId - ProductId
+  *	@param int|string $productId - ProductId（DB の値・リクエストの値は文字列）
   *	@param int $qty - Quantity to be subtract
   * @return void
   */
@@ -874,8 +874,8 @@ function getProductQtyInStock($product_id)
 }
 
 /**	This Function returns the current product quantity in demand.
-  *	@param int $product_id - ProductId
-  *	@return int $qtyInDemand - Quantity in Demand of a product
+  *	@param int|string $product_id - ProductId
+  *	@return numeric-string|null $qtyInDemand - Quantity in Demand of a product（qtyindemand は整数の列。query_result() の値なので文字列で、行が無い・NULL なら null）
   */
 function getProductQtyInDemand($product_id)
 {
@@ -2315,7 +2315,7 @@ function getEmailRelatedModules() {
 
 //Get the User selected NumberOfCurrencyDecimals
 /**
- * @param Users|null $user
+ * @param Users|Users_Record_Model|null $user 空なら $current_user
  * @return int
  */
 function getCurrencyDecimalPlaces($user = null) {

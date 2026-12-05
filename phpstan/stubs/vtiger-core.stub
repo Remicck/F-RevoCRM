@@ -442,6 +442,110 @@ class ADORecordSet {
 	 * @return int
 	 */
 	function FieldCount() {}
+
+	/**
+	 * 本体の PHPDoc は int。行番号は数値として比べ、mysqli_data_seek()（int を受ける）に渡すので、
+	 * PearDatabase::query_result() などが渡す数字の文字列（DB の値・リクエストの値）もそのまま使える。
+	 *
+	 * @param int|numeric-string $rowNumber
+	 * @return bool
+	 */
+	function Move($rowNumber = 0) {}
+}
+
+/**
+ * 同梱の ADOdb の列の情報（ADOConnection::MetaColumns() の戻り値の型で使うので知らせる）。
+ */
+class ADOFieldObject {
+}
+
+/**
+ * vendor の dg/rss-php。__get() で読み込んだ XML（SimpleXMLElement）の子要素を返す。
+ * 子要素が無い名前でも空の SimpleXMLElement が返る。
+ *
+ * @property-read SimpleXMLElement $title
+ * @property-read SimpleXMLElement $link
+ * @property-read SimpleXMLElement $item
+ */
+class Feed {
+}
+
+/**
+ * 同梱の HTTP_Session（libraries/HTTP_Session/Session.php）。
+ */
+class HTTP_Session {
+	/**
+	 * 本体の PHPDoc は string。$name は name() に渡し、null なら今のセッション名のまま（session_name() を引数なしで呼ぶ）。
+	 * $id は空なら使わない。Mobile_API_Session は null を渡している。
+	 *
+	 * @param string|null $name
+	 * @param string|null $id
+	 * @return void
+	 */
+	static function start($name = 'SessionID', $id = null) {}
+}
+
+/**
+ * 同梱の HTTP_Session2（libraries/HTTP_Session2/HTTP/Session2.php）。
+ */
+class HTTP_Session2 {
+	/**
+	 * 本体の PHPDoc は string。$name は name() に渡し、null なら今のセッション名のまま。$id は空なら使わない。
+	 * SessionManager は null を渡している。
+	 *
+	 * @param string|null $name
+	 * @param string|null $id
+	 * @return void
+	 */
+	public static function start($name = 'SessionID', $id = null) {}
+}
+
+/**
+ * 同梱の ADOdb のデータ辞書（libraries/adodb_vtigerfix/adodb-datadict.inc.php）。本体に @return が無い。
+ * mysqli ではどちらも上書きされず、ALTER TABLE 文の一覧を返す。
+ */
+class ADODB_DataDict {
+	/**
+	 * @param string $tabname
+	 * @param string|array<mixed> $flds
+	 * @return list<string>
+	 */
+	function addColumnSQL($tabname, $flds) {}
+
+	/**
+	 * @param string $tabname
+	 * @param string|array<mixed> $flds
+	 * @param string $tableflds
+	 * @param string|array<mixed> $tableoptions
+	 * @return list<string>
+	 */
+	function dropColumnSQL($tabname, $flds, $tableflds='',$tableoptions='') {}
+}
+
+/**
+ * 同梱の Google API クライアント（libraries/google-api-php-client/src/Google/Client.php）。
+ */
+class Google_Client {
+	/**
+	 * 本体の PHPDoc は array だが、そのまま addScope() に渡し、addScope() は 1 つの文字列も 1 つのスコープとして受ける。
+	 *
+	 * @param string|array<string> $scopes
+	 * @return void
+	 */
+	public function setScopes($scopes) {}
+}
+
+/**
+ * 同梱の ADOdb の XML スキーマ（libraries/adodb_vtigerfix/adodb-xmlschema.inc.php）。
+ */
+class adoSchema {
+	/**
+	 * 本体の PHPDoc は `long`（型として読めない）。コンストラクタで接続の $debug（bool または数値）を写し、
+	 * 実行時に接続の $debug へ戻して使う。
+	 *
+	 * @var bool|int
+	 */
+	var $debug;
 }
 
 /**
@@ -464,6 +568,48 @@ class PHPExcel_Worksheet {
  * 同梱の ADOdb の接続（libraries/adodb_vtigerfix/adodb.inc.php。libraries/ は編集しない）。
  */
 class ADOConnection {
+	/**
+	 * 本体の PHPDoc は resource。このアプリが使う mysqli ドライバ（ADODB_mysqli）では mysqli_init() の値（mysqli）。
+	 * 未接続なら false、接続に失敗したときは null。
+	 *
+	 * @var mysqli|false|null
+	 */
+	var $_connectionID = false;
+
+	/**
+	 * 本体の PHPDoc は string。ADODB_mysqli::qStr() は null なら 'NULL' を返し、それ以外は
+	 * mysqli_real_escape_string()（string を受ける）に渡すので、スカラーは文字列に変換される。
+	 *
+	 * @param string|int|float|bool|null $s
+	 * @param bool $magic_quotes
+	 * @return string
+	 */
+	function qStr($s, $magic_quotes=false) {}
+
+	/**
+	 * 本体の PHPDoc は int|object。空の値（0 以外）は 'null' を返し、オブジェクトは format() で、
+	 * 文字列・数値は adodb_date() で書式化する（文字列の日時も受ける）。
+	 *
+	 * @param int|float|string|bool|object|null $ts
+	 * @param bool $isfld
+	 * @return string
+	 */
+	function DBTimeStamp($ts,$isfld=false) {}
+
+	/**
+	 * 本体の PHPDoc は `array of ADOFieldObjects`（ADODB_mysqli は `ADOFieldObject[]|bool`）。
+	 * ADODB_mysqli::MetaColumns() は列名（大文字）をキーにした ADOFieldObject の配列を返し、取得できないときは false。
+	 * ADOFieldObject の本体は name・max_length・type だけを宣言し、not_null などは MetaColumns() が動的に足す
+	 * （@property はマジックメソッドの無いクラスでは読まれないため、ここで形を書く）。
+	 * has_default・default_value はバイナリ以外の列にだけ、default_value は既定値がある列にだけ足す。
+	 * unique_key は足さない。
+	 *
+	 * @param string $table
+	 * @param bool $normalize
+	 * @return array<int|string, ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, binary: bool, unsigned: bool, zerofill: bool, has_default?: bool, default_value?: string}>|false
+	 */
+	function MetaColumns($table,$normalize=true) {}
+
 	/**
 	 * 本体の PHPDoc は string だが、各引数は `!= ""` で確かめてから使い（null は '' と同じく既定値のまま）、
 	 * パスワードは mysqli_real_connect()（null を受け付ける）にそのまま渡す。

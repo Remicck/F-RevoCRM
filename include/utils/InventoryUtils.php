@@ -52,7 +52,7 @@ function getInventoryRequestString($value)
  * Param $module - module name
  * return type void
  * @param int|string $product_id
- * @param float|int|string $qty
+ * @param float|int|string|null $qty null は getInventoryNumericValue() で 0 になる
  * @param string|null $mode
  * @param array<mixed> $ext_prod_arr
  * @param string $module
@@ -92,7 +92,7 @@ function updateStk($product_id,$qty,$mode,$ext_prod_arr,$module)
  * @param float|int $upd_qty
  * @param string|null $prod_name
  * @param numeric-string|null $qtyinstk
- * @param float|int|string $qty
+ * @param float|int|string|null $qty null は本文で '' になる
  * @param string $module
  * @return bool|null
  */

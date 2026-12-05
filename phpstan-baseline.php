@@ -188,38 +188,14 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:computeDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/VTEntityDelta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:fetchEntity\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/data/VTEntityDelta.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$subject of function str_replace expects array\\<string\\>\\|string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
 	'path' => __DIR__ . '/data/VTEntityDelta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method Vtiger_PDF_Model\\:\\:set\\(\\) invoked with 3 parameters, 2 required\\.$#',
 	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/include/InventoryPDFController.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$str of function decode_html expects bool\\|float\\|int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/InventoryPDFController.php',
 ];
@@ -380,12 +356,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/RelatedListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$recordid of function getRelatedTableHeaderNavigation expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/RelatedListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static method Vtiger_Relation_Model\\:\\:getInstance\\(\\) invoked with 4 parameters, 2\\-3 required\\.$#',
 	'identifier' => 'arguments.count',
 	'count' => 1,
@@ -434,19 +404,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$unique_key\\.$#',
+	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$unique_key\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
@@ -470,12 +428,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$qty of function updateStk expects float\\|int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property VtigerLineItemOperation\\:\\:\\$newId is never read, only written\\.$#',
 	'identifier' => 'property.onlyWritten',
 	'count' => 1,
@@ -492,12 +444,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerTaxMeta.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method VtigerCRMActorMeta\\:\\:getReferenceList\\(\\) invoked with 1 parameter, 2 required\\.$#',
@@ -536,16 +482,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of static method HTTP_Session2\\:\\:start\\(\\) expects string, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SessionManager\\:\\:\\$error is never written, only read\\.$#',
 	'identifier' => 'property.onlyRead',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'allowduplicates\' given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method VTQL_Lexer\\:\\:yy_r1_0\\(\\)\\.$#',
@@ -764,19 +710,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$primary_key\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$unique_key\\.$#',
+	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$unique_key\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
@@ -824,28 +758,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$default_value\\.$#',
+	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$default_value\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$has_default\\.$#',
+	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$has_default\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject\\:\\:\\$not_null\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/WebserviceField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOConnection\\:\\:\\$clientFlags\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property adoSchema\\:\\:\\$XMLS_DEBUG\\.$#',
@@ -874,48 +796,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function mysql_real_escape_string not found\\.$#',
 	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$mysql of function mysqli_close expects mysqli, resource given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$mysql of function mysqli_real_escape_string expects mysqli, resource given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$rowNumber of method ADORecordSet\\:\\:Move\\(\\) expects int, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$s of method ADOConnection\\:\\:qStr\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$ts of method ADOConnection\\:\\:DBTimeStamp\\(\\) expects int\\|object, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property adoSchema\\:\\:\\$debug \\(long\\) does not accept true\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Unable to resolve the template type T in call to method PearDatabase\\:\\:println\\(\\)$#',
-	'identifier' => 'argument.templateType',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -1014,18 +894,6 @@ $ignoreErrors[] = [
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/events/VTWSEntityType.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$currency_decimal_separator\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/CurrencyField.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property object\\:\\:\\$currency_grouping_separator\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/fields/CurrencyField.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot cast mixed to string\\.$#',
@@ -1145,18 +1013,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function addToProductDemand expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$productId of function deductFromProductDemand expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
@@ -1358,12 +1214,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset string\\|null might not exist on array\\<string, Layout\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 8,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$userid of method Appointment\\:\\:readAppointment\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1538,12 +1388,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$values of class CustomerPortal_API_Request constructor expects array\\<mixed\\>, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/api.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1572,12 +1416,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Documents/views/FilePreview.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
@@ -1694,22 +1532,16 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/mail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$fieldValues of function getEntityFieldNameDisplay expects array\\<string, mixed\\>, array\\<int\\|string, string\\|null\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'messageid\' given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/models/Module.php',
+	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of static method Calendar_RepeatEvents\\:\\:captureEntitySnapshot\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'refids\' given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Events/actions/Save.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$scopes of method Google_Client\\:\\:setScopes\\(\\) expects array, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
+	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
@@ -1778,42 +1610,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$elementType of function vtws_create expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class CustomView constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of class QueryGenerator constructor expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of method CRMEntity\\:\\:updateMissingSeqNumber\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of function vtws_getModuleHandlerFromName expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabId of method Users_Privileges_Model\\:\\:hasModuleActionPermission\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 2,
@@ -1827,12 +1623,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$fieldValues of function getFullNameFromArray expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$module of method CustomView\\:\\:getViewIdByName\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
@@ -1859,12 +1649,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$key of function array_key_exists expects int\\|string, bool\\|string given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of method Import_CSVReader_Reader\\:\\:cleanUpCsvValue\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Import/readers/CSVReader.php',
 ];
 $ignoreErrors[] = [
@@ -1912,12 +1696,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined static method Import_Map_Model\\:\\:updateMap\\(\\)\\.$#',
 	'identifier' => 'staticMethod.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/views/Main.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of static method CRMEntity\\:\\:getInstance\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Import/views/Main.php',
 ];
@@ -2114,12 +1892,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Migration/schema/738_to_7381.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$name of static method HTTP_Session\\:\\:start\\(\\) expects string, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Mobile/api/Session.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$defvalue$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -2192,12 +1964,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModComments/ModCommentsCore.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$length of function fread expects int\\<1, max\\>, int\\<\\-1023, max\\> given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModComments/views/FilePreview.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Record_Model\\:\\:\\$id\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
@@ -2208,12 +1974,6 @@ $ignoreErrors[] = [
 	'identifier' => 'staticMethod.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/views/ListAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function urlencode expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/connectors/PBXManager.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, mixed given\\.$#',
@@ -2301,6 +2061,12 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$productIdsList of method Products_Module_Model\\:\\:getPricesForProducts\\(\\) expects array\\<int\\|string\\|null\\>, array\\<int, mixed\\> given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Products/models/Record.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'discontinued\' given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -2435,18 +2201,6 @@ $ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$table_name on CRMEntity\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 3,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 0 might not exist on array\\<int, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 might not exist on array\\<int, string\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
@@ -2618,40 +2372,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset mixed might not exist on non\\-empty\\-array\\<array\\<int\\|string, string\\>\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$data of method VerticalbarChart\\:\\:sortReportByMonth\\(\\) expects array\\{labels\\: array\\<int, string\\>, values\\: array\\<int, mixed\\>, links\\: array\\<int, string\\>\\}, array\\{labels\\: non\\-empty\\-list\\<string\\>\\|null, values\\: array\\<int\\<0, max\\>, non\\-empty\\-list\\<float\\|int\\>\\>, links\\: list\\<string\\>, type\\: \'multiBar\'\\|\'singleBar\', data_labels\\: list\\<string\\>, data_type\\: list\\<string\\>, graph_label\\: string\\|null\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$string of function trim expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$haystack of function in_array expects array, array\\<int\\|string, string\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$folderId of method Reports_Folder_Model\\:\\:getListViewQuery\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Possibly invalid array key type mixed\\.$#',
-	'identifier' => 'offsetAccess.invalidOffset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Folder.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$moduleModel$#',
@@ -2694,30 +2418,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/views/Edit.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'count\' might not exist on array\\<string, mixed\\>\\|null\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/views/SaveAjax.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Feed\\:\\:\\$item\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Feed\\:\\:\\$link\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Feed\\:\\:\\$title\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Rss/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method Vtiger_Record_Model\\:\\:setModule\\(\\) expects string, string\\|null given\\.$#',
@@ -2828,12 +2528,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$recordid of function getRelatedTableHeaderNavigation expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Services\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 1,
@@ -2844,6 +2538,12 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Services/Services.php',
+];
+$ignoreErrors[] = [
+	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'discontinued\' given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
+	'path' => __DIR__ . '/modules/Services/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Method Vtiger_Response\\:\\:setError\\(\\) invoked with 0 parameters, 1\\-3 required\\.$#',
@@ -3254,31 +2954,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num1 of function bcadd expects numeric\\-string, bool\\|float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$num1 of function bcsub expects numeric\\-string, bool\\|float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$exponent of function pow expects float\\|int, float\\|int\\|string\\|true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$num2 of function bcadd expects numeric\\-string, bool\\|float\\|int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$num2 of function bcsub expects numeric\\-string, bool\\|float\\|int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/expression_engine/VTExpressionEvaluater.inc',
@@ -3374,43 +3050,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#5 \\$subject of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#7 \\$cc of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#8 \\$bcc of function send_mail expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTSendNotificationTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getFieldDataType\\(\\) on WebserviceField\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot call method getReferenceList\\(\\) on WebserviceField\\|null\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$currencyid of function getCurrencyName expects int\\|string, float\\|int\\<min, \\-1\\>\\|int\\<1, max\\>\\|string\\|true given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$fieldName of method VTWorkflowEntity\\:\\:set\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',

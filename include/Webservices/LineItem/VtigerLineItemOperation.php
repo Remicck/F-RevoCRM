@@ -228,8 +228,13 @@ class VtigerLineItemOperation extends VtigerActorOperation {
 		$parentType = $parentTypeMeta->getEntityName();
 		$parent = $this->getParentById($parentWsId);
 		if($parentType != 'PurchaseOrder') {
+			$quantity = $element['quantity'];
+			if ($quantity !== null && !is_int($quantity) && !is_float($quantity) && !is_string($quantity)) {
+				// 数量にできない値は、updateStk() の中の getInventoryNumericValue() と同じ TypeError で止める
+				throw new TypeError('The inventory value must be numeric, '.gettype($quantity).' given');
+			}
 			//update the stock with existing details
-			updateStk($productId,$element['quantity'],'',array(),$parentType);
+			updateStk($productId,$quantity,'',array(),$parentType);
 		}
 
 		$this->initTax($element, $parent);

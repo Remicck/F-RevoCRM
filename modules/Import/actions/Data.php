@@ -117,6 +117,15 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	}
 
 	/**
+	 * キューの tabid に当たるモジュール名。モジュールが見つからない（null）ときは空文字を返す。
+	 * CRMEntity::getInstance() などは null と空文字を同じに扱う（どちらもモジュールのファイルが見つからず、その場で止まる）
+	 * @return string
+	 */
+	private function getModuleNameString() {
+		return (string) $this->module;
+	}
+
+	/**
 	 * @param EntityMeta $moduleMeta
 	 * @return array<mixed>
 	 */
@@ -184,7 +193,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	 * @return void
 	 */
 	public function importData() {
-		$focus = CRMEntity::getInstance($this->module);
+		$focus = CRMEntity::getInstance($this->getModuleNameString());
 		$moduleModel = Vtiger_Module_Model::getInstance($this->module);
 		// pre fetch the fields and premmisions of module
 		Vtiger_Field_Model::getAllForModule($moduleModel);
@@ -243,7 +252,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	 * @return void
 	 */
 	public function updateModuleSequenceNumber() {
-		$moduleName = $this->module;
+		$moduleName = $this->getModuleNameString();
 		$focus = CRMEntity::getInstance($moduleName);
 		$focus->updateMissingSeqNumber($moduleName);
 	}
@@ -268,7 +277,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 	 */
 	public function createRecords() {
 		$adb = PearDatabase::getInstance();
-		$moduleName = $this->module;
+		$moduleName = $this->getModuleNameString();
 		$tabId = getTabid($moduleName);
 
 		$focus = CRMEntity::getInstance($moduleName);
@@ -922,7 +931,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$adb = PearDatabase::getInstance();
 		$tableName = Import_Utils_Helper::getDbTableName($this->user, $this->id);
 
-		$focus = CRMEntity::getInstance($this->module);
+		$focus = CRMEntity::getInstance($this->getModuleNameString());
 		if (method_exists($focus, 'getGroupQuery')) {
 			$query = $focus->getGroupQuery($tableName);
 		} else {
@@ -1121,7 +1130,7 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$db = PearDatabase::getInstance();
 		$entityInfo = null;
 		$user = $this->user;
-		$moduleName = $this->module;
+		$moduleName = $this->getModuleNameString();
 
 		if ($moduleName === 'Calendar') {
 			if ($recordData['activitytype']) {

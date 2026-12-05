@@ -113,7 +113,8 @@ class Import_Main_View extends Vtiger_View_Controller{
 			$continueImport = false;
 		}
 
-		$focus = CRMEntity::getInstance($importInfo['module']);
+		// モジュールが見つからない（null）ときは空文字にする。CRMEntity::getInstance() は null と空文字を同じに扱う
+		$focus = CRMEntity::getInstance((string) $importInfo['module']);
 		if(method_exists($focus, 'getImportStatusCount')) {
 			$importStatusCount = $focus->getImportStatusCount($importDataController);
 		} else {

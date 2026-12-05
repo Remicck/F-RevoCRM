@@ -125,7 +125,7 @@ class ReportRunQueryPlanner {
 	protected $reportJoinColumn = false;
 
 	/**
-	 * @param string $table
+	 * @param string|null $table 空（null を含む）のときは何もしない
 	 * @return void
 	 */
 	function addTable($table) {
@@ -585,7 +585,8 @@ class ReportRun extends CRMEntity {
 		// [TODO] 関連の参照先として選択されていなければ不要
 		$focus = CRMEntity::getInstance($this->primarymodule);
 		$customFieldTable = $focus->customFieldTable;
-		$this->queryPlanner->addTable($customFieldTable[0]);
+		// カスタム項目のテーブルが無いモジュールでは null（以前も null を読んで addTable() が何もしなかった）
+		$this->queryPlanner->addTable($customFieldTable[0] ?? null);
 
 		if ($outputformat == "HTML" || $outputformat == "PDF" || $outputformat == "PRINT") {
 			if($this->primarymodule == 'ModComments') {
@@ -3162,8 +3163,9 @@ class ReportRun extends CRMEntity {
 					$baseTable = "vtiger_crmentity";
 				}
 
-				$modulecftable = $focus->customFieldTable[0];
-				$modulecfindex = $focus->customFieldTable[1];
+				// カスタム項目のテーブルが無いモジュールでは null（以前も null を読んでいた）
+				$modulecftable = $focus->customFieldTable[0] ?? null;
+				$modulecfindex = $focus->customFieldTable[1] ?? null;
 				$this->queryPlanner->addTable($modulecftable);
 
 				$query = $focus->generateReportsQuery($module, $this->queryPlanner) .

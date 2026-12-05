@@ -447,19 +447,19 @@ class VTUpdateFieldsTask extends VTTask {
 						$sourceModuleFields = $sourceHandlerMeta->getModuleFields();
 
 						$moduleFieldInstance = $sourceModuleFields[$sourceFieldName] ?? null;
-						$referenceList = $moduleFieldInstance->getReferenceList();
+						$referenceList = self::fieldOrError($moduleFieldInstance, 'getReferenceList')->getReferenceList();
 					}
 
 					if (
 						$fieldValueType == 'fieldname'
 						&& (php7_count($referenceList) > 0 || $rightOperandFieldType == "owner")
-						&& $fieldInstance->getFieldDataType() == 'reference'
+						&& self::fieldOrError($fieldInstance, 'getFieldDataType')->getFieldDataType() == 'reference'
 					) {
 						$_moduleFocus->column_fields[$fieldName] = $fieldValueRaw;
 					} else if (
 						$fieldValueType == 'expression'
 						&& (php7_count($referenceList) > 0 || ($moduleFieldInstance && $moduleFieldInstance->getFieldDataType() == 'owner'))
-						&& $fieldInstance->getFieldDataType() == 'reference'
+						&& self::fieldOrError($fieldInstance, 'getFieldDataType')->getFieldDataType() == 'reference'
 					) {
 						$_moduleFocus->column_fields[$fieldName] = $fieldValueRaw;
 					} else {
@@ -474,7 +474,8 @@ class VTUpdateFieldsTask extends VTTask {
 						$referenceRecordEntity = $referenceEntity->forId($wsReferenceRecordId);
 						VTEntityCache::setCachedEntity($wsReferenceRecordId, $referenceRecordEntity);
 					}
-					$referenceRecordEntity->set($referencedFieldName, $fieldValueInDB);
+					// 参照項目の更新（$matches がある）ときは、参照先の項目名は必ず文字列
+					$referenceRecordEntity->set((string) $referencedFieldName, $fieldValueInDB);
 					// to set the current reference record id. so that if there any field which will use current field name will get updated value
 					// (account_id : (Accounts) phone) = '5433'  updating accounts phone to 5433
 					// phone = (account_id : (Accounts) phone)  contacts phone = accounts phone . Here accounts phone need to have the updated value
@@ -641,6 +642,19 @@ class VTUpdateFieldsTask extends VTTask {
 			}
 		}
 		return $fieldValue;
+	}
+
+	/**
+	 * 項目が無い（null の）ときは、以前もメソッドの呼び出しで Error になっていたので、同じ種類の Error で止める
+	 * @param WebserviceField|null $field
+	 * @param string $methodName 呼び出そうとしていたメソッド名（Error のメッセージ用）
+	 * @return WebserviceField
+	 */
+	private static function fieldOrError($field, $methodName) {
+		if ($field === null) {
+			throw new Error('Call to a member function ' . $methodName . '() on null');
+		}
+		return $field;
 	}
 
 	/**

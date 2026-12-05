@@ -16,6 +16,27 @@ interface VTExpressionEnv{
 }
 
 /**
+ * bcadd() / bcsub() に渡す値を、bcmath が受け取るときと同じ変換で文字列にする。
+ * 文字列にした値が空（null・false・''）や符号・小数点だけ（'-'・'.' など）なら bcmath と同じく 0 として扱い、
+ * 数値でない文字列は bcmath と同じ ValueError で止める
+ * （数値の形でも bcmath が受け付けない書き方（指数表記・前後の空白）は、そのまま渡して bcmath の ValueError にする）
+ * @param string|int|float|bool|null $value
+ * @param string $functionName 'bcadd' / 'bcsub'
+ * @param int $argumentNumber 1 / 2
+ * @return numeric-string
+ */
+function __vt_bcmath_operand($value, $functionName, $argumentNumber) {
+	$string = (string) $value;
+	if (preg_match('/^[+-]?\.?$/', $string)) {
+		return '0';
+	}
+	if (!is_numeric($string)) {
+		throw new ValueError(sprintf('%s(): Argument #%d ($num%d) is not well-formed', $functionName, $argumentNumber, $argumentNumber));
+	}
+	return $string;
+}
+
+/**
  * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  * @return mixed
  */
@@ -28,7 +49,7 @@ function __vt_add($arr){
 		} else {
 			$maxDigit = strlen(substr((string) strrchr((string) $arr[1], "."), 1));
 		}
-		return bcadd($arr[0], $arr[1] , $maxDigit);
+		return bcadd(__vt_bcmath_operand($arr[0], 'bcadd', 1), __vt_bcmath_operand($arr[1], 'bcadd', 2), $maxDigit);
 	}
 }
 
@@ -45,7 +66,7 @@ function __vt_sub($arr){
 		} else {
 			$maxDigit = strlen(substr((string) strrchr((string) $arr[1], "."), 1));
 		}
-		return bcsub($arr[0], $arr[1], $maxDigit);
+		return bcsub(__vt_bcmath_operand($arr[0], 'bcsub', 1), __vt_bcmath_operand($arr[1], 'bcsub', 2), $maxDigit);
 	}
 }
 

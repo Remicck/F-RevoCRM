@@ -245,6 +245,10 @@ class Calendar
 			{
 				if($this->view == 'day')
 				{
+					// 枠が無いときは、元も下の代入で同じ Error になっていた
+					if(!isset($this->day_slice[$value->formatted_datetime])) {
+						throw new Error('Attempt to assign property "activities" on null');
+					}
 					if(empty($this->day_slice[$value->formatted_datetime]->activities)) {
 						$this->day_slice[$value->formatted_datetime]->activities = array();
 					}
@@ -252,6 +256,10 @@ class Calendar
 				}
 				elseif($this->view == 'week')
 				{
+					// 枠が無いときは、元も下の代入で同じ Error になっていた
+					if(!isset($this->week_slice[$value->formatted_datetime])) {
+						throw new Error('Attempt to assign property "activities" on null');
+					}
 					if(empty($this->week_slice[$value->formatted_datetime]->activities)) {
 						$this->week_slice[$value->formatted_datetime]->activities = array();
 					}
@@ -259,6 +267,10 @@ class Calendar
 				}
 				elseif($this->view == 'month')
 				{
+					// 枠が無いときは、元も下の代入で同じ Error になっていた
+					if(!isset($this->month_array[$value->formatted_datetime])) {
+						throw new Error('Attempt to assign property "activities" on null');
+					}
 					if(empty($this->month_array[$value->formatted_datetime]->activities)) {
 						$this->month_array[$value->formatted_datetime]->activities = array();
 					}
@@ -266,6 +278,10 @@ class Calendar
 				}
 				elseif($this->view == 'year')
 				{
+					// 枠が無いときは、元も下の代入で同じ Error になっていた
+					if(!isset($this->year_array[$value->formatted_datetime])) {
+						throw new Error('Attempt to assign property "activities" on null');
+					}
 					if(empty($this->year_array[$value->formatted_datetime]->activities)) {
 						$this->year_array[$value->formatted_datetime]->activities = array();
 					}

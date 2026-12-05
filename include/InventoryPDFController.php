@@ -258,6 +258,7 @@ class Vtiger_InventoryPDFController {
 				$productName = decode_html($lineItemDisplayName);
 			}
 			//get the sub product
+			/** @var list<string>|null $subProducts getAssociatedProducts() はこのキーを設定しないため、実際には未定義のキー（null） */
 			$subProducts = $productLineItem["subProductArray{$productLineItemIndex}"];
 			if($subProducts != '') {
 				foreach($subProducts as $subProduct) {

@@ -11,6 +11,10 @@
 require_once 'includes/runtime/Cache.php';
 require_once 'vtlib/Vtiger/Runtime.php';
 
+/**
+ * DbColumn: ADOConnection::MetaColumns() が返す列の情報（not_null などは ADODB_mysqli::MetaColumns() が動的に足す。stub 参照）
+ * @phpstan-type DbColumn ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, binary: bool, unsigned: bool, zerofill: bool, has_default?: bool, default_value?: string}
+ */
 class WebserviceField{
 	/** @var int|string|null */
 	private $fieldId;
@@ -55,7 +59,7 @@ class WebserviceField{
 	private $fieldDataType;
 	/** @var bool */
 	private $dataFromMeta;
-	/** @var array<string, array<string, ADOFieldObject>> */
+	/** @var array<string, array<string, DbColumn>> */
 	private static $tableMeta = array();
 	/** @var array<int|string, array<int|string, string|null>|false> uitype => vtiger_ws_fieldtype の行（無いときは false） */
 	private static $fieldTypeMapping = array();
@@ -356,7 +360,7 @@ class WebserviceField{
 	}
 
 	/**
-	 * @return array<string, ADOFieldObject>
+	 * @return array<string, DbColumn>
 	 */
 	public function getTableFields(){
 		$tableFields = null;
@@ -369,6 +373,10 @@ class WebserviceField{
 				throw new Error('Call to a member function MetaColumns() on '.($database === null ? 'null' : 'bool'));
 			}
 			$dbMetaColumns = $database->MetaColumns($this->getTableName());
+			if ($dbMetaColumns === false) {
+				// 列の情報が取れないときは列なし（false を foreach したときと同じく何も入らない）
+				$dbMetaColumns = array();
+			}
 			$tableFields = array();
 			foreach ($dbMetaColumns as $key => $dbField) {
 				$tableFields[$dbField->name] = $dbField;

@@ -376,7 +376,7 @@ class PBXManager_PBXManager_Connector {
         $serviceURL  =  $webappurl;
         $serviceURL .= '/makecall?event=OutgoingCall&';
         $serviceURL .= 'secret=' . urlencode((string) $vtigerSecretKey) . '&';
-        $serviceURL .= 'from=' . urlencode($extension) . '&';
+        $serviceURL .= 'from=' . urlencode((string) $extension) . '&';
         $serviceURL .= 'to=' . urlencode($number) . '&';
         $serviceURL .= 'context='. urlencode((string) $context);
 

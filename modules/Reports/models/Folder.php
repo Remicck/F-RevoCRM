@@ -372,7 +372,9 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 		foreach ($allReportsList as $key => $reportsList) {
 			$reportModel = new Reports_Record_Model();
 			$reportModel->setData($reportsList)->setModuleFromInstance($reportModuleModel);
-			$reportModel->set('foldername', $folders[$reportsList['folderid']]->getName());
+			/** @var string $reportFolderId Reports::sgetRptsforFldr() が入れた vtiger_report.folderid（DB の値） */
+			$reportFolderId = $reportsList['folderid'];
+			$reportModel->set('foldername', $folders[$reportFolderId]->getName());
 			$allReportModels[] = $reportModel;
 			unset($reportModel);
 		}
@@ -410,7 +412,7 @@ class Reports_Folder_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns Report Models for the folder
-	 * @param int|string $folderId
+	 * @param int|string|null $folderId null のときは文字列の連結で空として SQL に入る
 	 * @param array<int, array{0: string, 1: string, 2: string}>|null $searchParams
 	 * @return string
 	 */

@@ -53,6 +53,10 @@ class ModComments_FilePreview_View extends Vtiger_IndexAjax_View {
 
 			$fileHandle = fopen($filePath.$savedFile, "r");
 			if ($fileHandle) {
+				// 空のファイル（大きさ 0）は fread() が ValueError で止まる。同じ例外をここで投げる
+				if ($fileSize < 1) {
+					throw new ValueError('fread(): Argument #2 ($length) must be greater than 0');
+				}
 				$fileContent = fread($fileHandle, $fileSize);
 			}
 		}

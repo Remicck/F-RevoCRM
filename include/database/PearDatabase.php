@@ -1008,7 +1008,7 @@ class PearDatabase{
     /**
      * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
      * @param TResult $result
-     * @param int|string $row
+     * @param int|numeric-string $row
      * @param int|string|null $col null は '' のキーとして扱われ、その列が無ければ null を返す
      * @return string|null
      */
@@ -1035,7 +1035,7 @@ class PearDatabase{
 	/**
 	 * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
 	 * @param TResult $result
-	 * @param int|string $row
+	 * @param int|numeric-string $row
 	 * @return array<int|string, string|null>|false 行が無いときは false
 	 */
 	function query_result_rowdata(&$result, $row=0) {
@@ -1071,7 +1071,7 @@ class PearDatabase{
 	 *
 	 * @template TResult of ADORecordSet|ADORecordSet_empty|false|''|null
 	 * @param TResult $result
-	 * @param int|string $row The row number to fetch. It's default value is 0
+	 * @param int|numeric-string $row The row number to fetch. It's default value is 0
 	 * @return array<int|string, string|null>|false 行が無いときは false
 	 */
 	function raw_query_result_rowdata(&$result, $row=0) {
@@ -1250,7 +1250,8 @@ class PearDatabase{
 		$connection = $this->getConnection();
 	
 		// Setting client flag for Import csv to database(LOAD DATA LOCAL INFILE.....)
-		if ($connection->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
+		// clientFlags は mysqli ドライバ（ADODB_mysqli）だけが持つ
+		if ($connection instanceof ADODB_mysqli && $connection->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
 			$connection->clientFlags = $dbconfigoption['clientFlags'];
 		}
 
@@ -1344,6 +1345,13 @@ class PearDatabase{
      * @return string
      */
     function quote($string){
+		if ($string instanceof Stringable) {
+			// 文字列に変換できるオブジェクトは mysqli_real_escape_string() と同じく文字列にして渡す
+			$string = (string)$string;
+		} elseif (!is_scalar($string) && $string !== null) {
+			// 配列などは ADODB_mysqli::qStr() の中の mysqli_real_escape_string() と同じ TypeError で止める
+			throw new TypeError('mysqli_real_escape_string(): Argument #2 ($string) must be of type string, ' . get_debug_type($string) . ' given');
+		}
 		return $this->getConnection()->qstr($string);
     }
 
@@ -1356,7 +1364,12 @@ class PearDatabase{
 	    	if($this->dbType == "mysql"){
 			mysql_close($this->getConnection()->_connectionID);
 	    }else if($this->dbType=="mysqli"){
-                mysqli_close($this->getConnection()->_connectionID);
+                $connectionId = $this->getConnection()->_connectionID;
+                if (!($connectionId instanceof mysqli)) {
+                    // 接続していないときは mysqli_close() と同じ TypeError で止める
+                    throw new TypeError('mysqli_close(): Argument #1 ($mysql) must be of type mysqli, ' . get_debug_type($connectionId) . ' given');
+                }
+                mysqli_close($connectionId);
             } 
             else {
 			$this->getConnection()->disconnect();
@@ -1488,6 +1501,10 @@ class PearDatabase{
     function formatString($tablename,$fldname, $str) {
 		$this->checkConnection();
 		$adoflds = $this->getConnection()->MetaColumns($tablename);
+		if ($adoflds === false) {
+			// 列の情報が取れないときは列なし（false を foreach したときと同じく何もしない）
+			$adoflds = array();
+		}
 
 		foreach ( $adoflds as $fld ) {
 		    if(strcasecmp($fld->name,$fldname)==0) {
@@ -1513,6 +1530,13 @@ class PearDatabase{
     function formatDate($datetime, $strip_quotes=false) {
 		$this->checkConnection();
 		$db = $this->getConnection();
+		if ($datetime === array()) {
+			// 空の配列は ADOConnection::DBTimeStamp() で空の値（null と同じ 'null'）として扱われる
+			$datetime = null;
+		} elseif (!is_scalar($datetime) && !is_object($datetime) && $datetime !== null) {
+			// 配列などは ADOConnection::DBTimeStamp() の中の abs() と同じ TypeError で止める
+			throw new TypeError('abs(): Argument #1 ($num) must be of type int|float, ' . get_debug_type($datetime) . ' given');
+		}
 		$date = $db->DBTimeStamp($datetime);
 		/* remove single quotes to use the date as parameter for Prepared statement */
 		if($strip_quotes == true) {
@@ -1559,7 +1583,16 @@ class PearDatabase{
 	function sql_escape_string($str)
 	{
 		if($this->isMySql()){
-			$result_data = ($this->dbType=='mysqli')?mysqli_real_escape_string($this->getConnection()->_connectionID,$str):mysql_real_escape_string($str);
+			if ($this->dbType=='mysqli') {
+				$connectionId = $this->getConnection()->_connectionID;
+				if (!($connectionId instanceof mysqli)) {
+					// 接続していないときは mysqli_real_escape_string() と同じ TypeError で止める
+					throw new TypeError('mysqli_real_escape_string(): Argument #1 ($mysql) must be of type mysqli, ' . get_debug_type($connectionId) . ' given');
+				}
+				$result_data = mysqli_real_escape_string($connectionId,$str);
+			} else {
+				$result_data = mysql_real_escape_string($str);
+			}
                 }
 		elseif($this->isPostgres())
 			$result_data = pg_escape_string($str);

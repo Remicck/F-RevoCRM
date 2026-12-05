@@ -609,7 +609,7 @@ function setSessionVar($lv_array, $noofrows, $max_ent, $module = '', $related = 
  * @param string $url_qry
  * @param string $module
  * @param string $related_module
- * @param int|string $recordid
+ * @param int|string|null $recordid 関連元のレコード ID（URL の文字列に埋め込むだけなので null は空になる）
  * @return string|null
  * @param array<string, float|int|string> $navigation_array
  */

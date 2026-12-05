@@ -670,7 +670,7 @@ function getEntityFieldNames($module) {
  * @param string $module
  * @return string
  * @param list<string>|string $fieldsName
- * @param array<string, mixed> $fieldValues
+ * @param array<int|string, mixed> $fieldValues 項目名をキーにした値（query_result_rowdata() の行のように数値のキーを含んでもよい）
  */
 function getEntityFieldNameDisplay($module, $fieldsName, $fieldValues) {
 	return Vtiger_Deprecated::getCurrentUserEntityFieldNameDisplay($module, $fieldsName, $fieldValues);

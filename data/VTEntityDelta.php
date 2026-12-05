@@ -46,6 +46,11 @@ class VTEntityDelta extends VTEventHandler {
 		}
 
 		if($eventName == 'vtiger.entity.aftersave'){
+			if ($recordId === null) {
+				// 保存後は ID が必ずある。無いときは retrieve_entity_info() と同じ例外で止める
+				global $app_strings;
+				throw new Exception($app_strings['LBL_RECORD_NOT_FOUND'], -1);
+			}
 			$this->fetchEntity($moduleName, $recordId);
 			$this->computeDelta($moduleName, $recordId);
 		}

@@ -59,10 +59,18 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 			if($currentRow == 0 || ($currentRow == 1 && $hasHeader)) {
 				if($hasHeader && $currentRow == 0) {
 					foreach($data as $key => $value) {
+						// 空行は fgetcsv() が array(null) を返す。cleanUpCsvValue() に null を渡したときと同じ TypeError にする
+						if ($value === null) {
+							throw new TypeError('Import_CSVReader_Reader::cleanUpCsvValue(): Argument #1 ($value) must be of type string, null given');
+						}
 						$headers[$key] = $this->convertCharacterEncoding($this->cleanUpCsvValue($value, true), $fileEncoding, $default_charset);
 					}
 				} else {
 					foreach($data as $key => $value) {
+						// 空行は fgetcsv() が array(null) を返す。cleanUpCsvValue() に null を渡したときと同じ TypeError にする
+						if ($value === null) {
+							throw new TypeError('Import_CSVReader_Reader::cleanUpCsvValue(): Argument #1 ($value) must be of type string, null given');
+						}
 						$firstRowData[$key] = $this->convertCharacterEncoding($this->cleanUpCsvValue($value, true), $fileEncoding, $default_charset);
 					}
 					break;
