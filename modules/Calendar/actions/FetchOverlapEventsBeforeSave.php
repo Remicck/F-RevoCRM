@@ -232,6 +232,11 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 		
 		$recurringData['endtime']   = $request->get('time_end');
 
+		// 曜日フラグ項目（RecurringType::fromUserRequest() が必ず読む）
+		foreach(['sun_flag', 'mon_flag', 'tue_flag', 'wed_flag', 'thu_flag', 'fri_flag', 'sat_flag'] as $dayFlag) {
+			$recurringData[$dayFlag] = false;
+		}
+
 		// 繰り返し周期の単位設定が「週」の場合
 		if($type === 'Weekly') {
 			$recurringWeekdays = [];

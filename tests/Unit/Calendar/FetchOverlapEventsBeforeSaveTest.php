@@ -99,9 +99,8 @@ final class FetchOverlapEventsBeforeSaveTest extends TestCase
             'recurring_weekdays' => ['wed_flag', 'fri_flag'],
         ]));
 
-        // 今の動作: 指定した曜日が使われず、開始日と同じ曜日（月曜日）で繰り返す。
-        // 曜日の項目（sun_flag など）を用意していないため、未定義の警告も出る
-        $this->assertSame(['2026-01-05', '2026-01-12'], $dates);
-        $this->assertContains('Undefined array key "sun_flag"', $warnings);
+        // 開始日の後は、指定した曜日（水曜日・金曜日）ごとに繰り返す
+        $this->assertSame(['2026-01-05', '2026-01-07', '2026-01-09', '2026-01-14', '2026-01-16'], $dates);
+        $this->assertNotContains('Undefined array key "sun_flag"', $warnings);
     }
 }
