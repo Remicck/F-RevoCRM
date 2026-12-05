@@ -2300,30 +2300,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TermsAndConditionsSaveAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Result of && is always false\\.$#',
-	'identifier' => 'booleanAnd.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/EditTaskRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between \'Events\' and \'Calendar\' will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/EditTaskRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between \'Events\' and \'Events\' will always evaluate to true\\.$#',
-	'identifier' => 'identical.alwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/EditTaskRecordStructure.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$moduleName might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/EditTaskRecordStructure.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field_Model\\:\\:\\$fieldDataType\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,

@@ -85,12 +85,8 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 						}
 
 						switch($fieldModel->getFieldDataType()) {
-							case 'date'		:	if (($moduleName === 'Events' && in_array($fieldName, array('date_start', 'due_date'))) ||
-													($moduleName === 'Calendar' && $fieldName === 'date_start')) {
-													$fieldName = $fieldName .' ($(general : (__VtigerMeta__) usertimezone))';
-												} else {
-													$fieldName = $fieldName .' ($_DATE_FORMAT_)';
-												}
+							// 活動・ToDo の開始日・終了日は Calendar_Field_Model が日時（datetime）として扱うため、ここには来ない
+							case 'date'		:	$fieldName = $fieldName .' ($_DATE_FORMAT_)';
 												break;
 							case 'datetime'	:	$fieldName = $fieldName .' ($(general : (__VtigerMeta__) usertimezone))';	break;
 							default			:	break;
@@ -146,12 +142,8 @@ class Settings_Workflows_EditTaskRecordStructure_Model extends Settings_Workflow
 								$label = vtranslate($field->get('label'), $baseModuleModel->getName()) . ' : (' . vtranslate($refModule, $refModule) . ') ' . vtranslate($fieldModel->get('label'), $refModule);
 								$name = "($parentFieldName : ($refModule) $fieldName)";
 								switch ($fieldModel->getFieldDataType()) {
-									case 'date'		:	if (($moduleName === 'Events' && in_array($fieldName, array('date_start', 'due_date'))) ||
-																($moduleName === 'Calendar' && $fieldName === 'date_start')) {
-															$workflowColumnName = $name . ' ($(general : (__VtigerMeta__) usertimezone))';
-														} else {
-															$workflowColumnName = $name . ' ($_DATE_FORMAT_)';
-														}
+									// 参照先の活動・ToDo の開始日・終了日も日時（datetime）として扱うため、ここには来ない
+									case 'date'		:	$workflowColumnName = $name . ' ($_DATE_FORMAT_)';
 														break;
 									case 'datetime' :	$workflowColumnName = $name . ' ($(general : (__VtigerMeta__) usertimezone))';
 														break;
