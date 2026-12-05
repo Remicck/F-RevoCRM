@@ -84,4 +84,24 @@ final class FetchOverlapEventsBeforeSaveTest extends TestCase
         // 開始日の後は、入力した日（15 日）ごとに繰り返す（保存時に作る各回と同じ）
         $this->assertSame(['2026-01-05', '2026-01-15', '2026-02-15', '2026-03-15', '2026-04-15'], $dates);
     }
+
+    public function test_毎週の曜日指定(): void
+    {
+        // 2026-01-05 は月曜日。水曜日と金曜日を指定する
+        [$dates, $warnings] = $this->captureWarnings(static fn (): array => self::recurringDates([
+            'recurringtype' => 'Weekly',
+            'repeat_frequency' => '1',
+            'calendar_repeat_limit_date' => '2026-01-18',
+            'date_start' => '2026-01-05',
+            'time_start' => '10:00',
+            'due_date' => '2026-01-05',
+            'time_end' => '11:00',
+            'recurring_weekdays' => ['wed_flag', 'fri_flag'],
+        ]));
+
+        // 今の動作: 指定した曜日が使われず、開始日と同じ曜日（月曜日）で繰り返す。
+        // 曜日の項目（sun_flag など）を用意していないため、未定義の警告も出る
+        $this->assertSame(['2026-01-05', '2026-01-12'], $dates);
+        $this->assertContains('Undefined array key "sun_flag"', $warnings);
+    }
 }
