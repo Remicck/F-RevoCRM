@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Install;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -23,6 +24,7 @@ use PHPUnit\Framework\TestCase;
  *
  *   - setup/sql/dump_firstinstall.sql（setup/setup.sh が投入する初期データ）
  *   - Install_Utils_Model::initSchemas()（Web インストーラがモジュールを入れる処理）
+ *   - e2e/fixtures/e2e_base_install.sql・e2e_dump.sql（E2E が投入する DB の中身）
  *
  * DB を使わず定義ファイルを直接読むため Unit に置く。
  */
@@ -36,9 +38,22 @@ final class MobileModuleNotInstalledTest extends TestCase
         return $contents;
     }
 
-    public function testFirstInstallDumpDoesNotRegisterMobile(): void
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function dumpProvider(): array
     {
-        $sql = $this->readSource('setup/sql/dump_firstinstall.sql');
+        return [
+            '初期データ' => ['setup/sql/dump_firstinstall.sql'],
+            'E2E の素のインストール' => ['e2e/fixtures/e2e_base_install.sql'],
+            'E2E の拡充済み dump' => ['e2e/fixtures/e2e_dump.sql'],
+        ];
+    }
+
+    #[DataProvider('dumpProvider')]
+    public function testDumpDoesNotRegisterMobile(string $path): void
+    {
+        $sql = $this->readSource($path);
 
         self::assertDoesNotMatchRegularExpression("/\\(\\d+,'Mobile',/", $sql, 'vtiger_tab に Mobile が残っている');
         self::assertStringNotContainsString('modules/Mobile/', $sql, 'Mobile の Web サービス操作が残っている');
