@@ -1724,12 +1724,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined static method ModTracker_Record_Model\\:\\:getRecentActivities\\(\\)\\.$#',
-	'identifier' => 'staticMethod.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/ModTracker/views/ListAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
