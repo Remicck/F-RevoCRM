@@ -18,6 +18,7 @@ use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
 
 /**
@@ -51,7 +52,7 @@ final class GoogleApiHttpMock
         $mock = new self($responses);
         // Guzzle のハンドラ（スタックのいちばん内側）で受ける。ライブラリが積むミドルウェア
         // （アクセストークンの付与など）を通った後の、実際に送られるリクエストを記録できる。
-        $handler = static function (RequestInterface $request) use ($mock): PromiseInterface {
+        $handler = static function (RequestInterface $request, array $options) use ($mock): PromiseInterface {
             $request->getBody()->rewind();
             [$status, $body] = $mock->handle(
                 $request->getMethod(),
@@ -59,7 +60,10 @@ final class GoogleApiHttpMock
                 $request->getBody()->getContents(),
                 $request->getHeaderLine('Authorization')
             );
-            return Create::promiseFor(new Response($status, ['Content-Type' => 'application/json; charset=UTF-8'], $body));
+            /** @var PromiseInterface<ResponseInterface, mixed> $promise */
+            $promise = Create::promiseFor(new Response($status, ['Content-Type' => 'application/json; charset=UTF-8'], $body));
+
+            return $promise;
         };
         $client->setHttpClient(new GuzzleClient(['handler' => HandlerStack::create($handler), 'http_errors' => false]));
 
