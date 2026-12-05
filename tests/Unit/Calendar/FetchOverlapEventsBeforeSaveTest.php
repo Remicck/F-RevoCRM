@@ -1,0 +1,87 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Calendar;
+
+use Calendar_FetchOverlapEventsBeforeSave_Action;
+use DateTimeField;
+use PHPUnit\Framework\TestCase;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionProperty;
+use Tests\Support\CapturesPhpWarnings;
+use Users;
+use Vtiger_Request;
+
+require_once dirname(__DIR__, 3) . '/tests/Support/VtigerActionTestSupport.php';
+require_once dirname(__DIR__, 3) . '/modules/Vtiger/actions/BasicAjax.php';
+require_once dirname(__DIR__, 3) . '/include/utils/RecurringType.php';
+require_once dirname(__DIR__, 3) . '/modules/Calendar/actions/FetchOverlapEventsBeforeSave.php';
+
+/**
+ * 活動の保存前の重複確認（Calendar_FetchOverlapEventsBeforeSave_Action）が、
+ * 入力中の繰り返し設定から各回の開始日を組み立てる処理のテスト。
+ * DB は使わない（「以降の活動を含む」の編集以外は DB を見ない）。
+ * ユーザーと DB のタイムゾーンはどちらも UTC に固定する。
+ */
+final class FetchOverlapEventsBeforeSaveTest extends TestCase
+{
+    use CapturesPhpWarnings;
+
+    private ?string $savedDbTimeZone = null;
+
+    private mixed $savedCurrentUser = null;
+
+    protected function setUp(): void
+    {
+        $property = new ReflectionProperty(DateTimeField::class, 'databaseTimeZone');
+        $saved = $property->getValue();
+        $this->savedDbTimeZone = is_string($saved) ? $saved : null;
+        $property->setValue(null, 'UTC');
+
+        $this->savedCurrentUser = $GLOBALS['current_user'] ?? null;
+        $user = (new ReflectionClass(Users::class))->newInstanceWithoutConstructor();
+        $user->{'date_format'} = 'yyyy-mm-dd';
+        $user->time_zone = 'UTC';
+        $GLOBALS['current_user'] = $user;
+    }
+
+    protected function tearDown(): void
+    {
+        (new ReflectionProperty(DateTimeField::class, 'databaseTimeZone'))->setValue(null, $this->savedDbTimeZone);
+        $GLOBALS['current_user'] = $this->savedCurrentUser;
+    }
+
+    /**
+     * @param array<string, mixed> $values
+     * @return list<string>
+     */
+    private static function recurringDates(array $values): array
+    {
+        $action = new Calendar_FetchOverlapEventsBeforeSave_Action();
+        $method = new ReflectionMethod($action, 'getRecurringTypeFromRequest');
+        $result = $method->invoke($action, new Vtiger_Request($values, $values));
+        self::assertIsArray($result);
+        /** @var list<string> $result */
+        return $result;
+    }
+
+    public function test_毎月の日付指定は入力した日で繰り返す(): void
+    {
+        [$dates] = $this->captureWarnings(static fn (): array => self::recurringDates([
+            'recurringtype' => 'Monthly',
+            'repeat_frequency' => '1',
+            'calendar_repeat_limit_date' => '2026-04-30',
+            'date_start' => '2026-01-05',
+            'time_start' => '10:00',
+            'due_date' => '2026-01-05',
+            'time_end' => '11:00',
+            'repeatMonth' => 'date',
+            'repeatMonth_date' => '15',
+        ]));
+
+        // 今の動作: 入力した日（15 日）が空でないと 1 日に置き換えられ、2 回目以降が毎月 1 日になる
+        $this->assertSame(['2026-01-05', '2026-02-01', '2026-03-01', '2026-04-01'], $dates);
+    }
+}
