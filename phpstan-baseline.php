@@ -962,12 +962,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$fieldName of method VTEntityDelta\\:\\:hasChanged\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$eventName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,

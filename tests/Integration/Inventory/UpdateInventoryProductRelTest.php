@@ -142,10 +142,9 @@ final class UpdateInventoryProductRelTest extends TestCase
     #[DataProvider('moduleProvider')]
     public function test_受注と発注の編集(string $moduleName, array $data): void
     {
-        // 今の動作: 状態の項目が無い（Invoice 以外）のに、項目名 null で変更の有無を調べて Error になる
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('getFieldDataType() on false');
+        // 状態の項目が無い（Invoice 以外）ので状態の変更は調べず、在庫は減らさない（新規作成のときと同じ）
         self::runAsEdit($moduleName, $data);
+        $this->assertFalse($GLOBALS['updateInventoryProductRel_deduct_stock']);
     }
 
     public function test_請求の編集は在庫を減らす処理に進む(): void
