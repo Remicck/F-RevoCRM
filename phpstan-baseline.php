@@ -1874,12 +1874,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$listPrice$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/actions/RelationAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$newQuery might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
