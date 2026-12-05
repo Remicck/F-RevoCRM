@@ -33,7 +33,7 @@ class Import_Reference_Model extends Vtiger_Base_Model {
 	 * 純粋関数として保つ（PHP 組込関数のみを使い、DB・キャッシュ・グローバルに触れない）。
 	 * decode_html() は適用しない。呼び出し元および resolve() の責務とする。
 	 *
-	 * @param string $value セル値
+	 * @param string|null $value セル値（null は (string) で '' になり、空の結果を返す）
 	 * @return ParsedReference array('module' => string|null, 'columns' => array, 'label' => string|null)
 	 *               columns と label は排他
 	 */

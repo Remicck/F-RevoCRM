@@ -650,12 +650,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$tableName of static method Vtiger_Functions\\:\\:isUserSpecificFieldTable\\(\\) expects string, int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$array of function implode expects array\\<string\\>, array\\<mixed, mixed\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -926,7 +920,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of static method Import_Reference_Model\\:\\:parse\\(\\) expects string, mixed given\\.$#',
+	'message' => '#^Parameter \\#1 \\$value of static method Import_Reference_Model\\:\\:parse\\(\\) expects string\\|null, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -1820,12 +1814,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of static method Import_Reference_Model\\:\\:parse\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2079,12 +2067,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int\\|string\\|null, float\\|int\\|string\\|false\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$id of function getSingleFieldValue expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',

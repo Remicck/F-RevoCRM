@@ -88,8 +88,10 @@ class Vtiger_Functions {
 	/**
 	 * $moduleName は strtolower() に渡すだけで（結果は使われない）、null も '' として扱われる
 	 * （getTabModuleName() が null を返す経路から渡される）。
+	 * $tableName は getUserSpecificTableName() の結果と == で比べるだけ。VTQL_Parser は array_keys() で集めたテーブル名を渡すため、
+	 * 型の上では int|string になる（テーブル名なので実際は文字列）。
 	 *
-	 * @param string $tableName
+	 * @param int|string $tableName
 	 * @param string|null $moduleName
 	 * @return bool
 	 */

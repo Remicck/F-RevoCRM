@@ -407,7 +407,7 @@ function getMergedDescription($description, $id, $parent_type, $removeTags = fal
  * 	@param string $tablename - tablename from which we will retrieve the field value
  * 	@param string $fieldname - fieldname to which we want to get the value from database
  * 	@param string $idname	 - idname which is the name of the entity id in the table like, inoviceid, quoteid, etc.,
- * 	@param int|string $id
+ * 	@param int|string|null $id null は「$idname = NULL」で問い合わせることになり、該当が無いので null を返す
  * 	return string $fieldval  - field value of the needed fieldname from database will be returned
  * @return string|null
  */
