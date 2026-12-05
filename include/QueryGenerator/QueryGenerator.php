@@ -1564,54 +1564,7 @@ class QueryGenerator {
 	 */
 	public function addUserSearchConditions($input) {
 		global $log,$default_charset;
-		if($input['searchtype']=='advance') {
-
-			$json = new Zend_Json();
-			$advft_criteria = $_REQUEST['advft_criteria'];
-			if(!empty($advft_criteria))	$advft_criteria = $json->decode($this->conditionValueToString($advft_criteria));
-			$advft_criteria_groups = $_REQUEST['advft_criteria_groups'];
-			if(!empty($advft_criteria_groups))	$advft_criteria_groups = $json->decode($this->conditionValueToString($advft_criteria_groups));
-
-			if(empty($advft_criteria) || php7_count($advft_criteria) <= 0) {
-				return ;
-			}
-
-			$advfilterlist = getAdvancedSearchCriteriaList($advft_criteria, $advft_criteria_groups, $this->getModule());
-
-			if(empty($advfilterlist) || php7_count($advfilterlist) <= 0) {
-				return ;
-			}
-
-			if($this->conditionInstanceCount > 0) {
-				$this->startGroup(self::$AND);
-			} else {
-				$this->startGroup('');
-			}
-			foreach ($advfilterlist as $groupindex=>$groupcolumns) {
-				$filtercolumns = $groupcolumns['columns'];
-				if(php7_count($filtercolumns) > 0) {
-					$this->startGroup('');
-					foreach ($filtercolumns as $index=>$filter) {
-						$name = explode(':',$filter['columnname']);
-						if(empty($name[2]) && $name[1] == 'crmid' && $name[0] == 'vtiger_crmentity') {
-							$name = $this->getSQLColumn('id');
-						} else {
-							$name = $name[2];
-						}
-						$this->addCondition($name, $filter['value'], $filter['comparator']);
-						$columncondition = $filter['column_condition'];
-						if(!empty($columncondition)) {
-							$this->addConditionGlue($columncondition);
-						}
-					}
-					$this->endGroup();
-					$groupConditionGlue = $groupcolumns['condition'];
-					if(!empty($groupConditionGlue))
-						$this->addConditionGlue($groupConditionGlue);
-				}
-			}
-			$this->endGroup();
-		} elseif($input['type']=='dbrd') {
+		if($input['type']=='dbrd') {
 			if($this->conditionInstanceCount > 0) {
 				$this->startGroup(self::$AND);
 			} else {
