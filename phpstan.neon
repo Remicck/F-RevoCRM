@@ -67,3 +67,5 @@ parameters:
         - include/database/SchemaAlterTables.php
         # PDF の文字の取り出しのテスト（tests/Unit/Documents）が参照するクラス
         - modules/Documents/utils/TextExtractor.php
+        # 2 段階認証のテスト（tests/Unit/Users/Helpers）が参照するクラス
+        - modules/Users/helpers/MultiFactorAuthentication.php
