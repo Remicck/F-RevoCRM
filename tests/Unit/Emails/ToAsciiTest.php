@@ -24,11 +24,18 @@ use ToAscii;
  * テキスト版本文をこれで作る。置換文字は '' で呼ばれる。
  *
  * 今の動作として固定しておくもの（直すかどうかは仕様の判断が要るため、ここでは変えない）:
- *   - 日本語・半角カナ・絵文字は消える（置換文字 ''）
+ *   - 日本語・半角カナは消える（置換文字 ''）
  *   - 非 ASCII を含む文字列では改行が消える（1 文字ずつ /./u で取り出すため、改行が一致しない）
  *   - translit_extra.ser は読めていない（読み込みパスの誤り。常に iconv と NFD だけで変換する）
  *
  * iconv の実装で結果が変わるため、glibc の iconv でだけ実行する（コンテナ・CI は glibc）。
+ *
+ * glibc の版でも iconv の //TRANSLIT の変換表が違う。絵文字は glibc 2.36（開発用コンテナ）では
+ * 変換できず消えるが、glibc 2.39（CI の ubuntu-24.04）では '😀' が ':-D' になる。そのため絵文字は
+ * 決まった結果を固定する表（conversionProvider）から外し、「ASCII だけになり前後の文字は残る」
+ * ことだけを testEmojiBecomesAsciiOrDisappears で確かめる。
+ * 表に残したほかのケースは、glibc 2.36・2.39 と、ロケール C・C.UTF-8・en_US.UTF-8 で同じ結果に
+ * なることを確かめてある。
  */
 final class ToAsciiTest extends TestCase
 {
@@ -52,7 +59,6 @@ final class ToAsciiTest extends TestCase
             '全角英数は半角に' => ['ＡＢＣ１２３', 'ABC123', 'ABC123'],
             '丸数字は数字に' => ['①②③', '123', '123'],
             '半角カナは消える' => ['ｱｲｳ', '', '???'],
-            '絵文字は消える' => ['OK 😀 done', 'OK  done', 'OK ? done'],
             '引用符とダッシュ' => ['“q” ‘s’ — –', '"q" \'s\' -- -', '"q" \'s\' -- -'],
             '記号' => ['© ® ™ € £ ¥ °', '(C) (R) TM EUR GBP JPY ', '(C) (R) TM EUR GBP JPY ?'],
             '混在' => ['こんにちは Café ①ｱ ß “q”', ' Cafe 1 ss "q"', '????? Cafe 1? ss "q"'],
@@ -67,5 +73,17 @@ final class ToAsciiTest extends TestCase
     {
         self::assertSame($withEmpty, ToAscii::convertToAscii($input, ''));
         self::assertSame($withQuestion, ToAscii::convertToAscii($input));
+    }
+
+    /**
+     * 絵文字の変換先は glibc の版で違う（2.36 では変換できず置換文字、2.39 では ':-D'）。
+     * どちらでも ASCII だけになり、前後の文字が残ることを確かめる。
+     */
+    public function testEmojiBecomesAsciiOrDisappears(): void
+    {
+        foreach (['' => ['OK  done', 'OK :-D done'], '?' => ['OK ? done', 'OK :-D done']] as $subst => $accepted) {
+            $result = ToAscii::convertToAscii('OK 😀 done', (string) $subst);
+            self::assertContains($result, $accepted, '置換文字 ' . var_export((string) $subst, true));
+        }
     }
 }
