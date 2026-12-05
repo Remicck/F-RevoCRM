@@ -33,8 +33,7 @@ require_once $root . '/modules/Settings/Vtiger/actions/Basic.php';
 require_once $root . '/vtlib/Vtiger/Functions.php';
 require_once $root . '/includes/http/Request.php';
 
-// Vtiger_Session は HTTP_Session2 経由で $_SESSION を操作する静的クラス
-require_once $root . '/libraries/HTTP_Session2/HTTP/Session2.php';
+// Vtiger_Session は FRHttpSession 経由で $_SESSION を操作する静的クラス
 require_once $root . '/includes/http/Session.php';
 
 // vglobal() は includes/runtime/Globals.php で定義される。

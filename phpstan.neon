@@ -21,6 +21,7 @@ parameters:
         - includes/exceptions/AppException.php
         - includes/runtime/LanguageHandler.php
         - includes/http/Session.php
+        - include/session/FRHttpSession.php
         - libraries/InStyle/InStyle.php
         - include/csrf-magic/csrf-magic.php
         - setup/migration/FRMigrationClass.php
