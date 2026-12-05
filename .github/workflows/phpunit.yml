@@ -32,7 +32,8 @@ jobs:
         with:
           php-version: '8.3'
           extensions: mysqli, imap, mbstring, intl, zip, gd
-          coverage: none
+          # Unit のカバレッジを pcov で取る (composer test:coverage)。結果はジョブのサマリにだけ出し、外部へは送らない。
+          coverage: pcov
 
       # キャッシュするのは composer のダウンロード済みパッケージ (zip) であって vendor/ ではない。
       # vendor/ をキャッシュすると、ヒット時に composer install が実質何もせず終わるため、
@@ -77,8 +78,10 @@ jobs:
               -e "s#_USER_SUPPORT_EMAIL_#support@example.com#g" \
               config.template.php > config.inc.php
 
-      - name: PHPUnit 実行
-        run: composer test -- --log-junit tests/.phpunit.cache/junit.xml
+      # カバレッジ (行) も同時に取る。対象は phpunit.xml の <source> (本体のコード全体)。
+      # 率の集計に読まれないファイルの解析も入るため、テストだけの実行より 1 分ほど長くかかる。
+      - name: PHPUnit 実行 (カバレッジ付き)
+        run: composer test:coverage -- --log-junit tests/.phpunit.cache/junit.xml
 
       - name: PHPUnit 結果をジョブサマリに出力
         if: ${{ !cancelled() }}
@@ -115,6 +118,15 @@ jobs:
             file_put_contents($summary, $md . "\n", FILE_APPEND);
           '
 
+      - name: カバレッジをジョブサマリに出力
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f tests/.phpunit.cache/clover.xml ]; then
+            php tests/coverage-summary.php tests/.phpunit.cache/clover.xml >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "⚠️ clover.xml が見つかりませんでした（カバレッジを取る前に失敗した可能性）" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Upload JUnit XML
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
@@ -122,6 +134,15 @@ jobs:
           name: phpunit-junit
           path: tests/.phpunit.cache/junit.xml
           retention-days: 7
+
+      - name: Upload coverage (clover)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: phpunit-coverage-clover
+          path: tests/.phpunit.cache/clover.xml
+          retention-days: 7
+          if-no-files-found: ignore
 
   # DB を使う tests/Integration を回すジョブ。
   # E2E (.github/workflows/e2e.yml) と同じ「完了済みインストール dump」(e2e/fixtures/e2e_dump.sql) を
@@ -221,21 +242,16 @@ jobs:
         run: php setup/scripts/RecreateUserFiles.php
 
       # テストファイルごとに別プロセスで実行する。
-      # 一部のテストはファイルの読み込み時に本体クラスのスタブを定義する
-      # (例: tests/Support/ModTrackerTestStubs.php の Vtiger_Record_Model)。
-      # 1 プロセスでまとめて走らせると、後続のテストが本体ではなくスタブを使ってしまい、
-      # 本体のメソッドが無いというエラーで大量に落ちる。
+      # 本体は現在のユーザー・モジュール情報・イベントハンドラなどをプロセス内の static に持つため、
+      # 1 プロセスでまとめて走らせると、前のテストの状態が後のテストに残って結果が順番に左右される。
+      # ファイル単位に分けて、どのファイルも単独で通ることを確かめる。
       #
-      # 本体（LanguageHandler の未定義変数、Reports の可変変数など）が出す PHP の警告で
-      # failOnWarning が効き、アサーションが全部通ってもファイル単位で失敗扱いになる。
-      # 警告は移植前からある既存の状態（tests/README.md 参照）のため、Integration では
+      # 本体（vtiger 由来の保存処理など）が出す PHP の警告（Undefined array key など）は
+      # Integration の経路で 250 件前後あり、failOnWarning を効かせるとアサーションが全部通っても
+      # ファイル単位で失敗扱いになる。警告は本体の既存の状態のため、Integration では
       # failOnWarning だけを外した設定を phpunit.xml から作って使う（警告の件数は junit に残る）。
-      #
-      # 導入当初は continue-on-error にして結果を観測する。既存の失敗が無いことを
-      # 確かめたら continue-on-error を外し、必須チェックにする。
       - name: PHPUnit (Integration) 実行
         id: integration
-        continue-on-error: true
         run: |
           # 設定内のパスは設定ファイルの場所を基準に解決されるため、phpunit.xml と同じルート直下に作る
           # (使い捨ての runner 上でだけ作るファイルで、コミットはしない)

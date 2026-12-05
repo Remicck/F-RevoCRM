@@ -47,6 +47,10 @@
     "scripts": {
         "test": "phpunit",
         "test:integration": "phpunit --testsuite Integration",
+        "test:coverage": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d pcov.enabled=1 -d pcov.directory=. -d \"pcov.exclude=~/(vendor|libraries|tests|test)/~\" vendor/bin/phpunit --testsuite Unit --coverage-text --only-summary-for-coverage-text --coverage-clover tests/.phpunit.cache/clover.xml"
+        ],
         "cs-check": "php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff",
         "cs-fix": "php-cs-fixer fix --config=.php-cs-fixer.dist.php",
         "phpstan": "@php -d auto_prepend_file=phpstan-shim.php vendor/bin/phpstan analyse --memory-limit=2G --autoload-file=phpstan-autoload.php",

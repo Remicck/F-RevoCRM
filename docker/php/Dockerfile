@@ -37,6 +37,13 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-x
 RUN pecl install imap \
     && docker-php-ext-enable imap
 
+# Install pcov (PHPUnit のカバレッジ計測用)
+# 既定では無効にしておき、通常の動作を遅くしない。
+# 計測するときだけ `php -d pcov.enabled=1` で有効にする（composer test:coverage が付ける）。
+RUN pecl install pcov \
+    && docker-php-ext-enable pcov \
+    && echo "pcov.enabled=0" >> /usr/local/etc/php/conf.d/docker-php-ext-pcov.ini
+
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 

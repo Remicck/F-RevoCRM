@@ -30,11 +30,28 @@
         </testsuite>
     </testsuites>
     <source>
+        <!-- カバレッジの対象は本体のコード全体（composer test:coverage / CI の Unit ジョブで計測）。
+             外部ライブラリ（vendor/ libraries/）とテスト自身（tests/ test/）は含めない。
+             対象を絞ると、テストの無いファイルが率の分母から消えて実態より高く見えるため、
+             読み込まれていないファイルも 0% として数える（PHPUnit 既定の動作）。 -->
         <include>
-            <directory suffix=".php">modules/Inventory/actions</directory>
-            <directory suffix=".php">modules/PurchaseOrder/actions</directory>
-            <directory suffix=".php">modules/Users/actions</directory>
-            <directory suffix=".php">modules/Users/models</directory>
+            <directory suffix=".php">include</directory>
+            <directory suffix=".inc">include</directory>
+            <directory suffix=".php">includes</directory>
+            <directory suffix=".php">data</directory>
+            <directory suffix=".php">modules</directory>
+            <directory suffix=".inc">modules</directory>
+            <directory suffix=".php">cron</directory>
+            <directory suffix=".php">vtlib</directory>
         </include>
+        <!-- 本体に同梱した外部ライブラリと、ロジックの無い初期データは率をゆがめるため外す -->
+        <exclude>
+            <directory>modules/Settings/ExtensionStore/libraries</directory>
+            <directory>modules/MailManager/third-party</directory>
+            <directory>modules/Mobile/third-party</directory>
+            <file>modules/Contacts/contactSeedData.php</file>
+            <file>cron/class.phpmailer.php</file>
+            <file>cron/class.smtp.php</file>
+        </exclude>
     </source>
 </phpunit>

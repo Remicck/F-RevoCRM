@@ -33,8 +33,25 @@ Integration は `composer test:integration` で別に実行する。
 
 main 向けの Pull Request では GitHub Actions（`.github/workflows/phpunit.yml`）が同じテストを実行する。
 `tests/Unit` は DB を使わないため、CI では DB を立てずに `config.template.php` から生成した
-`config.inc.php`（接続情報はダミー）で実行している。DB を使う `tests/Integration` を追加する場合は、
-CI 側にも DB を用意するステップが必要になる。
+`config.inc.php`（接続情報はダミー）で実行している。`tests/Integration` は別のジョブ（integration）で、
+MySQL を立てて E2E と同じインストール済みの dump を入れ、テストファイルごとに別プロセスで実行する。
+どちらも必須のチェックで、失敗すると PR のチェックが落ちる。
+Integration は本体が出す PHP の警告が多いため、`failOnWarning` だけを外した設定で動かしている。
+
+## カバレッジ
+
+```bash
+composer test:coverage   # Unit のカバレッジ（行）。要約を表示し、tests/.phpunit.cache/clover.xml に書く
+php tests/coverage-summary.php   # clover から全体・ディレクトリ別の率を Markdown の表で出す
+```
+
+計測には pcov を使う。開発用コンテナ（`docker/php/Dockerfile`）には入れてあるが、通常の動作を
+遅くしないよう既定では無効（`pcov.enabled=0`）にしてあり、`composer test:coverage` が実行のときだけ有効にする。
+コンテナを作り直す前の古いイメージには pcov が無いため、`docker compose build php` してから使う。
+
+対象は `phpunit.xml` の `<source>`（include / includes / data / modules / cron / vtlib）。
+同梱の外部ライブラリ（vendor / libraries / third-party）とテスト自身は含めない。
+CI の Unit ジョブも同じ計測をして、ジョブのサマリに全体とディレクトリ別の率を出す（外部のサービスには送らない）。
 
 ## ディレクトリ構成
 
@@ -133,6 +150,11 @@ mysql -u <user> -p -e "CREATE DATABASE <db_name>_test DEFAULT CHARACTER SET utf8
 ```bash
 mysqldump -u <user> -p --single-transaction <db_name> | mysql -u <user> -p <db_name>_test
 ```
+
+開発DBを複製すると、別のブランチで登録したイベントハンドラ（`vtiger_eventhandlers` の行）が
+ファイルの無いまま残ることがある（例: `modules/Documents/handlers/FileFieldHandler.php`）。
+レコードを保存する結合テストは、`tests/Support/EventHandlerTestSupport.php` でファイルの無い
+ハンドラを使わないようにしている（DB は書き換えない）。保存を伴うテストを新しく書くときも呼ぶこと。
 
 ## テストの書き方
 
