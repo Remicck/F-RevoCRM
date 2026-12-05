@@ -53,7 +53,9 @@
         "cs-check": "php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff",
         "cs-fix": "php-cs-fixer fix --config=.php-cs-fixer.dist.php",
         "phpstan": "@php -d auto_prepend_file=phpstan-shim.php vendor/bin/phpstan analyse",
-        "pre-autoload-dump": "Google\\Task\\Composer::cleanup"
+        "pre-autoload-dump": "Google\\Task\\Composer::cleanup",
+        "post-install-cmd": "@php setup/composer/sync_tcpdf_fonts.php",
+        "post-update-cmd": "@php setup/composer/sync_tcpdf_fonts.php"
     },
     "extra": {
         "google/apiclient-services": [
