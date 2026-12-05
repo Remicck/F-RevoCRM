@@ -62,18 +62,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between string and \'delete\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between string and \'update\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method CRMEntity\\:\\:getSequnceNumber\\(\\) should return numeric\\-string but returns non\\-empty\\-string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,

@@ -1817,18 +1817,27 @@ class CRMEntity {
 			$ref_column = $this->db->query_result($result, $i, "ref_column");
 			$related_crm_ids = $this->db->query_result($result, $i, "related_crm_ids");
 
-			if (strtoupper((string)$action) == RB_RECORD_UPDATED) {
+			// 控えの action は RB_RECORD_UPDATED などの定数（小文字）のまま入っている
+			$action = strtolower((string)$action);
+			if ($action == RB_RECORD_UPDATED) {
 				$related_ids = explode(",", (string)$related_crm_ids);
 				if ($rel_table == 'vtiger_crmentity' && $rel_column == 'deleted') {
 					$sql = "UPDATE $rel_table set $rel_column = 0 WHERE $ref_column IN (" . generateQuestionMarks($related_ids) . ")";
 					$this->db->pquery($sql, array($related_ids));
+					// 削除の印は各モジュールの基本テーブルにもあるので合わせる（#899）
+					foreach ($related_ids as $related_id) {
+						$related_module = getSalesEntityType($related_id);
+						if (!empty($related_module)) {
+							self::updateBasicInformation($related_module, $related_id);
+						}
+					}
 				} else {
 					$sql = "UPDATE $rel_table set $rel_column = ? WHERE $rel_column = 0 AND $ref_column IN (" . generateQuestionMarks($related_ids) . ")";
 					$this->db->pquery($sql, array($record, $related_ids));
 				}
-			} elseif (strtoupper((string)$action) == RB_RECORD_DELETED) {
+			} elseif ($action == RB_RECORD_DELETED) {
 				if ($rel_table == 'vtiger_seproductsrel') {
-					$sql = "INSERT INTO $rel_table($rel_column, $ref_column, 'setype') VALUES (?,?,?)";
+					$sql = "INSERT INTO $rel_table($rel_column, $ref_column, setype) VALUES (?,?,?)";
 					$this->db->pquery($sql, array($record, $related_crm_ids, getSalesEntityType($related_crm_ids)));
 				} else {
 					$sql = "INSERT INTO $rel_table($rel_column, $ref_column) VALUES (?,?)";

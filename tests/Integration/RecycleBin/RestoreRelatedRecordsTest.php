@@ -160,9 +160,9 @@ final class RestoreRelatedRecordsTest extends TestCase
 
         $this->restore('Accounts', self::ACCOUNT_ID);
 
-        // 今の動作: 控えの action（小文字の 'update'）を大文字にして小文字の定数と比べていて、戻らない
-        $this->assertSame('1', $this->fetchValue('SELECT deleted FROM vtiger_crmentity WHERE crmid = ?', self::POTENTIAL_ID));
-        $this->assertSame('1', $this->fetchValue('SELECT deleted FROM vtiger_potential WHERE potentialid = ?', self::POTENTIAL_ID));
+        // vtiger_crmentity と基本テーブルの両方で削除の印を外す
+        $this->assertSame('0', $this->fetchValue('SELECT deleted FROM vtiger_crmentity WHERE crmid = ?', self::POTENTIAL_ID));
+        $this->assertSame('0', $this->fetchValue('SELECT deleted FROM vtiger_potential WHERE potentialid = ?', self::POTENTIAL_ID));
         // 控えは消える
         $this->assertNull($this->fetchValue('SELECT entityid FROM vtiger_relatedlists_rb WHERE entityid = ?', self::ACCOUNT_ID));
     }
@@ -179,8 +179,8 @@ final class RestoreRelatedRecordsTest extends TestCase
 
         $this->restore('Accounts', self::ACCOUNT_ID);
 
-        // 今の動作: 戻らない
-        $this->assertSame('0', $this->fetchValue('SELECT accountid FROM vtiger_contactdetails WHERE contactid = ?', self::CONTACT_ID));
+        // 戻した取引先を参照し直す
+        $this->assertSame((string) self::ACCOUNT_ID, $this->fetchValue('SELECT accountid FROM vtiger_contactdetails WHERE contactid = ?', self::CONTACT_ID));
     }
 
     public function test_削除した関連の行(): void
@@ -198,7 +198,8 @@ final class RestoreRelatedRecordsTest extends TestCase
 
         $this->restore('Products', self::PRODUCT_ID);
 
-        // 今の動作: 戻らない
-        $this->assertNull($this->fetchValue('SELECT crmid FROM vtiger_seproductsrel WHERE productid = ?', self::PRODUCT_ID));
+        // 関連の行を入れ直す（setype は関連先のモジュール）
+        $this->assertSame((string) self::CONTACT_ID, $this->fetchValue('SELECT crmid FROM vtiger_seproductsrel WHERE productid = ?', self::PRODUCT_ID));
+        $this->assertSame('Contacts', $this->fetchValue('SELECT setype FROM vtiger_seproductsrel WHERE productid = ?', self::PRODUCT_ID));
     }
 }
