@@ -82,8 +82,6 @@ final class HistoryTest extends TestCase
         require_once $root . '/include/Webservices/WebServiceError.php';
         require_once $root . '/include/Webservices/WebServiceErrorCode.php';
         require_once $root . '/modules/ModTracker/ModTracker.php';
-        // モジュール名の推定（Mobile_WS_Utils）は Mobile の Web サービスが先に読み込んでいる前提で動いている
-        require_once $root . '/modules/Mobile/api/ws/Utils.php';
         require_once $root . '/include/Webservices/History.php';
 
         try {

@@ -42,7 +42,7 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 
 - **JSON を返すエンドポイントは `modules/<Module>/apis/` に置く**（標準。`modules/Vtiger/apis` が基準）。
 - **`apis` は JSON のみを返す。HTML を返すことは許容しない。**
-- 一部モジュールに単数形 `api/`（例: `modules/Mobile/api`, `modules/WSAPP/api`）が残るが、新規は `apis/` に寄せる。
+- 一部モジュールに単数形 `api/`（例: `modules/WSAPP/api`）が残るが、新規は `apis/` に寄せる。
 
 ### Web コンポーネント（`assets/react-web-components/`）
 

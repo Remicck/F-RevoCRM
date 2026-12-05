@@ -36,7 +36,7 @@ function vtws_history($element, $user) {
 
 	// Pre-condition check
 	if (empty($moduleName)) {
-		$moduleName = Mobile_WS_Utils::detectModulenameFromRecordId($record);
+		$moduleName = vtws_history_detectModuleNameFromRecordId($record);
 	}
 
 	if (!$acrossAllModule && !ModTracker::isTrackingEnabledForModule($moduleName)) {
@@ -200,4 +200,22 @@ function vtws_history_entityIdHelper($moduleName, $id) {
 		$wsEntityIdCache[$moduleName][$id] = vtws_getWebserviceEntityId($moduleName, $id);
 	}
 	return $wsEntityIdCache[$moduleName][$id];
+}
+
+/**
+ * Web サービスのレコード ID（<エンティティ ID>x<レコード ID>）からモジュール名を求める。
+ * エンティティ ID が vtiger_ws_entity に無ければ false を返す。
+ * （旧 modules/Mobile の Mobile_WS_Utils::detectModulenameFromRecordId() から移した）
+ *
+ * @param string $wsrecordid
+ * @return string|false
+ */
+function vtws_history_detectModuleNameFromRecordId($wsrecordid) {
+	global $adb;
+	$idComponents = vtws_getIdComponents($wsrecordid);
+	$result = $adb->pquery("SELECT name FROM vtiger_ws_entity WHERE id=?", array($idComponents[0]));
+	if($result && $adb->num_rows($result)) {
+		return $adb->query_result($result, 0, 'name');
+	}
+	return false;
 }
