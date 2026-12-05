@@ -523,12 +523,16 @@ function updateInventoryProductRel($entity) {
 	}
 
 	$statusChanged = false;
+	$oldEntity = null;
 	$vtEntityDelta = new VTEntityDelta ();
-	$oldEntity = $vtEntityDelta->getOldValue($moduleName, $entity_id, $statusFieldName);
 	$recordDetails = $entity->getData();
 	// 状態の項目が無いモジュール（項目名が null）や値が無いときは null（未定義の要素を読んだときと同じ値）
-	$recordStatusValue = $recordDetails[$statusFieldName] ?? null;
-	$statusChanged = $vtEntityDelta->hasChanged($moduleName, $entity_id, $statusFieldName);
+	$recordStatusValue = $statusFieldName !== null ? ($recordDetails[$statusFieldName] ?? null) : null;
+	// 状態の項目が無いモジュール（SalesOrder・PurchaseOrder）は、状態の変更を調べない
+	if ($statusFieldName !== null) {
+		$oldEntity = $vtEntityDelta->getOldValue($moduleName, $entity_id, $statusFieldName);
+		$statusChanged = $vtEntityDelta->hasChanged($moduleName, $entity_id, $statusFieldName);
+	}
 	if($statusChanged && $moduleName === 'Invoice') {
 		if($recordStatusValue == $statusFieldValue) {
 			$adb->pquery("UPDATE vtiger_inventoryproductrel SET incrementondel=0 WHERE id=?",array($entity_id));
