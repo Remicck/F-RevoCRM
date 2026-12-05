@@ -63,3 +63,5 @@ parameters:
         # セッションのテスト（tests/Unit/Session）が参照するクラス
         - include/Webservices/SessionManager.php
         - include/Webservices/WebServiceError.php
+        # DB のスキーマの ALTER TABLE の取り出しのテスト（tests/Unit/Database）が参照するクラス
+        - include/database/SchemaAlterTables.php

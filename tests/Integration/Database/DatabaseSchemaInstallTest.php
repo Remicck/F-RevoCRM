@@ -21,8 +21,8 @@ use PHPUnit\Framework\TestCase;
  * 結果を固定する。
  *
  * createTables() は ADOdb の XML スキーマ（adoSchema）で schema/DatabaseSchema.xml を読み、
- * テーブルを作る。<table alter="true"> の <constraint>（外部キー）は、vtiger が ADOdb に手を入れて
- * 後から ALTER TABLE で足している。1 つのテーブルに <constraint> が複数あると、最後の 1 つだけが
+ * テーブルを作る。<table alter="true"> の <constraint>（外部キー）は、以前は vtiger が ADOdb に手を入れて
+ * ALTER TABLE で足していた。今は include/database/SchemaAlterTables.php が同じ SQL を作り、全テーブルを作った後に流す。1 つのテーブルに <constraint> が複数あると、最後の 1 つだけが
  * 足される（DatabaseSchema.xml の 202 個のうち 132 個。今の動作として期待値に含めている）。ADOdb を入れ替えても同じテーブル（列・索引・外部キー・
  * エンジン・文字セット）ができることを確かめる。
  *
@@ -88,7 +88,7 @@ final class DatabaseSchemaInstallTest extends TestCase
     {
         $db = $this->connectSchemaDb();
 
-        // 同梱の ADOdb（5.21 系に vtiger が手を入れたもの）は、PHP 8 で XML の読み込みのたびに
+        // 以前同梱していた ADOdb（5.21 系に vtiger が手を入れたもの）は、PHP 8 で XML の読み込みのたびに
         // 「参照で渡すべき引数」の警告を出す。結果には関係しないため、ここでは数えるだけにする
         $warnings = 0;
         set_error_handler(static function () use (&$warnings): bool {

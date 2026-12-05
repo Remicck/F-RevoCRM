@@ -14,7 +14,8 @@
  ********************************************************************************/
 
 require_once 'include/logging.php';
-require_once 'libraries/adodb_vtigerfix/adodb.inc.php';
+// ADOdb は composer の adodb/adodb-php を使う（以前は libraries/adodb_vtigerfix に同梱していた）
+require_once dirname(__DIR__, 2) . '/vendor/adodb/adodb-php/adodb.inc.php';
 
 $log = Logger::getLogger('VT');
 $logsqltm = Logger::getLogger('SQLTIME');
@@ -823,6 +824,12 @@ class PearDatabase{
 		}
 
 		$this->database = ADONewConnection($this->dbType);
+		if ($this->dbType == 'mysqli') {
+			// ADOdb 5.22 の mysqli ドライバは、パラメータ付きの SQL をサーバー側のプリペアドステートメントで
+			// 流す（値の型が数値になる、文字列の中の ? の扱いが変わる、など）。以前の ADOdb と同じく、
+			// ? を値で置き換えた SQL の文字列を流すようにする
+			$this->database->doNotUseBoundVariables = true;
+		}
 	
 		// Setting client flag for Import csv to database(LOAD DATA LOCAL INFILE.....)
 		if ($this->database->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
@@ -935,14 +942,21 @@ class PearDatabase{
 		$this->checkConnection();
 		$db = $this->database;
 
-		require_once 'libraries/adodb_vtigerfix/adodb-xmlschema.inc.php';
+		require_once dirname(__DIR__, 2) . '/vendor/adodb/adodb-php/adodb-xmlschema.inc.php';
+		require_once dirname(__DIR__) . '/database/SchemaAlterTables.php';
 		$schema = new adoSchema( $db );
 		
 		//Debug Adodb XML Schema
 		$schema->XMLS_DEBUG = TRUE;
 		//Debug Adodb
 		$schema->debug = true;
-		$sql = $schema->ParseSchema( $schemaFile );
+		// <table alter="true"> は ADOdb が扱えないため外し、外部キーなどの ALTER TABLE は
+		// テーブルを全部作った後に流す（以前は ADOdb に手を入れて同じ SQL を作っていた）
+		$alterTables = SchemaAlterTables::fromFile($schemaFile);
+		$sql = $schema->ParseSchemaString( $alterTables->getSchemaWithoutAlterTables() );
+		if (is_array($sql)) {
+			$sql = array_merge($sql, $alterTables->getAlterSql());
+		}
 
 		$this->println("--------------Starting the table creation------------------");
 		$result = $schema->ExecuteSchema( $sql, $this->continueInstallOnError );

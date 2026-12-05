@@ -143,7 +143,7 @@ class Migration20260917072813_ConvertAllTablesToUtf8mb4 extends FRMigrationClass
      * 失敗しても構わない SQL を実行する。
      *
      * ADOdb は StartTrans() の間、失敗したクエリを見つけると _transOK を落とす
-     * （libraries/adodb_vtigerfix/adodb.inc.php の ADODB_TransMonitor）。
+     * （vendor/adodb/adodb-php/adodb.inc.php の ADODB_TransMonitor）。
      * FRMigrationClass::execute() はその印を見て「SQL エラーが起きた」と判断するため、
      * 呼び出し側で失敗を握り潰しても、マイグレーション全体が失敗扱いになってしまう。
      * ADOdb 自身が GenID() で使っているのと同じ方法で、監視を一時的に外す。
