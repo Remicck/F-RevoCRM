@@ -1070,58 +1070,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property vt_DateTime\\:\\:\\$min\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between 24 and string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\-" between string and string results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access property \\$ts on vt_DateTime\\|null\\.$#',
 	'identifier' => 'property.nonObject',
 	'count' => 4,
 	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getCalendarViewSecurityParameter not found\\.$#',
-	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$end_timestamp might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$start_timestamp might not be defined\\.$#',
-	'identifier' => 'variable.undefined',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Calendar/Appointment.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$userid of method Appointment\\:\\:readAppointment\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Static call to instance method Appointment\\:\\:readAppointment\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/Calendar.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\+" between string and float results in an error\\.$#',
