@@ -59,16 +59,6 @@ class EmailTemplates_Record_Model extends Vtiger_Record_Model {
 	}
 	
 	/**
-	 * Function to get the Email Template Record
-	 * @param mixed $record
-	 * @return mixed
-	 */
-	
-	public function getTemplateData($record){
-		return $this->getModule()->getTemplateData($record);
-	}
-	
-	/**
 	 * Function to get the Detail View url for the record
 	 * @return string - Record Detail View Url
 	 */

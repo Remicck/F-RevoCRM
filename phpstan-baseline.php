@@ -1136,12 +1136,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Documents/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/EmailTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Strict comparison using \\!\\=\\= between string and \\-1 will always evaluate to true\\.$#',
 	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
@@ -1548,18 +1542,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/ModTracker/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PDFTemplates/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Portal_List_View\\:\\:getQuery\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Portal/views/List.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityvalues of function vtws_convertPotential expects array\\{potentialId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, entities\\: array\\<string, array\\{create\\: bool, name\\: string, source\\?\\: string\\}\\>\\}, array\\{assignedTo\\: string, potentialId\\: string, entities\\?\\: array\\{Project\\: non\\-empty\\-array\\}\\} given\\.$#',

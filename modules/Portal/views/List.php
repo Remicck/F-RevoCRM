@@ -168,19 +168,6 @@ class Portal_List_View extends Vtiger_Index_View {
 	}
 
 	/**
-	 * @return string|null 件数
-	 */
-	function getRecordsCount(Vtiger_Request $request) {
-		$db = PearDatabase::getInstance();
-		$listQuery = $this->getQuery();
-		$queryParts = explode('FROM', $listQuery);
-		$query = 'SELECT COUNT(*) AS count FROM '.$queryParts[1];
-		$result = $db->pquery($query, array());
-
-		return $db->query_result($result, 0, 'count');
-	}
-
-	/**
 	 * @return array<int|string, Vtiger_CssScript_Model>
 	 */
 	public function getHeaderCss(Vtiger_Request $request) {
