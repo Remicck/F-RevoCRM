@@ -65,3 +65,5 @@ parameters:
         - include/Webservices/WebServiceError.php
         # DB のスキーマの ALTER TABLE の取り出しのテスト（tests/Unit/Database）が参照するクラス
         - include/database/SchemaAlterTables.php
+        # PDF の文字の取り出しのテスト（tests/Unit/Documents）が参照するクラス
+        - modules/Documents/utils/TextExtractor.php
