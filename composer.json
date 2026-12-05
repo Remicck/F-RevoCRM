@@ -21,7 +21,7 @@
         "ezyang/htmlpurifier": "^4.19.1",
         "tecnickcom/tcpdf": "^6.11.4",
         "monolog/monolog": "^3.13",
-        "pragmarx/google2fa": "^8.0",
+        "pragmarx/google2fa": "^9.1",
         "web-auth/webauthn-lib": "^5.3.18",
         "nyholm/psr7": "^1.8.3",
         "nyholm/psr7-server": "^1.1",

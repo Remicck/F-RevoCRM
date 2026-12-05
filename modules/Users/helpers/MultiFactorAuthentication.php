@@ -41,7 +41,8 @@ class Users_MultiFactorAuthentication_Helper {
             if( $type == "totp" )
             {
                 $google2fa = new Google2FA;
-                $totp_secret = $google2fa->generateSecretKey();
+                // google2fa 9 から既定の長さが 32 文字になったため、以前と同じ 16 文字を指定する
+                $totp_secret = $google2fa->generateSecretKey(16);
                 return $totp_secret;
             } 
         } catch(Exception $e) {
