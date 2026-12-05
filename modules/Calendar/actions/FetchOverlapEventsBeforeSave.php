@@ -253,8 +253,8 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 			if($repeatMonth === 'date') {
 				$repeatMonthDate                   = $request->get('repeatMonth_date');
 				$recurringData['repeatmonth_date'] = empty($repeatMonthDate) 
-												   ? $repeatMonthDate 
-												   : 1;
+												   ? 1 
+												   : $repeatMonthDate;
 			}
 			
 			if($repeatMonth === 'day') {

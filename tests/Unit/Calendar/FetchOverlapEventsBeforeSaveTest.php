@@ -81,7 +81,7 @@ final class FetchOverlapEventsBeforeSaveTest extends TestCase
             'repeatMonth_date' => '15',
         ]));
 
-        // 今の動作: 入力した日（15 日）が空でないと 1 日に置き換えられ、2 回目以降が毎月 1 日になる
-        $this->assertSame(['2026-01-05', '2026-02-01', '2026-03-01', '2026-04-01'], $dates);
+        // 開始日の後は、入力した日（15 日）ごとに繰り返す（保存時に作る各回と同じ）
+        $this->assertSame(['2026-01-05', '2026-01-15', '2026-02-15', '2026-03-15', '2026-04-15'], $dates);
     }
 }
