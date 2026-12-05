@@ -2216,12 +2216,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Static call to instance method Settings_EmailTemplates_Module_Model\\:\\:getAll\\(\\)\\.$#',
-	'identifier' => 'method.staticCall',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/EmailTemplates/views/List.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_ExtensionStore_Extension_Model\\:\\:unsetPassword\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
