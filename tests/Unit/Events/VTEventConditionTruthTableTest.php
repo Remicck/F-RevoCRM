@@ -25,8 +25,9 @@ use VTEventCondition;
  * 登録される。書き方は 2 つだけ:
  *   項目名 == '文字列'
  *   項目名 in ['文字列', '文字列', ...]
- * 今は ANTLR 3 で作った字句解析・構文解析（VTEventConditionParserLexer / Parser と libraries/antlr）で読む。
- * 置き換えても同じ結果になることを確かめるための表。
+ * もとは ANTLR 3 で作った字句解析・構文解析（VTEventConditionParserLexer / Parser と libraries/antlr）で読んでいた。
+ * 手書きの VTEventConditionParser に置き換えても同じ結果になることを確かめるための表。
+ * 読めない条件の例外（種類・メッセージ）も、もとの実装と同じにしてある（メッセージの中のパスも、もとのファイルのまま）。
  *
  * 判定は緩い比較（== と in_array の第 3 引数なし）。値は配列ならキー、オブジェクトなら get<項目名>() で読む。
  * 読み込み・評価のあいだに出る警告と出力は集め、結果・例外と合わせて固定する。
@@ -43,11 +44,6 @@ final class VTEventConditionTruthTableTest extends TestCase
     {
         $root = dirname(__DIR__, 3);
         require_once $root . '/include/events/include.inc';
-        // 字句解析器は DFA の表をファイルのトップレベルの変数に作り、global で読む。
-        // テストではファイルを関数の中で読むため、グローバルに置き直す。
-        if (!isset($GLOBALS['VTEventConditionParserLexer_DFA9'])) {
-            $GLOBALS['VTEventConditionParserLexer_DFA9'] = \VTEventConditionParserLexer_DFA9_static();
-        }
     }
 
     /**
