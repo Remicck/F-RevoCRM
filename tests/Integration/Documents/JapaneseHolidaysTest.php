@@ -4,6 +4,7 @@ namespace Tests\Integration\Documents;
 
 use Exception;
 use FR_JapaneseHolidays;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\DocumentsTestCase;
 
 require_once dirname(__DIR__, 3) . '/tests/Support/DocumentsTestCase.php';
@@ -138,9 +139,7 @@ final class JapaneseHolidaysTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 無視する行
-     */
+    #[DataProvider('無視する行')]
     public function test_読み飛ばすべき行は解析結果に含めない(string $body, int $expected): void
     {
         $parsed = FR_JapaneseHolidays::parseOfficialCsv(self::CSV_HEADER . $body);
@@ -220,9 +219,7 @@ final class JapaneseHolidaysTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 解析できないCSV
-     */
+    #[DataProvider('解析できないCSV')]
     public function test_解析できないCSVは例外にする(string $csv): void
     {
         // 形式不正は InvalidArgumentException ではなく Exception で返る
