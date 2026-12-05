@@ -53,3 +53,5 @@ parameters:
         - modules/Google/models/Calendar.php
         - modules/WSAPP/synclib/models/BaseModel.php
         - modules/WSAPP/synclib/models/SyncRecordModel.php
+        # Web サービスの更新履歴のテスト（tests/Integration/Webservices）が参照する関数
+        - include/Webservices/History.php
