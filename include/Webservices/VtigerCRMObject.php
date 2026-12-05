@@ -255,7 +255,8 @@ class VtigerCRMObject{
 	}
 	
 	/**
-	 * @return array<string, mixed>
+	 * 読み込んだレコードの項目の値（CRMEntity::$column_fields。retrieve_entity_info() の後は TrackableObject）
+	 * @return TrackableObject|array<string, mixed>
 	 */
 	public function getFields(){
 		return $this->instance->column_fields;

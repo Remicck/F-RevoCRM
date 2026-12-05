@@ -268,8 +268,19 @@ class Calendar_FetchOverlapEventsBeforeSave_Action extends Vtiger_BasicAjax_Acti
 					5 => 'fri_flag',
 					6 => 'sat_flag'
 				];
-				if(isset($weeks[$recurringData['repeatmonth_daytype']])) {
-					$recurringData[$weeks[$recurringData['repeatmonth_daytype']]] = true;
+				// 配列のキーとして探すときと同じ変換をする（null は ''、真偽値・小数は整数。配列などは isset() と同じ TypeError）
+				$dayType = $recurringData['repeatmonth_daytype'];
+				if (is_int($dayType) || is_string($dayType)) {
+					$dayKey = $dayType;
+				} elseif (is_bool($dayType) || is_float($dayType)) {
+					$dayKey = (int) $dayType;
+				} elseif ($dayType === null) {
+					$dayKey = '';
+				} else {
+					throw new TypeError('Cannot access offset of type ' . get_debug_type($dayType) . ' in isset or empty');
+				}
+				if(isset($weeks[$dayKey])) {
+					$recurringData[$weeks[$dayKey]] = true;
 				}
 			}
 		}

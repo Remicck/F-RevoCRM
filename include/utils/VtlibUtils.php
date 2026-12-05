@@ -721,7 +721,12 @@ function vtlib_purify($input, $ignore = false) {
 
 	$encryptInput = null;
     if (!is_array($input)) {
-        $encryptInput = hash('sha256',$input);
+        if ($input !== null && !is_scalar($input) && !($input instanceof Stringable)) {
+            // hash() に渡したときと同じく、文字列にできない値は止める
+            throw new TypeError('hash(): Argument #2 ($data) must be of type string, '.get_debug_type($input).' given');
+        }
+        // null は hash() でも空文字として扱われる
+        $encryptInput = hash('sha256', (string)$input);
         if (array_key_exists($encryptInput, $purified_cache)) {
             $value = $purified_cache[$encryptInput];
             //to escape cleaning up again
@@ -777,7 +782,11 @@ function vtlib_purify($input, $ignore = false) {
 	}
 
 	if ($value && !is_array($value)) {
-		$value = str_replace('&amp;', '&', $value);
+		if (!is_scalar($value) && !($value instanceof Stringable)) {
+			// str_replace() に渡したときと同じく、文字列にできない値は止める
+			throw new TypeError('str_replace(): Argument #3 ($subject) must be of type array|string, '.get_debug_type($value).' given');
+		}
+		$value = str_replace('&amp;', '&', (string)$value);
 	}
     return $value;
 }

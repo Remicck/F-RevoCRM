@@ -393,9 +393,11 @@ class WebserviceField{
 		foreach ($tableFields as $fieldName => $dbField) {
 			if(strcmp($fieldName,$this->getColumnName())===0){
 				$this->setNullable(!$dbField->not_null);
-				if($dbField->has_default === true && !$this->explicitDefaultValue){
+				// バイナリの列には has_default が無い（未定義のときは null と同じく既定値なしとして扱う）。
+				// has_default が true の列には default_value が必ずある
+				if(isset($dbField->has_default) && $dbField->has_default === true && !$this->explicitDefaultValue){
 					$this->defaultValuePresent = $dbField->has_default;
-					$this->setDefault($dbField->default_value);
+					$this->setDefault($dbField->default_value ?? null);
 				}
 			}
 		}

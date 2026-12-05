@@ -478,12 +478,13 @@ class FR_BusinessDay {
 
     /**
      * 未入力とみなす値かどうか（空文字・null・ゼロ日付）
+     * 呼び出し元（toTimestamp）は文字列か null を渡す（false が来ても (string) で空文字になり、同じく未入力になる）
      *
-     * @param mixed $date
+     * @param string|null $date
      * @return bool
      */
     private static function isEmptyDate($date) {
-        if ($date === null || $date === false || $date === '') {
+        if ($date === null || $date === '') {
             return true;
         }
         $value = trim((string) $date);

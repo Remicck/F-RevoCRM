@@ -166,7 +166,7 @@ function getFullNameFromQResult($result, $row_count, $module) {
 
 /**
  * @param string $module
- * @param array<string, mixed> $fieldValues
+ * @param array<string, mixed>|TrackableObject $fieldValues 項目名 => 値（VTEntityData::getData() の TrackableObject も来る。添字で読むだけなので ArrayAccess で同じに動く）
  * @return string
  */
 function getFullNameFromArray($module, $fieldValues) {

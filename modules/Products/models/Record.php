@@ -222,6 +222,7 @@ class Products_Record_Model extends Vtiger_Record_Model {
 		$productDetails[1]['final_details'] = $finalDetails;
 
 		for ($i=1; $i<=php7_count($productDetails); $i++) {
+			/** @var string $productId getAssociatedProducts() が入れた製品 ID（vtiger_inventoryproductrel.productid） */
 			$productId = $productDetails[$i]['hdnProductId'.$i];
 			$productPrices = $moduleModel->getPricesForProducts($userCurrencyId, array($productId), $this->getModuleName());
 			$productDetails[$i]['listPrice'.$i] = number_format($productPrices[$productId], $numOfCurrencyDecimals,'.','');

@@ -131,6 +131,8 @@ class EmailTemplate {
 
 		$tableList = array();
 		$columnList = array();
+		// 列名 => 項目名（下で列ごとに値を引くときに使う）
+		$columnFieldNames = array();
 		$allColumnList = $meta->getUserAccessibleColumns();
 		$fieldList = array();
 
@@ -140,7 +142,12 @@ class EmailTemplate {
 		if (!empty($variableList) && (php7_count($variableList) > 0)) {
 			foreach ($variableList as $column) {
 				if (in_array($column, $allColumnList)) {
-					$fieldList[] = array_search($column, $fieldColumnMapping);
+					// getUserAccessibleColumns() は getFieldColumnMapping() と同じ項目の列から作るので、項目名は必ず見つかる
+					$fieldNameOfColumn = array_search($column, $fieldColumnMapping);
+					if ($fieldNameOfColumn !== false) {
+						$fieldList[] = $fieldNameOfColumn;
+						$columnFieldNames[$column] = $fieldNameOfColumn;
+					}
 					$columnList[] = $column;
 				}
 			}
@@ -315,7 +322,7 @@ s								 */
 				if (!$this->isProcessingReferenceField($params)) {
 					foreach ($columnList as $column) {
 						$needle = '$' . strtolower($this->module) . "-$column$";
-						$replaceValue = $values[array_search($column, $fieldColumnMapping)];
+						$replaceValue = $values[$columnFieldNames[$column]];
 						if($this->removeTags){
 							$encodedValue = json_encode($replaceValue, JSON_UNESCAPED_UNICODE);
 							$replaceValue = substr((string)$encodedValue, 1, -1);
@@ -329,14 +336,14 @@ s								 */
 						$needle = '$' . strtolower($this->module) . '-' . $parentFieldColumnMapping[$params['field']] . ':' . $column . '$';
 						//mergeing all multi reference fields with their respective values.
 						if ($this->module == 'Events' && $referenceColumn == 'contactid') {
-							$multiRefValues = $this->multiRefValues[array_search($column, $fieldColumnMapping)] ?? null;
+							$multiRefValues = $this->multiRefValues[$columnFieldNames[$column]] ?? null;
 							if (is_array($multiRefValues)) {
-								$replacer = implode(',', $this->multiRefValues[array_search($column, $fieldColumnMapping)]);
+								$replacer = implode(',', $this->multiRefValues[$columnFieldNames[$column]]);
 							} else {
 								$replacer = '';
 							}
 						} else {
-							$replacer = $values[array_search($column, $fieldColumnMapping)];
+							$replacer = $values[$columnFieldNames[$column]];
 						}
 						if($this->removeTags){
 							$encodedValue = json_encode($replacer, JSON_UNESCAPED_UNICODE);

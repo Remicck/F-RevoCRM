@@ -534,6 +534,10 @@ function getAssociatedProducts($module, $focus, $seid = '', $refModuleName = fal
 			if (!is_array($existingCompounds)) {
 				$existingCompounds = array();
 			}
+			if (!is_array($compoundOn)) {
+				// compoundon 列は税 ID の一覧の JSON。配列でないときは array_merge() と同じ TypeError にする
+				throw new TypeError('array_merge(): Argument #2 must be of type array, '.get_debug_type($compoundOn).' given');
+			}
 			$compoundOn = array_unique(array_merge($existingCompounds, $compoundOn));
 			$taxDetails[$taxId]['compoundon'] = $compoundOn;
 

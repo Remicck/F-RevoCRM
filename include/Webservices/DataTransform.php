@@ -78,7 +78,7 @@
 		}
 
 		/**
-		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
+		 * @param array<int|string, mixed>|TrackableObject $row DB の行（列番号のキーを含むことがある）、または CRMEntity::$column_fields（添字で読むだけ）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */
@@ -217,7 +217,7 @@
 		}
 
 		/**
-		 * @param array<int|string, mixed> $row DB の行（列番号のキーを含むことがある）
+		 * @param array<int|string, mixed>|TrackableObject $row DB の行（列番号のキーを含むことがある）、または CRMEntity::$column_fields（添字で読むだけ）
 		 * @param EntityMeta $meta
 		 * @return array<string, mixed>
 		 */

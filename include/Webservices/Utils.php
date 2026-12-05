@@ -87,7 +87,8 @@ function vtws_getVtigerVersion(){
 }
 
 /**
- * @param int|string $moduleId
+ * @param int|string|null $moduleId タブ ID。null のとき（VtigerCRMObjectMeta::getTabId() が見つけられないとき）も、
+ *                                  getTabname() は null を返し、共有の設定は一致しない（未定義のキーの null）ものとして続ける
  * @param Users $user
  * @return list<array{id: int|string, name: string}>
  */
@@ -592,7 +593,7 @@ function vtws_addWebserviceOperationParam($operationId,$paramName,$paramType,$se
  *
  * @global PearDatabase $adb
  * @global <type> $log
- * @param string $name
+ * @param string|false|null $name null・false や登録の無い名前は VtigerWebserviceObject::fromName() が WebServiceException を投げる
  * @param Users|Users_Record_Model $user
  * @return WebserviceEntityOperation
  */

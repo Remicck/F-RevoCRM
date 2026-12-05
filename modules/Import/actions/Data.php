@@ -674,8 +674,16 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				if (empty($ownerId) && isset($defaultFieldValues[$fieldName])) {
 					$ownerId = $defaultFieldValues[$fieldName];
 				}
+				// 担当の確認は ID を配列のキーとして探すので、キーにするときと同じ変換をする（既定値は JSON の値なので真偽値・数値もありうる）
+				// 空のときは下で確認を呼ばない
+				$assignToId = empty($ownerId) ? '' : $ownerId;
+				if (is_bool($assignToId) || is_float($assignToId)) {
+					$assignToId = (int) $assignToId;
+				} elseif (!is_int($assignToId) && !is_string($assignToId)) {
+					throw new TypeError('Cannot access offset of type ' . get_debug_type($assignToId) . ' on array');
+				}
 				if (empty($ownerId) ||
-						!Import_Utils_Helper::hasAssignPrivilege($moduleName, $ownerId)) {
+						!Import_Utils_Helper::hasAssignPrivilege($moduleName, $assignToId)) {
 					$ownerId = $this->user->id;
 				}
 				$fieldData[$fieldName] = $ownerId;

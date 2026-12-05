@@ -1110,7 +1110,7 @@ function getUserModuleSharingObjects($module,$userid,$def_org_share,$current_use
   * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>} $mod_share_read_per -- Sharing Module Read Permission array:: Type array
   * @param array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>} $mod_share_write_per -- Sharing Module Write Permission array:: Type array
   * @returns $related_mod_sharing_permission; -- array which contains the id of roles,group and users related module data to be shared 
-  * @return array{read: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}, write: array{ROLE: array<string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}}
+  * @return array{read: array{ROLE: array<int|string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}, write: array{ROLE: array<int|string, array<int|string, int|string>>, GROUP: array<int|string, array<int|string, int|string>>}} ROLE のキーは共有ルールのメンバーの ID（ロール ID）
  */
 function getRelatedModuleSharingArray($par_mod,$share_mod,$mod_sharingrule_members,$mod_share_read_per,$mod_share_write_per,$def_org_share)
 {

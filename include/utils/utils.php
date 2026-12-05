@@ -933,6 +933,10 @@ function getParentRecordOwner($tabid,$parModId,$record_id)
 	$parentTabName=getTabname($parModId);
 	$relTabName=getTabname($tabid);
 	$fn_name="get".$relTabName."Related".$parentTabName;
+	if (!is_callable($fn_name)) {
+		// 関数が無いときは、呼び出したときと同じ Error で止める
+		throw new Error('Call to undefined function '.$fn_name.'()');
+	}
 	$ent_id=$fn_name($record_id);
 	if($ent_id != '')
         {

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Webservices;
 
+use ADOFieldObject;
 use PearDatabase;
 use PHPUnit\Framework\TestCase;
 use ReflectionProperty;
@@ -116,6 +117,63 @@ final class WebservicesUtilsTest extends TestCase
 
         $this->assertTrue($field->hasDefault());
         $this->assertSame('abc', $field->getDefault());
+    }
+
+    /**
+     * MetaColumns() が返す列の情報を作る（not_null などは ADODB_mysqli::MetaColumns() と同じく動的に足す）。
+     *
+     * @param array<string, bool|string> $properties
+     */
+    private static function column(string $name, array $properties): ADOFieldObject
+    {
+        // MetaColumns() と同じく宣言の無いプロパティを足すため、動的プロパティを許す子クラスで作る
+        $column = new #[\AllowDynamicProperties] class () extends ADOFieldObject {
+        };
+        $column->name = $name;
+        foreach ($properties as $property => $value) {
+            $column->{$property} = $value;
+        }
+
+        return $column;
+    }
+
+    /**
+     * @param array<string, bool|string> $properties
+     */
+    private static function useColumn(array $properties): void
+    {
+        (new ReflectionProperty(WebserviceField::class, 'tableMeta'))->setValue(null, [
+            'vtiger_account' => ['accountname' => self::column('accountname', $properties)],
+        ]);
+    }
+
+    public function test_列の既定値があれば列の情報から既定値を読む(): void
+    {
+        self::useColumn(['not_null' => true, 'binary' => false, 'has_default' => true, 'default_value' => 'xyz']);
+        $field = self::field();
+
+        $this->assertTrue($field->hasDefault());
+        $this->assertSame('xyz', $field->getDefault());
+        $this->assertFalse($field->isNullable());
+    }
+
+    public function test_列の既定値が無ければ既定値なし(): void
+    {
+        self::useColumn(['not_null' => false, 'binary' => false, 'has_default' => false]);
+        $field = self::field();
+
+        $this->assertFalse($field->hasDefault());
+        $this->assertTrue($field->isNullable());
+    }
+
+    public function test_バイナリの列はhas_defaultが無く既定値なしとして扱う(): void
+    {
+        // ADODB_mysqli::MetaColumns() はバイナリの列に has_default を足さない
+        self::useColumn(['not_null' => false, 'binary' => true]);
+        $field = self::field();
+
+        $this->assertFalse($field->hasDefault());
+        $this->assertTrue($field->isNullable());
     }
 
     public function test_データ型はuitypeの表を優先しなければtypeofdataから決める(): void

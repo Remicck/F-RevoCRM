@@ -107,6 +107,7 @@
 				foreach($modelColumnRight as $label => $value) {
 					if(is_array($value)) {
 						$pdf->SetFont('ume-tgo4', '');
+						/** @var array<string, string> $value 右の列で配列なのは日付（SalesOrderPDFController::buildHeaderModelColumnRight() が formatDate() の値を入れる） */
 						foreach($value as $l => $v) {
 							$pdf->MultiCell($headerColumnWidth-$offsetX, 7, sprintf('%s: %s', $l, $v), 1, 'C', 0, 1,
 								$headerFrame->x+$headerColumnWidth*2.0+$offsetX, $pdf->GetY()+$offsetY);

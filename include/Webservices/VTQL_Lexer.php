@@ -292,7 +292,7 @@ return $this->token."";
         do {
             if (preg_match($yy_global_pattern, substr($this->data, $this->index), $yymatches)) {
                 $yysubmatches = $yymatches;
-                $yymatches = array_filter($yymatches, 'strlen'); // remove empty sub-patterns
+                $yymatches = array_filter($yymatches, static function ($match) { return (bool) strlen($match); }); // remove empty sub-patterns
                 if (!php7_count($yymatches)) {
                     throw new Exception('Error: lexing failed because a rule matched' .
                         'an empty string.  Input "' . substr($this->data,
@@ -338,7 +338,7 @@ return $this->token."";
                         }
                         if (preg_match($yy_yymore_patterns[$this->token],
                               substr($this->data, $this->index), $yymatches)) {
-                            $yymatches = array_filter($yymatches, 'strlen'); // remove empty sub-patterns
+                            $yymatches = array_filter($yymatches, static function ($match) { return (bool) strlen($match); }); // remove empty sub-patterns
                             next($yymatches); // skip global match
                             $this->token = key($yymatches); // token number
                             $this->value = current($yymatches); // token value

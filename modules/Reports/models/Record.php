@@ -16,7 +16,7 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
 	/** @var mixed */
 	public $members;
-	/** @var Vtiger_Report_Model */
+	/** @var Reports 保存の画面（actions/Save.php・ChartSave.php）は Reports を入れる。それ以外は getInstanceById() などで Vtiger_Report_Model を入れる */
 	public $report;
 	/** @var ReportRun */
 	public $reportRun;
@@ -264,6 +264,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * @return bool|string
 	 */
 	function isEditable() {
+		// isEditable() は Vtiger_Report_Model だけにある（Reports なら元もメソッドの呼び出しで Error になっていた）
+		if (!$this->report instanceof Vtiger_Report_Model) {
+			throw new Error('Call to undefined method ' . get_class($this->report) . '::isEditable()');
+		}
 		return ($this->report->isEditable());
 	}
 
@@ -280,6 +284,10 @@ class Reports_Record_Model extends Vtiger_Record_Model {
 	 * @return array<string, string>
 	 */
 	function getModulesList() {
+		// getModulesList() は Vtiger_Report_Model だけにある（Reports なら元もメソッドの呼び出しで Error になっていた）
+		if (!$this->report instanceof Vtiger_Report_Model) {
+			throw new Error('Call to undefined method ' . get_class($this->report) . '::getModulesList()');
+		}
 		return $this->report->getModulesList();
 	}
 	/**

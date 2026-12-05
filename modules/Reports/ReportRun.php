@@ -4797,6 +4797,10 @@ class ReportRun extends CRMEntity {
 				foreach ($totalxls[0] as $key => $value) {
 					$exploedKey = explode('_', $key);
 					$chdr = end($exploedKey);
+					// 言語ファイルが読めなかった（null の）ときは、元も array_keys() の TypeError で止まっていた
+					if ($mod_strings === null) {
+						throw new TypeError('array_keys(): Argument #1 ($array) must be of type array, null given');
+					}
 					$translated_str = in_array($chdr, array_keys($mod_strings)) ? $mod_strings[$chdr] : $chdr;
 					$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $translated_str);
 

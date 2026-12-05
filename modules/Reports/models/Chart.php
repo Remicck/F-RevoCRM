@@ -526,7 +526,9 @@ abstract class Base_Chart extends Vtiger_Base_Model{
 			// 条件は必ず columnname などを持つ配列なので、空かどうかの判定は外した
 			foreach($filterInfo['columns'] as $i => $column) {
 				$fieldInfo = @explode(':', $column['columnname']);
-				$filter[$index]['columns'][$i]['columnname'] = $fieldInfo[3];
+				// 条件の他の値（comparator など）はそのままにして、項目名だけを置き換える
+				$column['columnname'] = $fieldInfo[3];
+				$filter[$index]['columns'][$i] = $column;
 			}
 		}
 

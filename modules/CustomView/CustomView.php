@@ -413,6 +413,10 @@ class CustomView extends CRMEntity {
 			$module_columnlist['vtiger_crmentity:crmid::Quotes_Quote_No:I'] = $app_strings['Quote No'];
 		$moduleFieldList = null;
 		if ($module != 'Calendar') {
+			// 上で Calendar 以外は meta を設定しているので null にはならない。null なら呼び出しと同じ Error にする
+			if ($this->meta === null) {
+				throw new Error('Call to a member function getModuleFields() on null');
+			}
 			$moduleFieldList = $this->meta->getModuleFields();
 		}
 		for ($i = 0; $i < $noofrows; $i++) {

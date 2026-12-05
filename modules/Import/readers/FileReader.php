@@ -118,7 +118,7 @@ class Import_FileReader_Reader {
 	 * @param string|null $value
 	 * @param string $fromCharset
 	 * @param string $toCharset
-	 * @return bool|string
+	 * @return string|false 変換に失敗したときは false（mb_convert_encoding()・iconv() の結果）
 	 */
 	public function convertCharacterEncoding($value, $fromCharset, $toCharset) {
 		if (function_exists("mb_convert_encoding")) {

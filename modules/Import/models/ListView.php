@@ -55,7 +55,12 @@ class Import_ListView_Model extends Vtiger_ListView_Model {
 			$searchParams = array();
 		}
 		$glue = "";
-		if(count($queryGenerator->getWhereFields()) > 0 && (count($searchParams)) > 0) {
+		$whereFields = $queryGenerator->getWhereFields();
+		// 条件の項目が無い（null の）ときは、元も count() の TypeError で止まっていた
+		if ($whereFields === null) {
+			throw new TypeError('count(): Argument #1 ($value) must be of type Countable|array, null given');
+		}
+		if(count($whereFields) > 0 && (count($searchParams)) > 0) {
 			$glue = QueryGenerator::$AND;
 		}
 		$queryGenerator->parseAdvFilterList($searchParams, $glue);

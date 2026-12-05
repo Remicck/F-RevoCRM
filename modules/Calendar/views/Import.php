@@ -81,8 +81,10 @@ class Calendar_Import_View extends Vtiger_Import_View {
 				if(array_key_exists('taskpriority',$activityFieldsList)) {
 					$priorityMap = array('0'=>'Medium','1'=>'High','2'=>'Medium','3'=>'Low');
 					$priorityval = $activityFieldsList['taskpriority'];
-					if(array_key_exists($priorityval,$priorityMap))
-						$activityFieldsList['taskpriority'] = $priorityMap[$priorityval];
+					// 配列のキーとして探すときと同じ変換をする（null は ''、小数は整数）
+					$priorityKey = is_float($priorityval) ? (int) $priorityval : ($priorityval ?? '');
+					if(array_key_exists($priorityKey,$priorityMap))
+						$activityFieldsList['taskpriority'] = $priorityMap[$priorityKey];
 				}
 				if(array_key_exists('eventstatus',$activityFieldsList) && !isset($activityFieldsList['eventstatus'])) {
 					$dueDate = date($activityFieldsList['due_date']);

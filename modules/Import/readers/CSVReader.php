@@ -12,19 +12,22 @@ ini_set("auto_detect_line_endings", true);
 class Import_CSVReader_Reader extends Import_FileReader_Reader {
 
 	/**
-	 * @param array<int, bool|string> $key
-	 * @param array<int, bool|string> $value
-	 * @return array<int|string, bool|string>
+	 * @param array<int, string|false> $key 見出し（文字コードの変換に失敗した見出しは false）
+	 * @param array<int, string|false> $value
+	 * @return array<int|string, string|false>
 	 */
 	public function arrayCombine($key, $value) { 
 		$combine = array(); 
 		$dup = array(); 
 		for($i=0;$i<count($key);$i++) { 
-			if(array_key_exists($key[$i], $combine)){ 
-				if(!$dup[$key[$i]]) $dup[$key[$i]] = 1;
-				$key[$i] = $key[$i]."(".++$dup[$key[$i]].")";
+			// false の見出しは、配列のキーとしては PHP と同じく 0 として扱う（連結では元の値のまま使う）
+			$arrayKey = is_bool($key[$i]) ? (int) $key[$i] : $key[$i];
+			if(array_key_exists($arrayKey, $combine)){ 
+				if(!$dup[$arrayKey]) $dup[$arrayKey] = 1;
+				$key[$i] = $key[$i]."(".++$dup[$arrayKey].")";
+				$arrayKey = $key[$i];
 			} 
-			$combine[$key[$i]] = $value[$i]; 
+			$combine[$arrayKey] = $value[$i]; 
 		} 
 		return $combine; 
 	}
@@ -40,7 +43,7 @@ class Import_CSVReader_Reader extends Import_FileReader_Reader {
 
 	/**
 	 * @param bool $hasHeader
-	 * @return array<int|string, bool|string>|false ファイルを開けなかったときは false
+	 * @return array<int|string, string|false>|false ファイルを開けなかったときは false
 	 */
 	public function getFirstRowData($hasHeader=true) {
 		global $default_charset;

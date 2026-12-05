@@ -207,6 +207,7 @@ function getPriceBookRelatedProducts($query,$focus,$returnset='')
 	if(isPermitted("PriceBooks","EditView","") == 'yes' || isPermitted("PriceBooks","Delete","") == 'yes')
 		$header[]=$mod_strings['LBL_ACTION'];
 
+	/** @var string|null $currency_id 読み込んだ価格表の通貨（retrieve_entity_info() が DB から読んだ値） */
 	$currency_id = $focus->column_fields['currency_id'];
 	// 行が無いときは未定義のまま返していた（null）ため、null で初期化する
 	$entries_list = null;

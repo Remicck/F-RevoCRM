@@ -14,7 +14,7 @@
 class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-	/** @var array<string, Vtiger_Base_Model>|null */
+	/** @var array<int|string, Vtiger_Base_Model>|null */
 	public $listFieldModels;
 	/** @var int|string|null */
 	public $max_sequence;
@@ -23,7 +23,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 	var $baseTable = 'vtiger_settings_field';
 	/** @var string */
 	var $baseIndex = 'fieldid';
-	/** @var array<string, string> 列名 => ラベル */
+	/** @var array<int|string, string> 列名 => ラベル（Settings_Vtiger_CompanyDetails_Model は列名の一覧） */
 	var $listFields = array('name' => 'Name', 'description' => 'Description');
 	/** @var list<string> */
 	var $nameFields = array('name');
@@ -72,7 +72,7 @@ class Settings_Vtiger_Module_Model extends Vtiger_Base_Model {
 	}
 
 	/**
-	 * @return array<string, Vtiger_Base_Model>
+	 * @return array<int|string, Vtiger_Base_Model>
 	 */
 	public function getListFields() {
 		if(!$this->listFieldModels) {
