@@ -628,7 +628,7 @@ class Emails extends CRMEntity {
 	/**
 	 * @param string $tableName
 	 * @param int|string|null $tabId
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole
 	 * @param array<int, int|string> $userGroups
 	 * @return bool

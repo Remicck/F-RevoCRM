@@ -89,7 +89,7 @@ function vtws_getVtigerVersion(){
 /**
  * @param int|string|null $moduleId タブ ID。null のとき（VtigerCRMObjectMeta::getTabId() が見つけられないとき）も、
  *                                  getTabname() は null を返し、共有の設定は一致しない（未定義のキーの null）ものとして続ける
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return list<array{id: int|string, name: string}>
  */
 function vtws_getUserAccessibleGroups($moduleId, $user){
@@ -135,7 +135,7 @@ function vtws_getWebserviceGroupFromGroups($groups){
 
 /**
  * @param int|string $tabId
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return list<array{id: int|string, name: string}>
  */
 function vtws_getUserWebservicesGroups($tabId,$user){
@@ -487,7 +487,7 @@ function vtws_addActorTypeName($entityId,$fieldNames,$indexColumn,$tableName){
 
 /**
  * @param string $id webservice の ID
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return string|null
  */
 function vtws_getName($id,$user){

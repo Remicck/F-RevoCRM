@@ -32,7 +32,15 @@ class Leads_SaveConvertLead_View extends Vtiger_View_Controller {
 
 		$entityValues = array();
 
-		$entityValues['transferRelatedRecordsTo'] = $request->get('transferModule');
+		// 画面から送られるのは関連レコードを移す先のモジュール名。未選択（空）なら vtws_convertlead() が Contacts にする
+		$transferModule = $request->get('transferModule');
+		if (empty($transferModule)) {
+			$transferModule = '';
+		} elseif (!is_string($transferModule)) {
+			// 配列はモジュール名として使えない（元のコードも移す先を引くときに TypeError で止まっていた）
+			throw new TypeError('Illegal offset type');
+		}
+		$entityValues['transferRelatedRecordsTo'] = $transferModule;
 		$entityValues['assignedTo'] = vtws_getWebserviceEntityId(vtws_getOwnerType($assignId), $assignId);
 		$entityValues['leadId'] =  vtws_getWebserviceEntityId($request->getModule(), $recordId);
 		$entityValues['imageAttachmentId'] = $request->get('imageAttachmentId');

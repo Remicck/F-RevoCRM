@@ -23,10 +23,10 @@
 		private $hasError ;
 		/** @var string */
 		private $error ;
-		/** @var Users */
+		/** @var Users|Users_Record_Model */
 		private $user; 
 		/**
-		 * @param Users $user
+		 * @param Users|Users_Record_Model $user
 		 * @param string $q
 		 */
 		function __construct($user, $q)
@@ -38,7 +38,7 @@
 		}
 
 		/**
-		 * @param Users $user
+		 * @param Users|Users_Record_Model $user
 		 * @param string $q
 		 * @return void
 		 */

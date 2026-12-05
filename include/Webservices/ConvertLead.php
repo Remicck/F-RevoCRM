@@ -17,13 +17,13 @@ vimport ('includes.runtime.Globals');
 vimport ('includes.runtime.BaseModel');
 
 /**
- * @param array{leadId: string, assignedTo?: string, transferRelatedRecordsTo?: string, imageAttachmentId?: mixed, entities: array<string, array<string, mixed>>} $element
+ * @param array{leadId: string, assignedTo?: string, transferRelatedRecordsTo?: string, imageAttachmentId?: mixed, entities?: array<string, array<string, mixed>>} $element entities は作るモジュールを選ばなかったときは無い（そのときは何も作らずに null を返す）
  * @param int|string|null $leadId
  * @param null $assignedTo
  * @param null $accountName
  * @param null $avoidPotential
  * @param null $potential
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return array<string, string>|null
  */
 function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPotential, $potential, $user) {
@@ -72,7 +72,8 @@ function vtws_convertlead($element, $leadId, $assignedTo, $accountName, $avoidPo
 
 	$availableModules = array('Accounts', 'Contacts', 'Potentials');
 
-	if (!(($element['entities']['Accounts']['create']) || ($element['entities']['Contacts']['create']))) {
+	// 作るモジュールが選ばれていない（entities が無い）ときも、何も作らずに null を返す
+	if (!isset($element['entities']) || !(($element['entities']['Accounts']['create']) || ($element['entities']['Contacts']['create']))) {
 		return null;
 	}
 
@@ -326,7 +327,7 @@ function vtws_convertLeadTransferHandler($leadIdComponents, $entityIds, $element
 /**
  * @param array<string, string> $entityIds
  * @param string $leadId
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return void
  */
 function vtws_updateConvertLeadStatus($entityIds, $leadId, $user) {

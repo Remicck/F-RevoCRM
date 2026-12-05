@@ -16,7 +16,7 @@ require_once 'include/Webservices/DescribeObject.php';
 	/**
 	 * @param string|Users $syncType Users のときはその利用者で同期する
 	 * @param string $elementType
-	 * @param int|string|null $modifiedTime 前回同期した時刻（UNIX 時刻。API からは文字列、WSAPP からは前回の戻り値の整数。null は date() と同じく現在時刻）
+	 * @param int|float|string|bool|null $modifiedTime 前回同期した時刻（UNIX 時刻。API からは文字列、WSAPP からは前回の戻り値（整数。時刻を読めなかったときは strtotime() の false）を JSON にして保存したもの。null は date() と同じく現在時刻）
 	 * @param Users|Users_Record_Model $user
 	 * @return array<string, mixed>
 	 */
@@ -34,6 +34,16 @@ require_once 'include/Webservices/DescribeObject.php';
 				throw new TypeError('date(): Argument #2 ($timestamp) must be of type ?int, string given');
 			}
 			// date() に渡したときと同じく整数にする
+			$timestamp = (int)$timestamp;
+		} elseif (is_float($timestamp)) {
+			// date() と同じく、整数にできない浮動小数点数（範囲外・NAN・INF）は TypeError にする
+			if (!is_finite($timestamp) || $timestamp >= (float)PHP_INT_MAX || $timestamp < (float)PHP_INT_MIN) {
+				throw new TypeError('date(): Argument #2 ($timestamp) must be of type ?int, float given');
+			}
+			// date() に渡したときと同じく、小数部を切り捨てて整数にする
+			$timestamp = (int)$timestamp;
+		} elseif (is_bool($timestamp)) {
+			// date() に渡したときと同じく false は 0、true は 1 にする
 			$timestamp = (int)$timestamp;
 		}
 		$datetime = date($dformat, $timestamp);

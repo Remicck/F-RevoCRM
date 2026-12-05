@@ -18,7 +18,7 @@ vimport('includes.runtime.BaseModel');
 
 /**
  * @param array{potentialId: string, assignedTo?: string, transferRelatedRecordsTo?: string, entities: array<string, array{create: bool, name: string, source?: string}>} $entityvalues
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return array<string, string>|null
  */
 function vtws_convertPotential($entityvalues, $user) {
@@ -188,7 +188,7 @@ function vtws_convertPotentialTransferHandler($potentialIdComponents, $entityIds
 /**
  * @param array<string, string> $entityIds
  * @param string $potentialId
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return void
  */
 function vtws_updateConvertPotentialStatus($entityIds, $potentialId, $user) {

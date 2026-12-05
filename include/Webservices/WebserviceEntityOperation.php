@@ -9,7 +9,7 @@
  *************************************************************************************/
 
 abstract class WebserviceEntityOperation{
-	/** @var Users */
+	/** @var Users|Users_Record_Model */
 	protected $user;
 	/** @var Logger */
 	protected $log;
@@ -28,7 +28,7 @@ abstract class WebserviceEntityOperation{
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */
@@ -41,7 +41,7 @@ abstract class WebserviceEntityOperation{
 	}
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 * @return void

@@ -121,7 +121,7 @@ class SyncServer {
 	}
 
 	/**
-	 * @param array<string, mixed> $recordValues
+	 * @param array<string, mixed>|TrackableObject $recordValues 担当者の変わったレコードの値（DataTransform::sanitizeData() が CRMEntity::$column_fields の TrackableObject をそのまま返すことがある）
 	 * @return void
 	 */
 	function markRecordAsDeleteForAllCleints($recordValues){

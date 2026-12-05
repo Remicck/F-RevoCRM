@@ -23,7 +23,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	 * @param string $tableName
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	function __construct($tableName,$webserviceObject,$adb,$user)
 	{
@@ -40,7 +40,7 @@ class VtigerCRMActorMeta extends EntityMeta {
 	 * @param string $tableName
 	 * @param VtigerWebserviceObject $webserviceObject
 	 * @param PearDatabase $adb
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	function VtigerCRMActorMeta($tableName,$webserviceObject,$adb,$user){

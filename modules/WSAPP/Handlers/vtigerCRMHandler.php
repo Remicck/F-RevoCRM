@@ -51,6 +51,11 @@ class vtigerCRMHandler extends SyncHandler {
 				$syncType = 'application';
 			}
 		}
+		// 前回の同期の時刻（前回の lastModifiedTime を JSON にして保存したもの、または API から送られた文字列）。
+		// 配列などは vtws_sync() の中で date() に渡したときと同じく TypeError にする
+		if (!is_scalar($token) && $token !== null) {
+			throw new TypeError('date(): Argument #2 ($timestamp) must be of type ?int, '.get_debug_type($token).' given');
+		}
 		// vtws_sync() は更新したレコード、削除したレコードの Web サービス ID、取得した最終更新時刻、続きがあるかを返す
 		/** @var array{updated: list<array<string, mixed>>, deleted: list<string>, lastModifiedTime: mixed, more: bool} $result */
 		$result = vtws_sync($token, $syncModule, $syncType, $this->user);

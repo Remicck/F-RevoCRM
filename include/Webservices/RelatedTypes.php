@@ -10,7 +10,7 @@
 
 /**
  * @param string|null $elementType null や登録の無い名前は VtigerWebserviceObject::fromName() が WebServiceException を投げる
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @return array{types: list<mixed>, information: array<mixed, array{name: mixed, label: mixed, isEntity: mixed}>}
  */
 function vtws_relatedtypes($elementType, $user) {

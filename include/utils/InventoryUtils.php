@@ -1111,7 +1111,7 @@ function getAllCurrencies($available='available') {
  *	@param int|string|null $productid - product id to which we want to get all the associated prices（空・null のときは作成画面用にユーザーの通貨から求める）
  *  @param float|string|null $unit_price decimal - Unit price of the product
  *  @param string $available - available or available_associated where as default is available, if available then the prices in the currencies which are available now will be returned, otherwise if the value is available_associated then prices of all the associated currencies will be retruned
- *  @param string $itemtype
+ *  @param string|null $itemtype 'Services' 以外（null を含む）は商品として扱う
  *	@return array<int, array<string, mixed>> $price_details - price details as a array with productid, curid, curname
  */
 function getPriceDetailsForProduct($productid, $unit_price, $available='available', $itemtype='Products')
@@ -1230,7 +1230,7 @@ function getPriceDetailsForProduct($productid, $unit_price, $available='availabl
 
 /**	Function used to get the base currency used for the given Product
  *	@param int|string|null $productid - product id for which we want to get the id of the base currency（null のときは一致する行が無く null を返す）
- * @param string $module
+ * @param string|null $module 'Services' 以外（null を含む）は商品として扱う
  *  @return string|null $currencyid - id of the base currency for the given product（query_result() の値。行が無ければ null）
  */
 function getProductBaseCurrency($productid,$module='Products') {
@@ -1249,7 +1249,7 @@ function getProductBaseCurrency($productid,$module='Products') {
 /**	Function used to get the conversion rate for the product base currency with respect to the CRM base currency
  *	@param int|string|null $productid - product id for which we want to get the conversion rate of the base currency（$mode が 'edit' のときだけ使う）
  *  @param string|null $mode - Mode in which the function is called（'edit' 以外・null はユーザーの通貨から求める）
- * @param string $module
+ * @param string|null $module 'Services' 以外（null を含む）は商品として扱う
  *  @return int|float $conversion_rate - conversion rate of the base currency for the given product based on the CRM base currency
  */
 function getBaseConversionRateForProduct($productid, $mode='edit', $module='Products') {

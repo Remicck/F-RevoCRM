@@ -601,12 +601,13 @@ class ADOConnection {
 	 * ADODB_mysqli::MetaColumns() は列名（大文字）をキーにした ADOFieldObject の配列を返し、取得できないときは false。
 	 * ADOFieldObject の本体は name・max_length・type だけを宣言し、not_null などは MetaColumns() が動的に足す
 	 * （@property はマジックメソッドの無いクラスでは読まれないため、ここで形を書く）。
-	 * has_default・default_value はバイナリ以外の列にだけ、default_value は既定値がある列にだけ足す。
+	 * has_default・default_value はバイナリ以外の列にだけ、default_value は既定値がある列にだけ足す
+	 * （バイナリの列・既定値のある列・既定値の無い列の 3 通りの形になる）。
 	 * unique_key は足さない。
 	 *
 	 * @param string $table
 	 * @param bool $normalize
-	 * @return array<int|string, ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, binary: bool, unsigned: bool, zerofill: bool, has_default?: bool, default_value?: string}>|false
+	 * @return array<int|string, (ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: true})|(ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: false, has_default: true, default_value: string})|(ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: false, has_default: false})>|false
 	 */
 	function MetaColumns($table,$normalize=true) {}
 

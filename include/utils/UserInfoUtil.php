@@ -2529,7 +2529,7 @@ function isFieldActive($modulename,$fieldname){
 /**
  *
  * @param String $module - module name for which query needs to be generated.
- * @param Users $user - user for which query needs to be generated.
+ * @param Users|Users_Record_Model $user - user for which query needs to be generated.
  * @param string $scope
  * @return String Access control Query for the user.
  */

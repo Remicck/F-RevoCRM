@@ -13,7 +13,8 @@ require_once 'vtlib/Vtiger/Runtime.php';
 
 /**
  * DbColumn: ADOConnection::MetaColumns() が返す列の情報（not_null などは ADODB_mysqli::MetaColumns() が動的に足す。stub 参照）
- * @phpstan-type DbColumn ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, binary: bool, unsigned: bool, zerofill: bool, has_default?: bool, default_value?: string}
+ * （バイナリの列には has_default・default_value が無く、既定値のある列にだけ default_value がある）
+ * @phpstan-type DbColumn (ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: true})|(ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: false, has_default: true, default_value: string})|(ADOFieldObject&object{not_null: bool, primary_key: bool, auto_increment: bool, unsigned: bool, zerofill: bool, binary: false, has_default: false})
  */
 class WebserviceField{
 	/** @var int|string|null */

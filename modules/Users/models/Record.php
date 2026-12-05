@@ -29,6 +29,7 @@ use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
  * @property string $time_zone
  * @property string|null $phone_crm_extension PBXManager の内線番号（getInstanceFromUserObject() で写したときだけある）
  * @property string $date_format
+ * @property string|null $theme テーマ名
  * @property string $roleid
  * @property int|string $currency_id
  * @property string $currency_symbol_placement '$1.0' または '1.0$'

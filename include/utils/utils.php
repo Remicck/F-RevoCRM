@@ -2048,7 +2048,7 @@ function com_vtGetModules($adb) {
 
 /**
  * Function to check if a given record exists (not deleted)
- * @param int|string $recordId - record id
+ * @param int|float|string $recordId - record id（ワークフローの式の値など、float もそのまま SQL のパラメータとして比べる）
  * @return bool
  */
 function isRecordExists($recordId) {
@@ -2853,7 +2853,7 @@ function deleteRecordFromDetailViewNavigationRecords($recordId, $cvId, $moduleNa
 /**
  * @param Users_Record_Model|'' $userModel 省略時は（セッションの）ログイン中のユーザー
  * @param string $moduleName
- * @param array<string, mixed> $fieldData
+ * @param array<string, mixed>|TrackableObject $fieldData 項目名 => 値（ワークフローからは CRMEntity::$column_fields の TrackableObject）
  * @param string $mailBody
  * @return void
  */

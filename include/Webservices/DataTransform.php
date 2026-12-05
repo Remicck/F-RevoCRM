@@ -93,10 +93,10 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $newRow
+		 * @param array<string, mixed>|TrackableObject $newRow 配列、または CRMEntity::$column_fields の TrackableObject（値を書き換えて返す）
 		 * @param EntityMeta $meta
 		 * @param bool|null $t
-		 * @return array<string, mixed>
+		 * @return ($newRow is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeData($newRow,$meta,$t=null){
 
@@ -238,9 +238,9 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<string, mixed>|TrackableObject $row 配列、または CRMEntity::$column_fields の TrackableObject（値を書き換えて返す）
 		 * @param EntityMeta $meta
-		 * @return array<string, mixed>
+		 * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeFields($row,$meta){
 			/** @var string $default_charset config.inc.php の文字コード */
@@ -283,9 +283,9 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<string, mixed>|TrackableObject $row 配列、または CRMEntity::$column_fields の TrackableObject（値を書き換えて返す）
 		 * @param EntityMeta $meta
-		 * @return array<string, mixed>
+		 * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeReferences($row,$meta){
 			global $adb,$log;
@@ -329,10 +329,10 @@
 		}
 
 		/**
-		 * @param array<string, mixed> $row
+		 * @param array<string, mixed>|TrackableObject $row 配列、または CRMEntity::$column_fields の TrackableObject（値を書き換えて返す）
 		 * @param EntityMeta $meta
 		 * @param bool|null $t
-		 * @return array<string, mixed>
+		 * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
 		 */
 		static function sanitizeOwnerFields($row,$meta,$t=null){
 			global $adb;
@@ -352,9 +352,9 @@
         
         /**
          * Function to attach the image/file ids in retrieve/query operations
-         * @param array<string, mixed> $row
+         * @param array<string, mixed>|TrackableObject $row 配列、または CRMEntity::$column_fields の TrackableObject（値を書き換えて返す）
          * @param EntityMeta $meta
-         * @return array<string, mixed>
+         * @return ($row is TrackableObject ? TrackableObject : array<string, mixed>)
          */
         static function sanitizeFileFieldsForIds($row, $meta) {
             $moduleFields = $meta->getModuleFields();

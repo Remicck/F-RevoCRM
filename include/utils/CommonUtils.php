@@ -115,7 +115,7 @@ function getTabOwnedBy($module) {
 }
 
 /**
- * @param int|string|null $crmid null や存在しない ID は null を返す
+ * @param int|float|string|null $crmid null や存在しない ID は null を返す（ワークフローの式の値など、整数の float も crmid として探す）
  * @return string|null
  */
 function getSalesEntityType($crmid) {

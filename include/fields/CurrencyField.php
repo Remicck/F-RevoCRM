@@ -152,7 +152,7 @@ class CurrencyField {
 	 * @param bool $skipConversion
      * @param bool $skipFormatting
      * Returns: Formatted Currency
-     * @return string|int|float|null 書式を付けない（$skipFormatting）ときは数値のまま返ることがある
+     * @return ($skipFormatting is false ? string|null : string|int|float|null) 書式を付けるときは文字列（書式パターンが不明なときは null）。書式を付けない（$skipFormatting）ときは数値のまま返ることがある
      */
     public function getDisplayValue($user=null, $skipConversion=false, $skipFormatting=false) {
         global $current_user;

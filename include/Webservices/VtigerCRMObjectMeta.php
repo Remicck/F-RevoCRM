@@ -36,7 +36,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	function __construct($webserviceObject,$user)
 	{
@@ -70,7 +70,7 @@ class VtigerCRMObjectMeta extends EntityMeta {
 	}
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	function VtigerCRMObjectMeta($webserviceObject,$user){

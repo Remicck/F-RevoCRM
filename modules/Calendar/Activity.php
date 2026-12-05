@@ -1516,7 +1516,7 @@ function insertIntoRecurringTable(& $recurObj)
 	 * To get non admin access query for Reports generation
 	 * @param string $tableName
 	 * @param int|string $tabId
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parent_roles
 	 * @param array<int, int|string> $groups
 	 * @return string $query
@@ -1531,7 +1531,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * @param string $tableName
 	 * @param int|string $tabId
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole
 	 * @param array<int, int|string> $userGroups
 	 * @return bool
@@ -1565,7 +1565,7 @@ function insertIntoRecurringTable(& $recurObj)
 	/**
 	 * @param string $tableName
 	 * @param int|string $tabId
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole
 	 * @param array<int, int|string> $userGroups
 	 * @param int|string $sharingPermission

@@ -23,6 +23,9 @@ class Vtiger_Mailer extends PHPMailer {
 
 	var $_serverConfigured = false;
 
+	/** @var string|null 利用者の署名（addSignature() で入れる。宣言せずに使っていた） */
+	public $Signature;
+
 	/**
 	 * Constructor
 	 */

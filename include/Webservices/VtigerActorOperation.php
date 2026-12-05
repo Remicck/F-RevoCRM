@@ -25,7 +25,7 @@ class VtigerActorOperation extends WebserviceEntityOperation {
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param PearDatabase $adb
 	 * @param Logger $log
 	 */

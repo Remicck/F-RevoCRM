@@ -181,10 +181,10 @@ Array (
 	private $error_msg;
 	/** @var bool */
 	private $syntax_error;
-	/** @var Users */
+	/** @var Users|Users_Record_Model */
 	private $user;
 /**
- * @param Users $user
+ * @param Users|Users_Record_Model $user
  * @param VTQL_Lexer $lex
  */
 function __construct($user, $lex,$out){

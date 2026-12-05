@@ -3447,7 +3447,7 @@ class CRMEntity {
 	/**
 	 *
 	 * @param string|null $module
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
 	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @return string
@@ -3465,7 +3465,7 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
 	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @return string
@@ -3496,7 +3496,7 @@ class CRMEntity {
 	/**
 	 *
 	 * @param string $module
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return string
 	 */
 	function getNonAdminModuleAccessQuery($module, $user) {
@@ -3518,7 +3518,7 @@ class CRMEntity {
 
 	/**
 	 *
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $parentRole ユーザーのロールの親ロール列（H1::H2 など）
 	 * @param array<int, int|string> $userGroups ユーザーが所属するグループ ID
 	 * @param string $tableName
@@ -3545,7 +3545,7 @@ class CRMEntity {
 	/**
 	 *
 	 * @param String $module - module name for which query needs to be generated.
-	 * @param Users $user - user for which query needs to be generated.
+	 * @param Users|Users_Record_Model $user - user for which query needs to be generated.
 	 * @param string $scope
 	 * @return String Access control Query for the user.
 	 */
@@ -3636,7 +3636,7 @@ class CRMEntity {
 	/**
 	 * Function to track when a new record is linked to a given record
 	 * @param string $module
-	 * @param int|string $crmid
+	 * @param int|string|null $crmid null（ID の無いレコード）は SQL の NULL として渡る
 	 * @param string $with_module
 	 * @param int|string $with_crmid
 	 * @return void
@@ -4012,6 +4012,9 @@ class TrackableObject implements ArrayAccess, IteratorAggregate {
 		return isset($this->storage[$key]) || array_key_exists($key, $this->storage) ? $this->storage[$key] : null;
 	}
 
+	/**
+	 * @return ArrayIterator<string, mixed>
+	 */
 	#[\ReturnTypeWillChange]
 	public function getIterator() {
 		$iterator = new ArrayObject($this->storage);

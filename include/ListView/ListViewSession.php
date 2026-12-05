@@ -335,7 +335,7 @@ class ListViewSession {
 	/**
 	 * @param string $currentModule
 	 * @param string $query
-	 * @param int|string $viewid
+	 * @param int|string|null $viewid getCurrentView() の値（無ければ null。文字列にするときは空文字と同じ）
 	 * @return void
 	 */
 	public static function setSessionQuery($currentModule,$query,$viewid){
@@ -376,13 +376,19 @@ class ListViewSession {
 	/**
 	 * Function that reads current module filter
 	 * @param string $module - module name
-	 * @return mixed セッションに保存したフィルタ ID（無ければ null）
+	 * @return int|string|null セッションに保存したフィルタ ID（無ければ null）
 	 */
 	public static function getCurrentView($module) {
 		$moduleState = self::getModuleListViewState($module);
 		if(!empty($moduleState['viewname'])) {
-			return $moduleState['viewname'];
+			$viewName = $moduleState['viewname'];
+			// セッションに入れるのは cvid（CustomView::getViewId()・setCurrentView() が入れる int|string）だけ
+			if (!is_int($viewName) && !is_string($viewName)) {
+				throw new UnexpectedValueException('The view id in the session is not an int or a string');
+			}
+			return $viewName;
 		}
+		return null;
 	}
 }
 ?>

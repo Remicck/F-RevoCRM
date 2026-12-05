@@ -398,7 +398,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerInventoryOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$unique_key\\.$#',
+	'message' => '#^Access to an undefined property \\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool, default_value\\: string\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool\\}\\)\\:\\:\\$unique_key\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemMeta.php',
@@ -468,12 +468,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/QueryParser.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_relatedtypes expects Users, Users\\|Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/QueryRelated.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Property SessionManager\\:\\:\\$error is never written, only read\\.$#',
@@ -692,7 +686,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerActorOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Access to an undefined property ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, binary\\: bool, unsigned\\: bool, zerofill\\: bool, has_default\\?\\: bool, default_value\\?\\: string\\}\\:\\:\\$unique_key\\.$#',
+	'message' => '#^Access to an undefined property \\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool, default_value\\: string\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool\\}\\)\\:\\:\\$unique_key\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
@@ -720,12 +714,6 @@ $ignoreErrors[] = [
 	'identifier' => 'identical.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#4 \\$itemtype of function getPriceDetailsForProduct expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VtigerProductOperation.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property adoSchema\\:\\:\\$XMLS_DEBUG\\.$#',
@@ -951,12 +939,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$qty of function deductFromProductDemand expects int, string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of class VtigerInventoryOperation constructor expects Users, Users\\|Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
@@ -1274,7 +1256,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users, Users\\|null given\\.$#',
+	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users\\|Users_Record_Model, Users\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
@@ -1610,18 +1592,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$element of function vtws_convertlead expects array\\{leadId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, imageAttachmentId\\?\\: mixed, entities\\: array\\<string, array\\<string, mixed\\>\\>\\}, array\\{transferRelatedRecordsTo\\: mixed, assignedTo\\: string, leadId\\: string, imageAttachmentId\\: mixed, entities\\?\\: non\\-empty\\-array\\{Accounts\\?\\: non\\-empty\\-array, Contacts\\?\\: non\\-empty\\-array, Potentials\\?\\: non\\-empty\\-array\\}\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#7 \\$user of function vtws_convertlead expects Users, Users_Record_Model given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/views/SaveConvertLead.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$mailuid$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -1632,12 +1602,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.childParameterType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined property Vtiger_Mailer\\:\\:\\$Signature\\.$#',
-	'identifier' => 'property.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/Mail.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always true\\.$#',
@@ -1838,12 +1802,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/ModTracker/views/ListAjax.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$viewid of static method ListViewSession\\:\\:setSessionQuery\\(\\) expects int\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PBXManager/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Vtiger_Module_Model\\:\\:getTemplateData\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
@@ -1857,12 +1815,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityvalues of function vtws_convertPotential expects array\\{potentialId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, entities\\: array\\<string, array\\{create\\: bool, name\\: string, source\\?\\: string\\}\\>\\}, array\\{assignedTo\\: string, potentialId\\: string, entities\\?\\: array\\{Project\\: non\\-empty\\-array\\}\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of function vtws_convertPotential expects Users, Users_Record_Model given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
@@ -1911,12 +1863,6 @@ $ignoreErrors[] = [
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$num of function number_format expects float, float\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Products/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$crmid of method CRMEntity\\:\\:trackLinkedInfo\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Products/models/Record.php',
@@ -2036,7 +1982,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\{value\\: string, type\\: string\\|null\\}\\|string results in an error\\.$#',
+	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\{value\\: string, type\\: string\\|null\\}\\|string\\|null results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -2072,7 +2018,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string\\|null, array\\<string, string\\|null\\>\\|string given\\.$#',
+	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects float\\|int\\|string\\|null, array\\<string, string\\|null\\>\\|string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -2096,7 +2042,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Part \\$fieldvalue \\(array\\{value\\: string, type\\: string\\|null\\}\\|string\\) of encapsed string cannot be cast to string\\.$#',
+	'message' => '#^Part \\$fieldvalue \\(array\\{value\\: string, type\\: string\\|null\\}\\|string\\|null\\) of encapsed string cannot be cast to string\\.$#',
 	'identifier' => 'encapsedStringPart.nonString',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
@@ -2112,12 +2058,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function getReportFieldValue\\(\\) should return array\\{value\\: string, type\\: string\\|null\\}\\|string but returns float\\|int\\|string\\|null\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Function transformAdvFilterListToDBFormat\\(\\) should return array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\}\\>, condition\\?\\: string\\}\\> but returns array\\<int\\|string, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: mixed, column_condition\\: string\\}\\|array\\{value\\: mixed\\}\\>, condition\\?\\: string\\}\\>\\.$#',
@@ -2564,18 +2504,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$modifiedTime of function vtws_sync expects int\\|string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/Handlers/vtigerCRMHandler.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$newRow of static method DataTransform\\:\\:sanitizeData\\(\\) expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/WSAPP/WorkFlowHandlers/WSAPPAssignToTracker.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of method SyncHandler\\:\\:get\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2770,24 +2698,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Loose comparison using \\=\\= between \'\' and \'fieldname\' will always evaluate to false\\.$#',
 	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$crmid of function getSalesEntityType expects int\\|string\\|null, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$recordId of function isRecordExists expects int\\|string, float\\|int\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$fieldData of function sendMailToUserOnDuplicationPrevention expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|TrackableObject given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];

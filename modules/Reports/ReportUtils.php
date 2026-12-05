@@ -94,7 +94,7 @@ function IsDateField($reportColDetails) {
  * @param array<int|string, string|null> $valueArray
  * @param int|string $fieldName
  * @param bool|string $operation
- * @return string|array{value: string, type: string|null}
+ * @return string|array{value: string, type: string|null}|null 通貨の項目で、利用者の桁区切りの書式が不明なときは CurrencyField::getDisplayValue() の null
  */
 function getReportFieldValue ($report, $picklistArray, $dbField, $valueArray, $fieldName, $operation = false) {
 	global $current_user, $default_charset;

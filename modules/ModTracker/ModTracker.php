@@ -411,7 +411,7 @@ class ModTracker {
 
     /**
      * @param string $sourceModule
-     * @param int|string $sourceId
+     * @param int|string|null $sourceId null は SQL の NULL として渡る
      * @param string $targetModule
      * @param int|string $targetId
      * @param string $type ModTracker::$LINK などの状態
@@ -431,7 +431,7 @@ class ModTracker {
     
     /**
      * @param string $sourceModule
-     * @param int|string $sourceId
+     * @param int|string|null $sourceId null は SQL の NULL として渡る
      * @param string $targetModule
      * @param int|string $targetId
      * @return void

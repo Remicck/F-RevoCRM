@@ -18,11 +18,11 @@ class VTWorkflowEntity{
 	public $id;
 	/** @var string|null */
 	public $moduleName;
-	/** @var Users */
+	/** @var Users|Users_Record_Model */
 	public $user;
 
 	/**
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @param string $id Webservice ID（<モジュールの ws ID>x<レコード ID>）
 	 */
 	function __construct($user, $id){
@@ -171,11 +171,11 @@ class VTEntityCache{
 	// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
 	/** @var array<string, VTWorkflowEntity> Webservice ID => エンティティ */
 	public $cache;
-	/** @var Users */
+	/** @var Users|Users_Record_Model */
 	public $user;
 
 	/**
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	function __construct($user){
 		$this->user = $user;

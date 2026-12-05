@@ -25,7 +25,7 @@ abstract class EntityMeta{
 	protected $objectName;
 	/** @var int|string */
 	protected $objectId;
-	/** @var Users */
+	/** @var Users|Users_Record_Model */
 	protected $user;
 	/** @var string */
 	protected $baseTable;
@@ -59,7 +59,7 @@ abstract class EntityMeta{
 	
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 */
 	protected function __construct($webserviceObject,$user)
     {
@@ -71,7 +71,7 @@ abstract class EntityMeta{
     }
 	/**
 	 * @param VtigerWebserviceObject $webserviceObject
-	 * @param Users $user
+	 * @param Users|Users_Record_Model $user
 	 * @return void
 	 */
 	protected function EntityMeta($webserviceObject,$user){
@@ -237,7 +237,7 @@ abstract class EntityMeta{
 	}
 	
 	/**
-	 * @return Users
+	 * @return Users|Users_Record_Model
 	 */
 	function getUser(){
 		return $this->user;
