@@ -31,6 +31,8 @@ use PHPUnit\Framework\TestCase;
  *   5  レベル文字列と Monolog のレベルの対応（FATAL は CRITICAL、不明な文字列は INFO）
  *   6  設定したレベル未満のメッセージは出さない
  *   7  改行を含むメッセージは改行のまま出す
+ *   8  メッセージの中の {} や % はそのまま出す。文字列にできるオブジェクトも渡せる
+ *   9  古い日付のファイルは MaxBackupIndex の数だけ残し、ほかは消す（その日の最初の書き込みのとき）
  */
 final class LoggerBehaviorTest extends TestCase
 {
@@ -161,6 +163,51 @@ final class LoggerBehaviorTest extends TestCase
             [['WARNING', 'warn'], ['ERROR', 'error'], ['CRITICAL', 'fatal']],
             array_map(static fn (array $m): array => [$m[1], $m[2]], $matches)
         );
+    }
+
+    public function testWritesPlaceholdersAndStringableAsIs(): void
+    {
+        $logger = new Logger('PLATFORM', [
+            'File' => $this->tmpDir . '/raw.log',
+            'MaxBackupIndex' => 1,
+            'level' => 'DEBUG',
+        ]);
+        $logger->info('{placeholder} %s %d 100% [] {}');
+        $logger->error(new class () implements \Stringable {
+            public function __toString(): string
+            {
+                return 'stringable message';
+            }
+        });
+        $logger->warn('');
+
+        $contents = (string) file_get_contents($this->tmpDir . '/raw_' . date('Ymd') . '.log');
+        self::assertMatchesRegularExpression(
+            '/\A\[[^\]]+\]\[INFO\]\[PLATFORM\] \{placeholder\} %s %d 100% \[\] \{\}\n'
+            . '\[[^\]]+\]\[ERROR\]\[PLATFORM\] stringable message\n'
+            . '\[[^\]]+\]\[WARNING\]\[PLATFORM\] \n\z/u',
+            $contents
+        );
+    }
+
+    public function testKeepsMaxBackupIndexOldFiles(): void
+    {
+        foreach (['20200101', '20200102', '20200103', '20200104'] as $day) {
+            file_put_contents($this->tmpDir . '/rot_' . $day . '.log', $day . "\n");
+            touch($this->tmpDir . '/rot_' . $day . '.log', (int) strtotime($day));
+        }
+        file_put_contents($this->tmpDir . '/other_20200101.log', "other\n");
+
+        $logger = new Logger('PLATFORM', [
+            'File' => $this->tmpDir . '/rot.log',
+            'MaxBackupIndex' => 2,
+            'level' => 'DEBUG',
+        ]);
+        $logger->info('today');
+
+        $files = array_values(array_diff(scandir($this->tmpDir) ?: [], ['.', '..']));
+        sort($files);
+        self::assertSame(['other_20200101.log', 'rot_20200104.log', 'rot_' . date('Ymd') . '.log'], $files);
     }
 
     /**
