@@ -11,6 +11,12 @@
  * options for advanced users).
  *
  * This library is PHP4 and PHP5 compatible.
+ *
+ * F-RevoCRM: csrf-magic 1.0.4（vtiger が手を入れたもの）を libraries/csrf-magic から移した。
+ * packagist に後継が無いため、アプリのコードとして持つ。中身は移す前と同じ
+ * （tests/Unit/Csrf/CsrfMagicTest.php で動作を固定している）。
+ * ブラウザが読む csrf-magic.js は public/libraries/csrf-magic/csrf-magic.js のまま。
+ * 秘密の値は、このファイルから 2 つ上（リポジトリ直下）の config.csrf-secret.php から読む。
  */
 
 // CONFIGURATION:

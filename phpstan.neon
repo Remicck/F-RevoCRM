@@ -22,7 +22,7 @@ parameters:
         - includes/runtime/LanguageHandler.php
         - includes/http/Session.php
         - libraries/InStyle/InStyle.php
-        - libraries/csrf-magic/csrf-magic.php
+        - include/csrf-magic/csrf-magic.php
         - setup/migration/FRMigrationClass.php
         - setup/migration/FRMigrationCache.php
         - modules/Users/CreateUserPrivilegeFile.php

@@ -38,7 +38,7 @@ use PHPUnit\Framework\TestCase;
 #[PreserveGlobalState(false)]
 final class CsrfMagicTest extends TestCase
 {
-    private const LIBRARY = '/libraries/csrf-magic/csrf-magic.php';
+    private const LIBRARY = '/include/csrf-magic/csrf-magic.php';
 
     private const SESSION_ID = 'frtestsessionid';
 
@@ -389,6 +389,17 @@ final class CsrfMagicTest extends TestCase
         $json = '{"success":true,"result":{"html":"<form method=\"get\"></form>"}}';
 
         self::assertSame($json, $this->render($json));
+    }
+
+    public function testEntryPointsLoadLibraryFromInclude(): void
+    {
+        foreach (['includes/main/WebUI.php', 'modules/Users/views/Login.php', 'public/forgotPassword.php'] as $path) {
+            $source = file_get_contents(self::root() . '/' . $path);
+            self::assertIsString($source);
+            self::assertStringContainsString("require_once 'include/csrf-magic/csrf-magic.php';", $source, $path);
+            self::assertStringNotContainsString('libraries/csrf-magic/csrf-magic.php', $source, $path);
+        }
+        self::assertDirectoryDoesNotExist(self::root() . '/libraries/csrf-magic');
     }
 
     private function extractTokenFromScript(string $out): string

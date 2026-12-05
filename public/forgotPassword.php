@@ -16,7 +16,7 @@ require_once 'include/utils/utils.php';
 require_once 'include/utils/VtlibUtils.php';
 require_once 'modules/Vtiger/helpers/ShortURL.php';
 require_once 'vtlib/Vtiger/Mailer.php';
-require_once 'libraries/csrf-magic/csrf-magic.php';
+require_once 'include/csrf-magic/csrf-magic.php';
 
 global $adb;
 $adb = PearDatabase::getInstance();

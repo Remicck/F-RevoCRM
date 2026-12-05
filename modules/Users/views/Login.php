@@ -34,7 +34,7 @@ class Users_Login_View extends Vtiger_View_Controller {
 
 	function process (Vtiger_Request $request) {
 		// CSRFトークン生成（forgotPasswordフォーム用）
-		require_once 'libraries/csrf-magic/csrf-magic.php';
+		require_once 'include/csrf-magic/csrf-magic.php';
 		$csrfToken = csrf_get_tokens();
 
 		$finalJsonData = array();
