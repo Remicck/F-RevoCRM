@@ -1465,7 +1465,7 @@ class CustomView extends CRMEntity {
 			$value = $this->getSalesRelatedName($comparator, $value, $datatype, $tablename, $fieldname);
 		} else {
 			//For checkbox type values, we have to convert yes/no as 1/0 to get the values
-			$field_uitype = getUItype($this->customviewmodule, $fieldname);
+			$field_uitype = $this->getUITypeByColumnName($this->customviewmodule, $fieldname);
 			if ($field_uitype == 56) {
 				if (strtolower($value) == 'yes')
 					$value = '1';
@@ -1500,6 +1500,34 @@ class CustomView extends CRMEntity {
 			//end
 		}
 		return $value;
+	}
+
+	/**
+	 * 項目の UI タイプ（vtiger_field.uitype）を列名から引く
+	 * 活動（Calendar）のリストは ToDo（Calendar）と活動（Events）の両方の項目を持つので、両方から探す
+	 * @param string $module
+	 * @param string $columnName リストの条件の列名（vtiger_cvadvfilter.columnname の 2 番目）
+	 * @return int 見つからないときは 0
+	 */
+	private function getUITypeByColumnName($module, $columnName) {
+		$db = PearDatabase::getInstance();
+		$tabIds = array();
+		foreach (($module === 'Calendar' ? array('Calendar', 'Events') : array($module)) as $tabModule) {
+			$tabId = getTabid($tabModule);
+			if ($tabId !== null) {
+				$tabIds[] = $tabId;
+			}
+		}
+		if (empty($tabIds)) {
+			return 0;
+		}
+		$result = $db->pquery('SELECT uitype FROM vtiger_field WHERE tabid IN (' . generateQuestionMarks($tabIds) . ') AND columnname = ? LIMIT 1',
+			array($tabIds, $columnName));
+		if ($result === false || $db->num_rows($result) === 0) {
+			return 0;
+		}
+		$uiType = $db->query_result($result, 0, 'uitype');
+		return is_numeric($uiType) ? (int) $uiType : 0;
 	}
 
 	/** to get the related name for the given module

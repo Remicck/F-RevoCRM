@@ -69,19 +69,25 @@ final class RealValuesTest extends TestCase
     {
         $customView = new CustomView('Calendar');
 
-        // 今の動作: 無い関数 getUItype() を呼んでいて Error になる
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('getUItype');
-        $customView->getRealValues('vtiger_activity', 'sendnotification', 'e', 'yes', 'C');
+        // チェックボックスの yes は 1 にして比べる（活動の項目は ToDo・活動の両方から探す）
+        $this->assertSame(
+            'vtiger_activity.sendnotification' . $customView->getAdvComparator('e', '1', 'C'),
+            $customView->getRealValues('vtiger_activity', 'sendnotification', 'e', 'yes', 'C')
+        );
+        $this->assertSame(
+            'vtiger_activity.send_mail' . $customView->getAdvComparator('e', '0', 'C'),
+            $customView->getRealValues('vtiger_activity', 'send_mail', 'e', 'no', 'C')
+        );
     }
 
     public function test_取引先のテキストの項目(): void
     {
         $customView = new CustomView('Accounts');
 
-        // 今の動作: 無い関数 getUItype() を呼んでいて Error になる
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('getUItype');
-        $customView->getRealValues('vtiger_account', 'accountname', 'c', 'abc', 'V');
+        // 値はそのまま比べる
+        $this->assertSame(
+            'vtiger_account.accountname' . $customView->getAdvComparator('c', 'abc', 'V'),
+            $customView->getRealValues('vtiger_account', 'accountname', 'c', 'abc', 'V')
+        );
     }
 }
