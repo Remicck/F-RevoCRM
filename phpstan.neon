@@ -57,3 +57,5 @@ parameters:
         - include/Webservices/History.php
         # メールのテキスト版本文の ASCII 変換のテスト（tests/Unit/Emails）が参照するクラス
         - libraries/ToAscii/ToAscii.php
+        # タグ機能のテスト（tests/Unit/Vtiger/FreetagParseTest.php）が参照するクラス
+        - libraries/freetag/freetag.class.php
