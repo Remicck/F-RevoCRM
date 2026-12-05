@@ -28,8 +28,18 @@ final class UpdateSequenceActionTest extends TestCase
         $values = ['module' => 'CronTasks', 'parent' => 'Settings', 'action' => 'UpdateSequence'];
         $request = new Vtiger_Request($values, $values);
 
-        // 今の動作: エラーの応答を作る setError() を引数なしで呼び、ArgumentCountError で止まる
-        $this->expectException(\ArgumentCountError::class);
-        (new Settings_CronTasks_UpdateSequence_Action())->process($request);
+        ob_start();
+        try {
+            (new Settings_CronTasks_UpdateSequence_Action())->process($request);
+        } finally {
+            $output = (string) ob_get_clean();
+        }
+
+        // エラーの応答（JSON）を返す（テストの vtranslate() スタブは翻訳のキーをそのまま返す）
+        $response = json_decode($output, true);
+        $this->assertIsArray($response);
+        $this->assertFalse($response['success']);
+        $this->assertIsArray($response['error']);
+        $this->assertSame('FAILED', $response['error']['code']);
     }
 }

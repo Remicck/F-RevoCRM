@@ -2288,12 +2288,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method Vtiger_Response\\:\\:setError\\(\\) invoked with 0 parameters, 1\\-3 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/CronTasks/actions/UpdateSequence.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static call to instance method Settings_EmailTemplates_Module_Model\\:\\:getAll\\(\\)\\.$#',
 	'identifier' => 'method.staticCall',
 	'count' => 1,
