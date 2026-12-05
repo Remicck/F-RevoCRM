@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * ログファイルのパーミッション回帰検知テスト。
  *
- * libraries/log4php/Logger.php が Monolog の RotatingFileHandler に渡す
+ * include/logger/Logger.php が Monolog の RotatingFileHandler に渡す
  * filePermission は 8 進数リテラルである必要がある。
  * 10 進数 666 を渡すと 8 進数 1232 (--w--wx-wT) となり読み取り不可になる。
  * 期待値の 0666 は、cron と Web で実行ユーザーが異なる環境でも追記できるようにするため。
@@ -33,7 +33,7 @@ final class LoggerFilePermissionTest extends TestCase
     {
         parent::setUp();
 
-        require_once dirname(__DIR__, 3) . '/libraries/log4php/Logger.php';
+        require_once dirname(__DIR__, 3) . '/include/logger/Logger.php';
 
         // umask に結果が左右されないようにする。
         // umask を効かせたままだと filePermission 指定漏れ (null) でも

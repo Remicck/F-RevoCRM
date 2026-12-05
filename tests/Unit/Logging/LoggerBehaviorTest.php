@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class LoggerBehaviorTest extends TestCase
 {
-    private const SOURCE = '/libraries/log4php/Logger.php';
+    private const SOURCE = '/include/logger/Logger.php';
 
     private string $tmpDir = '';
 
