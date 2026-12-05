@@ -1520,12 +1520,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Inventory_Record_Model\\:\\:getPDFFileName\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$mailuid$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
