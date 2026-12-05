@@ -19,7 +19,7 @@
         "smarty/smarty": "^4.6.1",
         "dg/rss-php": "^1.5",
         "ezyang/htmlpurifier": "^4.19.1",
-        "tecnickcom/tcpdf": "^6.6",
+        "tecnickcom/tcpdf": "^6.11.4",
         "monolog/monolog": "^2.9",
         "pragmarx/google2fa": "^8.0",
         "web-auth/webauthn-lib": "^5.3",
