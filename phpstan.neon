@@ -55,3 +55,5 @@ parameters:
         - modules/WSAPP/synclib/models/SyncRecordModel.php
         # Web サービスの更新履歴のテスト（tests/Integration/Webservices）が参照する関数
         - include/Webservices/History.php
+        # メールのテキスト版本文の ASCII 変換のテスト（tests/Unit/Emails）が参照するクラス
+        - libraries/ToAscii/ToAscii.php
