@@ -772,6 +772,8 @@ final class SaveApiTest extends TestCase
 
     public function test_保存に失敗しても内部のエラー詳細を返さない(): void
     {
+        // 失敗の内容は error_log() に書く（PHPUnit 11 からは書かれた内容を出力として扱う）
+        $this->expectErrorLog();
         \ParametersApiTestState::seed([
             'id' => 2,
             'key' => 'USER_LOCK_TIME',

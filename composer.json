@@ -33,7 +33,7 @@
         "adodb/adodb-php": "^5.22.12"
     },
     "require-dev": {
-        "phpunit/phpunit": "^10",
+        "phpunit/phpunit": "^12.5",
         "friendsofphp/php-cs-fixer": "^3.86",
         "phpstan/phpstan": "^2.1"
     },
