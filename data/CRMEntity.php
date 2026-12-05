@@ -1392,31 +1392,6 @@ class CRMEntity {
 		self::updateBasicInformation($this->moduleName, $id);
 	}
 
-	/**
-	 * @param array<string, mixed> $fields_array
-	 * @param bool $encode
-	 * @return $this|null
-	 */
-	function retrieve_by_string_fields($fields_array, $encode = true) {
-		$where_clause = $this->get_where($fields_array);
-
-		$query = "SELECT * FROM $this->table_name $where_clause";
-		$this->log->debug("Retrieve $this->object_name: " . $query);
-		$result = & $this->db->requireSingleResult($query, true, "Retrieving record $where_clause:");
-		if (empty($result)) {
-			return null;
-		}
-
-		$row = $this->db->fetchByAssoc($result, -1, $encode);
-
-		foreach ($this->column_fields as $field) {
-			if (isset($row[$field])) {
-				$this->$field = $row[$field];
-			}
-		}
-		return $this;
-	}
-
 	// this method is called during an import before inserting a bean
 	// define an associative array called $special_fields
 	// the keys are user defined, and don't directly map to the bean's vtiger_fields
@@ -1481,21 +1456,6 @@ class CRMEntity {
 			$sql3 = $sql3 . ',';
 		}
 		return $sql3;
-	}
-
-	/**
-	 * This function returns a full (ie non-paged) list of the current object type.
-	 * Portions created by SugarCRM are Copyright (C) SugarCRM, Inc..
-	 * All Rights Reserved..
-	 * Contributor(s): ______________________________________..
-	 * @param string $order_by
-	 * @param string $where
-	 * @return list<static>|null
-	 */
-	function get_full_list($order_by = "", $where = "") {
-		$this->log->debug("get_full_list:  order_by = '$order_by' and where = '$where'");
-		$query = $this->create_list_query($order_by, $where);
-		return $this->process_full_list_query($query);
 	}
 
 	/**
@@ -3229,77 +3189,6 @@ class CRMEntity {
 	}
 
 	/** END * */
-
-	/**
-	 * This function handles the import for uitype 10 fieldtype
-	 * @param string $module - the current module name
-	 * @param string $fieldname fieldname - the related to field name
-	 * @return bool
-	 */
-	function add_related_to($module, $fieldname) {
-		global $adb, $imported_ids, $current_user;
-
-		$related_to = self::columnFieldToString($this->column_fields[$fieldname]);
-
-		if (empty($related_to)) {
-			return false;
-		}
-
-		//check if the field has module information; if not get the first module
-		if (!strpos($related_to, "::::")) {
-			$module = getFirstModule($module, $fieldname);
-			$value = $related_to;
-		} else {
-			//check the module of the field
-			$arr = array();
-			$arr = explode("::::", $related_to);
-			$module = $arr[0];
-			$value = $arr[1];
-		}
-
-		$focus1 = CRMEntity::getInstance($module);
-
-		$entityNameArr = getEntityField($module);
-		// 見つからないとき getEntityField() は空の配列を返す（元も未定義のキーとして null を使っていた）
-		$entityName = $entityNameArr['fieldname'] ?? null;
-		$query = "SELECT vtiger_crmentity.deleted, $focus1->table_name.*
-					FROM $focus1->table_name
-					INNER JOIN vtiger_crmentity ON vtiger_crmentity.crmid=$focus1->table_name.$focus1->table_index
-						where $entityName=? and vtiger_crmentity.deleted=0";
-		$result = $adb->pquery($query, array($value));
-
-		if (!isset($this->checkFlagArr[$module])) {
-			$this->checkFlagArr[$module] = (isPermitted($module, 'EditView', '') == 'yes');
-		}
-
-		if ($adb->num_rows($result) > 0) {
-			//record found
-			$focus1->id = $adb->query_result($result, 0, $focus1->table_index);
-		} elseif ($this->checkFlagArr[$module]) {
-			//record not found; create it
-			$focus1->column_fields[$focus1->list_link_field] = $value;
-			$focus1->column_fields['assigned_user_id'] = $current_user->id;
-			$focus1->column_fields['modified_user_id'] = $current_user->id;
-			$focus1->save($module);
-
-			$last_import = new UsersLastImport();
-			$last_import->assigned_user_id = $current_user->id;
-			$last_import->bean_type = $module;
-			$last_import->bean_id = $focus1->id;
-			$last_import->save();
-		} else {
-			//record not found and cannot create
-			$this->column_fields[$fieldname] = "";
-			return false;
-		}
-		if (!empty($focus1->id)) {
-			$this->column_fields[$fieldname] = $focus1->id;
-			return true;
-		} else {
-			$this->column_fields[$fieldname] = "";
-			return false;
-		}
-	}
 
 	/**
 	 * To keep track of action of field filtering and avoiding doing more than once.
