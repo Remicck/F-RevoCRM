@@ -2042,12 +2042,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/models/Chart.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleModel$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/ListView.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<string\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
@@ -2262,12 +2256,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Field.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Undefined variable\\: \\$moduleModel$#',
-	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/ListView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$wf of static method Settings_Workflows_Record_Model\\:\\:getInstanceFromWorkflowObject\\(\\) expects Workflow, Workflow\\|null given\\.$#',
