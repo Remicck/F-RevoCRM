@@ -2258,12 +2258,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/SharingAccess/models/RuleMember.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Static method Settings_Vtiger_TermsAndConditions_Model\\:\\:getInstance\\(\\) invoked with 0 parameters, 1 required\\.$#',
-	'identifier' => 'arguments.count',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Vtiger/actions/TermsAndConditionsSaveAjax.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_Field_Model\\:\\:\\$fieldDataType\\.$#',
 	'identifier' => 'property.notFound',
 	'count' => 1,
