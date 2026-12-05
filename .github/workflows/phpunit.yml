@@ -2,7 +2,7 @@ name: PHPUnit
 
 # PR 時と手動実行で、PHP 側のテスト (tests/) を回す。
 # tests/Unit は DB を使わないため compose は立てず、runner 上で直接実行する。
-# (DB を使う tests/Integration を追加する際は、DB を用意するステップが別途必要)
+# tests/Integration は別ジョブ (integration) で、MySQL を docker run で立てて実行する。
 on:
   pull_request:
     branches: [main]
@@ -122,3 +122,182 @@ jobs:
           name: phpunit-junit
           path: tests/.phpunit.cache/junit.xml
           retention-days: 7
+
+  # DB を使う tests/Integration を回すジョブ。
+  # E2E (.github/workflows/e2e.yml) と同じ「完了済みインストール dump」(e2e/fixtures/e2e_dump.sql) を
+  # テスト用DB (frevocrm_test) に入れ、migration でスキーマを最新化してから実行する。
+  # compose は立てず、MySQL だけを docker run で起動し、PHP は runner 上の 8.3 を使う。
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      # bootstrap.php は既定で config.inc.php の db_name + '_test' を使う。
+      # ここでは config.inc.php 自体をテスト用DB に向けるため、名前を明示して '_test_test' にならないようにする。
+      FREVOCRM_TEST_DB_NAME: frevocrm_test
+      FREVOCRM_TEST_DB_HOST: 127.0.0.1
+      FREVOCRM_TEST_DB_USERNAME: root
+      FREVOCRM_TEST_DB_PASSWORD: ci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # 開発環境 (docker/mysql/Dockerfile = mysql:8.4 + docker/mysql/my.cnf) と同じ設定で起動する。
+      # service container では起動オプションを渡せないため docker run を使う。
+      - name: MySQL を起動
+        run: |
+          docker run -d --name frevocrm-test-db -p 3306:3306 \
+            -e MYSQL_ROOT_PASSWORD=ci \
+            -e MYSQL_DATABASE=frevocrm_test \
+            -e TZ=Asia/Tokyo \
+            mysql:8.4 \
+            --sql-mode=NO_ENGINE_SUBSTITUTION \
+            --character-set-server=utf8mb4 \
+            --collation-server=utf8mb4_bin
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, imap, mbstring, intl, zip, gd
+          coverage: none
+
+      - name: composer のキャッシュディレクトリを取得
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache composer downloads
+        uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-php83-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-php83-
+
+      - name: composer install
+        run: composer install --no-interaction --no-progress --optimize-autoloader
+
+      # migration と RecreateUserFiles は config.inc.php の db_name に接続するため、
+      # ここではテスト用DB (frevocrm_test) を直接指す。開発DB は存在しない使い捨て環境。
+      - name: config.inc.php を生成
+        run: |
+          sed -e "s#_DBC_SERVER_#127.0.0.1#g" \
+              -e "s#_DBC_PORT_#3306#g" \
+              -e "s#_DBC_USER_#root#g" \
+              -e "s#_DBC_PASS_#ci#g" \
+              -e "s#_DBC_NAME_#frevocrm_test#g" \
+              -e "s#_DBC_TYPE_#mysqli#g" \
+              -e "s#_DB_STAT_#true#g" \
+              -e "s#_SITE_URL_#http://localhost#g" \
+              -e "s#_VT_ROOTDIR_#${GITHUB_WORKSPACE}/#g" \
+              -e "s#_VT_CACHEDIR_#cache/#g" \
+              -e "s#_VT_TMPDIR_#cache/images/#g" \
+              -e "s#_VT_UPLOADDIR_#storage/#g" \
+              -e "s#_MASTER_CURRENCY_#Japan, Yen#g" \
+              -e "s#_VT_CHARSET_#UTF-8#g" \
+              -e "s#_VT_DEFAULT_LANGUAGE_#ja_jp#g" \
+              -e "s#_VT_APP_UNIQKEY_#0123456789abcdef0123456789abcdef#g" \
+              -e "s#_USER_SUPPORT_EMAIL_#support@example.com#g" \
+              config.template.php > config.inc.php
+
+      - name: MySQL の起動待ち
+        run: |
+          for i in $(seq 1 60); do
+            if docker exec frevocrm-test-db mysql -uroot -pci -N -e 'SELECT 1' frevocrm_test >/dev/null 2>&1; then
+              echo "MySQL ready"; exit 0
+            fi
+            sleep 2
+          done
+          echo "MySQL が起動しませんでした"; docker logs frevocrm-test-db | tail -50; exit 1
+
+      # dump には USE / CREATE DATABASE が無いため、任意の DB 名に投入できる。
+      - name: 完了済みインストール dump を投入
+        run: docker exec -i frevocrm-test-db mysql -uroot -pci frevocrm_test < e2e/fixtures/e2e_dump.sql
+
+      - name: migration 適用 (スキーマ最新化)
+        run: php setup/migration/run_migration.php --all
+
+      - name: キャッシュ再生成 (tabdata / user_privileges)
+        run: php setup/scripts/RecreateUserFiles.php
+
+      # テストファイルごとに別プロセスで実行する。
+      # 一部のテストはファイルの読み込み時に本体クラスのスタブを定義する
+      # (例: tests/Support/ModTrackerTestStubs.php の Vtiger_Record_Model)。
+      # 1 プロセスでまとめて走らせると、後続のテストが本体ではなくスタブを使ってしまい、
+      # 本体のメソッドが無いというエラーで大量に落ちる。
+      #
+      # 本体（LanguageHandler の未定義変数、Reports の可変変数など）が出す PHP の警告で
+      # failOnWarning が効き、アサーションが全部通ってもファイル単位で失敗扱いになる。
+      # 警告は移植前からある既存の状態（tests/README.md 参照）のため、Integration では
+      # failOnWarning だけを外した設定を phpunit.xml から作って使う（警告の件数は junit に残る）。
+      #
+      # 導入当初は continue-on-error にして結果を観測する。既存の失敗が無いことを
+      # 確かめたら continue-on-error を外し、必須チェックにする。
+      - name: PHPUnit (Integration) 実行
+        id: integration
+        continue-on-error: true
+        run: |
+          # 設定内のパスは設定ファイルの場所を基準に解決されるため、phpunit.xml と同じルート直下に作る
+          # (使い捨ての runner 上でだけ作るファイルで、コミットはしない)
+          sed -e 's/failOnWarning="true"/failOnWarning="false"/' phpunit.xml > phpunit.integration-ci.xml
+          grep -q 'failOnWarning="false"' phpunit.integration-ci.xml
+          mkdir -p tests/.phpunit.cache/integration
+          rc=0
+          while IFS= read -r file; do
+            name=$(echo "$file" | sed -e 's#^tests/Integration/##' -e 's#/#_#g' -e 's#\.php$##')
+            echo "::group::$file"
+            ./vendor/bin/phpunit -c phpunit.integration-ci.xml --testsuite Integration "$file" \
+              --log-junit "tests/.phpunit.cache/integration/${name}.xml" || rc=1
+            echo "::endgroup::"
+          done < <(find tests/Integration -name '*Test.php' | sort)
+          exit $rc
+
+      - name: PHPUnit (Integration) 結果をジョブサマリに出力
+        if: ${{ !cancelled() }}
+        run: |
+          php -r '
+            $summary = getenv("GITHUB_STEP_SUMMARY");
+            $files = glob("tests/.phpunit.cache/integration/*.xml") ?: [];
+            if ($files === []) {
+                file_put_contents($summary, "⚠️ Integration の junit が見つかりませんでした\n", FILE_APPEND);
+                exit(0);
+            }
+            $rows = [];
+            $total = ["tests" => 0, "failures" => 0, "errors" => 0, "skipped" => 0];
+            foreach ($files as $path) {
+                $xml = @simplexml_load_file($path);
+                $root = $xml ? ($xml->testsuite[0] ?? null) : null;
+                if ($root === null) {
+                    $rows[] = "| " . basename($path, ".xml") . " | ⚠️ 解析できず | | | |";
+                    continue;
+                }
+                $t = (int)$root["tests"]; $f = (int)$root["failures"];
+                $e = (int)$root["errors"]; $s = (int)$root["skipped"];
+                $total["tests"] += $t; $total["failures"] += $f;
+                $total["errors"] += $e; $total["skipped"] += $s;
+                $icon = ($f + $e) > 0 ? "❌" : "✅";
+                $rows[] = "| {$icon} " . basename($path, ".xml") . " | {$t} | {$f} | {$e} | {$s} |";
+            }
+            $icon = ($total["failures"] + $total["errors"]) > 0 ? "❌" : "✅";
+            $md = implode("\n", array_merge([
+                "## {$icon} PHPUnit (Integration)",
+                "",
+                "合計: tests {$total["tests"]} / failures {$total["failures"]} / errors {$total["errors"]} / skipped {$total["skipped"]}",
+                "",
+                "| ファイル | tests | failures | errors | skipped |",
+                "|---|---:|---:|---:|---:|",
+            ], $rows, [""]));
+            file_put_contents($summary, $md . "\n", FILE_APPEND);
+          '
+
+      - name: Upload JUnit XML (Integration)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: phpunit-integration-junit
+          path: tests/.phpunit.cache/integration/
+          retention-days: 7
+
+      - name: MySQL のログ (失敗時)
+        if: ${{ failure() }}
+        run: docker logs frevocrm-test-db 2>&1 | tail -100
