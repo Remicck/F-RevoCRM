@@ -178,7 +178,8 @@ class VTSimpleTemplate{
 	 * @return mixed
 	 */
 	function getCompanySetting($fieldname) {
-		return Settings_Vtiger_CompanyDetails_Model::getSetting($fieldname);
+		// 会社の情報（vtiger_organizationdetails）の列の値。無い列は null
+		return Settings_Vtiger_CompanyDetails_Model::getInstance()->get($fieldname);
 	}
 
 	/**
