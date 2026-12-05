@@ -48,9 +48,13 @@ final class SimpleTemplateCompanySettingTest extends TestCase
     {
         $template = new VTSimpleTemplate('');
 
-        // 今の動作: 存在しない Settings_Vtiger_CompanyDetails_Model::getSetting() を呼んで Error になる
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('getSetting()');
-        $template->getCompanySetting('organizationname');
+        $db = PearDatabase::getInstance();
+        $result = $db->pquery('SELECT organizationname FROM vtiger_organizationdetails', []);
+        $expected = $db->query_result($result, 0, 'organizationname');
+
+        // 会社の情報（vtiger_organizationdetails）の列の値を返す
+        $this->assertSame($expected, $template->getCompanySetting('organizationname'));
+        // 無い列は null
+        $this->assertNull($template->getCompanySetting('no_such_column'));
     }
 }
