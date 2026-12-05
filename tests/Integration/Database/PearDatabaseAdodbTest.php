@@ -317,6 +317,52 @@ final class PearDatabaseAdodbTest extends TestCase
         self::assertSame([self::both('one & one', '3'), self::both('two', '3')], $result->GetRows());
     }
 
+    /**
+     * パラメータ付きの SELECT でも、パラメータなしと同じく値は文字列で返る（整数の列も）。
+     * ? の置き換えは ADOdb が SQL の文字列を組み立てて行う（サーバー側のプリペアドステートメントではない）。
+     */
+    public function testSelectWithParamsReturnsStrings(): void
+    {
+        $db = $this->db();
+        $id = $this->insert('typed', '10.25', 7);
+
+        $result = $db->pquery('SELECT id, name, amount, qty, created, flag, ? AS literal FROM ' . self::TABLE . ' WHERE id = ? AND qty = ?', ['lit', $id, 7]);
+        self::assertInstanceOf(ADORecordSet::class, $result);
+        $row = $db->raw_query_result_rowdata($result, 0);
+        self::assertIsArray($row);
+        self::assertSame([
+            0 => (string) $id, 'id' => (string) $id,
+            1 => 'typed', 'name' => 'typed',
+            2 => '10.25', 'amount' => '10.25',
+            3 => '7', 'qty' => '7',
+            4 => '2026-01-02 03:04:05', 'created' => '2026-01-02 03:04:05',
+            5 => '1', 'flag' => '1',
+            6 => 'lit', 'literal' => 'lit',
+        ], $row);
+
+        // 数値の文字列と数値は同じに扱われる
+        $byString = $db->pquery('SELECT COUNT(*) AS c FROM ' . self::TABLE . ' WHERE id = ?', [(string) $id]);
+        self::assertInstanceOf(ADORecordSet::class, $byString);
+        self::assertSame('1', $db->query_result($byString, 0, 'c'));
+    }
+
+    /**
+     * パラメータを使う SQL では、文字列のリテラルの中の ? もパラメータの数に数える。数が合わないと
+     * ADOdb がメッセージを出力し（画面にそのまま出る）、pquery() は false を返す（今の動作）。
+     */
+    public function testQuestionMarkInLiteralWithParamsFails(): void
+    {
+        ob_start();
+        try {
+            $literal = $this->db()->pquery("SELECT '?' AS q, ? AS v", ['x']);
+        } finally {
+            $output = ob_get_clean();
+        }
+
+        self::assertFalse($literal);
+        self::assertSame("Input array has 1 params, does not match query: 'SELECT &#039;?&#039; AS q, ? AS v'\n", $output);
+    }
+
     public function testFieldInformation(): void
     {
         $db = $this->db();
