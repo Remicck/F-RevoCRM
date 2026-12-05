@@ -108,24 +108,6 @@ class RelatedListViewSession {
 	}
 
 	/**
-	 * @return list<mixed>
-	 */
-	public static function getRelatedModulesFromSession() {
-		global $currentModule;
-
-		$allRelatedModuleList = isPresentRelatedLists($currentModule);
-		$moduleList = array();
-		if(is_array($_SESSION['relatedlist'][$currentModule])){
-			foreach ($allRelatedModuleList as $relationId=>$label) {
-				if(array_key_exists($relationId, $_SESSION['relatedlist'][$currentModule])){
-					$moduleList[] = $_SESSION['relatedlist'][$currentModule][$relationId];
-				}
-			}
-		}
-		return $moduleList;
-	}
-
-	/**
 	 * @param float $start
 	 * @param int|string $relationId
 	 * @return void

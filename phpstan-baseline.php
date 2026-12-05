@@ -134,18 +134,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/ListView/ListViewController.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset mixed on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Function isPresentRelatedLists not found\\.$#',
-	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/ListView/RelatedListViewSession.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset 0 on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
 	'count' => 3,
