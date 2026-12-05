@@ -17,8 +17,6 @@ use PearDatabase;
 use PHPUnit\Framework\TestCase;
 use Vtiger_Paging_Model;
 
-require_once dirname(__DIR__, 2) . '/Support/ModTrackerTestStubs.php';
-
 /**
  * 更新履歴の取得順とページング — ModTracker_Record_Model::getUpdates()
  *
@@ -31,6 +29,10 @@ require_once dirname(__DIR__, 2) . '/Support/ModTrackerTestStubs.php';
  * 初回のページ件数が異なっても続きが連続することがこのテストの前提になる。
  *
  * 検証用に投入したレコード（CRM_ID の履歴）だけを操作し、既存データには触らない。
+ *
+ * 本体のクラス（ModTracker_Record_Model と、親レコードを作る Vtiger_Record_Model）をそのまま使う。
+ * 履歴の親になる CRM_ID は vtiger_crmentity に削除済みの行として置き、getUpdates() が
+ * 親レコードを DB から読まずに空のレコードを作る経路（setParent()）に倒す。
  */
 final class RecentActivitiesOrderTest extends TestCase
 {
@@ -81,11 +83,38 @@ final class RecentActivitiesOrderTest extends TestCase
         }
     }
 
+    /**
+     * 本体を読み込む
+     *
+     * tests/bootstrap.php が Vtiger_Loader のオートロードを外しているため、ここで戻す
+     * （テストクラスの探索は済んでいるので PHPUnit 自身のクラス解決には影響しない）。
+     */
+    private static function bootFrevoCrm(): void
+    {
+        $root = dirname(__DIR__, 3);
+        if (class_exists('Vtiger_Loader', false)) {
+            spl_autoload_register(['Vtiger_Loader', 'autoLoad']);
+        }
+        require_once $root . '/include/utils/utils.php';
+        vimport('includes.runtime.Globals');
+        vimport('includes.runtime.LanguageHandler');
+        vimport('includes.runtime.BaseModel');
+        require_once $root . '/modules/ModTracker/models/Record.php';
+    }
+
     protected function setUp(): void
     {
         $this->skipUnlessDatabaseIsAvailable();
+        self::bootFrevoCrm();
 
         $this->cleanUp();
+
+        // 履歴の親レコード。削除済みにしておき、親レコードの読み込み（getInstanceById）を通らないようにする
+        $this->db()->pquery(
+            'INSERT INTO vtiger_crmentity (crmid, smcreatorid, smownerid, modifiedby, setype, createdtime, modifiedtime, deleted, label)'
+            . ' VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)',
+            [self::CRM_ID, self::WHO_DID, self::WHO_DID, self::WHO_DID, self::MODULE, self::BASE_TIME, self::BASE_TIME, 'RecentActivitiesOrderTest']
+        );
 
         // 先頭の SAME_TIMESTAMP_COUNT 件は同じ changedon。残りは 1 秒ずつ新しくする。
         // id が大きいほど新しい履歴になるよう並べる（作成が最も古い）。
@@ -223,5 +252,6 @@ final class RecentActivitiesOrderTest extends TestCase
     private function cleanUp(): void
     {
         $this->db()->pquery('DELETE FROM vtiger_modtracker_basic WHERE crmid = ?', [self::CRM_ID]);
+        $this->db()->pquery('DELETE FROM vtiger_crmentity WHERE crmid = ?', [self::CRM_ID]);
     }
 }

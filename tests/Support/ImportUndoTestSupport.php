@@ -75,6 +75,8 @@ trait ImportUndoTestSupport
         require_once $root . '/modules/Vtiger/views/Import.php';
 
         date_default_timezone_set('Asia/Tokyo');
+        // ローカルのテスト用DB に残った、今のコードにファイルの無いイベントハンドラで保存が落ちないようにする
+        EventHandlerTestSupport::ignoreHandlersWithoutFile();
         self::$importUndoInitialized = true;
     }
 

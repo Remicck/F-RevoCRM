@@ -81,6 +81,8 @@ abstract class DocumentsTestCase extends TestCase
         parent::setUp();
         $this->db = PearDatabase::getInstance();
         $this->loginAs(self::ADMIN_USER_ID);
+        // ローカルのテスト用DB に残った、今のコードにファイルの無いイベントハンドラで保存が落ちないようにする
+        EventHandlerTestSupport::ignoreHandlersWithoutFile();
 
         $this->savedSettings = $this->backupDocumentsSettings();
         $this->savedWeeklyHolidays = FR_BusinessDay::getWeeklyHolidays();

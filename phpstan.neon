@@ -92,11 +92,11 @@ parameters:
             - modules/Utilities/Merge.php
             - modules/Utilities/UtilitiesAjax.php
             - modules/ModComments/ModCommentsWidgetHandler.php
-        # テスト用に本物と同名のクラス（Vtiger_Record_Model・Users_Record_Model など）を
+        # テスト用に本物と同名のクラス（Settings_LanguageConverter_Module_Model・Users_Record_Model など）を
         # class_exists() で無いときだけ定義するスタブ。解析・クラス探索に含めると、PHPStan が
         # 本物の代わりにこちらを使い、アプリ全体で「未定義のメソッド」などの誤った指摘が出る。
         analyseAndScan:
-            - tests/Support/ModTrackerTestStubs.php
+            - tests/Support/LanguageConverterStub.php
             - tests/Support/ParametersApiTestSupport.php
         # PHP 4.3 未満向けに組み込みの html_entity_decode() と同名の関数（引数 2 個）を条件付きで定義している。
         # クラス探索に含めると PHPStan がこれを本物として扱い、正しい 3 引数の呼び出しを全体で誤って指摘する。

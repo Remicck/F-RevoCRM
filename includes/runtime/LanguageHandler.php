@@ -64,7 +64,8 @@ class Vtiger_Language_Handler {
 			return null;
 		$moduleStrings = self::getModuleStringsFromFile($language, $module);
 		if (!empty($moduleStrings['languageStrings'][$key])) {
-			$moduleStrings['languageStrings'][$key] = Settings_LanguageConverter_Module_Model::convertTranslate($moduleStrings['languageStrings'][$key], $$module);
+			// 変換ルール（Settings_LanguageConverter）のモジュール固有分を、モジュール名で引く
+			$moduleStrings['languageStrings'][$key] = Settings_LanguageConverter_Module_Model::convertTranslate($moduleStrings['languageStrings'][$key], $module);
 			return $moduleStrings['languageStrings'][$key];
 		}
 		// Lookup for the translation in base module, in case of sub modules, before ending up with common strings
@@ -75,15 +76,15 @@ class Vtiger_Language_Handler {
 			}
 			$moduleStrings = self::getModuleStringsFromFile($language, $baseModule);
 			if (!empty($moduleStrings['languageStrings'][$key])) {
-				$moduleStrings['languageStrings'][$key] = Settings_LanguageConverter_Module_Model::convertTranslate($moduleStrings['languageStrings'][$key], $$module);
+				$moduleStrings['languageStrings'][$key] = Settings_LanguageConverter_Module_Model::convertTranslate($moduleStrings['languageStrings'][$key], $module);
 				return $moduleStrings['languageStrings'][$key];
 			}
 		}
 
 		$commonStrings = self::getModuleStringsFromFile($language);
 		if (!empty($commonStrings['languageStrings'][$key])) {
-			$moduleStrings['languageStrings'][$key] = Settings_LanguageConverter_Module_Model::convertTranslate($moduleStrings['languageStrings'][$key], $$module);
-			return $commonStrings['languageStrings'][$key];
+			// 共通の文字列にも、呼び出し元のモジュールの変換ルールをあてて返す
+			return Settings_LanguageConverter_Module_Model::convertTranslate($commonStrings['languageStrings'][$key], $module);
 		}
 		return null;
 	}
@@ -140,17 +141,17 @@ class Vtiger_Language_Handler {
 			$qualifiedName = 'languages.'.$language.'.'.$module;
 			$file = Vtiger_Loader::resolveNameToPath($qualifiedName);
 			$languageStrings = $jsLanguageStrings = array();
-			if (!self::$fileExists[$file]) {
+			if (!isset(self::$fileExists[$file])) {
 				self::$fileExists[$file] = file_exists($file) ? 'yes' : 'no';
 			}
 			if (self::$fileExists[$file] == 'yes') {
 				checkFileAccessForInclusion($file);
 				require $file;
 				foreach($languageStrings as $key => $value) {
-					$languageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $moudle, $language);
+					$languageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $module, $language);
 				}
 				foreach($jsLanguageStrings as $key => $value) {
-					$jsLanguageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $moudle, $language);
+					$jsLanguageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $module, $language);
 				}
 				self::$languageContainer[$language][$module]['languageStrings'] = $languageStrings;
 				self::$languageContainer[$language][$module]['jsLanguageStrings'] = $jsLanguageStrings;
@@ -161,20 +162,21 @@ class Vtiger_Language_Handler {
         $file = Vtiger_Loader::resolveNameToPath($qualifiedCustomName);
 
         $languageStrings = $jsLanguageStrings = array();
-		if (!self::$fileExists[$file]) {
+		if (!isset(self::$fileExists[$file])) {
 			self::$fileExists[$file] = file_exists($file) ? 'yes' : 'no';
 		}
 		if (self::$fileExists[$file] == 'yes') {            
 			checkFileAccessForInclusion($file);	
 			require $file;
 			foreach($languageStrings as $key => $value) {
-				$languageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $moudle, $language);
+				$languageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $module, $language);
 			}
 			foreach($jsLanguageStrings as $key => $value) {
-				$jsLanguageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $moudle, $language);
+				$jsLanguageStrings[$key] = Settings_LanguageConverter_Module_Model::convertTranslate($value, $module, $language);
 			}
-			self::$languageContainer[$language][$module]['languageStrings'] = array_merge(self::$languageContainer[$language][$module]['languageStrings'],$languageStrings);
-			self::$languageContainer[$language][$module]['jsLanguageStrings'] = array_merge(self::$languageContainer[$language][$module]['jsLanguageStrings'],$jsLanguageStrings);
+			// 本体の言語ファイルが無く、カスタムの言語ファイルだけがある場合もあるため、無ければ空から足す
+			self::$languageContainer[$language][$module]['languageStrings'] = array_merge(self::$languageContainer[$language][$module]['languageStrings'] ?? array(),$languageStrings);
+			self::$languageContainer[$language][$module]['jsLanguageStrings'] = array_merge(self::$languageContainer[$language][$module]['jsLanguageStrings'] ?? array(),$jsLanguageStrings);
 		} 
 		$return = array();
 		if(isset(self::$languageContainer[$language][$module])){
@@ -243,7 +245,7 @@ class Vtiger_Language_Handler {
 				}
 				$moduleStrings = self::getModuleStringsFromFile($currentLanguage, $baseModule);
 				if (!empty($moduleStrings[$type])) {
-					$exportLangString += $commonStrings[$type];
+					$exportLangString += $moduleStrings[$type];
 				}
 			}
 
