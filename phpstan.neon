@@ -59,3 +59,6 @@ parameters:
         - libraries/ToAscii/ToAscii.php
         # タグ機能のテスト（tests/Unit/Vtiger/FreetagParseTest.php）が参照するクラス
         - libraries/freetag/freetag.class.php
+        # セッションのテスト（tests/Unit/Session）が参照するクラス
+        - include/Webservices/SessionManager.php
+        - include/Webservices/WebServiceError.php
