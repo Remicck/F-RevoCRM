@@ -376,7 +376,7 @@ class ReportRun extends CRMEntity {
 	// Maximum rows that should be emitted in HTML view.
 	/** @var int */
 	static $HTMLVIEW_MAX_ROWS = 1000;
-	/** @var int|string */
+	/** @var int|string|null */
 	var $reportid;
 	/** @var string */
 	var $primarymodule;
@@ -443,7 +443,7 @@ class ReportRun extends CRMEntity {
 	 *  It sets reportid,primarymodule,secondarymodule,reporttype,reportname for the given reportid
 	 *  To ensure single-instance is present for $reportid
 	 *  as we optimize using ReportRunPlanner and setup temporary tables.
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 */
         function __construct($reportid) {
             $oReport = new Reports($reportid);
@@ -457,7 +457,7 @@ class ReportRun extends CRMEntity {
 			$this->queryPlanner->setReportJoinColumn($oReport->joinColumn);
         }
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return void
 	 */
 	function ReportRun($reportid) {
@@ -465,7 +465,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return ReportRun
 	 */
 	public static function getInstance($reportid) {
@@ -484,7 +484,7 @@ class ReportRun extends CRMEntity {
 	 * 				      	     )
 	 *
 	 * @param string|false $outputformat
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return array<string, string>
 	 */
 	function getQueryColumnsList($reportid, $outputformat = '') {
@@ -1116,7 +1116,7 @@ class ReportRun extends CRMEntity {
 	 * 					      $tablenamen:$columnnamen:$fieldlabeln:$fieldnamen:$typeofdatan=>$tablenamen.$columnnamen filtercriteria
 	 * 				      	     )
 	 *
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @param bool $forClickThrough
 	 * @return array<int, AdvFilterGroup>
 	 */
@@ -1658,7 +1658,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return string
 	 */
 	function getAdvFilterSql($reportid) {
@@ -1684,7 +1684,7 @@ class ReportRun extends CRMEntity {
 	 * 					      $tablename1:$columnname1:$fieldlabel1:$fieldname1:$typeofdata1=>$tablename1.$columnname1 filtercriteria,
 	 * 				      	     )
 	 *
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return array<string, string>
 	 */
 	function getStdFilterList($reportid) {
@@ -2186,7 +2186,7 @@ class ReportRun extends CRMEntity {
 	 * 				   $tablename1:$columnname1:$fieldlabel1:fieldname1:typeofdata1=>$tablename1:$columnname1 $sorder,
 	 * 				   $tablename2:$columnname2:$fieldlabel2:fieldname2:typeofdata2=>$tablename2:$columnname2 $sorder)
 	 * This function also sets the return value in the class variable $this->groupbylist
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return array<string, string>
 	 */
 	function getGroupingList($reportid) {
@@ -3206,7 +3206,7 @@ class ReportRun extends CRMEntity {
 	 * @param string|false $type 出力形式（Reports_Record_Model::getReportSQL() は既定で false を渡す）
 	 * @param int|false $startLimit
 	 * @param int|false $endLimit
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @param string|bool|null $filtersql 条件が無いとき Reports_Record_Model::generateData() は true を渡す
 	 * @return string
 	 */
@@ -4284,7 +4284,7 @@ class ReportRun extends CRMEntity {
 
 	//<<<<<<<new>>>>>>>>>>
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return array<string, string>|null
 	 */
 	function getColumnsTotal($reportid) {
@@ -4873,7 +4873,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
-	 * @param int|string $reportId
+	 * @param int|string|null $reportId
 	 * @return list<string>|null
 	 */
 	function getGroupByTimeList($reportId) {
@@ -4923,7 +4923,7 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return string
 	 */
 	function GetFirstSortByField($reportid) {

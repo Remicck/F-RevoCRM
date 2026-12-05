@@ -138,6 +138,7 @@ class Reports extends CRMEntity{
 	/** @var array<string, list<string>> */
 	var $adv_rel_fields = Array();
 
+	/** @var array<string, array<int|string, string|null>> モジュール名 => ブロック ID => ブロック名（updateModuleList() はブロック名 => ブロック ID を足す。ブロック ID は DB の文字列） */
 	var $module_list = Array();
 
 	/** Function to set primodule,secmodule,reporttype,reportname,reportdescription,folderid for given vtiger_reportid
@@ -230,7 +231,8 @@ class Reports extends CRMEntity{
                         $this->reportdescription = decode_html($cachedInfo["description"]);
                         $this->folderid = $cachedInfo["folderid"];
 						$this->joinColumn = $cachedInfo["join_column"];
-                        if($is_admin==true || in_array($cachedInfo["owner"],$subordinate_users) || $cachedInfo["owner"]==$current_user->id)
+                        // 部下の一覧がキャッシュに無い（false）ときは、in_array() に渡したときと同じ TypeError にする
+                        if($is_admin==true || in_array($cachedInfo["owner"],$subordinate_users !== false ? $subordinate_users : throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, bool given')) || $cachedInfo["owner"]==$current_user->id)
                                 $this->is_editable = 'true';
                         else
                                 $this->is_editable = 'false';
@@ -289,7 +291,7 @@ class Reports extends CRMEntity{
 		/** @var list<array<string, string>> $modulerows */
 		$modulerows = vtlib_prefetchModuleActiveInfo(false);
 
-		/** @var array{module_list: array<string, array<int|string, mixed>>, related_modules: array<string, array<int, string>>}|false $cachedInfo */
+		/** @var array{module_list: array<string, array<int|string, string|null>>, related_modules: array<string, array<int, string>>}|false $cachedInfo */
 		$cachedInfo = VTCacheUtils::lookupReport_ListofModuleInfos();
 
 		if($cachedInfo !== false) {
@@ -1623,7 +1625,7 @@ function getEscapedColumns($selectedfields)
 		return $shtml;
 	}
 	/**
-	 * @param int|string $reportid
+	 * @param int|string|null $reportid
 	 * @return bool
 	 */
 	function getAdvancedFilterList($reportid)

@@ -1053,7 +1053,7 @@ class CRMEntity {
 
 	/**
 	 * Retrieve record information of the module
-	 * @param int|string $record - crmid of record
+	 * @param int|string|null $record - crmid of record（null のときは行が見つからず LBL_RECORD_NOT_FOUND の例外になる）
 	 * @param string $module - module name
 	 * @param bool $allowDeleted 削除済みのレコードも読み込むか
 	 * @return void
@@ -3126,6 +3126,10 @@ class CRMEntity {
 
 			if (isset($modulecftable)) {
 				$columns = $this->db->getColumnNames($modulecftable);
+				if ($columns === null) {
+					// 列が取れないときは、下の array_search() と同じ TypeError で止める
+					throw new TypeError('array_search(): Argument #2 ($haystack) must be of type array, null given');
+				}
 				//remove the primary key since it will conflict with base table column name or else creating temporary table will fails for duplicate columns
 				//eg : vtiger_potential has potentialid and vtiger_potentialscf has same potentialid
 				unset($columns[array_search($modulecfindex,$columns)]);

@@ -32,7 +32,7 @@ class Reports_ScheduleReports_Model extends Vtiger_Base_Model {
 
 	/**
 	 * Function returns the Scheduled Reports Model instance
-	 * @param int|string $recordId
+	 * @param int|string|null $recordId 空（新しいレポート）のときは値の無いモデルを返す
 	 * @return Reports_ScheduleReports_Model
 	 */
 	public static function getInstanceById($recordId) {

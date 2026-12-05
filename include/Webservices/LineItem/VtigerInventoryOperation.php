@@ -585,9 +585,10 @@ class VtigerInventoryOperation extends VtigerModuleOperation {
 			// taxes が null のときは繰り返さない（foreach に null を渡したときと同じ）
 			foreach ((array)$chargeInfo['taxes'] as $shTaxId) {
 				$shTaxField = array();
-				$shTaxField['name']		= $chargeField['name'].'_'.$shippingTaxes[$shTaxId]['taxname'];
-				$shTaxField['label']	= $chargeInfo['name'].' '.$shippingTaxes[$shTaxId]['taxlabel'];
-				$shTaxField['default']	= $shippingTaxes[$shTaxId]['percentage'];
+				// 無効になった税の ID のときは、元のコードと同じく null として扱う
+				$shTaxField['name']		= $chargeField['name'].'_'.($shippingTaxes[$shTaxId]['taxname'] ?? null);
+				$shTaxField['label']	= $chargeInfo['name'].' '.($shippingTaxes[$shTaxId]['taxlabel'] ?? null);
+				$shTaxField['default']	= $shippingTaxes[$shTaxId]['percentage'] ?? null;
 				$shTaxField['type']		= array('name' => 'double');
 				$shTaxField['nullable']	= true;
 				$shTaxField['editable']	= true;

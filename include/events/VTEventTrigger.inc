@@ -40,8 +40,7 @@
 			global $adb;
 
 			if($name) {
-				$names = $name;
-				if(!is_array($names)) $names = array($name);
+				$names = is_array($name) ? $name : array($name);
 
 				$evtinfos = self::getActiveEventInfos($adb, $names);
 

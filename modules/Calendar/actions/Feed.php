@@ -521,7 +521,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			}
 			if(php7_count($inviteeDetails) > 0) {
 				$inviteeMessage = '';
-				if(count($inviteeDetails) == 1 && array_key_exists($currentUser->getId(), $inviteeDetails)) {
+				// ID が null のときは、array_key_exists() と同じく '' のキーとして調べる
+				if(count($inviteeDetails) == 1 && array_key_exists($currentUser->getId() ?? '', $inviteeDetails)) {
 					$inviteeMessage = '';
 				} else {
 					$inviteeMessage = implode(', ', $inviteeDetails);
@@ -682,7 +683,8 @@ class Calendar_Feed_Action extends Vtiger_BasicAjax_Action {
 			}
 			if(php7_count($inviteeDetails) > 0) {
 				$inviteeMessage = '';
-				if(count($inviteeDetails) == 1 && array_key_exists($currentUser->getId(), $inviteeDetails)) {
+				// ID が null のときは、array_key_exists() と同じく '' のキーとして調べる
+				if(count($inviteeDetails) == 1 && array_key_exists($currentUser->getId() ?? '', $inviteeDetails)) {
 					$inviteeMessage = '';
 				} else {
 					$inviteeMessage = implode(', ', $inviteeDetails);

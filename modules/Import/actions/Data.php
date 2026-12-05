@@ -323,6 +323,9 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 		$fieldColumnMapping = $moduleMeta->getFieldColumnMapping();
 
 		$createRecordExists = method_exists($focus, 'importRecord');
+		// importRecord() が無いモジュールでだけ使う（下の else 側）。ここで作られる
+		$queryGenerator = null;
+		$mergeFields = array();
 		if (!$createRecordExists) {
 			$queryGenerator = new QueryGenerator($moduleName, $this->user);
 			$customView = new CustomView($moduleName);
@@ -374,6 +377,10 @@ class Import_Data_Action extends Vtiger_Action_Controller {
 				}
 			} else {
 				if (!empty($mergeType) && $mergeType != Import_Utils_Helper::$AUTO_MERGE_NONE) {
+					// importRecord() が無いときは上で作っているので null にはならない。null なら呼び出しと同じ Error にする
+					if ($queryGenerator === null) {
+						throw new Error('Call to a member function addConditionGlue() on null');
+					}
 					if (php7_count($this->mergeFields) == 0) {
 						$mergeType = Import_Utils_Helper::$AUTO_MERGE_IGNORE;
 					}

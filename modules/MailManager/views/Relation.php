@@ -532,7 +532,8 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 		$handler = vtws_getModuleHandlerFromName($module, $currentUserModel);
 		$meta = $handler->getMeta();
 		$fieldColumnMapping = $meta->getFieldColumnMapping();
-		$columnFieldMapping = array_flip($fieldColumnMapping);
+		// 列名が null の項目は array_flip() でも飛ばされるため、先に除いておく
+		$columnFieldMapping = array_flip(array_filter($fieldColumnMapping, 'is_string'));
 		foreach ($labelFields as $i => $columnname) {
 			$labelFields[$i] = $columnFieldMapping[$columnname];
 		}
@@ -595,7 +596,8 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 
 			//overwrite labelfields with field names instead of column names
 			$fieldColumnMapping = $meta->getFieldColumnMapping();
-			$columnFieldMapping = array_flip($fieldColumnMapping);
+			// 列名が null の項目は array_flip() でも飛ばされるため、先に除いておく
+			$columnFieldMapping = array_flip(array_filter($fieldColumnMapping, 'is_string'));
 
 			foreach ($labelFields as $i => $columnname) {
 				$labelFields[$i] = $columnFieldMapping[$columnname];
@@ -663,7 +665,8 @@ class MailManager_Relation_View extends MailManager_Abstract_View {
 			$relMeta = $relHandler->getMeta();
 			//overwrite labelfields with field names instead of column names
 			$fieldColumnMapping = $relMeta->getFieldColumnMapping();
-			$columnFieldMapping = array_flip($fieldColumnMapping);
+			// 列名が null の項目は array_flip() でも飛ばされるため、先に除いておく
+			$columnFieldMapping = array_flip(array_filter($fieldColumnMapping, 'is_string'));
 
 			foreach ($labelFields as $i => $columnname) {
 				$labelFields[$i] = $columnFieldMapping[$columnname];

@@ -1161,7 +1161,8 @@ class QueryGenerator {
 			}
 			if ($operator == 'empty' || $operator == 'y') {
 				if($this->isDateType($field->getFieldDataType())) {
-					$sql[] = sprintf("IS NULL", $this->getSQLColumn($field->getFieldName(), $field));
+					// 書式に列名の置き場所が無いため、列名（getSQLColumn() の結果）は使われていなかった
+					$sql[] = "IS NULL";
 				} else {
 				$sql[] = sprintf("IS NULL OR %s = ''", $this->getSQLColumn($field->getFieldName(), $field));
 				}
@@ -1169,7 +1170,8 @@ class QueryGenerator {
 			}
 			if($operator == 'ny'){
 				if($this->isDateType($field->getFieldDataType())) {
-					$sql[] = sprintf("IS NOT NULL", $this->getSQLColumn($field->getFieldName(), $field));
+					// 書式に列名の置き場所が無いため、列名（getSQLColumn() の結果）は使われていなかった
+					$sql[] = "IS NOT NULL";
 				} else {
 				$sql[] = sprintf("IS NOT NULL AND %s != ''", $this->getSQLColumn($field->getFieldName(), $field));
 				}

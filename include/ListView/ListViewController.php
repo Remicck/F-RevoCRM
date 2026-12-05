@@ -356,12 +356,16 @@ class ListViewController {
 					$downloadType = $db->query_result($result,$i,'filelocationtype');
 					if($downloadType == 'I') {
 						$filesize = $value;
+						// vtiger_notes.filesize は整数の列。割り算をする（1024 未満でない）ときに数値でなければ、割り算と同じく TypeError で止める
+						if (!($filesize < 1024) && !is_numeric($filesize)) {
+							throw new TypeError('Unsupported operand types: string / int');
+						}
 						if($filesize < 1024)
 							$value=$filesize.' B';
 						elseif($filesize > 1024 && $filesize < 1048576)
-							$value=round($filesize/1024,2).' KB';
+							$value=round((float) $filesize/1024,2).' KB';
 						else if($filesize > 1048576)
-							$value=round($filesize/(1024*1024),2).' MB';
+							$value=round((float) $filesize/(1024*1024),2).' MB';
 					} else {
 						$value = ' --';
 					}

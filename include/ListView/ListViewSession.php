@@ -254,7 +254,9 @@ class ListViewSession {
 			}
 
 			$pageCount = 0;
-			$current = $start;
+			// 開始ページは整数の値（getRequestStartPage() は ceil() した float、セッションには整数で保存する）。
+			// 配列のキーにするため int にする（整数の float・数字の文字列はキーにしたときも同じ int になる）
+			$current = (int) $start;
 			if($start ==1){
 				$firstPageRecordCount = $list_max_entries_per_page;
 			}else{

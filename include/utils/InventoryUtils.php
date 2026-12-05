@@ -30,6 +30,20 @@ function getInventoryNumericValue($value)
 }
 
 /**
+ * 明細の保存で使うリクエストの値を浄化した文字列にする（vtlib_purify() は配列以外の値を文字列にして返す）。
+ * 編集画面からは文字列で送られる。配列が送られたときは明細の値として扱えないので TypeError にする
+ * @param mixed $value
+ * @return string
+ */
+function getInventoryRequestString($value)
+{
+	if (is_array($value)) {
+		throw new TypeError('The inventory request value must not be an array');
+	}
+	return vtlib_purify($value);
+}
+
+/**
  * This function updates the stock information once the product is ordered.
  * Param $productid - product id
  * Param $qty - product quantity in no's
@@ -671,11 +685,11 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 	//Added to get the convertid
 	if(isset($_REQUEST['convert_from']) && $_REQUEST['convert_from'] !='')
 	{
-		$id=vtlib_purify($_REQUEST['return_id']);
+		$id=getInventoryRequestString($_REQUEST['return_id']);
 	}
 	else if(isset($_REQUEST['duplicate_from']) && $_REQUEST['duplicate_from'] !='')
 	{
-		$id=vtlib_purify($_REQUEST['duplicate_from']);
+		$id=getInventoryRequestString($_REQUEST['duplicate_from']);
 	}
 
 	$ext_prod_arr = Array();
@@ -703,7 +717,7 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 		if($_REQUEST["deleted".$i] == 1)
 			continue;
 
-	    $prod_id = vtlib_purify($_REQUEST['hdnProductId'.$i]);
+	    $prod_id = getInventoryRequestString($_REQUEST['hdnProductId'.$i]);
 
 		//$product ids list will trimmed depending on the max_input_vars of $_POST array. But totalProductCount will be same.
 		if (!$prod_id) {
@@ -716,7 +730,7 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 			$desc_res = $adb->pquery($desc_duery,array($prod_id));
 			$description = $adb->query_result($desc_res,0,"product_description");
 		}	*/
-        $qty = vtlib_purify($_REQUEST['qty'.$i]);
+        $qty = getInventoryRequestString($_REQUEST['qty'.$i]);
         $listprice = vtlib_purify($_REQUEST['listPrice'.$i]);
 		$comment = vtlib_purify($_REQUEST['comment'.$i]);
 		$displayname = vtlib_purify($_REQUEST['displayname'.$i]);
@@ -743,9 +757,13 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 
 		$lineitem_id = $adb->getLastInsertID();
 
-		$sub_prod_str = vtlib_purify($_REQUEST['subproduct_ids'.$i]);
+		$sub_prod_str = getInventoryRequestString($_REQUEST['subproduct_ids'.$i]);
 		if (!empty($sub_prod_str)) {
 			 $sub_prod = split(',', rtrim($sub_prod_str, ','));
+			 // ',' での分割は失敗しない。失敗したときは foreach と同じく何もしない
+			 if ($sub_prod === false) {
+				 $sub_prod = array();
+			 }
 			 foreach ($sub_prod as $subProductInfo) {
 				 list($subProductId, $subProductQty) = explode(':', $subProductInfo);
 				 $query = 'INSERT INTO vtiger_inventorysubproductrel VALUES(?, ?, ?, ?)';
@@ -795,6 +813,10 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 						$compoundExistingInfo = array();
 					}
 					$compoundNewInfo = Zend_Json::decode(html_entity_decode((string)$taxDetails['compoundon']));
+					if (!is_array($compoundNewInfo)) {
+						// compoundon 列は税 ID の一覧の JSON。配列でないときは array_merge() と同じ TypeError にする
+						throw new TypeError('array_merge(): Argument #2 must be of type array, '.get_debug_type($compoundNewInfo).' given');
+					}
 					$compoundFinalInfo = array_merge($compoundExistingInfo, $compoundNewInfo);
 					$compoundTaxesInfo[$taxDetails['taxid']] = array_unique($compoundFinalInfo);
 				}
@@ -821,6 +843,10 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 						$compoundExistingInfo = array();
 					}
 
+					if (!is_array($taxDetails['compoundon'])) {
+						// getTaxDetailsForProduct() は compoundon を JSON から配列にして返す。配列でないときは array_merge() と同じ TypeError にする
+						throw new TypeError('array_merge(): Argument #2 must be of type array, '.get_debug_type($taxDetails['compoundon']).' given');
+					}
 					$compoundFinalInfo = array_merge($compoundExistingInfo, $taxDetails['compoundon']);
 					$compoundTaxesInfo[$taxDetails['taxid']] = array_unique($compoundFinalInfo);
 				}
@@ -839,11 +865,12 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 				$requestTaxName = $taxName.'_group_percentage';
 				$taxValue = 0;
 				if(isset($_REQUEST[$requestTaxName])) {
-					$taxValue = vtlib_purify($_REQUEST[$requestTaxName]);
+					$taxValue = getInventoryRequestString($_REQUEST[$requestTaxName]);
 				}
 
 				$updatequery .= " $taxName = ?,";
-				array_push($updateparams, (-$taxValue));
+				// 符号を反転する。数値でない値は、元の単項マイナスと同じく TypeError になる
+				array_push($updateparams, (-getInventoryNumericValue($taxValue)));
 			}
 		}
 
@@ -898,9 +925,9 @@ function saveInventoryProductDetails(&$focus, $module, $update_prod_stock='false
 	//if the user gave - sign in adjustment then add with the value
 	$adjustmentType = '';
 	if($_REQUEST['adjustmentType'] == '-')
-		$adjustmentType = vtlib_purify($_REQUEST['adjustmentType']);
+		$adjustmentType = getInventoryRequestString($_REQUEST['adjustmentType']);
 
-	$adjustment = vtlib_purify($_REQUEST['adjustment']);
+	$adjustment = getInventoryRequestString($_REQUEST['adjustment']);
 	$updatequery .= " adjustment=?,";
 	array_push($updateparams, $adjustmentType.$adjustment);
 
@@ -1843,7 +1870,12 @@ function getCompoundTaxesInfoForInventoryRecord($recordId, $moduleName) {
 		while($rowData = $db->fetch_array($result)) {
 			$info = $rowData['compound_taxes_info'];
 			if ($info !== NULL) {
-				$compoundTaxesInfo = Zend_Json::decode(html_entity_decode($info));
+				$decodedInfo = Zend_Json::decode(html_entity_decode($info));
+				// 保存時（saveInventoryProductDetails）は配列を JSON にして書き込む。配列でない値は税の情報として扱えないので止める
+				if (!is_array($decodedInfo)) {
+					throw new TypeError('The compound taxes info must be an array, '.get_debug_type($decodedInfo).' given');
+				}
+				$compoundTaxesInfo = $decodedInfo;
 			}
 		}
 	}

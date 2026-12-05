@@ -133,12 +133,9 @@ class PriceBooks_Module_Model extends Vtiger_Module_Model {
 		}
         
 		if($basicListViewLinks) {
+			// getBasicLinks() は値の配列（linktype・linklabel など）だけを返す（Vtiger・Calendar・PBXManager の ListView モデル）
 			foreach($basicListViewLinks as $basicListViewLink) {
-				if(is_array($basicListViewLink)) {
-					$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
-				} else if(is_a($basicListViewLink, 'Vtiger_Link_Model')) {
-					$links[] = $basicListViewLink;
-				}
+				$links[] = Vtiger_Link_Model::getInstanceFromValues($basicListViewLink);
 			}
 		}
 		return $links;

@@ -187,7 +187,7 @@ class CurrencyField {
      * Static Function that appends the currency symbol to a given currency value, based on the preferred symbol placement
 	 * @param string|int|float|null $currencyValue
 	 * @param String $currencySymbol
-	 * @param String $currencySymbolPlacement
+	 * @param mixed $currencySymbolPlacement ユーザーの currency_symbol_placement（'$1.0' または '1.0$'）。'1.0$' と比べるだけで、それ以外は前に付ける
      * Returns: Currency value appended with the currency symbol
      * @return string
      */
@@ -222,9 +222,13 @@ class CurrencyField {
         $currencySeparator = $this->currencySeparator;
         $decimalSeparator  = $this->decimalSeparator;
 		$currencyDecimalPlaces = $this->numberOfDecimal;
-		if (is_string($value) && !is_numeric($value)) {
-			// 数値でない文字列は number_format() に渡したときと同じく止める
-			throw new TypeError('number_format(): Argument #1 ($num) must be of type float, string given');
+		if (is_string($value)) {
+			if (!is_numeric($value)) {
+				// 数値でない文字列は number_format() に渡したときと同じく止める
+				throw new TypeError('number_format(): Argument #1 ($num) must be of type float, string given');
+			}
+			// 数値の文字列は number_format() に渡したときと同じく float にする
+			$value = (float) $value;
 		}
 		$value = number_format($value, $currencyDecimalPlaces,'.','');
 		if(empty($currencySeparator)) $currencySeparator = ' ';

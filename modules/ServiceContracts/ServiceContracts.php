@@ -595,6 +595,23 @@ class ServiceContracts extends CRMEntity {
 		$this->db->pquery($updateQuery, array($this->id));
 	}
 
+	/**
+	 * decimalFormat() に渡す値を、中の strpos()・rtrim() と同じ規則で文字列・数値・null にする。
+	 * 真偽値は文字列にし（'1' / ''）、配列などは strpos() と同じ TypeError で止める。
+	 *
+	 * @param mixed $value column_fields の値
+	 * @return string|int|float|null
+	 */
+	private static function toDecimalFormatInput($value) {
+		if (is_bool($value)) {
+			return (string) $value;
+		}
+		if ($value === null || is_string($value) || is_int($value) || is_float($value)) {
+			return $value;
+		}
+		throw new TypeError('strpos(): Argument #1 ($haystack) must be of type string, ' . get_debug_type($value) . ' given');
+	}
+
 	// Function to Calculate the End Date, Planned Duration, Actual Duration and Progress of a Service Contract
 	/**
 	 * @return void
@@ -607,8 +624,8 @@ class ServiceContracts extends CRMEntity {
 		$dueDate = $this->column_fields['due_date'];
 		$endDate = $this->column_fields['end_date'];
 
-		$usedUnits = decimalFormat($this->column_fields['used_units']);
-		$totalUnits = decimalFormat($this->column_fields['total_units']);
+		$usedUnits = decimalFormat(self::toDecimalFormatInput($this->column_fields['used_units']));
+		$totalUnits = decimalFormat(self::toDecimalFormatInput($this->column_fields['total_units']));
 
 		$contractStatus = $this->column_fields['contract_status'];
         

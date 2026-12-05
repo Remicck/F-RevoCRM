@@ -40,7 +40,12 @@ function vtws_history($element, $user) {
 	$moduleName = (string)$moduleName;
 	$record = (string)$record;
 	$mode = empty($element['mode'])? 'Private' : $element['mode']; // Private or All
-	$page = empty($element['page'])? 0 : intval($element['page']); // Page to start
+	$pageValue = $element['page'] ?? null;
+	if ($pageValue !== null && !is_scalar($pageValue) && !is_array($pageValue)) {
+		// リクエストの値（JSON を配列にしたもの）にオブジェクトなどは来ない。数値にできないため止める
+		throw new TypeError('page must be of type int, '.get_debug_type($pageValue).' given');
+	}
+	$page = empty($pageValue)? 0 : intval($pageValue); // Page to start
 	$idComponents = vtws_getIdComponents($record); // We have it - as the input is validated.
     
 	$acrossAllModule = false;

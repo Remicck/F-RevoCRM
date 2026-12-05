@@ -232,7 +232,8 @@ class VtigerTaxOperation  extends VtigerActorOperation {
 
 			$compoundInfo = '';
 			foreach ($compoundOn as $taxId) {
-				$compoundInfo = "$compoundInfo+".$allTaxes[$taxId]['taxname'];
+				// 無効になった税の ID のときは、元のコードと同じく null（空文字）として扱う
+				$compoundInfo = "$compoundInfo+".($allTaxes[$taxId]['taxname'] ?? null);
 			}
 			$element[self::toStringValue($element['taxname']).'_formula'] = ltrim($compoundInfo, '+');
 		}

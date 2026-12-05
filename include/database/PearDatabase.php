@@ -320,6 +320,19 @@ class PearDatabase{
 		}
     }
 
+	/**
+	 * SQL のパラメータを implode() と同じ規則で文字列にする（ログ用）。
+	 * パラメータは flatten_array() の後なので配列は含まない。文字列にできない値は implode() と同じく Error にする
+	 * @param mixed $value
+	 * @return string
+	 */
+	public static function paramToString($value) {
+		if ($value === null || is_scalar($value) || $value instanceof Stringable) {
+			return (string) $value;
+		}
+		throw new Error((is_object($value) ? 'Object of class '.get_class($value) : ucfirst(gettype($value))).' could not be converted to string');
+	}
+
 	/* SQLTime logging */
 	/** @var int|false getUniqueID() で採番したログ ID。未採番のときは false */
 	protected $logSqlTimingID = false;
@@ -359,7 +372,8 @@ class PearDatabase{
 		$type = 'SQL';
 		$data = trim((string) $sql);
 		if (is_array($params) && !empty($params)) {
-			$data .= "\n[" . implode(",", $params) . "]";
+			// 値は implode() と同じ規則で文字列にする
+			$data .= "\n[" . implode(",", array_map(array('PearDatabase', 'paramToString'), $params)) . "]";
 		}
 		$this->getConnection()->Execute($logsql, array($this->logSqlTimingID, $type, $startat, $endat, $data, $today));
 
@@ -510,13 +524,15 @@ class PearDatabase{
 		$sql_start_time = microtime(true);
 		$params = $this->flatten_array($params);
 		if (is_array($params) && count($params) > 0) {
-			$log->debug('Prepared sql query parameters : [' . implode(",", $params) . ']');
+			// 値は implode() と同じ規則で文字列にする（flatten_array() の後なので配列は含まない）
+			$log->debug('Prepared sql query parameters : [' . implode(",", array_map(array('PearDatabase', 'paramToString'), $params)) . ']');
 		}
 
 		if($this->avoidPreparedSql || empty($params)) {
 			$sql = $this->convert2Sql($sql, $params);
 			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
-			$result = $this->getConnection()->Execute($sql);
+			// convert2Sql() が null を返したときは、組み込み関数と同じく空文字として渡す
+			$result = $this->getConnection()->Execute((string) $sql);
 		} else {
 			/** @var ADORecordSet|ADORecordSet_empty|false $result ADOConnection::_Execute() は SELECT 以外で ADORecordSet_empty を返す（PHPDoc は ADORecordSet|bool） */
 			$result = $this->getConnection()->Execute($sql, $params);

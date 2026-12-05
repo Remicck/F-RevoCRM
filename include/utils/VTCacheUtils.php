@@ -525,7 +525,7 @@ class VTCacheUtils {
 	/** @var array<int|string, array<int|string, array<string, mixed>>> */
 	static $_reportmodule_infoperuser_cache = array();
 	/**
-	 * @param int|string $userid
+	 * @param int|string|null $userid
 	 * @param int|string $reportid
 	 * @return array<string, mixed>|false
 	 */
@@ -539,7 +539,7 @@ class VTCacheUtils {
 		return false;
 	}
 	/**
-	 * @param int|string $userid
+	 * @param int|string|null $userid
 	 * @param int|string $reportid
 	 * @param string $primarymodule
 	 * @param int|string $folderid

@@ -453,7 +453,7 @@ function getTranslatedCurrencyString($str) {
 	}
 
 /**
- * @param int|string $ticketid
+ * @param int|string|null $ticketid null のときは該当するコメントが無く空文字を返す
  * @return string
  */
 function getTicketComments($ticketid) {
@@ -563,7 +563,7 @@ function perform_post_migration_activities() {
  *  It gets the picklist values for the given fieldname
  *  	$fldVal = Array(0=>value,1=>value1,-------------,n=>valuen)
  * @param string $tablename
- * @param string $roleid
+ * @param string|null $roleid null のときは該当する行が無く空の一覧を返す
  *  @return list<string>
  */
 function getPickListValues($tablename, $roleid) {

@@ -144,7 +144,7 @@ class VtigerCRMObject{
 	}
 	
 	/**
-	 * @param int|string $id
+	 * @param int|string|null $id null（getObjectId() でレコードが無い）ときは retrieve_entity_info() がレコードが無い例外を投げる
 	 * @return bool
 	 */
 	public function read($id){

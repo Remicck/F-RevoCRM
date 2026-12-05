@@ -139,7 +139,8 @@ class Vtiger_Report_Model extends Reports {
 				$this->reportdescription = decode_html($cachedInfo["description"]);
 				$this->folderid = $cachedInfo["folderid"];
 				$this->joinColumn = $cachedInfo["join_column"];
-				if($currentUser->isAdminUser() == true || in_array($cachedInfo["owner"], $subOrdinateUsers) || $cachedInfo["owner"]==$userId) {
+				// 部下の一覧がキャッシュに無い（false）ときは、in_array() に渡したときと同じ TypeError にする
+				if($currentUser->isAdminUser() == true || in_array($cachedInfo["owner"], $subOrdinateUsers !== false ? $subOrdinateUsers : throw new TypeError('in_array(): Argument #2 ($haystack) must be of type array, bool given')) || $cachedInfo["owner"]==$userId) {
 					$this->is_editable = true;
 				}else{
 					$this->is_editable = false;

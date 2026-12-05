@@ -443,3 +443,37 @@ class ADORecordSet {
 	 */
 	function FieldCount() {}
 }
+
+/**
+ * 同梱の PHPExcel（libraries/PHPExcel。libraries/ は編集しない）。
+ * 本体の PHPDoc は列・行の番号を string と書いているが、列は PHPExcel_Cell::stringFromColumnIndex() に渡す
+ * 0 始まりの列番号（int）、行は座標の文字列に連結する 1 始まりの行番号。
+ */
+class PHPExcel_Worksheet {
+	/**
+	 * @param int $pColumn
+	 * @param int|string $pRow
+	 * @param mixed $pValue
+	 * @param string $pDataType
+	 * @return PHPExcel_Worksheet
+	 */
+	public function setCellValueExplicitByColumnAndRow($pColumn = 0, $pRow = 1, $pValue = null, $pDataType = PHPExcel_Cell_DataType::TYPE_STRING) {}
+}
+
+/**
+ * 同梱の ADOdb の接続（libraries/adodb_vtigerfix/adodb.inc.php。libraries/ は編集しない）。
+ */
+class ADOConnection {
+	/**
+	 * 本体の PHPDoc は string だが、各引数は `!= ""` で確かめてから使い（null は '' と同じく既定値のまま）、
+	 * パスワードは mysqli_real_connect()（null を受け付ける）にそのまま渡す。
+	 * PearDatabase は config.inc.php の値（未設定なら null）を渡している。
+	 *
+	 * @param string|null $argHostname
+	 * @param string|null $argUsername
+	 * @param string|null $argPassword
+	 * @param string|null $argDatabaseName
+	 * @return bool
+	 */
+	function PConnect($argHostname = "", $argUsername = "", $argPassword = "", $argDatabaseName = "") {}
+}
