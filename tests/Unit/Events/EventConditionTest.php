@@ -12,8 +12,7 @@ use VTEventCondition;
 /**
  * イベントハンドラの登録条件（include/events/VTEventCondition.php）の特性テスト。
  *
- * 条件式は ANTLR で生成した構文解析器（VTEventConditionParserParser）で読む。
- * 同梱の ANTLR ランタイム（libraries/antlr）は PHP 8 で未定義プロパティの警告を出すため、
+ * 条件式は手書きの構文解析器（VTEventConditionParser）で読む。
  * 解析・評価は警告を集めながら行う（警告の中身は固定しない）。
  * bootstrap が include/events/include.inc 経由で読み込み済み。
  */
@@ -23,16 +22,6 @@ final class EventConditionTest extends TestCase
 
     /** @var array<string, string> */
     private const ENTITY = ['moduleName' => 'Accounts', 'status' => 'Active'];
-
-    public static function setUpBeforeClass(): void
-    {
-        // 字句解析器は DFA の表をファイルのトップレベルの変数に作り、global で読む。
-        // PHPUnit は bootstrap を関数の中で読むため、その変数がグローバルに届かず、
-        // どの入力も NoViableAltException（print_r で出力される）になる。テストでは作り直して置く。
-        if (!isset($GLOBALS['VTEventConditionParserLexer_DFA9'])) {
-            $GLOBALS['VTEventConditionParserLexer_DFA9'] = \VTEventConditionParserLexer_DFA9_static();
-        }
-    }
 
     private function check(string $condition, mixed $entity): mixed
     {
@@ -93,8 +82,8 @@ final class EventConditionTest extends TestCase
 
     public function test_数値との比較は解析できない(): void
     {
-        // 今の動作（実バグ）: 数値のリテラルを含む条件は、ANTLR ランタイムが例外の行番号に null を
-        // 入れようとして TypeError になる（PHP 8 の型付きプロパティ Exception::$line のため）。
+        // 今の動作（実バグ）: 数値のリテラルを含む条件は読めず TypeError になる（もとの ANTLR の実装で、
+        // 例外の行番号に null を入れようとして PHP 8 の型付きプロパティ Exception::$line で落ちていた動作をそのまま残している）。
         // 文字列として書けば比較できる（'3' == 3 は緩い比較で真）。
         $this->expectException(\TypeError::class);
         $this->expectExceptionMessage('Cannot assign null to property Exception::$line of type int');

@@ -39,7 +39,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
      */
     public function __construct($oauth2Connection) {
         // 認可できなかった（null）ときは、元々下の null へのメソッド呼び出しで Error になっていた。同じ Error の種類で止める。
-        if(!$oauth2Connection instanceof Google_Oauth2_Connector) {
+        if($oauth2Connection === null) {
             throw new Error('Google OAuth2 connection is not available');
         }
         $this->apiConnection = $oauth2Connection;
