@@ -1418,19 +1418,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Mobile/api/ws/Controller.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot call method setUser\\(\\) on Mobile_WS_AlertModel\\|false\\.$#',
-	'identifier' => 'method.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$alert of method Mobile_WS_FetchRecordsWithGrouping\\:\\:fetchAlertRecords\\(\\) expects Mobile_WS_AlertModel, Mobile_WS_AlertModel\\|false given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
@@ -1438,12 +1426,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, list\\<array\\<string, mixed\\>\\>\\|null given\\.$#',
 	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between array\\<mixed\\>\\|null and false will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Mobile/api/ws/FetchRecordsWithGrouping.php',
 ];

@@ -62,10 +62,10 @@ class Mobile_WS_FetchRecordsWithGrouping extends Mobile_WS_FetchRecordWithGroupi
 			if ($alert === false) {
 				$response->setError(1404, "Alert not found.");
 				$records = false;
+			} else {
+				$alert->setUser($current_user);
+				$records = $this->fetchAlertRecords($module, $alert);
 			}
-			
-			$alert->setUser($current_user);
-			$records = $this->fetchAlertRecords($module, $alert);
 		}
 		
 		if ($records !== false) {

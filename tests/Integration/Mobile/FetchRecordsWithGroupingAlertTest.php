@@ -9,7 +9,6 @@ use Mobile_API_Request;
 use Mobile_WS_FetchRecordsWithGrouping;
 use PearDatabase;
 use PHPUnit\Framework\TestCase;
-use Tests\Support\CapturesPhpWarnings;
 use Users;
 
 /**
@@ -19,8 +18,6 @@ use Users;
  */
 final class FetchRecordsWithGroupingAlertTest extends TestCase
 {
-    use CapturesPhpWarnings;
-
     private const ADMIN_USER_ID = 1;
 
     private static bool $initialized = false;
@@ -72,13 +69,15 @@ final class FetchRecordsWithGroupingAlertTest extends TestCase
         return $api;
     }
 
-    public function test_無い通知のIDでは通知が無いというエラーを設定した後にErrorで止まる(): void
+    public function test_無い通知のIDでは通知が無いというエラーを返す(): void
     {
         $api = $this->api();
         $request = new Mobile_API_Request(['module' => 'Accounts', 'alertid' => '999999']);
 
-        $this->expectException(\Error::class);
-        $this->expectExceptionMessage('Call to a member function setUser() on false');
-        $this->captureWarnings(static fn () => $api->process($request));
+        $response = $api->process($request);
+
+        $this->assertTrue($response->hasError());
+        $this->assertSame(['code' => 1404, 'message' => 'Alert not found.'], $response->getError());
+        $this->assertNull($response->getResult());
     }
 }
