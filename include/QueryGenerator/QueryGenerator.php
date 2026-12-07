@@ -829,22 +829,8 @@ class QueryGenerator {
 				if(php7_count($start) == 2)
 					$conditionInfo['value'][0] = getValidDBInsertDateTimeValue($start[0].' '.$start[1]);
 
-				$end = explode(' ', $conditionInfo['values'][1]);
-				// Dates will be equal for Today, Tomorrow, Yesterday.
-				if(php7_count($end) == 2){
-					if($start[0] == $end[0]){
-						$dateTime = new DateTime($conditionInfo['value'][0]);
-						$nextDay = $dateTime->modify('+1 days');
-						$nextDay = $nextDay->format('Y-m-d H:i:s');
-						$values = explode(' ', $nextDay);
-						$conditionInfo['value'][1] = getValidDBInsertDateTimeValue($values[0]).' '.$values[1];
-					}else{
-						$end = $conditionInfo['value'][1];
-						$dateObject = new DateTimeField($end);
-						$conditionInfo['value'][1] = $dateObject->getDBInsertDateTimeValue();
-					}
-				}
-
+				// 終わりの値の補正（今日・明日・昨日など開始と終わりが同じ日なら翌日にする、利用者の時刻を DB の時刻にする）は、
+				// SQL の条件を作る getConditionValue() が行う
 			}
 			// getConditionValue() は常に配列を返す
 			foreach ($valueSqlList as $valueSql) {

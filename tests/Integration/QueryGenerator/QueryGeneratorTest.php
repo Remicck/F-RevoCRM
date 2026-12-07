@@ -256,10 +256,9 @@ final class QueryGeneratorTest extends TestCase
      * @param class-string<QueryGenerator> $class
      */
     #[DataProvider('generatorClasses')]
-    public function test_日付の項目のbetweenは終わりの値を綴りの誤ったキーから読む(string $class): void
+    public function test_日付の項目のbetweenは渡した範囲で比べ綴りの誤ったキーを読まない(string $class): void
     {
-        // 今の動作: 終わりの日の補正が $conditionInfo['values']（綴りの誤り）を読み、警告を出す。
-        // 補正した値は SQL の組み立てに使わないので、SQL は渡した値のまま
+        // 終わりの値の補正は getConditionValue() が行う（管理者は UTC なので時刻はそのまま）
         $generator = new $class('Accounts', $this->user);
         $generator->setFields(['id']);
         $generator->addCondition('createdtime', ['2026-03-01 00:00:00', '2026-03-31 00:00:00'], 'between');
@@ -273,6 +272,29 @@ final class QueryGeneratorTest extends TestCase
             ),
             $query
         );
-        $this->assertContains('Undefined array key "values"', $warnings);
+        $this->assertNotContains('Undefined array key "values"', $warnings);
+    }
+
+    /**
+     * @param class-string<QueryGenerator> $class
+     */
+    #[DataProvider('generatorClasses')]
+    public function test_日付の項目のbetweenで開始と終わりが同じ日なら終わりをその日の終わりにする(string $class): void
+    {
+        $generator = new $class('Accounts', $this->user);
+        $generator->setFields(['id']);
+        $generator->addCondition('createdtime', ['2026-03-01 00:00:00', '2026-03-01 00:00:00'], 'between');
+
+        [$query, $warnings] = $this->captureWarnings(static fn () => $generator->getQuery());
+
+        $this->assertSame(
+            self::accountQuery(
+                'vtiger_account.accountid',
+                "( vtiger_crmentity.createdtime BETWEEN '2026-03-01 00:00:00' AND '2026-03-01 23:59:59')  AND "
+            ),
+            $query
+        );
+        // 日付だけを DB の形式にする DateTimeField の警告（Undefined array key 1）は、今のまま出る
+        $this->assertNotContains('Undefined array key "values"', $warnings);
     }
 }
