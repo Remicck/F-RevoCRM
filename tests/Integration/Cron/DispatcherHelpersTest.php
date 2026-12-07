@@ -166,19 +166,24 @@ final class DispatcherHelpersTest extends TestCase
     public function test_M9_タイムアウト超過の境界(): void
     {
         $name = $this->makeTask('Timeout', $this->stubHandler('noop2.service'));
-        $now = $this->dbNow();
 
-        $this->setCols($name, [
-            'retry_timeout'  => 100,
-            'laststart'      => $now - 100,
-            'lastend'        => 0,
-            'last_heartbeat' => 0,
-            'owner_host'     => $this->host,
-        ]);
-        self::assertFalse(
-            FR_CronDispatcher::hasExceededRetryTimeout($this->reload($name)),
-            'M9 境界: 経過がちょうどタイムアウトなら超過ではない'
-        );
+        // 境界の判定は DB の現在時刻で行うため、設定と判定のあいだに秒が変わると結果がずれる。
+        // 秒が変わらなかった回の結果で判定する（最大 3 回）。
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            $now = $this->dbNow();
+            $this->setCols($name, [
+                'retry_timeout'  => 100,
+                'laststart'      => $now - 100,
+                'lastend'        => 0,
+                'last_heartbeat' => 0,
+                'owner_host'     => $this->host,
+            ]);
+            $exceeded = FR_CronDispatcher::hasExceededRetryTimeout($this->reload($name));
+            if ($this->dbNow() === $now) {
+                break;
+            }
+        }
+        self::assertFalse($exceeded, 'M9 境界: 経過がちょうどタイムアウトなら超過ではない');
 
         $this->setCols($name, ['laststart' => $now - 101]);
         self::assertTrue(FR_CronDispatcher::hasExceededRetryTimeout($this->reload($name)), 'M9 タイムアウトを 1 秒超えたら超過');
@@ -190,11 +195,18 @@ final class DispatcherHelpersTest extends TestCase
     public function test_M9_ハートビート途絶の境界(): void
     {
         $name = $this->makeTask('Timeout', $this->stubHandler('noop2.service'));
-        $now = $this->dbNow();
         $heartbeatTimeout = FR_CronDispatcher::getHeartbeatTimeout();
 
-        $this->setCols($name, ['last_heartbeat' => $now - $heartbeatTimeout]);
-        self::assertFalse(FR_CronDispatcher::hasStaleHeartbeat($this->reload($name)), 'M9 境界: ちょうど猶予なら途絶とみなさない');
+        // 上の境界のテストと同じく、秒が変わらなかった回の結果で判定する
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            $now = $this->dbNow();
+            $this->setCols($name, ['last_heartbeat' => $now - $heartbeatTimeout]);
+            $stale = FR_CronDispatcher::hasStaleHeartbeat($this->reload($name));
+            if ($this->dbNow() === $now) {
+                break;
+            }
+        }
+        self::assertFalse($stale, 'M9 境界: ちょうど猶予なら途絶とみなさない');
 
         $this->setCols($name, ['last_heartbeat' => $now - ($heartbeatTimeout + 1)]);
         self::assertTrue(FR_CronDispatcher::hasStaleHeartbeat($this->reload($name)), 'M9 猶予を 1 秒超えたら途絶');

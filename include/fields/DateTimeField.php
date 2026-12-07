@@ -324,7 +324,11 @@ class DateTimeField {
 			$sourceTimeZone = new DateTimeZone($sourceTimeZoneName);
 			if($time == '24:00') $time = '00:00';
 			$time = self::toStringArgument($time);
-			$myDateTime = new DateTime($time, $sourceTimeZone);
+			// 日付・時刻が空の項目を ' ' でつないだ値（新規作成画面の date_start など）が来る。
+			// PHP 8.5.13 からは空白だけの文字列を new DateTime() が「Empty string」の例外にするため、
+			// それまでの PHP と同じく空文字（現在時刻）として扱う
+			$dateTimeText = trim($time) === '' ? '' : $time;
+			$myDateTime = new DateTime($dateTimeText, $sourceTimeZone);
 
 			// convert this to target timezone using the DateTimeZone object
 			$targetTimeZone = new DateTimeZone($targetTimeZoneName);
