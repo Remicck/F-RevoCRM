@@ -381,6 +381,8 @@ final class PearDatabaseAdodbTest extends TestCase
             self::assertIsObject($f);
             $props = self::props($f);
             self::assertIsString($props['name']);
+            // mysqli の列の型は MYSQLI_TYPE_* の数値
+            self::assertIsInt($props['type']);
             $types[$props['name']] = [$props['type'], $props['max_length'], $result->MetaType($props['type'])];
         }
         self::assertSame([
@@ -492,11 +494,11 @@ final class PearDatabaseAdodbTest extends TestCase
     public function testMetaColumns(): void
     {
         $columns = $this->conn()->MetaColumns(self::TABLE);
+        self::assertIsArray($columns);
         self::assertSame(['ID', 'NAME', 'AMOUNT', 'QTY', 'CREATED', 'FLAG', 'NOTE'], array_keys($columns));
 
         $summary = [];
         foreach ($columns as $key => $column) {
-            self::assertIsObject($column);
             $props = self::props($column);
             $summary[$key] = [];
             foreach (['name', 'type', 'max_length', 'scale', 'not_null', 'primary_key', 'auto_increment', 'binary', 'unsigned', 'zerofill', 'has_default', 'default_value'] as $prop) {

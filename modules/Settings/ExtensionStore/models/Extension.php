@@ -599,6 +599,7 @@ class Settings_ExtensionStore_Extension_Model extends Vtiger_Base_Model {
 										}
 										break;
 				case 'description'	:	if ($value) {
+											/** @var string $value description of the listing (Markdown, API) */
 											$markDownInstance = new Michelf\Markdown();
 											$value = $markDownInstance->transform($value);
 										}

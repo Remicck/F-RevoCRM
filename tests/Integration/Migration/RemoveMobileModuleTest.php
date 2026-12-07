@@ -51,7 +51,7 @@ final class RemoveMobileModuleTest extends TestCase
 
     private ?PearDatabase $db = null;
 
-    /** @var array<string, list<array<string, mixed>>> 退避した本物の行（テーブル名 => 行） */
+    /** @var array<string, list<array<int|string, mixed>>> 退避した本物の行（テーブル名 => 行） */
     private array $savedRows = [];
 
     private bool $alertsBackedUp = false;

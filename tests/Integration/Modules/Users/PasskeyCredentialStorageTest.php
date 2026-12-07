@@ -118,8 +118,9 @@ final class PasskeyCredentialStorageTest extends TestCase
             'admin'
         );
         self::assertInstanceOf(CredentialRecord::class, $source);
-        Users_Record_Model::getInstanceById(self::USER_ID, 'Users')
-            ->passkeyRegisterUserCredential(self::DEVICE_PREFIX . 'registered', $source);
+        $user = Users_Record_Model::getInstanceById(self::USER_ID, 'Users');
+        self::assertInstanceOf(Users_Record_Model::class, $user);
+        $user->passkeyRegisterUserCredential(self::DEVICE_PREFIX . 'registered', $source);
 
         $stored = $this->storedCredential(self::DEVICE_PREFIX . 'registered');
         self::assertEquals(json_decode(self::STORED_LEGACY_JSON, true), json_decode($stored, true));

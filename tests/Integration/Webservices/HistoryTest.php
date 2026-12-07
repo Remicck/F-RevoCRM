@@ -145,6 +145,7 @@ final class HistoryTest extends TestCase
 
     public function testModeAllIncludesChangesByOtherUsers(): void
     {
+        /** @var list<array<string, mixed>> $items 1 件は modifiedtime・modifieduser・values などを持つ配列 */
         $items = vtws_history(
             ['record' => $this->accountsPrefix . 'x' . self::CRM_ID, 'mode' => 'All'],
             $this->admin()

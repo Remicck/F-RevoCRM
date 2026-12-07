@@ -51,7 +51,7 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
 
     /**
      * return Subject of Google Record
-     * @return string Subject
+     * @return string|null Subject 件名が無いイベントは null（google/apiclient v2 の Event::getSummary() は未設定なら null）
      */
     function getSubject() {
         return $this->getEntity()->getSummary();
@@ -70,9 +70,9 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
             $user = Users_Record_Model::getCurrentUserModel();
         }
         $when = $this->getEntity()->getStart();
-        if (empty($when)) {
-            $gStart = "00:00";
-        } else if ($when->getDateTime()) {
+        // google/apiclient v2 の型では start・end は常にある。無ければ下の $when->getDateTime() で Error になり、
+        // 以前の empty($when) の分岐を通っても同じ Error になっていた
+        if ($when->getDateTime()) {
             $gStart = $when->getDateTime();
         } else {
             $gStart = "00:00";
@@ -104,9 +104,9 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
             $user = Users_Record_Model::getCurrentUserModel();
         }
         $when = $this->getEntity()->getEnd();
-        if (empty($when)) {
-            $gEnd = "00:00";
-        } else if ($when->getDateTime()) {
+        // google/apiclient v2 の型では start・end は常にある。無ければ下の $when->getDateTime() で Error になり、
+        // 以前の empty($when) の分岐を通っても同じ Error になっていた
+        if ($when->getDateTime()) {
             $gEnd = $when->getDateTime();
         } else {
             $gEnd = "00:00";
@@ -138,9 +138,9 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
             $user = Users_Record_Model::getCurrentUserModel();
         }
         $when = $this->getEntity()->getStart();
-        if (empty($when)) {
-            $gStart = date('Y-m-d');
-        } else if ($when->getDateTime()) {
+        // google/apiclient v2 の型では start・end は常にある。無ければ下の $when->getDateTime() で Error になり、
+        // 以前の empty($when) の分岐を通っても同じ Error になっていた
+        if ($when->getDateTime()) {
             $gStart = $when->getDateTime();
         } else if($when->getDate()) {
             $gStart = $when->getDate();
@@ -174,9 +174,9 @@ class Google_Calendar_Model extends WSAPP_SyncRecordModel {
             $user = Users_Record_Model::getCurrentUserModel();
         }
         $when = $this->getEntity()->getEnd();
-        if (empty($when)) {
-            $gEnd = date('Y-m-d');
-        } else if ($when->getDateTime()) {
+        // google/apiclient v2 の型では start・end は常にある。無ければ下の $when->getDateTime() で Error になり、
+        // 以前の empty($when) の分岐を通っても同じ Error になっていた
+        if ($when->getDateTime()) {
             $gEnd = $when->getDateTime();
         } else if ($when->getDate()) {
             $gEnd = $when->getDate();

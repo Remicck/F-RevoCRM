@@ -462,6 +462,17 @@ class ADORecordSet {
 	 * @return array<string, mixed>
 	 */
 	function GetRowAssoc($upper = ADODB_ASSOC_CASE) {}
+
+	/**
+	 * 本体の PHPDoc は string|ADOFieldObject。mysqli ドライバ（ADORecordSet_mysqli）は
+	 * FetchField() の type（MYSQLI_TYPE_* の数値）も受ける。
+	 *
+	 * @param ADOFieldObject|string|int $t
+	 * @param int $len
+	 * @param ADOFieldObject|false $fieldObj
+	 * @return string
+	 */
+	function metaType($t, $len = -1, $fieldObj = false) {}
 }
 
 /**
@@ -514,6 +525,24 @@ class adoSchema {
 	 * @var bool|int
 	 */
 	var $debug;
+
+	/**
+	 * 本体の PHPDoc は array だが、文字列でない・空の XML には false を返す。
+	 *
+	 * @param string $xmlstring
+	 * @param bool $returnSchema
+	 * @return array<int, string>|false
+	 */
+	function ParseSchemaString( $xmlstring, $returnSchema = FALSE ) {}
+
+	/**
+	 * 本体の PHPDoc は array。配列でない値（ParseSchemaString() の false など）は流さずに 0（失敗）を返す。
+	 *
+	 * @param array<int, string>|false|null $sqlArray
+	 * @param bool|null $continueOnErr
+	 * @return int
+	 */
+	function ExecuteSchema( $sqlArray = NULL, $continueOnErr =  NULL ) {}
 }
 
 /**
@@ -575,12 +604,19 @@ class ADOConnection {
 	 * @return bool
 	 */
 	function PConnect($argHostname = "", $argUsername = "", $argPassword = "", $argDatabaseName = "") {}
-}
 
-/**
- * 下の GetRelatedList() の引数の型に使うので知らせる。
- */
-class CRMEntity {
+	/**
+	 * 本体の PHPDoc は string。値は Execute() のバインド変数としてそのまま渡すため、null は SQL の NULL になる。
+	 * PearDatabase::updateBlob() は呼び出し元の値（null のこともある）をそのまま渡している。
+	 *
+	 * @param string $table
+	 * @param string $column
+	 * @param string|null $val
+	 * @param mixed $where
+	 * @param string $blobtype
+	 * @return bool
+	 */
+	function updateBlob($table, $column, $val, $where, $blobtype='BLOB') {}
 }
 
 /**
@@ -591,7 +627,7 @@ class CRMEntity {
  *
  * @param string $module
  * @param string|null $relatedmodule
- * @param CRMEntity|string $focus
+ * @param object|string $focus 呼び出し元は CRMEntity か ''（中では使わない。stub に CRMEntity を宣言すると本体の @method が消えるため object にしている）
  * @param string $query
  * @param string $button
  * @param string $returnset

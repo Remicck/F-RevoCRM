@@ -71,7 +71,9 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
         $source = $this->register(WebauthnTestVectors::registrationCredential());
         self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
 
-        Users_Record_Model::getInstanceById(self::USER_ID, 'Users')->passkeyRegisterUserCredential('my device', $source);
+        $user = Users_Record_Model::getInstanceById(self::USER_ID, 'Users');
+        self::assertInstanceOf(Users_Record_Model::class, $user);
+        $user->passkeyRegisterUserCredential('my device', $source);
 
         self::assertCount(1, $this->db->credentials);
         $row = $this->db->credentials[0];
@@ -277,7 +279,9 @@ final class MultiFactorAuthenticationPasskeyTest extends PasskeyTestCase
         $_SESSION['registration_userid'] = self::USER_ID;
         $source = $this->register(WebauthnTestVectors::registrationCredential());
         self::assertInstanceOf(CredentialRecord::class, $source, implode("\n", $this->logger->errors));
-        Users_Record_Model::getInstanceById(self::USER_ID, 'Users')->passkeyRegisterUserCredential('my device', $source);
+        $user = Users_Record_Model::getInstanceById(self::USER_ID, 'Users');
+        self::assertInstanceOf(Users_Record_Model::class, $user);
+        $user->passkeyRegisterUserCredential('my device', $source);
         unset($_SESSION['registration_userid']);
 
         self::assertNull($this->login(WebauthnTestVectors::assertionCredential(['signCount' => 1])), implode("\n", $this->logger->errors));

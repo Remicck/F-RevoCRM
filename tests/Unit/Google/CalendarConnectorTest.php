@@ -42,6 +42,7 @@ final class CalendarConnectorTest extends TestCase
 
     private const TOKEN = 'ya29.first-token';
 
+    /** @var \Google_Oauth2_Connector 実際は createOauthConnection() の代わりのオブジェクト */
     private object $oauth;
 
     /** @var array<string, string> putGoogleEventCalendarMap() に渡されたイベント ID => カレンダー ID */
@@ -583,6 +584,7 @@ final class CalendarConnectorTest extends TestCase
             private \Closure $save;
 
             /**
+             * @param \Google_Oauth2_Connector $oauth
              * @param array<string, string> $eventCalendarMap
              * @param \Closure(string, string): void $save
              */
@@ -595,9 +597,7 @@ final class CalendarConnectorTest extends TestCase
 
             public function client(): \Google_Client
             {
-                $client = $this->client;
-                assert($client instanceof \Google_Client);
-                return $client;
+                return $this->client;
             }
 
             /**
@@ -623,6 +623,8 @@ final class CalendarConnectorTest extends TestCase
                 return $this->eventCalendarMap;
             }
         };
+        // WSAPP_SynchronizeController の代わり（コネクタが読む getSourceType() だけ持つ）
+        // @phpstan-ignore argument.type
         $connector->setSynchronizeController(new class () {
             public function getSourceType(): string
             {
@@ -646,9 +648,13 @@ final class CalendarConnectorTest extends TestCase
 
     /**
      * Google_Oauth2_Connector の代わり。トークンは DB に保存されている形（JSON 文字列）で返す。
+     * コネクタは同じ名前のメソッドを呼ぶだけなので、型は Google_Oauth2_Connector として扱う。
+     *
+     * @return \Google_Oauth2_Connector
      */
     private function createOauthConnection(string $accessToken): object
     {
+        // @phpstan-ignore return.type
         return new class ($accessToken) {
             public bool $expired = false;
 
@@ -718,9 +724,13 @@ final class CalendarConnectorTest extends TestCase
 
     /**
      * Users_Record_Model の代わり。コネクタとモデルが読む項目だけ持つ。
+     * コネクタとモデルは同じ名前のメソッドを呼ぶだけなので、型は Users_Record_Model として扱う。
+     *
+     * @return \Users_Record_Model
      */
     private function createUser(string $calendarSharedType = 'public'): object
     {
+        // @phpstan-ignore return.type
         return new class ($calendarSharedType) {
             public int $id = 1;
 

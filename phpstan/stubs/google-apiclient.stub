@@ -1,0 +1,20 @@
+<?php
+
+namespace Google\Service\Calendar;
+
+// PHPStan 用の stub（解析時だけ読み込まれ、実行時には使われない）。
+// composer の google/apiclient-services（vendor/ は編集しない）の PHPDoc は、値が無いときに null を返すことを書いていない。
+// Google の応答に無い項目は null のまま（Google\Model は未設定のプロパティを null で持つ）なので、ここで null を足す。
+// stub の検証は stub に書いたクラスしか知らないため、戻り値に使うクラスは空の宣言で知らせる。
+
+class EventAttendee {
+}
+
+class Event {
+	/**
+	 * 参加者の無いイベントでは null。
+	 *
+	 * @return EventAttendee[]|null
+	 */
+	public function getAttendees() {}
+}

@@ -132,7 +132,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param WSAPP_SyncStateModel $SyncState
+     * @param WSAPP_SyncStateModel|null $SyncState 中では使わない（getCalendar() にそのまま渡す）
      * @param Users_Record_Model|false $user
      * @return array<string, Google_Calendar_Model> google Records
      */
@@ -147,7 +147,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
     /**
      * Function to convert datetime to RFC 3339 timestamp
      * @param string $date
-     * @return mixed
+     * @return string
      */
     function googleFormat($date) {
         $datTime = new DateTime($date);
@@ -159,7 +159,7 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
 
     /**
      * Pull the events from google
-     * @param WSAPP_SyncStateModel $SyncState
+     * @param WSAPP_SyncStateModel|null $SyncState 中では使わない
      * @param Users_Record_Model|false $user
      * @return array<string, Google_Calendar_Model> google Records
      */
@@ -357,7 +357,9 @@ Class Google_Calendar_Connector extends WSAPP_TargetConnector {
             $newEvent = new Google_Service_Calendar_Event();
 
             if ($vtEvent->getMode() == WSAPP_SyncRecordModel::WSAPP_DELETE_MODE) {
-                $newEvent->setId($vtEvent->get('_id'));
+                /** @var string $googleEventId 削除するイベントの Google 側の ID（同期の対応表から入る） */
+                $googleEventId = $vtEvent->get('_id');
+                $newEvent->setId($googleEventId);
             } elseif($vtEvent->getMode() == WSAPP_SyncRecordModel::WSAPP_UPDATE_MODE && $vtEvent->get('_id')) {
                 if($this->apiConnection->isTokenExpired()) {
                     $this->apiConnection->refreshToken();

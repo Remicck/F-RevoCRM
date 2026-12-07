@@ -95,6 +95,10 @@ parameters:
         analyseAndScan:
             - tests/Support/LanguageConverterStub.php
             - tests/Support/ParametersApiTestSupport.php
+            # パスキーのテストの Vtiger_Record_Model の代わり（テストから参照するクラスは PasskeyTestDoubles.php に分けた）
+            - tests/Support/PasskeyTestStubs.php
+            # Google カレンダーのテストの Google_Utils_Helper・WSAPP_TargetConnector などの代わり（同名のクラスを無条件に定義する）
+            - tests/Support/GoogleCalendarTestStubs.php
         # PHP 4.3 未満向けに組み込みの html_entity_decode() と同名の関数（引数 2 個）を条件付きで定義している。
         # クラス探索に含めると PHPStan がこれを本物として扱い、正しい 3 引数の呼び出しを全体で誤って指摘する。
         # 参照しているのは同梱ライブラリ（解析対象外）の HTMLSax3.php だけ。
@@ -117,6 +121,16 @@ parameters:
         -
             identifier: regexp.pattern
             path: include/InventoryPDFController.php
+        # tests/Unit/Google/CalendarConnectorTest.php は、DB を使う Google_Utils_Helper を
+        # tests/Support/GoogleCalendarTestStubs.php の同名のクラス（別プロセスで本物の代わりに読む）に置き換え、
+        # その stub にだけある reset()・$syncTime などを使う。PHPStan は本物のクラスを見るため、このファイルの
+        # Google_Utils_Helper の静的メンバーの指摘だけを外す。
+        -
+            identifier: staticProperty.notFound
+            path: tests/Unit/Google/CalendarConnectorTest.php
+        -
+            identifier: staticMethod.notFound
+            path: tests/Unit/Google/CalendarConnectorTest.php
     # コアの PHPDoc には、テンプレートの書き残し `@param type $x` / `@return type` と、
     # `@return Value for the given key` のような説明文が数百箇所あり、存在しない type・Value クラスと
     # 解釈されて呼び出し側に誤った指摘が出る。コアは改変しないため、この 2 語は「何でもよい」型として読ませる。
@@ -126,6 +140,7 @@ parameters:
     # コアの誤った PHPDoc を解析時だけ正しい型で上書きする（詳細は各 stub のコメント）
     stubFiles:
         - phpstan/stubs/vtiger-core.stub
+        - phpstan/stubs/google-apiclient.stub
     bootstrapFiles:
         - phpstan-bootstrap.php
         - vtlib/Vtiger/Utils.php
