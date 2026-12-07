@@ -1934,24 +1934,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/Workflows/models/Field.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$wf of static method Settings_Workflows_Record_Model\\:\\:getInstanceFromWorkflowObject\\(\\) expects Workflow, Workflow\\|null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access property \\$workflowId on VTTask\\|false\\.$#',
-	'identifier' => 'property.nonObject',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskRecord.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$task of static method Settings_Workflows_TaskRecord_Model\\:\\:getInstanceFromTaskObject\\(\\) expects VTTask, VTTask\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/Workflows/models/TaskRecord.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$operationId of function vtws_addWebserviceOperationParam expects int\\|string, int\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,

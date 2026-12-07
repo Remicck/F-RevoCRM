@@ -161,6 +161,7 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @return Settings_Workflows_TaskRecord_Model 引数（func_get_args）にタスク ID と、任意でワークフローを渡す
+	 * @throws AppException タスクが無いとき
 	 */
 	public static function getInstance() {
                 /**
@@ -171,6 +172,10 @@ class Settings_Workflows_TaskRecord_Model extends Settings_Vtiger_Record_Model {
 		$db = PearDatabase::getInstance();
 		$tm = new VTTaskManager($db);
 		$task = $tm->retrieveTask($taskId);
+		if ($task === false) {
+			// 無い ID のまま空のモデルを返すと、警告を出しながら ID の無いタスクとして扱われる
+			throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND', 'Vtiger'));
+		}
 		if($workflowModel == null) {
 			$workflowModel = Settings_Workflows_Record_Model::getInstance($task->workflowId);
 		}

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Workflow;
 
+use AppException;
 use PearDatabase;
 use PHPUnit\Framework\TestCase;
 use Settings_Workflows_Record_Model;
@@ -15,6 +16,7 @@ use Tests\Support\CapturesPhpWarnings;
  * （Settings_Workflows_Record_Model::getInstance() / Settings_Workflows_TaskRecord_Model::getInstance()）のテスト。
  *
  * 画面（ワークフローの編集・タスクの編集・削除など）は、要求の record の ID をそのまま渡す。
+ * 無い ID では、警告を出しながら空のモデルを返さず、レコードが無いという例外にする。
  * ワークフロー・タスクの表を読むため Integration に置く。
  */
 final class WorkflowRecordNotFoundTest extends TestCase
@@ -50,8 +52,17 @@ final class WorkflowRecordNotFoundTest extends TestCase
             require_once $root . '/modules/Users/Users.php';
             require_once $root . '/vtlib/Vtiger/Module.php';
             require_once $root . '/modules/com_vtiger_workflow/VTTaskManager.inc';
+            require_once $root . '/includes/exceptions/AppException.php';
             self::$initialized = true;
         }
+    }
+
+    private function recordNotFoundMessage(): string
+    {
+        // 言語ファイルの最初の読み込みで、本体の DB 処理が通知（Only variables should be assigned by reference）を出す
+        [$message] = $this->captureWarnings(static fn () => vtranslate('LBL_RECORD_NOT_FOUND', 'Vtiger'));
+
+        return (string) $message;
     }
 
     private function missingId(string $table, string $column): int
@@ -62,33 +73,35 @@ final class WorkflowRecordNotFoundTest extends TestCase
         return (int) $db->query_result($result, 0, 'max_id') + 1000;
     }
 
-    public function test_無いワークフローのIDでは警告を出しながら空のモデルを返す(): void
+    public function test_無いワークフローのIDではレコードが無いという例外にする(): void
     {
         $missingId = $this->missingId('com_vtiger_workflows', 'workflow_id');
 
-        [$model, $warnings] = $this->captureWarnings(
-            static fn () => Settings_Workflows_Record_Model::getInstance($missingId)
-        );
-
-        $this->assertInstanceOf(Settings_Workflows_Record_Model::class, $model);
-        $this->assertNull($model->getId());
-        $this->assertNull($model->get('module_name'));
-        $this->assertNotEmpty($warnings);
-        $this->assertStringContainsString('on null', implode("\n", $warnings));
+        $this->expectException(AppException::class);
+        $this->expectExceptionMessage($this->recordNotFoundMessage());
+        Settings_Workflows_Record_Model::getInstance($missingId);
     }
 
-    public function test_無いタスクのIDでは警告を出しながら空のモデルを返す(): void
+    public function test_無いタスクのIDではレコードが無いという例外にする(): void
     {
         $missingId = $this->missingId('com_vtiger_workflowtasks', 'task_id');
 
-        [$model, $warnings] = $this->captureWarnings(
-            static fn () => Settings_Workflows_TaskRecord_Model::getInstance($missingId)
-        );
+        $this->expectException(AppException::class);
+        $this->expectExceptionMessage($this->recordNotFoundMessage());
+        // 画面と同じく、タスクの ID だけを渡す（任意の第 2 引数が無い警告は、例外の前に出る）
+        $this->captureWarnings(static fn () => Settings_Workflows_TaskRecord_Model::getInstance($missingId));
+    }
 
-        $this->assertInstanceOf(Settings_Workflows_TaskRecord_Model::class, $model);
-        $this->assertNull($model->getId());
-        $this->assertFalse($model->getTaskObject());
-        $this->assertNotEmpty($warnings);
-        $this->assertStringContainsString('on false', implode("\n", $warnings));
+    public function test_あるワークフローのIDではそのワークフローのモデルを返す(): void
+    {
+        $db = PearDatabase::getInstance();
+        $result = $db->pquery('SELECT workflow_id, module_name FROM com_vtiger_workflows ORDER BY workflow_id LIMIT 1', []);
+        $workflowId = (int) $db->query_result($result, 0, 'workflow_id');
+
+        // ワークフローの設定ファイル（modules/com_vtiger_workflow/config.inc）が無い警告は、今のまま出る
+        [$model] = $this->captureWarnings(static fn () => Settings_Workflows_Record_Model::getInstance($workflowId));
+
+        $this->assertSame($workflowId, (int) $model->getId());
+        $this->assertSame($db->query_result($result, 0, 'module_name'), $model->get('module_name'));
     }
 }

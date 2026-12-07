@@ -244,12 +244,17 @@ class Settings_Workflows_Record_Model extends Settings_Vtiger_Record_Model {
 
 	/**
 	 * @return Settings_Workflows_Record_Model 引数（func_get_args）にワークフロー ID を渡す
+	 * @throws AppException ワークフローが無いとき
 	 */
 	public static function getInstance() {
             list($workflowId) = func_get_args();
             $db = PearDatabase::getInstance();
             $wm = new VTWorkflowManager($db);
             $wf = $wm->retrieve($workflowId);
+            if ($wf === null) {
+                // 無い ID のまま空のモデルを返すと、警告を出しながら ID の無いワークフローとして扱われる
+                throw new AppException(vtranslate('LBL_RECORD_NOT_FOUND', 'Vtiger'));
+            }
             return self::getInstanceFromWorkflowObject($wf);
 	}
 
