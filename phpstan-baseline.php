@@ -44,12 +44,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to an undefined method CRMEntity\\:\\:save_module\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to function method_exists\\(\\) with CRMEntity and \'initialize\' will always evaluate to true\\.$#',
 	'identifier' => 'function.alreadyNarrowedType',
 	'count' => 1,
@@ -65,12 +59,6 @@ $ignoreErrors[] = [
 	'message' => '#^Instantiated class UsersLastImport not found\\.$#',
 	'identifier' => 'class.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/data/CRMEntity.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 4,
 	'path' => __DIR__ . '/data/CRMEntity.php',
 ];
 $ignoreErrors[] = [
@@ -260,12 +248,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$comparator of static method EnhancedQueryGenerator\\:\\:getSpecialDateConditionValue\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$datetime of class DateTime constructor expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -275,12 +257,6 @@ $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$string of function explode expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
-	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$operator of method QueryGenerator\\:\\:addCondition\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 3,
 	'path' => __DIR__ . '/include/QueryGenerator/EnhancedQueryGenerator.php',
 ];
 $ignoreErrors[] = [
@@ -434,12 +410,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array \\(list\\<non\\-empty\\-array\\<string, mixed\\>\\>\\) of array_values is already a list, call has no effect\\.$#',
-	'identifier' => 'arrayValues.list',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/LineItem/VtigerLineItemOperation.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$element of method VtigerLineItemOperation\\:\\:initTax\\(\\) expects array\\<string, mixed\\>, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -504,18 +474,6 @@ $ignoreErrors[] = [
 	'identifier' => 'property.onlyRead',
 	'count' => 1,
 	'path' => __DIR__ . '/include/Webservices/SessionManager.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/Utils.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$row of method PearDatabase\\:\\:query_result\\(\\) expects int\\|numeric\\-string, \'allowduplicates\' given\\.$#',
@@ -656,12 +614,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset int\\|string might not exist on array\\<string, string\\|null\\>\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/Webservices/VTQL_Parser.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, array\\{\\$this\\(VTQL_Parser\\), \'getOwner\'\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -740,12 +692,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/Webservices/VtigerCRMActorMeta.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between CRMEntity and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 3,
-	'path' => __DIR__ . '/include/Webservices/VtigerCRMObject.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$moduleName of method VtigerCRMObject\\:\\:getModuleClassInstance\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -776,20 +722,8 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Cannot access offset int\\<min, \\-1\\>\\|int\\<1, max\\>\\|non\\-falsy\\-string on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Comparison operation "\\<" between int\\<1, max\\> and int\\<2, max\\> is always true\\.$#',
-	'identifier' => 'smaller.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -802,12 +736,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Function mysql_real_escape_string not found\\.$#',
 	'identifier' => 'function.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/include/database/PearDatabase.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$val of method ADOConnection\\:\\:updateBlob\\(\\) expects string, string\\|null given\\.$#',
-	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/include/database/PearDatabase.php',
 ];
@@ -920,12 +848,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/EmailTemplate.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between float and \'\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset string might not exist on array\\<string, mixed\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -976,12 +898,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Variable \\$eventName might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$lineItemDetails in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/include/utils/InventoryUtils.php',
 ];
@@ -1058,12 +974,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between array\\{15, 16, 52, 53, 54, 55, 59, 62, \\.\\.\\.\\}\\|array\\{5, 6, 23, 70\\}\\|array\\{52\\} and null will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/include/utils/utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$address of method PHPMailer\\:\\:addAddress\\(\\) expects string, mixed given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -1082,22 +992,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/include/utils/utils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 13,
-	'path' => __DIR__ . '/modules/Accounts/Accounts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Variable \\$thismodule might not be defined\\.$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Assets/Assets.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Calendar/Activity.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$recordId of method VTEntityDelta\\:\\:getEntityDelta\\(\\) expects int\\|string, int\\|string\\|null given\\.$#',
@@ -1196,12 +1094,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/actions/ExportData.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'function\' on array\\{component\\: list\\<string\\>\\|string, type\\?\\: string, function\\: non\\-falsy\\-string\\} in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Calendar/iCal/iCalendar_components.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Instanceof between Events_Record_Model and Events_Record_Model will always evaluate to true\\.$#',
 	'identifier' => 'instanceof.alwaysTrue',
 	'count' => 1,
@@ -1218,12 +1110,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Offset \'header\' does not exist on array\\{query\\: string\\}\\.$#',
@@ -1244,22 +1130,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Campaigns/models/RelationListView.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 11,
-	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always false\\.$#',
 	'identifier' => 'booleanNot.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Contacts/Contacts.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset int\\<1, max\\> on 0\\|0\\.0\\|array\\<int\\<1, max\\>, mixed\\>\\|string\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\>" between non\\-empty\\-array\\<int, array\\{columns\\: array\\<int, array\\{columnname\\: string, comparator\\: string, value\\: string, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> and int results in an error\\.$#',
@@ -1271,12 +1145,6 @@ $ignoreErrors[] = [
 	'message' => '#^Function getUItype not found\\.$#',
 	'identifier' => 'function.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between int\\|string\\|false and mixed will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/CustomView/CustomView.php',
 ];
 $ignoreErrors[] = [
@@ -1322,7 +1190,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/CustomView/ListViewTop.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset int\\<0, max\\> on array\\<string, array\\{columns\\: non\\-empty\\-array\\<int\\<\\-1, max\\>, array\\{columnname\\: string, comparator\\: string\\|null, value\\: mixed, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> in empty\\(\\) does not exist\\.$#',
+	'message' => '#^Offset int\\<0, max\\> on array\\<string, array\\{columns\\: array\\<int\\<0, max\\>, array\\{columnname\\: string, comparator\\: string\\|null, value\\: mixed, column_condition\\: string\\|null\\}\\>, condition\\: string\\|null\\}\\> in empty\\(\\) does not exist\\.$#',
 	'identifier' => 'empty.offset',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
@@ -1332,12 +1200,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomView/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with list\\<non\\-empty\\-array\\<string, mixed\\>\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/CustomerPortal/apis/FetchRelatedRecords.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$user of function vtws_getName expects Users\\|Users_Record_Model, Users\\|null given\\.$#',
@@ -1350,12 +1212,6 @@ $ignoreErrors[] = [
 	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/CustomerPortal/helpers/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Dailyreports/Dailyreports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and list\\<string\\>\\|false results in an error\\.$#',
@@ -1408,12 +1264,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Instantiated class Webmails not found\\.$#',
 	'identifier' => 'class.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Emails/Emails.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Emails/Emails.php',
 ];
@@ -1508,18 +1358,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Emails/models/Mailer.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$dateTime of method Google\\\\Service\\\\Calendar\\\\EventDateTime\\:\\:setDateTime\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$id of method Google\\\\Service\\\\Calendar\\\\Event\\:\\:setId\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/connectors/Calendar.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Access to private property \\$assignToChangedRecords of parent class vtigerCRMHandler\\.$#',
 	'identifier' => 'property.private',
 	'count' => 1,
@@ -1532,28 +1370,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Google/handlers/Vtiger.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Call to function is_array\\(\\) with array\\<Google\\\\Service\\\\Calendar\\\\EventAttendee\\> will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$when in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Google/models/Calendar.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Google_Oauth2_Connector\\:\\:getHttpClient\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Google/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/HelpDesk/HelpDesk.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$focusId of method ServiceContracts\\:\\:updateHelpDeskRelatedTo\\(\\) expects int\\|string, int\\|list\\<int\\|string\\>\\|string given\\.$#',
@@ -1601,18 +1421,6 @@ $ignoreErrors[] = [
 	'message' => '#^Expression "\\$fieldData\\[\'taskstatus\'\\] \\=\\= \\$fieldData\\[\'eventstatus\'\\]" on a separate line does not do anything\\.$#',
 	'identifier' => 'expr.resultUnused',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between Vtiger_Field_Model\\|WebserviceField and null will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Import/actions/Data.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between mixed and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 3,
 	'path' => __DIR__ . '/modules/Import/actions/Data.php',
 ];
 $ignoreErrors[] = [
@@ -1694,18 +1502,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Install/models/InitSchema.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between mixed and \'\\:\' results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and mixed results in an error\\.$#',
-	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Install/models/Utils.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Comparison operation "\\<" between \'output_buffering\' and \'4096\' is always false\\.$#',
 	'identifier' => 'smaller.alwaysFalse',
 	'count' => 1,
@@ -1736,34 +1532,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Inventory/models/Record.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'chargesAndItsTaxes\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Inventory/views/Detail.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Inventory_Record_Model\\:\\:getPDFFileName\\(\\)\\.$#',
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Inventory/views/SendEmail.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Invoice/Invoice.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 5,
-	'path' => __DIR__ . '/modules/Leads/Leads.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\=\\=\\= between mixed~\\(\'account_id\'\\|\'assigned_user_id\'\\|true\\) and \'account_id\' will always evaluate to false\\.$#',
-	'identifier' => 'identical.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Leads/models/Record.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$mailuid$#',
@@ -1776,24 +1548,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.childParameterType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/MailManager/actions/Relate.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method MailManager_Draft_Model\\:\\:getDrafts\\(\\) should return list\\<array\\<string, mixed\\>\\>\\|string\\|false but returns array\\|ArrayAccess\\|string\\.$#',
-	'identifier' => 'return.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$mails of method MailManager_Folder_Model\\:\\:setMails\\(\\) expects list\\<array\\<string, mixed\\>\\|MailManager_Message_Model\\>, array\\|ArrayAccess\\|string given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/models/Draft.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^If condition is always true\\.$#',
-	'identifier' => 'if.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/MailManager/views/ComposeEmail.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Negated boolean expression is always true\\.$#',
@@ -1946,22 +1700,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Portal/views/List.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Potentials/Potentials.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$entityvalues of function vtws_convertPotential expects array\\{potentialId\\: string, assignedTo\\?\\: string, transferRelatedRecordsTo\\?\\: string, entities\\: array\\<string, array\\{create\\: bool, name\\: string, source\\?\\: string\\}\\>\\}, array\\{assignedTo\\: string, potentialId\\: string, entities\\?\\: array\\{Project\\: non\\-empty\\-array\\}\\} given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Potentials/views/SaveConvertPotential.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{header\\: list\\<string\\>, entries\\: list\\<list\\<float\\|int\\|string\\|null\\>\\>\\|null, navigation\\: list\\<mixed\\>\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PriceBooks/PriceBooks.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#2 \\$element of function vtws_create expects array\\<string, mixed\\>, array\\<string, mixed\\>\\|null given\\.$#',
@@ -1986,12 +1728,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.notFound',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/PriceBooks/models/RelationListView.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 11,
-	'path' => __DIR__ . '/modules/Products/Products.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Cannot call abstract method Vtiger_Controller\\:\\:process\\(\\)\\.$#',
@@ -2072,7 +1808,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Project/Project.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$height of function imagecreate expects int\\<1, max\\>, float\\<0\\.0, max\\>\\|int\\<0, max\\> given\\.$#',
+	'message' => '#^Parameter \\#2 \\$height of function imagecreate expects int\\<1, max\\>, float\\|int\\<0, max\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Project/Project.php',
@@ -2118,24 +1854,6 @@ $ignoreErrors[] = [
 	'identifier' => 'if.alwaysTrue',
 	'count' => 2,
 	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/PurchaseOrder/PurchaseOrder.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Quotes/Quotes.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset \'\'\\|\'0\'\\|\'1\'\\|\'2\'\\|\'3\' might not exist on array\\{array\\{array\\{columnname\\: \'vtiger_leaddetails…\', sortorder\\: \'Ascending\'\\}\\}, array\\{array\\{columnname\\: \'vtiger_leaddetails…\', sortorder\\: \'Ascending\'\\}\\}, array\\{array\\{columnname\\: \'vtiger_potential…\', sortorder\\: \'Ascending\'\\}\\}, array\\{array\\{columnname\\: \'vtiger…\', sortorder\\: \'Ascending\'\\}\\}\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/PopulateReports.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Access to an undefined property Vtiger_PDF_TCPDF\\:\\:\\$columnlength\\.$#',
@@ -2204,12 +1922,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between WebserviceField and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/ReportRun.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Undefined variable\\: \\$l$#',
 	'identifier' => 'variable.undefined',
 	'count' => 1,
@@ -2240,9 +1952,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between WebserviceField and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 4,
+	'message' => '#^Parameter \\#1 \\$value of class CurrencyField constructor expects float\\|int\\|string\\|null, float\\|int\\|string\\|false\\|null given\\.$#',
+	'identifier' => 'argument.type',
+	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/ReportUtils.php',
 ];
 $ignoreErrors[] = [
@@ -2264,21 +1976,9 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between non\\-empty\\-array\\<int\\|string, string\\|null\\> and \'Calendar\' will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'Emails\' might not exist on array\\<string, array\\<string, array\\<string, string\\>\\|null\\>\\|null\\>\\|null\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/Reports.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between WebserviceField and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 2,
 	'path' => __DIR__ . '/modules/Reports/Reports.php',
 ];
 $ignoreErrors[] = [
@@ -2308,12 +2008,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Binary operation "\\." between non\\-falsy\\-string and array\\<string\\>\\|string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Reports/models/Record.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between WebserviceField and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Reports/models/Record.php',
 ];
@@ -2420,12 +2114,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/SalesOrder/SalesOrder.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property SalesOrder\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 1,
@@ -2456,12 +2144,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Services/Services.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 6,
-	'path' => __DIR__ . '/modules/Services/Services.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Property Services\\:\\:\\$customFieldTable \\(array\\<int, string\\>\\) in isset\\(\\) is not nullable\\.$#',
 	'identifier' => 'isset.property',
 	'count' => 1,
@@ -2486,28 +2168,10 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Settings/CronTasks/actions/UpdateSequence.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$module of function getTabid expects string\\|null, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/CustomerPortal/models/Module.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Static call to instance method Settings_EmailTemplates_Module_Model\\:\\:getAll\\(\\)\\.$#',
 	'identifier' => 'method.staticCall',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/EmailTemplates/views/List.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'password\' on array\\<int\\|string, string\\|null\\>\\|false\\|null\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ExtensionStore/connectors/ExtnStore.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$text of method Michelf\\\\Markdown\\:\\:transform\\(\\) expects string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/Settings/ExtensionStore/models/Extension.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Call to an undefined method Settings_ExtensionStore_Extension_Model\\:\\:unsetPassword\\(\\)\\.$#',
@@ -2526,12 +2190,6 @@ $ignoreErrors[] = [
 	'identifier' => 'method.childReturnType',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Settings/Leads/models/Module.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\!\\= between DOMElement and null will always evaluate to true\\.$#',
-	'identifier' => 'notEqual.alwaysTrue',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Settings/MailConverter/handlers/MailParser.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Part \\$enabled \\(mixed\\) of encapsed string cannot be cast to string\\.$#',
@@ -2684,12 +2342,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Users/views/ChangePassword.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between array\\{query\\: string\\} and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 4,
-	'path' => __DIR__ . '/modules/Vendors/Vendors.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Offset \'values\' might not exist on array\\{mode\\: \'create\', clientid\\: int\\|string, values\\?\\: array\\{serverid\\: mixed, modifiedtime\\: mixed, _modifiedtime\\: mixed\\}\\}\\.$#',
 	'identifier' => 'offsetAccess.notFound',
 	'count' => 1,
@@ -2762,7 +2414,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsFieldModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Binary operation "\\+" between float\\<0\\.0, max\\> and string results in an error\\.$#',
+	'message' => '#^Binary operation "\\+" between float and string results in an error\\.$#',
 	'identifier' => 'binaryOp.invalid',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
@@ -2776,7 +2428,7 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Cannot access offset \'name\' on mixed\\.$#',
 	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
+	'count' => 2,
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
@@ -2816,12 +2468,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Webforms/model/WebformsModel.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between VTWorkflowEntity and null will always evaluate to false\\.$#',
-	'identifier' => 'equal.alwaysFalse',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTEntityCache.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method VTWorkflowEntity\\:\\:getId\\(\\) should return string but returns mixed\\.$#',
 	'identifier' => 'return.type',
 	'count' => 1,
@@ -2856,12 +2502,6 @@ $ignoreErrors[] = [
 	'identifier' => 'argument.type',
 	'count' => 3,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/VTSimpleTemplate.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Loose comparison using \\=\\= between \'Events\' and \'Events\' will always evaluate to true\\.$#',
-	'identifier' => 'equal.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/WorkFlowScheduler.php',
 ];
 $ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$module of class EnhancedQueryGenerator constructor expects string, string\\|null given\\.$#',
@@ -2936,18 +2576,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEntityTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset 1 on array\\{non\\-falsy\\-string, numeric\\-string, numeric\\-string, \'am\'\\} on left side of \\?\\? always exists and is not nullable\\.$#',
-	'identifier' => 'nullCoalesce.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateEventTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Offset 1 on array\\{non\\-falsy\\-string, numeric\\-string, numeric\\-string, \'am\'\\} on left side of \\?\\? always exists and is not nullable\\.$#',
-	'identifier' => 'nullCoalesce.offset',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTCreateTodoTask.inc',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$id of method VTEntityCache\\:\\:forId\\(\\) expects string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
@@ -2974,18 +2602,6 @@ $ignoreErrors[] = [
 $ignoreErrors[] = [
 	'message' => '#^Property PHPMailer\\:\\:\\$From \\(string\\) does not accept string\\|null\\.$#',
 	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Strict comparison using \\!\\=\\= between ModComments_Record_Model and null will always evaluate to true\\.$#',
-	'identifier' => 'notIdentical.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Variable \\$fileDetails in empty\\(\\) always exists and is not falsy\\.$#',
-	'identifier' => 'empty.variable',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTEmailTask.inc',
 ];
@@ -3050,7 +2666,7 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Parameter \\#3 \\$entityDelta of method VTEntityDelta\\:\\:setEntityDelta\\(\\) expects array\\<string, array\\{oldValue\\: mixed, currentValue\\: mixed\\}\\>, array\\<string, array\\{oldValue\\: mixed, currentValue\\: mixed\\}\\|array\\{oldValue\\?\\: mixed, currentValue\\: string\\}\\> given\\.$#',
+	'message' => '#^Parameter \\#3 \\$entityDelta of method VTEntityDelta\\:\\:setEntityDelta\\(\\) expects array\\<string, array\\{oldValue\\: mixed, currentValue\\: mixed\\}\\>, array\\<string, array\\{oldValue\\?\\: mixed, currentValue\\: mixed\\}\\> given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
@@ -3072,192 +2688,6 @@ $ignoreErrors[] = [
 	'identifier' => 'variable.undefined',
 	'count' => 1,
 	'path' => __DIR__ . '/modules/com_vtiger_workflow/tasks/VTUpdateFieldsTask.inc',
-];
-$ignoreErrors[] = [
-	'message' => '#^Argument of an invalid type array\\<int\\|string, \\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool, default_value\\: string\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool\\}\\)\\>\\|false supplied for foreach, only iterables are supported\\.$#',
-	'identifier' => 'foreach.nonIterable',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Database/PearDatabaseAdodbTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertIsObject\\(\\) with \\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: false, has_default\\: true, default_value\\: string\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: false, has_default\\: false\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: true\\}\\) will always evaluate to true\\.$#',
-	'identifier' => 'staticMethod.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Database/PearDatabaseAdodbTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$array of function array_keys expects array, array\\<int\\|string, \\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool, default_value\\: string\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool, has_default\\: bool\\}\\)\\|\\(ADOFieldObject&object\\{not_null\\: bool, primary_key\\: bool, auto_increment\\: bool, unsigned\\: bool, zerofill\\: bool, binary\\: bool\\}\\)\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Database/PearDatabaseAdodbTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$t of method ADORecordSet\\:\\:metaType\\(\\) expects ADOFieldObject\\|string, mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Database/PearDatabaseAdodbTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Property Tests\\\\Integration\\\\Migration\\\\RemoveMobileModuleTest\\:\\:\\$savedRows \\(array\\<string, list\\<array\\<string, mixed\\>\\>\\>\\) does not accept non\\-empty\\-array\\<string, list\\<array\\<int\\|string, mixed\\>\\>\\>\\.$#',
-	'identifier' => 'assign.propertyType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Migration/RemoveMobileModuleTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:passkeyRegisterUserCredential\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Modules/Users/PasskeyCredentialStorageTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'modifieduser\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Webservices/HistoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset \'values\' on mixed\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Webservices/HistoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(mixed\\)\\: mixed\\)\\|null, Closure\\(array\\)\\: mixed given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Integration/Webservices/HistoryTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Return type \\(PasskeyTestResult\\) of method PasskeyTestDatabase\\:\\:pquery\\(\\) should be compatible with return type \\(ADORecordSet\\|ADORecordSet_empty\\|false\\) of method PearDatabase\\:\\:pquery\\(\\)$#',
-	'identifier' => 'method.childReturnType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Support/PasskeyTestStubs.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined static property Google_Utils_Helper\\:\\:\\$selectedCalendar\\.$#',
-	'identifier' => 'staticProperty.notFound',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined static property Google_Utils_Helper\\:\\:\\$syncTime\\.$#',
-	'identifier' => 'staticProperty.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Access to an undefined static property Google_Utils_Helper\\:\\:\\$updatedSyncTimes\\.$#',
-	'identifier' => 'staticProperty.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined static method Google_Utils_Helper\\:\\:reset\\(\\)\\.$#',
-	'identifier' => 'staticMethod.notFound',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to function assert\\(\\) with true will always evaluate to true\\.$#',
-	'identifier' => 'function.alreadyNarrowedType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertNull\\(\\) with string will always evaluate to false\\.$#',
-	'identifier' => 'staticMethod.impossibleType',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Instanceof between Google\\\\Client and Google\\\\Client will always evaluate to true\\.$#',
-	'identifier' => 'instanceof.alwaysTrue',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$SyncState of method Google_Calendar_Connector\\:\\:getCalendar\\(\\) expects WSAPP_SyncStateModel, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$SyncState of method Google_Calendar_Connector\\:\\:pull\\(\\) expects WSAPP_SyncStateModel, null given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$oauth2Connection of method Google_Calendar_Connector\\:\\:__construct\\(\\) expects Google_Oauth2_Connector\\|null, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$syncController of method WSAPP_BaseConnector\\:\\:setSynchronizeController\\(\\) expects WSAPP_SynchronizeController, class@anonymous/tests/Unit/Google/CalendarConnectorTest\\.php\\:626 given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Model\\:\\:getEndDate\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Model\\:\\:getEndTimeUTC\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Model\\:\\:getStartDate\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Model\\:\\:getStartTimeUTC\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$user of method Google_Calendar_Model\\:\\:getVisibility\\(\\) expects Users_Record_Model, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 4,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of method Google_Calendar_Connector\\:\\:getCalendar\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of method Google_Calendar_Connector\\:\\:pull\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of method Google_Calendar_Connector\\:\\:push\\(\\) expects Users_Record_Model, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#2 \\$user of method Google_Calendar_Connector\\:\\:transformToTargetRecord\\(\\) expects Users_Record_Model\\|false, object given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 6,
-	'path' => __DIR__ . '/tests/Unit/Google/CalendarConnectorTest.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Call to an undefined method Vtiger_Record_Model\\:\\:passkeyRegisterUserCredential\\(\\)\\.$#',
-	'identifier' => 'method.notFound',
-	'count' => 2,
-	'path' => __DIR__ . '/tests/Unit/Users/Helpers/MultiFactorAuthenticationPasskeyTest.php',
 ];
 
 return ['parameters' => ['ignoreErrors' => $ignoreErrors]];
