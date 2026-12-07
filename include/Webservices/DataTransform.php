@@ -308,7 +308,10 @@
 						/** @var WebserviceEntityOperation $handler */
 						$handler = new $handlerClass($webserviceObject,$meta->getUser(),$adb,$log);
 						$entityMeta = $handler->getMeta();
-						$referenceId = self::toStringValue($row[$field]);
+						// 保存後のワークフローで明細を読み直すとき、明細の parent_id は ['1366'] のような配列で来る。
+						// 元のコードと同じく、文字列にせずそのまま渡す（配列で例外にすると在庫の保存が止まる）
+						/** @var int|string $referenceId 上のとおり配列のこともある */
+						$referenceId = $row[$field];
 						if($entityMeta->exists($referenceId)){
 							$row[$field] = vtws_getId($webserviceObject->getEntityId(),$referenceId);
 							$found = true;

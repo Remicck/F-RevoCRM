@@ -1871,11 +1871,10 @@ function getCompoundTaxesInfoForInventoryRecord($recordId, $moduleName) {
 			$info = $rowData['compound_taxes_info'];
 			if ($info !== NULL) {
 				$decodedInfo = Zend_Json::decode(html_entity_decode($info));
-				// 保存時（saveInventoryProductDetails）は配列を JSON にして書き込む。配列でない値は税の情報として扱えないので止める
-				if (!is_array($decodedInfo)) {
-					throw new TypeError('The compound taxes info must be an array, '.get_debug_type($decodedInfo).' given');
-				}
-				$compoundTaxesInfo = $decodedInfo;
+				// 保存時（saveInventoryProductDetails）は配列を JSON にして書き込む。
+				// Web サービスで作った直後は空文字で、null に戻る。例外にせず、税の情報が無いものとして扱う
+				// （元のコードは null を返し、呼び出し側では空の配列と同じ結果になっていた）
+				$compoundTaxesInfo = is_array($decodedInfo) ? $decodedInfo : array();
 			}
 		}
 	}
