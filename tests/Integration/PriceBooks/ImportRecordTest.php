@@ -17,6 +17,7 @@ use Users;
  *
  * 行の値をインポート用に変換する Import_Data_Action::transformForImport() は、
  * 必須の項目が空・無い選択肢の値のときに null を返す（その行は取り込めない）。
+ * そのときは、他のモジュールのインポートと同じく、その行を取り込みの失敗にする。
  * 価格表のモジュール情報を DB から読むため Integration に置く。
  */
 final class ImportRecordTest extends TestCase
@@ -71,6 +72,14 @@ final class ImportRecordTest extends TestCase
         return $user;
     }
 
+    private function priceBookCount(): int
+    {
+        $db = PearDatabase::getInstance();
+        $result = $db->pquery('SELECT COUNT(*) AS cnt FROM vtiger_pricebook', []);
+
+        return (int) $db->query_result($result, 0, 'cnt');
+    }
+
     /**
      * 行の値を変換できない（transformForImport() が null を返す）インポートの処理
      */
@@ -90,14 +99,16 @@ final class ImportRecordTest extends TestCase
         };
     }
 
-    public function test_行の値を変換できないときは必須の項目が無いというWebサービスの例外で止まる(): void
+    public function test_行の値を変換できないときはその行を取り込まずnullを返す(): void
     {
         $user = $this->admin();
         $obj = $this->importActionThatCannotTransform($user);
+        $before = $this->priceBookCount();
 
-        // ImportException ではないので、importRecord() の中では捕まえず、インポート全体が止まる
-        $this->expectException(\WebServiceException::class);
-        $this->expectExceptionMessage('bookname does not have a value');
-        $this->captureWarnings(static fn () => (new PriceBooks())->importRecord($obj, ['bookname' => ''], [], null));
+        [$entityInfo] = $this->captureWarnings(static fn () => (new PriceBooks())->importRecord($obj, ['bookname' => ''], [], null));
+
+        // 呼び出し元（PriceBooks::createRecords()）は null を取り込みの失敗として数える
+        $this->assertNull($entityInfo);
+        $this->assertSame($before, $this->priceBookCount());
     }
 }

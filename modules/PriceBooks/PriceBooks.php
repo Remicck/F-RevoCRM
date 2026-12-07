@@ -528,7 +528,7 @@ class PriceBooks extends CRMEntity {
 	 * @param array<string, mixed> $fieldData
 	 * @param list<array{relatedto: string|null, listprice: string|null}> $productList
 	 * @param array<string, list<array<string, string|null>>>|null $cache createCacheForReference() が作ったキャッシュ
-	 * @return array<string, mixed>
+	 * @return array<string, mixed>|null 行の値を変換できない（必須の項目が空・無い選択肢の値の）ときは null（取り込みの失敗）
 	 */
 	function importRecord($obj, $fieldData, $productList, $cache) {
 		$moduleName = 'PriceBooks';
@@ -541,6 +541,10 @@ class PriceBooks extends CRMEntity {
 				$isProductsExist = $this->isProductsExistInDB($productList, $cache);
 			}
 			$fieldData = $obj->transformForImport($fieldData, $moduleMeta, $cache);
+			if ($fieldData === null) {
+				// 他のモジュールのインポート（Import_Data_Action::createRecords()）と同じく、その行は取り込みの失敗にする
+				return null;
+			}
 			$entityInfo = vtws_create($moduleName, $fieldData, $obj->user);
 			if($entityInfo && $productList && $isProductsExist){
 				$this->relatePriceBookWithProduct($entityInfo, $productList, $cache);
