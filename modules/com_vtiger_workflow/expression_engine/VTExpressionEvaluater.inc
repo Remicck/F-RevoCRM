@@ -37,6 +37,18 @@ function __vt_bcmath_operand($value, $functionName, $argumentNumber) {
 }
 
 /**
+ * 掛け算・割り算・符号の反転・日数に使う値。値の無い項目（空文字）は 0 にする
+ * （そのまま算術演算に使うと TypeError になる。null・false は PHP が 0 として計算する）。
+ * それ以外の値は変えない。
+ *
+ * @param string|int|float|bool|null $value
+ * @return string|int|float|bool|null
+ */
+function __vt_arithmetic_operand($value) {
+	return $value === '' ? 0 : $value;
+}
+
+/**
  * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  * @return mixed
  */
@@ -59,7 +71,7 @@ function __vt_add($arr){
  */
 function __vt_sub($arr){
 	if(sizeof($arr)==1){
-		return -$arr[0];
+		return -__vt_arithmetic_operand($arr[0]);
 	}else{
 		if(strlen(substr((string) strrchr((string) $arr[0], "."), 1))>strlen(substr((string) strrchr((string) $arr[1], "."), 1))){
 			$maxDigit = strlen(substr((string) strrchr((string) $arr[0], "."), 1));
@@ -75,7 +87,7 @@ function __vt_sub($arr){
  * @param array<int, string|int|float|bool|null> $arr 評価済みの引数（項目の値・定数・他の関数の結果）
  */
 function __vt_mul($arr){
-	return $arr[0]*$arr[1];
+	return __vt_arithmetic_operand($arr[0]) * __vt_arithmetic_operand($arr[1]);
 }
 
 /**
@@ -85,7 +97,7 @@ function __vt_mul($arr){
 function __vt_div($arr){
 	if($arr[1] == 0 || empty($arr[1]))
 		return 0;
-	return $arr[0]/$arr[1];
+	return __vt_arithmetic_operand($arr[0]) / $arr[1];
 }
 
 /**
@@ -268,9 +280,9 @@ function __vt_add_days($arr) {
 	$baseDate = null; // 引数が 1 個のときは未定義（null）のまま今日の日付にしていた
 	if (php7_count($arr) > 1) {
 		$baseDate = $arr[0];
-		$noOfDays = $arr[1];
+		$noOfDays = __vt_arithmetic_operand($arr[1]);
 	} else {
-		$noOfDays = $arr[0];
+		$noOfDays = __vt_arithmetic_operand($arr[0]);
 	}
 	if($baseDate==null || empty($baseDate)) {
 		$baseDate = date('Y-m-d'); // Current date
@@ -292,9 +304,9 @@ function __vt_sub_days($arr) {
 	$baseDate = null; // 引数が 1 個のときは未定義（null）のまま今日の日付にしていた
 	if (php7_count($arr) > 1) {
 		$baseDate = $arr[0];
-		$noOfDays = $arr[1];
+		$noOfDays = __vt_arithmetic_operand($arr[1]);
 	} else {
-		$noOfDays = $arr[0];
+		$noOfDays = __vt_arithmetic_operand($arr[0]);
 	}
 	if($baseDate==null || empty($baseDate)) {
 		$baseDate = date('Y-m-d'); // Current date
