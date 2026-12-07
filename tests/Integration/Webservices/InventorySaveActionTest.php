@@ -6,6 +6,7 @@ namespace Tests\Integration\Webservices;
 
 use Inventory_Record_Model;
 use PearDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\DocumentsTestCase;
 use Vtiger_Request;
 
@@ -57,9 +58,7 @@ final class InventorySaveActionTest extends DocumentsTestCase
         yield 'PurchaseOrder' => ['PurchaseOrder'];
     }
 
-    /**
-     * @dataProvider modules
-     */
+    #[DataProvider('modules')]
     public function testSavesRecordWithLineItemFromEditForm(string $module): void
     {
         $root = dirname(__DIR__, 3);

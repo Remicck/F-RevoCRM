@@ -79,8 +79,10 @@ final class InventoryRetrieveTest extends DocumentsTestCase
         $retrieved = vtws_retrieve($createdId, $user);
 
         self::assertSame($createdId, $retrieved['id']);
-        self::assertIsArray($retrieved['LineItems']);
-        self::assertCount(1, $retrieved['LineItems']);
-        self::assertSame(vtws_getWebserviceEntityId('Products', $productId), $retrieved['LineItems'][0]['productid']);
+        $lineItems = $retrieved['LineItems'];
+        self::assertIsArray($lineItems);
+        self::assertCount(1, $lineItems);
+        self::assertIsArray($lineItems[0]);
+        self::assertSame(vtws_getWebserviceEntityId('Products', $productId), $lineItems[0]['productid']);
     }
 }
