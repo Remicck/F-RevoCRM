@@ -186,7 +186,8 @@ class VTEntityDelta extends VTEventHandler {
 	 * @return VTEntityData
 	 */
 	function setNewEntity($moduleName, $recordId, $newEntity) {
-		if(!array_key_exists($moduleName, self::$newEntity) && !array_key_exists($recordId, self::$newEntity[$moduleName])) {
+		// モジュールのデータが無いか、そのレコードのデータが無ければ、最初のデータを元のデータ（ID."_org"）として記録する
+		if(!array_key_exists($moduleName, self::$newEntity) || !array_key_exists($recordId, self::$newEntity[$moduleName])) {
 			self::$newEntity[$moduleName][$recordId."_org"] = $newEntity;
 		}
 		return self::$newEntity[$moduleName][$recordId] = $newEntity;
