@@ -434,7 +434,7 @@ class Vtiger_Cron {
 }
 
 /**
- * 同梱の ADOdb（libraries/adodb_vtigerfix/adodb.inc.php。libraries/ は編集しない）。
+ * composer の ADOdb（vendor/adodb/adodb-php/adodb.inc.php。vendor/ は編集しない）。
  */
 class ADORecordSet {
 	/**
@@ -453,10 +453,19 @@ class ADORecordSet {
 	 * @return bool
 	 */
 	function Move($rowNumber = 0) {}
+
+	/**
+	 * 本体の PHPDoc は int（ADODB_ASSOC_CASE_* の定数）。GetAssocKeys() は switch（緩い比較）で分けるため、
+	 * PearDatabase が渡す false は ADODB_ASSOC_CASE_LOWER（0）と同じく小文字のキーになる。
+	 *
+	 * @param int|bool $upper
+	 * @return array<string, mixed>
+	 */
+	function GetRowAssoc($upper = ADODB_ASSOC_CASE) {}
 }
 
 /**
- * 同梱の ADOdb の列の情報（ADOConnection::MetaColumns() の戻り値の型で使うので知らせる）。
+ * composer の ADOdb の列の情報（ADOConnection::MetaColumns() の戻り値の型で使うので知らせる）。
  */
 class ADOFieldObject {
 }
@@ -473,37 +482,7 @@ class Feed {
 }
 
 /**
- * 同梱の HTTP_Session（libraries/HTTP_Session/Session.php）。
- */
-class HTTP_Session {
-	/**
-	 * 本体の PHPDoc は string。$name は name() に渡し、null なら今のセッション名のまま（session_name() を引数なしで呼ぶ）。
-	 * $id は空なら使わない。Mobile_API_Session は null を渡している。
-	 *
-	 * @param string|null $name
-	 * @param string|null $id
-	 * @return void
-	 */
-	static function start($name = 'SessionID', $id = null) {}
-}
-
-/**
- * 同梱の HTTP_Session2（libraries/HTTP_Session2/HTTP/Session2.php）。
- */
-class HTTP_Session2 {
-	/**
-	 * 本体の PHPDoc は string。$name は name() に渡し、null なら今のセッション名のまま。$id は空なら使わない。
-	 * SessionManager は null を渡している。
-	 *
-	 * @param string|null $name
-	 * @param string|null $id
-	 * @return void
-	 */
-	public static function start($name = 'SessionID', $id = null) {}
-}
-
-/**
- * 同梱の ADOdb のデータ辞書（libraries/adodb_vtigerfix/adodb-datadict.inc.php）。本体に @return が無い。
+ * composer の ADOdb のデータ辞書（vendor/adodb/adodb-php/adodb-datadict.inc.php）。本体に @return が無い。
  * mysqli ではどちらも上書きされず、ALTER TABLE 文の一覧を返す。
  */
 class ADODB_DataDict {
@@ -525,20 +504,7 @@ class ADODB_DataDict {
 }
 
 /**
- * 同梱の Google API クライアント（libraries/google-api-php-client/src/Google/Client.php）。
- */
-class Google_Client {
-	/**
-	 * 本体の PHPDoc は array だが、そのまま addScope() に渡し、addScope() は 1 つの文字列も 1 つのスコープとして受ける。
-	 *
-	 * @param string|array<string> $scopes
-	 * @return void
-	 */
-	public function setScopes($scopes) {}
-}
-
-/**
- * 同梱の ADOdb の XML スキーマ（libraries/adodb_vtigerfix/adodb-xmlschema.inc.php）。
+ * composer の ADOdb の XML スキーマ（vendor/adodb/adodb-php/adodb-xmlschema.inc.php）。
  */
 class adoSchema {
 	/**
@@ -551,23 +517,7 @@ class adoSchema {
 }
 
 /**
- * 同梱の PHPExcel（libraries/PHPExcel。libraries/ は編集しない）。
- * 本体の PHPDoc は列・行の番号を string と書いているが、列は PHPExcel_Cell::stringFromColumnIndex() に渡す
- * 0 始まりの列番号（int）、行は座標の文字列に連結する 1 始まりの行番号。
- */
-class PHPExcel_Worksheet {
-	/**
-	 * @param int $pColumn
-	 * @param int|string $pRow
-	 * @param mixed $pValue
-	 * @param string $pDataType
-	 * @return PHPExcel_Worksheet
-	 */
-	public function setCellValueExplicitByColumnAndRow($pColumn = 0, $pRow = 1, $pValue = null, $pDataType = PHPExcel_Cell_DataType::TYPE_STRING) {}
-}
-
-/**
- * 同梱の ADOdb の接続（libraries/adodb_vtigerfix/adodb.inc.php。libraries/ は編集しない）。
+ * composer の ADOdb の接続（vendor/adodb/adodb-php/adodb.inc.php。vendor/ は編集しない）。
  */
 class ADOConnection {
 	/**
@@ -626,3 +576,40 @@ class ADOConnection {
 	 */
 	function PConnect($argHostname = "", $argUsername = "", $argPassword = "", $argDatabaseName = "") {}
 }
+
+/**
+ * 下の GetRelatedList() の引数の型に使うので知らせる。
+ */
+class CRMEntity {
+}
+
+/**
+ * 関連の一覧（include/RelatedListView.php）。include/Webservices/Relation.php にも同じ名前の関数があり
+ * （先に読まれたほうが使われる。Relation.php は 'entries' も返す）、PHPStan がどちらを読むかは
+ * ファイルを探す順（ファイルシステムの並び）で変わり、環境によって指摘が変わっていた。
+ * これまで解析が読んでいた RelatedListView.php の型に固定する。
+ *
+ * @param string $module
+ * @param string|null $relatedmodule
+ * @param CRMEntity|string $focus
+ * @param string $query
+ * @param string $button
+ * @param string $returnset
+ * @param int|string $id
+ * @param string $edit_val
+ * @param string $del_val
+ * @param bool $skipActions
+ * @return array{query: string}
+ */
+function GetRelatedList($module,$relatedmodule,$focus,$query,$button,$returnset,$id='',
+		$edit_val='',$del_val='',$skipActions=false) {}
+
+/**
+ * 活動の履歴（include/RelatedListView.php）。GetRelatedList() と同じ理由で RelatedListView.php の型に固定する。
+ *
+ * @param string $parentmodule
+ * @param string $query
+ * @param int|string $id
+ * @return null
+ */
+function GetHistory($parentmodule,$query,$id) {}

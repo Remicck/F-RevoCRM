@@ -101,8 +101,6 @@ final class InStyleTest extends TestCase
 
     private static function removeMediaQueries(InStyle $instyle, string $css): mixed
     {
-        // InStyle の PHPDoc が @param type $css（"type" という型名）になっているため
-        // @phpstan-ignore argument.type
         return $instyle->findAndRemoveMediaQueries($css);
     }
 }

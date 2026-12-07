@@ -91,7 +91,7 @@
 		/**
 		 * @param string|null $sid
 		 * @param bool $adoptSession
-		 * @return string|null
+		 * @return string|false|null FRHttpSession::id()（session_id()）が失敗したときは false
 		 */
 		function startSession($sid = null,$adoptSession=false){
 			
@@ -126,7 +126,7 @@
 		}
 		
 		/**
-		 * @return string
+		 * @return string|false FRHttpSession::id()（session_id()）が失敗したときは false
 		 */
 		function getSessionId(){
 			return FRHttpSession::id();

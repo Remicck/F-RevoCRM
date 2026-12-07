@@ -1249,7 +1249,8 @@ class PearDatabase{
 
 		$this->database = ADONewConnection($this->dbType);
 		$connection = $this->getConnection();
-		if ($this->dbType == 'mysqli') {
+		// doNotUseBoundVariables は mysqli ドライバ（ADODB_mysqli）だけが持つ。ADONewConnection('mysqli') は ADODB_mysqli を返す
+		if ($this->dbType == 'mysqli' && $connection instanceof ADODB_mysqli) {
 			// ADOdb 5.22 の mysqli ドライバは、パラメータ付きの SQL をサーバー側のプリペアドステートメントで
 			// 流す（値の型が数値になる、文字列の中の ? の扱いが変わる、など）。以前の ADOdb と同じく、
 			// ? を値で置き換えた SQL の文字列を流すようにする

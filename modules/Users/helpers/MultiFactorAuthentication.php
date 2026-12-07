@@ -191,7 +191,7 @@ class Users_MultiFactorAuthentication_Helper {
      * @param array<string, mixed> $credential ブラウザから受け取った認証情報（JSON にして読み込む）
      * @param int|string $userid
      * @param string $username
-     * @return PublicKeyCredentialSource|false 検証に失敗したら false
+     * @return CredentialRecord|false 検証に失敗したら false
      */
     public static function passkeyRegisterVerifyKey($challenge,$credential,$userid,$username) {
         global $log;

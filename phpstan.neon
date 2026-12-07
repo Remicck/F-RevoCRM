@@ -40,6 +40,8 @@ parameters:
             - includes
             - modules/Vtiger
             - include/Zend
+            # include/csrf-magic は libraries/csrf-magic から移した外部ライブラリ（composer 化で include/ に置いた）
+            - include/csrf-magic
             - cron/class.phpmailer.php
             - cron/class.smtp.php
             - include/recaptcha
@@ -186,3 +188,13 @@ parameters:
         - modules/Documents/utils/TextExtractor.php
         # 2 段階認証のテスト（tests/Unit/Users/Helpers）が参照するクラス
         - modules/Users/helpers/MultiFactorAuthentication.php
+        # TCPDF のフォントを写すテスト（tests/Unit/Setup）が参照するクラス
+        - setup/composer/TcpdfFontSync.php
+        # Mobile の削除のテスト（tests/Integration/Migration/RemoveMobileModuleTest.php）が読み込むマイグレーション
+        - setup/migration/scripts/20261205160627_remove_mobile_module.php
+        # composer の ADOdb のうち、composer の自動読み込み（adodb.inc.php だけ）では読まれず、
+        # 実行時に ADONewConnection() などが読み込むファイル
+        - vendor/adodb/adodb-php/drivers/adodb-mysqli.inc.php
+        - vendor/adodb/adodb-php/adodb-datadict.inc.php
+        - vendor/adodb/adodb-php/datadict/datadict-mysql.inc.php
+        - vendor/adodb/adodb-php/adodb-xmlschema.inc.php
