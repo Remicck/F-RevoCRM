@@ -986,18 +986,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/modules/Calendar/views/Import.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Offset \'header\' does not exist on array\\{query\\: string\\}\\.$#',
-	'identifier' => 'offsetAccess.notFound',
-	'count' => 3,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$related_list of method Campaigns\\:\\:add_status_popup\\(\\) expects array\\{header\\: list\\<string\\>, entries\\: array\\<int\\|string, array\\<int, string\\>\\>\\}, array\\{query\\: string\\} given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 2,
-	'path' => __DIR__ . '/modules/Campaigns/Campaigns.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Parameter \\#1 \\$tabId of method Users_Privileges_Model\\:\\:hasModulePermission\\(\\) expects int\\|string, string\\|null given\\.$#',
 	'identifier' => 'argument.type',
 	'count' => 1,

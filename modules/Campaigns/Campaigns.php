@@ -189,12 +189,9 @@ class Campaigns extends CRMEntity {
 
 		$return_value = GetRelatedList($this_module, $related_module, $other, $query, $button, $returnset);
 
+		// GetRelatedList() は見出し・行を作らず SQL（query）だけを返すので、関連の状態（campaignrelstatus）の選択（add_status_popup()）は足さない
 		if($return_value == null)
 			$return_value = Array();
-		else if($is_CampaignStatusAllowed && is_array($return_value['header'])) {
-			$statusPos = php7_count($return_value['header']) - 2; // Last column is for Actions, exclude that. Also the index starts from 0, so reduce one more count.
-			$return_value = $this->add_status_popup($return_value, $statusPos, 'Accounts');
-		}
 
 		$return_value['CUSTOM_BUTTON'] = $button;
 
@@ -293,12 +290,9 @@ class Campaigns extends CRMEntity {
 
 		$return_value = GetRelatedList($this_module, $related_module, $other, $query, $button, $returnset);
 
+		// GetRelatedList() は見出し・行を作らず SQL（query）だけを返すので、関連の状態（campaignrelstatus）の選択（add_status_popup()）は足さない
 		if($return_value == null)
 			$return_value = Array();
-		else if($is_CampaignStatusAllowed) {
-			$statusPos = php7_count($return_value['header']) - 2; // Last column is for Actions, exclude that. Also the index starts from 0, so reduce one more count.
-			$return_value = $this->add_status_popup($return_value, $statusPos, 'Contacts');
-		}
 
 		$return_value['CUSTOM_BUTTON'] = $button;
 
@@ -393,12 +387,9 @@ class Campaigns extends CRMEntity {
 
 		$return_value = GetRelatedList($this_module, $related_module, $other, $query, $button, $returnset);
 
+		// GetRelatedList() は見出し・行を作らず SQL（query）だけを返すので、関連の状態（campaignrelstatus）の選択（add_status_popup()）は足さない
 		if($return_value == null)
 			$return_value = Array();
-		else if($is_CampaignStatusAllowed) {
-			$statusPos = php7_count($return_value['header']) - 2; // Last column is for Actions, exclude that. Also the index starts from 0, so reduce one more count.
-			$return_value = $this->add_status_popup($return_value, $statusPos, 'Leads');
-		}
 
 		$return_value['CUSTOM_BUTTON'] = $button;
 

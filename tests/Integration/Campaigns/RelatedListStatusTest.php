@@ -17,6 +17,7 @@ use Users;
  * （Campaigns::get_accounts() / get_contacts() / get_leads()）のテスト。
  *
  * 関連の一覧の SQL を返す GetRelatedList() は、vtiger 7 では見出し・行を作らず array('query' => SQL) を返す。
+ * 見出しが無いときは、関連の状態（campaignrelstatus）の選択を足さない。
  * 項目やリストを DB から読むため Integration に置く。
  */
 final class RelatedListStatusTest extends TestCase
@@ -99,32 +100,13 @@ final class RelatedListStatusTest extends TestCase
         $this->assertStringContainsString('campaignid = 1', $result['query']);
     }
 
-    public function test_顧客企業では見出しが無ければ状態の選択を足さないが見出しを確かめるときに警告を出す(): void
-    {
-        [$result, $warnings] = $this->relatedList('get_accounts', 'Accounts');
-
-        $this->assertArrayNotHasKey('entries', $result);
-        $this->assertContains('Undefined array key "header"', $warnings);
-    }
-
-    /**
-     * @return iterable<string, array{string, string}>
-     */
-    public static function relationsWithoutHeaderCheck(): iterable
-    {
-        yield '顧客担当者' => ['get_contacts', 'Contacts'];
-        yield 'リード' => ['get_leads', 'Leads'];
-    }
-
-    #[DataProvider('relationsWithoutHeaderCheck')]
-    public function test_顧客担当者とリードでは見出しが無くても状態の選択を足そうとして警告を出す(string $method, string $relatedModule): void
+    #[DataProvider('relations')]
+    public function test_見出しが無ければ状態の選択を足さず警告も出さない(string $method, string $relatedModule): void
     {
         [$result, $warnings] = $this->relatedList($method, $relatedModule);
 
-        // 行の一覧（entries）を参照で回すため、無いキーが null で作られる
-        $this->assertArrayHasKey('entries', $result);
-        $this->assertNull($result['entries']);
-        $this->assertContains('Undefined array key "header"', $warnings);
-        $this->assertContains('foreach() argument must be of type array|object, null given', $warnings);
+        $this->assertArrayNotHasKey('entries', $result);
+        $this->assertNotContains('Undefined array key "header"', $warnings);
+        $this->assertNotContains('foreach() argument must be of type array|object, null given', $warnings);
     }
 }
