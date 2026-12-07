@@ -4719,8 +4719,10 @@ class ReportRun extends CRMEntity {
 	}
 
 	/**
-	 * @param string $fileName
-	 * @param string|false|null $filterlist
+	 * レポートを Excel（xlsx）に書き出す
+	 *
+	 * @param string $fileName 書き出すファイルのパス
+	 * @param string|false|null $filterlist 詳細画面で変更した抽出条件の SQL
 	 * @return void
 	 */
 	function writeReportToExcelFile($fileName, $filterlist = '') {
@@ -4728,9 +4730,9 @@ class ReportRun extends CRMEntity {
 		global $currentModule, $current_language;
 		$mod_strings = return_module_language($current_language, $currentModule);
 
-		require_once("libraries/PHPExcel/PHPExcel.php");
-
-		$workbook = new PHPExcel();
+		// PhpSpreadsheet（composer の phpoffice/phpspreadsheet）で書き出す。
+		// セルの座標は [列, 行] で、列は 1 始まり（下の $count は 0 始まりのため +1 する）。
+		$workbook = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
 		$worksheet = $workbook->setActiveSheetIndex(0);
 
 		/** @var array{data?: list<array<string, string|array{value: string, type: string|null}>>, count: int|null} $reportData ExcelExport では値が [value, type] の配列になる */
@@ -4742,7 +4744,7 @@ class ReportRun extends CRMEntity {
 		$numericTypes = array('currency', 'double', 'integer', 'percentage');
 
 		$header_styles = array(
-			'fill' => array('type' => PHPExcel_Style_Fill::FILL_SOLID, 'color' => array('rgb' => 'E1E0F7')),
+			'fill' => array('fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID, 'startColor' => array('rgb' => 'E1E0F7')),
 				//'font' => array( 'bold' => true )
 		);
 
@@ -4756,8 +4758,9 @@ class ReportRun extends CRMEntity {
 				if ($key == 'ACTION' || $key == vtranslate('LBL_ACTION', $this->primarymodule) || $key == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $key == vtranslate('LBL ACTION', $this->primarymodule) || $key == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule)) {
 					continue;
 				}
-				$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, decode_html($key), true);
-				$worksheet->getStyleByColumnAndRow($count, $rowcount)->applyFromArray($header_styles);
+				// PHPExcel ではデータ型に true を渡していた（文字列として扱われていた）ため、文字列を明示する
+				$worksheet->setCellValueExplicit([$count + 1, $rowcount], decode_html($key), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+				$worksheet->getStyle([$count + 1, $rowcount])->applyFromArray($header_styles);
 
 				// NOTE Performance overhead: http://stackoverflow.com/questions/9965476/phpexcel-column-size-issues
 				//$worksheet->getColumnDimensionByColumn($count)->setAutoSize(true);
@@ -4781,9 +4784,10 @@ class ReportRun extends CRMEntity {
 						continue;
 					$value = decode_html($value);
 					if (in_array($dataType, $numericTypes)) {
-						$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $value, PHPExcel_Cell_DataType::TYPE_NUMERIC);
+						// 空の金額などもあるため数値に変換して渡す（PHPExcel と同じく空は 0 になる）
+						$worksheet->setCellValueExplicit([$count + 1, $rowcount], (float) $value, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_NUMERIC);
 					} else {
-						$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $value, PHPExcel_Cell_DataType::TYPE_STRING);
+						$worksheet->setCellValueExplicit([$count + 1, $rowcount], $value, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 					}
 					$count = $count + 1;
 				}
@@ -4802,9 +4806,9 @@ class ReportRun extends CRMEntity {
 						throw new TypeError('array_keys(): Argument #1 ($array) must be of type array, null given');
 					}
 					$translated_str = in_array($chdr, array_keys($mod_strings)) ? $mod_strings[$chdr] : $chdr;
-					$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $translated_str);
+					$worksheet->setCellValueExplicit([$count + 1, $rowcount], $translated_str, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 
-					$worksheet->getStyleByColumnAndRow($count, $rowcount)->applyFromArray($header_styles);
+					$worksheet->getStyle([$count + 1, $rowcount])->applyFromArray($header_styles);
 
 					$count = $count + 1;
 				}
@@ -4819,18 +4823,17 @@ class ReportRun extends CRMEntity {
 						continue;
 					}
 					$value = decode_html($value);
-					$excelDatatype = PHPExcel_Cell_DataType::TYPE_STRING;
+					$excelDatatype = \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING;
 					if (is_numeric($value)) {
-						$excelDatatype = PHPExcel_Cell_DataType::TYPE_NUMERIC;
+						$excelDatatype = \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_NUMERIC;
 					}
-					$worksheet->setCellValueExplicitByColumnAndRow($count, $key + $rowcount, $value, $excelDatatype);
+					$worksheet->setCellValueExplicit([$count + 1, $key + $rowcount], $value, $excelDatatype);
 					$count = $count + 1;
 				}
 			}
 		}
-		//Reference Article:  http://phpexcel.codeplex.com/discussions/389578
 		ob_clean();
-		$workbookWriter = PHPExcel_IOFactory::createWriter($workbook, 'Excel2007');
+		$workbookWriter = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($workbook);
 		$workbookWriter->save($fileName);
 	}
 

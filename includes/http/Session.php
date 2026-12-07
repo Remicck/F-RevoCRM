@@ -9,7 +9,7 @@
  ************************************************************************************/
 
 // Import dependencies
-include_once 'libraries/HTTP_Session2/HTTP/Session2.php';
+include_once 'include/session/FRHttpSession.php';
 
 /**
  * Session class
@@ -27,7 +27,7 @@ class Vtiger_Session {
 	 * Destroy session
 	 */
 	static function destroy($sessionid = false) {
-		HTTP_Session2::destroy($sessionid);
+		FRHttpSession::destroy($sessionid);
 	}
 
 	/**
@@ -52,13 +52,13 @@ class Vtiger_Session {
 		session_set_cookie_params($cookieParams);
 
 		if(empty($sessionid)) {
-			HTTP_Session2::start(null, null);
-			$sessionid = HTTP_Session2::id();
+			FRHttpSession::start(null, null);
+			$sessionid = FRHttpSession::id();
 		} else {
-			HTTP_Session2::start(null, $sessionid);
+			FRHttpSession::start(null, $sessionid);
 		}
 
-		if(HTTP_Session2::isIdle() || HTTP_Session2::isExpired()) {
+		if(FRHttpSession::isIdle() || FRHttpSession::isExpired()) {
 			return false;
 		}
 		return $sessionid;
@@ -68,7 +68,7 @@ class Vtiger_Session {
 	 * Is key defined in session?
 	 */
 	static function has($key) {
-		// HTTP_Session2 に is_set() は存在しないため、get()/set() と同じく $_SESSION を直接参照する
+		// FRHttpSession に is_set() は無いため、get()/set() と同じく $_SESSION を直接参照する
 		return isset($_SESSION[$key]);
 	}
 
@@ -76,17 +76,17 @@ class Vtiger_Session {
 	 * Get value for the key.
 	 */
 	static function get($key, $defvalue = '') {
-		return HTTP_Session2::get($key, $defvalue);
+		return FRHttpSession::get($key, $defvalue);
 	}
 
 	/**
 	 * Set value for the key.
 	 */
 	static function set($key, $value) {
-		HTTP_Session2::set($key, $value);
+		FRHttpSession::set($key, $value);
 	}
 
 	static function readonly() {
-		HTTP_Session2::pause();
+		FRHttpSession::pause();
 	}
 }

@@ -4,6 +4,7 @@ namespace Tests\Integration\Documents;
 
 use FR_BusinessDay;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\DocumentsTestCase;
 
 require_once dirname(__DIR__, 3) . '/tests/Support/DocumentsTestCase.php';
@@ -78,9 +79,7 @@ final class BusinessDayTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 未入力の日付
-     */
+    #[DataProvider('未入力の日付')]
     public function test_TC_BD_013_未入力の日付はfalseを返す(?string $date): void
     {
         $this->assertFalse(FR_BusinessDay::isHoliday($date), 'TC-BD-013');
@@ -100,9 +99,7 @@ final class BusinessDayTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 不正な日付
-     */
+    #[DataProvider('不正な日付')]
     public function test_TC_BD_013b_不正な日付は例外にする(string $date): void
     {
         // 黙って繰り上げず例外にする（2026-02-30 が 3/2 にならない）
@@ -195,9 +192,7 @@ final class BusinessDayTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 営業日の加算
-     */
+    #[DataProvider('営業日の加算')]
     public function test_営業日を加算する(string $from, int $days, string $expected): void
     {
         $this->assertSame($expected, FR_BusinessDay::addBusinessDays($from, $days));
@@ -271,9 +266,7 @@ final class BusinessDayTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 営業日数
-     */
+    #[DataProvider('営業日数')]
     public function test_営業日数を数える(string $from, string $to, int $expected): void
     {
         $this->assertSame($expected, FR_BusinessDay::countBusinessDays($from, $to));

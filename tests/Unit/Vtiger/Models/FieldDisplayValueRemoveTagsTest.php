@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Vtiger\Models;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Vtiger_Base_UIType;
 use Vtiger_Field_Model;
@@ -139,9 +140,8 @@ final class FieldDisplayValueRemoveTagsTest extends TestCase
      * 第4引数が欠けていると PHP 8 がクラス宣言の時点で Fatal error を出し、
      * その Field Model を使う画面がまったく描画されなくなる。
      * クラス宣言エラーは catch できないため、別プロセスで読み込んで終了コードを見る。
-     *
-     * @dataProvider fieldModelFileProvider
      */
+    #[DataProvider('fieldModelFileProvider')]
     public function testSubclassFieldModelIsLoadable(string $relativePath): void
     {
         $root = dirname(__DIR__, 4);

@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Reports;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use ReportRun;
 use Tests\Support\ReportsTestCase;
 
@@ -198,10 +199,9 @@ final class SecondaryModuleBaseInfoColumnTest extends ReportsTestCase
 
     /**
      * グループ化（並び順を兼ねる）に関連モジュールの作成日時を指定すると、基本テーブルの値で並ぶこと
-     *
-     * @testWith ["tabular"]
-     *           ["summary"]
      */
+    #[TestWith(['tabular'])]
+    #[TestWith(['summary'])]
     public function test_関連モジュールの作成日時でグループ化すると基本テーブルの値の順に並ぶ(string $reportType): void
     {
         $this->createContact(self::SECOND_CONTACT_ID, self::PREFIX . 'second');

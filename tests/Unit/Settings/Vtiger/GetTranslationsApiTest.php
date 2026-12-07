@@ -239,6 +239,8 @@ final class GetTranslationsApiTest extends TestCase
 
     public function test_不正なモジュール名は汎用エラーを返す(): void
     {
+        // 失敗の内容は error_log() に書く（PHPUnit 11 からは書かれた内容を出力として扱う）
+        $this->expectErrorLog();
         $api = new SettingsGetTranslationsApiTestDouble();
 
         // 翻訳ファイルのパス組み立てに使うため、想定外の文字列は弾く
@@ -251,6 +253,8 @@ final class GetTranslationsApiTest extends TestCase
 
     public function test_不正な言語コードは汎用エラーを返す(): void
     {
+        // 失敗の内容は error_log() に書く（PHPUnit 11 からは書かれた内容を出力として扱う）
+        $this->expectErrorLog();
         $api = new SettingsGetTranslationsApiTestDouble();
 
         $this->expectException(\ApiException::class);

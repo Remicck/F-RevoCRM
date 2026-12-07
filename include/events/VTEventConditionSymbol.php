@@ -1,4 +1,5 @@
 <?php
+
 /*+***********************************************************************************
  * The contents of this file are subject to the vtiger CRM Public License Version 1.0
  * ("License"); You may not use this file except in compliance with the License
@@ -8,16 +9,15 @@
  * All Rights Reserved.
  *************************************************************************************/
 
-	class VTEventConditionSymbol{
-		// 以下は宣言せずに使っていた（動的プロパティになっていた）ため宣言した
-		/** @var string */
-		public $name;
+/**
+ * 条件の中の項目名。
+ */
+class VTEventConditionSymbol
+{
+    public string $name;
 
-		/**
-		 * @param string $name
-		 */
-		function __construct($name){
-			$this->name=$name;
-		}
-	}
-?>
+    public function __construct(string $name)
+    {
+        $this->name = $name;
+    }
+}

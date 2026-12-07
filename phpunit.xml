@@ -48,7 +48,6 @@
         <exclude>
             <directory>modules/Settings/ExtensionStore/libraries</directory>
             <directory>modules/MailManager/third-party</directory>
-            <directory>modules/Mobile/third-party</directory>
             <file>modules/Contacts/contactSeedData.php</file>
             <file>cron/class.phpmailer.php</file>
             <file>cron/class.smtp.php</file>

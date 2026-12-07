@@ -5,6 +5,7 @@ namespace Tests\Integration\Documents;
 use Documents_DeadlineCalculator;
 use FR_BusinessDay;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\DocumentsTestCase;
 
 require_once dirname(__DIR__, 3) . '/tests/Support/DocumentsTestCase.php';
@@ -66,9 +67,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 営業日数の設定値
-     */
+    #[DataProvider('営業日数の設定値')]
     public function test_設定値が不正なら既定値にフォールバックする(string $value, int $expected): void
     {
         $this->setDocumentsSetting('input_deadline_business_days', $value);
@@ -118,9 +117,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 期限の計算
-     */
+    #[DataProvider('期限の計算')]
     public function test_受領日から入力期限を計算する(
         string $receiptDate,
         ?string $policy,
@@ -195,9 +192,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 未入力の受領日
-     */
+    #[DataProvider('未入力の受領日')]
     public function test_TC_DL_020_未入力の受領日はnullを返す(?string $receiptDate): void
     {
         $this->assertNull(Documents_DeadlineCalculator::calculate($receiptDate), 'TC-DL-020');
@@ -214,9 +209,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 不正な受領日
-     */
+    #[DataProvider('不正な受領日')]
     public function test_TC_DL_021_不正な受領日は例外にする(string $receiptDate): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -262,9 +255,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 期限状態
-     */
+    #[DataProvider('期限状態')]
     public function test_期限状態を判定する(string $deadline, string $today, string $expected): void
     {
         $this->assertSame($expected, Documents_DeadlineCalculator::calculateStatus($deadline, $today));
@@ -300,9 +291,7 @@ final class DeadlineTest extends DocumentsTestCase
         ];
     }
 
-    /**
-     * @dataProvider 対象にならないID
-     */
+    #[DataProvider('対象にならないID')]
     public function test_存在しないIDの再計算は空を返す(int $notesId): void
     {
         $this->assertSame(

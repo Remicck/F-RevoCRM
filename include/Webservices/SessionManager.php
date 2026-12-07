@@ -8,7 +8,7 @@
  * All Rights Reserved.
  *************************************************************************************/
 
-	require_once("libraries/HTTP_Session2/HTTP/Session2.php");
+	require_once("include/session/FRHttpSession.php");
 	// Later may we can move this to config file.
 	
 	global $maxWebServiceSessionLifeSpan, $maxWebServiceSessionIdleTime;
@@ -38,13 +38,13 @@
 			$this->maxLife = $now + $maxWebServiceSessionLifeSpan;
 			$this->idleLife = $now + $maxWebServiceSessionIdleTime;
 			
-			HTTP_Session2::useCookies(false); //disable cookie usage. may this could be moved out constructor?
+			FRHttpSession::useCookies(false); //disable cookie usage. may this could be moved out constructor?
 			// only first invocation of following method, which is setExpire 
 			//have an effect and any further invocation will be have no effect.
-			HTTP_Session2::setExpire($this->maxLife);
+			FRHttpSession::setExpire($this->maxLife);
 			// this method replaces the new with old time if second params is true 
 			//otherwise it subtracts the time from previous time
-			HTTP_Session2::setIdle($this->idleLife, true);
+			FRHttpSession::setIdle($this->idleLife, true);
 		}
 		/**
 		 * @return void
@@ -64,24 +64,24 @@
 			
 			$valid = true;
 			// expired
-			if (HTTP_Session2::isExpired()) {
+			if (FRHttpSession::isExpired()) {
 				$valid = false;
-				HTTP_Session2::destroy();
+				FRHttpSession::destroy();
 				throw new WebServiceException(WebServiceErrorCode::$SESSLIFEOVER,"Session has life span over please login again");
 			}
 			
 			// idled
-			if (HTTP_Session2::isIdle()) {
+			if (FRHttpSession::isIdle()) {
 				$valid = false;
-				HTTP_Session2::destroy();
+				FRHttpSession::destroy();
 				throw new WebServiceException(WebServiceErrorCode::$SESSIONIDLE,"Session has been invalidated to due lack activity");
 			}
-			//echo "<br>is new: ", HTTP_Session2::isNew();
+			//echo "<br>is new: ", FRHttpSession::isNew();
 			//invalid sessionId provided.
 			//echo "<br>get: ",$this->get($this->sessionVar);
-			if(!$this->get($this->sessionVar) && !HTTP_Session2::isNew()){
+			if(!$this->get($this->sessionVar) && !FRHttpSession::isNew()){
 				$valid = false;
-				HTTP_Session2::destroy();
+				FRHttpSession::destroy();
 				throw new WebServiceException(WebServiceErrorCode::$SESSIONIDINVALID,"Session Identifier provided is Invalid");
 			}
 			
@@ -96,7 +96,7 @@
 		function startSession($sid = null,$adoptSession=false){
 			
 //			if($sid){
-//				HTTP_Session2::id($sid);
+//				FRHttpSession::id($sid);
 //			}
 			
 			if(!$sid){
@@ -104,15 +104,15 @@
 			}
 			
 			//session name is used for guessing the session id by http_session so pass null.
-			HTTP_Session2::start(null, $sid);
+			FRHttpSession::start(null, $sid);
 			
-			$newSID = HTTP_Session2::id();
+			$newSID = FRHttpSession::id();
 			
 			if(!$sid || $adoptSession==true){
 				$this->set($this->sessionVar,"true");
 			}else{
 				if(!$this->get($this->sessionVar)){
-					HTTP_Session2::destroy();
+					FRHttpSession::destroy();
 					throw new WebServiceException(WebServiceErrorCode::$SESSIONIDINVALID,"Session Identifier provided is Invalid");
 				}
 			}
@@ -129,7 +129,7 @@
 		 * @return string
 		 */
 		function getSessionId(){
-			return HTTP_Session2::id();
+			return FRHttpSession::id();
 		}
 		
 		/**
@@ -140,7 +140,7 @@
 		function set($var_name, $var_value){
 			//TODO test setRef and getRef combination
 			//echo "<br>setting name: ",$var_name," :value: ",$var_value;
-			HTTP_Session2::set($var_name, $var_value);
+			FRHttpSession::set($var_name, $var_value);
 		}
 		
 		/**
@@ -148,8 +148,8 @@
 		 * @return mixed
 		 */
 		function get($name){
-			//echo "<br> getting for: ",$name," :value: ",HTTP_Session2::get($name);
-			return HTTP_Session2::get($name);
+			//echo "<br> getting for: ",$name," :value: ",FRHttpSession::get($name);
+			return FRHttpSession::get($name);
 		}
 		
 		/**
@@ -163,7 +163,7 @@
 		 * @return void
 		 */
 		function destroy(){
-			HTTP_Session2::destroy();
+			FRHttpSession::destroy();
 		}
 		
 	}

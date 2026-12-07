@@ -1,0 +1,7 @@
+# TCPDF 標準のフォントは composer install / update のときに vendor/tecnickcom/tcpdf/fonts から写す
+# （setup/composer/sync_tcpdf_fonts.php）。リポジトリには F-RevoCRM が足したフォントだけを置く。
+/*
+!/.gitignore
+!/ume-tgo4.php
+!/ume-tgo4.z
+!/ume-tgo4.ctg.z

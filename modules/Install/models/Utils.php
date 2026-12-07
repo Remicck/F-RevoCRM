@@ -540,7 +540,6 @@ class Install_Utils_Model {
 		installVtlibModuleWithoutFiles('WSAPP', 'packages/vtiger/mandatory/WSAPP.zip', false);
 		installVtlibModuleWithoutFiles('ServiceContracts', "packages/vtiger/mandatory/ServiceContracts.zip", false);
 		installVtlibModuleWithoutFiles('Services', "packages/vtiger/mandatory/Services.zip", false);
-		installVtlibModuleWithoutFiles('Mobile', 'packages/vtiger/mandatory/Mobile.zip', false);
 		installVtlibModuleWithoutFiles('ModComments', "packages/vtiger/optional/ModComments.zip", false);
 		installVtlibModuleWithoutFiles('RecycleBin', 'packages/vtiger/optional/RecycleBin.zip', false);
 		installVtlibModuleWithoutFiles('ProjectMilestone', "packages/vtiger/optional/Projects/ProjectMilestone.zip", false);
