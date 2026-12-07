@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Tests\Integration\QueryGenerator;
 
 use CRMEntity;
+use EnhancedQueryGenerator;
 use PearDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use QueryGenerator;
+use Tests\Support\CapturesPhpWarnings;
 use Users;
 
 /**
@@ -20,6 +22,8 @@ use Users;
  */
 final class QueryGeneratorTest extends TestCase
 {
+    use CapturesPhpWarnings;
+
     private const ADMIN_USER_ID = 1;
 
     /** 取引先の一覧の SQL の共通部分（FROM 句と既定の条件） */
@@ -237,5 +241,38 @@ final class QueryGeneratorTest extends TestCase
             ),
             $generator->getQuery()
         );
+    }
+
+    /**
+     * @return iterable<string, array{class-string<QueryGenerator>}>
+     */
+    public static function generatorClasses(): iterable
+    {
+        yield 'QueryGenerator' => [QueryGenerator::class];
+        yield 'EnhancedQueryGenerator' => [EnhancedQueryGenerator::class];
+    }
+
+    /**
+     * @param class-string<QueryGenerator> $class
+     */
+    #[DataProvider('generatorClasses')]
+    public function test_日付の項目のbetweenは終わりの値を綴りの誤ったキーから読む(string $class): void
+    {
+        // 今の動作: 終わりの日の補正が $conditionInfo['values']（綴りの誤り）を読み、警告を出す。
+        // 補正した値は SQL の組み立てに使わないので、SQL は渡した値のまま
+        $generator = new $class('Accounts', $this->user);
+        $generator->setFields(['id']);
+        $generator->addCondition('createdtime', ['2026-03-01 00:00:00', '2026-03-31 00:00:00'], 'between');
+
+        [$query, $warnings] = $this->captureWarnings(static fn () => $generator->getQuery());
+
+        $this->assertSame(
+            self::accountQuery(
+                'vtiger_account.accountid',
+                "( vtiger_crmentity.createdtime BETWEEN '2026-03-01 00:00:00' AND '2026-03-31 00:00:00')  AND "
+            ),
+            $query
+        );
+        $this->assertContains('Undefined array key "values"', $warnings);
     }
 }
