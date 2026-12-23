@@ -23,6 +23,7 @@
     <script type="text/javascript" src="{vresource_url('libraries/jquery/jquery.ba-outside-events.min.js')}"></script>
 	<script type="text/javascript" src="{vresource_url('libraries/jquery/defunkt-jquery-pjax/jquery.pjax.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-multifile/jquery.MultiFile.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('resources/multifile-fileupload-button.js')}"></script>
     <script type="text/javascript" src="{vresource_url('resources/jquery.additions.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/bootstrap-notify/bootstrap-notify.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/websockets/reconnecting-websocket.js')}"></script>

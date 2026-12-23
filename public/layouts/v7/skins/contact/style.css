@@ -7930,6 +7930,10 @@ body .fc {
     padding: 30px;
   }
 }
+/* bootbox 5 は見出しが h5 になるため、従来の h4 と同じ大きさにする */
+.bootbox h5.modal-title {
+  font-size: 18px;
+}
 /* contact スキンは横方向のはみ出しだけを隠す */
 #quickCreateModules .quick-create-module {
   overflow: visible;

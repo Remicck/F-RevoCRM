@@ -200,12 +200,15 @@ jQuery.Class("Vtiger_Helper_Js",{
                 }else{
                     title = '';
                 }
+		// bootbox は message を HTML として描画するため、文字列表示の指定はここでエスケープする
+		var message = data['message'];
+		if (data['htmlSupportEnable'] === false) {
+			message = jQuery('<div>').text(message).html();
+		}
 		bootbox.confirm({
             title : title,
 			buttons: buttonsInfo,
-			message: data['message'],
-            blank: data['blank'],
-            htmlSupportEnable: data.hasOwnProperty('htmlSupportEnable') ? data['htmlSupportEnable'] : true,
+			message: message,
 			callback: function(result) {
 				if (result) {
 					aDeferred.resolve();
