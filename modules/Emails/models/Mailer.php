@@ -10,7 +10,6 @@
 include_once 'vtlib/Vtiger/Mailer.php';
 include_once 'include/simplehtmldom/simple_html_dom.php';
 include_once 'libraries/InStyle/InStyle.php';
-include_once 'libraries/ToAscii/ToAscii.php';
 include_once 'include/database/PearDatabase.php';
 
 class Emails_Mailer_Model extends Vtiger_Mailer {
@@ -150,7 +149,9 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	 * @return <string> Ascii String
 	 */
 	public static function convertToAscii($content, $subst_chr = '') {
-		return ToAscii::convertToAscii($content, $subst_chr);
+		$converted = \voku\helper\ASCII::to_ascii((string)$content, 'en', false, false, false);
+		$result = preg_replace('/[^\x00-\x7F]/u', (string)$subst_chr, $converted);
+		return $result !== null ? $result : $converted;
 	}
 
 }
