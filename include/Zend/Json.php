@@ -1,99 +1,72 @@
 <?php
-/**
- * Zend Framework
- *
- * LICENSE
- *
- * This source file is subject to the new BSD license that is bundled
- * with this package in the file LICENSE.txt.
- * It is also available through the world-wide-web at this URL:
- * http://framework.zend.com/license/new-bsd
- * If you did not receive a copy of the license and are unable to
- * obtain it through the world-wide-web, please send an email
- * to license@zend.com so we can send you a copy immediately.
- *
- * @category   Zend
- * @package    Zend_Json
- * @copyright  Copyright (c) 2005-2007 Zend Technologies USA Inc. (http://www.zend.com)
- * @license    http://framework.zend.com/license/new-bsd     New BSD License
- */
-
+/*+**********************************************************************************
+ * The contents of this file are subject to the vtiger CRM Public License Version 1.1
+ * ("License"); You may not use this file except in compliance with the License
+ * The Original Code is:  vtiger CRM Open Source
+ * The Initial Developer of the Original Code is vtiger.
+ * Portions created by vtiger are Copyright (C) vtiger.
+ * All Rights Reserved.
+ ************************************************************************************/
 
 /**
- * Class for encoding to and decoding from JSON.
+ * Legacy Zend_Json compatibility shim backed by PHP's native json_encode / json_decode.
  *
- * @category   Zend
- * @package    Zend_Json
- * @copyright  Copyright (c) 2005-2007 Zend Technologies USA Inc. (http://www.zend.com)
- * @license    http://framework.zend.com/license/new-bsd     New BSD License
+ * 既存コード・Smarty テンプレートからの Zend_Json / Zend_JSON / ZEND_JSON 呼び出しと
+ * F-RevoCRM 独自の日本語エラー整形仕様を維持しつつ、廃止済みの ZF1 Encoder/Decoder への依存を除去する。
  */
 class Zend_Json
 {
-    /**
-     * How objects should be encoded -- arrays or as StdClass. TYPE_ARRAY is 1
-     * so that it is a boolean true value, allowing it to be used with
-     * ext/json's functions.
-     */
-    const TYPE_ARRAY  = 1;
-    const TYPE_OBJECT = 0;
+	/**
+	 * How objects should be decoded -- associative arrays or as stdClass.
+	 */
+	const TYPE_ARRAY = 1;
+	const TYPE_OBJECT = 0;
 
-    /**
-     * @var bool
-     */
-    public static $useBuiltinEncoderDecoder = false;
+	/**
+	 * 後方互換性のために残置（PHP 8+ では常にネイティブ ext-json を使用する）。
+	 * @var bool
+	 */
+	public static $useBuiltinEncoderDecoder = false;
 
-    /**
-     * Decodes the given $encodedValue string which is
-     * encoded in the JSON format
-     *
-     * Uses ext/json's json_decode if available.
-     *
-     * @param string $encodedValue Encoded in JSON format
-     * @param int $objectDecodeType Optional; flag indicating how to decode
-     * objects. See {@link ZJsonDecoder::decode()} for details.
-     * @return mixed
-     */
-    public static function decode($encodedValue, $objectDecodeType = Zend_Json::TYPE_ARRAY)
-    {
-        if (function_exists('json_decode') && self::$useBuiltinEncoderDecoder !== true) {
-            return json_decode($encodedValue, $objectDecodeType);
-        }
+	/**
+	 * Decodes the given $encodedValue string which is encoded in the JSON format.
+	 *
+	 * @param string|null $encodedValue
+	 * @param int $objectDecodeType
+	 * @return mixed
+	 */
+	public static function decode($encodedValue, $objectDecodeType = Zend_Json::TYPE_ARRAY)
+	{
+		if ($encodedValue === null || $encodedValue === '') {
+			return null;
+		}
+		return json_decode((string)$encodedValue, (bool)$objectDecodeType);
+	}
 
-        require_once 'include/Zend/Json/Decoder.php';
-        return Zend_Json_Decoder::decode($encodedValue, $objectDecodeType);
-    }
-
-
-    /**
-     * Encode the mixed $valueToEncode into the JSON format
-     *
-     * Encodes using ext/json's json_encode() if available.
-     *
-     * NOTE: Object should not contain cycles; the JSON format
-     * does not allow object reference.
-     *
-     * NOTE: Only public variables will be encoded
-     *
-     * @param mixed $valueToEncode
-     * @param boolean $cycleCheck Optional; whether or not to check for object recursion; off by default
-     * @return string JSON encoded object
-     */
-    public static function encode($valueToEncode, $cycleCheck = false)
-    {
-        if (function_exists('json_encode') && self::$useBuiltinEncoderDecoder !== true) {
-            $objectClass = "";
-            if(!empty($valueToEncode) && is_object($valueToEncode)) {
-                $objectClass = get_class($valueToEncode);
-            }
-            if($objectClass != 'State' && is_array($valueToEncode) && !empty($valueToEncode["error"] && !empty($valueToEncode["error"]["message"])) && preg_match( "/[一-龠]+|[ぁ-ん]+|[ァ-ヴー]+|[ａ-ｚＡ-Ｚ０-９]+/u", $valueToEncode["error"]["message"] ) === 1){
-                return json_encode($valueToEncode, JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT);
-            }else{
-                return json_encode($valueToEncode);
-            }
-        }
-
-        require_once 'include/Zend/Json/Encoder.php';
-        return Zend_Json_Encoder::encode($valueToEncode, $cycleCheck);
-    }
+	/**
+	 * Encodes the mixed $valueToEncode into the JSON format.
+	 *
+	 * @param mixed $valueToEncode
+	 * @param bool $cycleCheck 後方互換引数
+	 * @return string|false
+	 */
+	public static function encode($valueToEncode, $cycleCheck = false)
+	{
+		$objectClass = '';
+		if (!empty($valueToEncode) && is_object($valueToEncode)) {
+			$objectClass = get_class($valueToEncode);
+		}
+		if (
+			$objectClass != 'State'
+			&& is_array($valueToEncode)
+			&& !empty($valueToEncode['error'])
+			&& is_array($valueToEncode['error'])
+			&& !empty($valueToEncode['error']['message'])
+			&& is_string($valueToEncode['error']['message'])
+			&& preg_match('/[一-龠]+|[ぁ-ん]+|[ァ-ヴー]+|[ａ-ｚＡ-Ｚ０-９]+/u', $valueToEncode['error']['message']) === 1
+		) {
+			return json_encode($valueToEncode, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+		}
+		return json_encode($valueToEncode);
+	}
 }
-
