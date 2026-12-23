@@ -1409,7 +1409,7 @@ class CRMEntity {
 		$this->mark_deleted($id);
 		$this->unlinkDependencies($module, $id);
 
-		require_once('libraries/freetag/freetag.class.php');
+		require_once('include/utils/Freetag.php');
 		$freetag = new freetag();
 		$freetag->delete_all_object_tags_for_user($current_user->id, $id);
 
