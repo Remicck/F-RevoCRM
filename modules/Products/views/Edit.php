@@ -71,7 +71,7 @@ Class Products_Edit_View extends Vtiger_Edit_View {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
 		$jsFileNames = array(
-			'libraries.jquery.multiplefileupload.jquery_MultiFile'
+			'~vendor/jquery-multifile/jquery.MultiFile.js'
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);

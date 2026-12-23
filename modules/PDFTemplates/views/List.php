@@ -300,7 +300,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 					'modules.Settings.Vtiger.resources.Index',
 					"~layouts/v7/lib/jquery/sadropdown.js",
 					'~vendor/floatthead/jquery.floatThead.min.js',
-					"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
+					'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 					"~layouts/v7/lib/jquery/Lightweight-jQuery-In-page-Filtering-Plugin-instaFilta/instafilta.min.js"
 				);
 
@@ -313,7 +313,7 @@ class PDFTemplates_List_View extends Vtiger_Index_View {
 			$headerCssInstances = parent::getHeaderCss($request);
 
 			$cssFileNames = array(
-				"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/css/perfect-scrollbar.css",
+				'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 			);
 			$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 			$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

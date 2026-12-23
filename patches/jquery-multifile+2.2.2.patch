@@ -1,0 +1,18 @@
+diff --git a/node_modules/jquery-multifile/jquery.MultiFile.js b/node_modules/jquery-multifile/jquery.MultiFile.js
+index 5a543a0..0477f48 100644
+--- a/node_modules/jquery-multifile/jquery.MultiFile.js
++++ b/node_modules/jquery-multifile/jquery.MultiFile.js
+@@ -187,7 +187,12 @@ if (window.jQuery)(function ($) {
+ 
+ 				// Create wrapper to hold our file list
+ 				MultiFile.wrapID = MultiFile.instanceKey;// + '_wrap'; // Wrapper ID?
+-				MultiFile.E.wrap('<div class="MultiFile-wrap" id="' + MultiFile.wrapID + '"></div>');
++				/*# Vtiger customization to support the modified bootstrap styled file input #*/
++				if (MultiFile.E.closest('.fileUploadBtn').length) {
++					MultiFile.E.closest('.fileUploadBtn').wrap('<div class="MultiFile-wrap" id="' + MultiFile.wrapID + '"></div>');
++				} else {
++					MultiFile.E.wrap('<div class="MultiFile-wrap" id="' + MultiFile.wrapID + '"></div>');
++				}
+ 				MultiFile.wrapper = $('#' + MultiFile.wrapID + '');
+ 
+ 				//===

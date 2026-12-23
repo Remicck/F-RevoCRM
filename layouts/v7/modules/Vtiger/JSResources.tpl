@@ -11,8 +11,8 @@
 -->*}
 {strip}
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/purl.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/select2/select2.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/select2/select2_locale_'|cat:$SELECT2_LOCALE|cat:'.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/select2/select2.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/select2/select2_locale_'|cat:$SELECT2_LOCALE|cat:'.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.class.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-ui/jquery-ui.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/popper.js/popper.min.js')}"></script>
@@ -22,7 +22,7 @@
     <script type="text/javascript" src="{vresource_url('vendor/jquery-slimscroll/jquery.slimscroll.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('libraries/jquery/jquery.ba-outside-events.min.js')}"></script>
 	<script type="text/javascript" src="{vresource_url('libraries/jquery/defunkt-jquery-pjax/jquery.pjax.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('libraries/jquery/multiplefileupload/jquery_MultiFile.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-multifile/jquery.MultiFile.js')}"></script>
     <script type="text/javascript" src="{vresource_url('resources/jquery.additions.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/bootstrap-notify/bootstrap-notify.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/websockets/reconnecting-websocket.js')}"></script>
@@ -45,7 +45,7 @@
 	<script type="text/javascript" src="{vresource_url('layouts/v7/resources/MultiFactorAuthentication.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/modules/Vtiger/resources/Utils.js')}"></script>
     <script type='text/javascript' src="{vresource_url('layouts/v7/modules/Vtiger/resources/validation.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/bootbox/bootbox.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/bootbox/bootbox.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/modules/Vtiger/resources/Base.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/modules/Vtiger/resources/Vtiger.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/modules/Calendar/resources/TaskManagement.js')}"></script>

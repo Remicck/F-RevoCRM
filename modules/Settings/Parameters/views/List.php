@@ -22,7 +22,7 @@ class Settings_Parameters_List_View extends Settings_Vtiger_List_View {
 
 		$jsFileNames = array(
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js"
+			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js'
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -34,7 +34,7 @@ class Settings_Parameters_List_View extends Settings_Vtiger_List_View {
 		$headerCssInstances = parent::getHeaderCss($request);
 
 		$cssFileNames = array(
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/css/perfect-scrollbar.css",
+			'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 			// 一覧のアクション列幅など、この画面だけの調整
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/modules/Settings/Parameters/resources/css/style.css",
 		);

@@ -18,7 +18,7 @@ class Settings_Profiles_List_View extends Settings_Vtiger_List_View {
 			"modules.Emails.resources.MassEdit",
 			"~layouts/v7/lib/jquery/sadropdown.js",
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
+			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -29,7 +29,7 @@ class Settings_Profiles_List_View extends Settings_Vtiger_List_View {
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/css/perfect-scrollbar.css",
+			'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

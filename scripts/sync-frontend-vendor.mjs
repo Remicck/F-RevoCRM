@@ -56,6 +56,12 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'bootbox',
+    files: [
+      { from: 'bootbox/bootbox.js', to: 'bootbox/bootbox.js' },
+    ],
+  },
+  {
     name: 'bootstrap',
     files: [
       { from: 'bootstrap/dist/js/bootstrap.min.js', to: 'bootstrap/js/bootstrap.min.js' },
@@ -164,6 +170,12 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'jquery-multifile',
+    files: [
+      { from: 'jquery-multifile/jquery.MultiFile.js', to: 'jquery-multifile/jquery.MultiFile.js' },
+    ],
+  },
+  {
     name: 'jquery-slimscroll',
     files: [
       { from: 'jquery-slimscroll/jquery.slimscroll.min.js', to: 'jquery-slimscroll/jquery.slimscroll.min.js' },
@@ -238,6 +250,13 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'perfect-scrollbar',
+    files: [
+      { from: 'perfect-scrollbar/dist/js/perfect-scrollbar.jquery.js', to: 'perfect-scrollbar/js/perfect-scrollbar.jquery.js' },
+      { from: 'perfect-scrollbar/dist/css/perfect-scrollbar.min.css', to: 'perfect-scrollbar/css/perfect-scrollbar.min.css' },
+    ],
+  },
+  {
     name: 'popper.js',
     files: [
       { from: 'popper.js/dist/umd/popper.min.js', to: 'popper.js/popper.min.js' },
@@ -247,6 +266,17 @@ const VENDOR_PACKAGES = [
     name: 'qrcodejs',
     files: [
       { from: 'qrcodejs/qrcode.min.js', to: 'qrcodejs/qrcode.min.js' },
+    ],
+  },
+  {
+    name: 'select2',
+    files: [
+      { from: 'select2/select2.js', to: 'select2/select2.js' },
+      { from: 'select2/select2.css', to: 'select2/select2.css' },
+      { from: 'select2/select2.png', to: 'select2/select2.png' },
+      { from: 'select2/select2x2.png', to: 'select2/select2x2.png' },
+      { from: 'select2/select2-spinner.gif', to: 'select2/select2-spinner.gif' },
+      { dir: 'select2', match: /^select2_locale_.*\.js$/, toDir: 'select2' },
     ],
   },
   {
@@ -313,6 +343,27 @@ function syncVendorPackages() {
   let copiedCount = 0;
   for (const pkg of VENDOR_PACKAGES) {
     for (const item of pkg.files) {
+      if ('dir' in item && 'match' in item && 'toDir' in item) {
+        const srcDir = path.join(NODE_MODULES_DIR, item.dir);
+        const destDir = path.join(VENDOR_OUT_DIR, item.toDir);
+        if (!fs.existsSync(srcDir)) {
+          throw new Error(`[sync-frontend-vendor] Missing source dir for ${pkg.name}: ${item.dir}`);
+        }
+        fs.mkdirSync(destDir, { recursive: true });
+        let matched = 0;
+        for (const entry of fs.readdirSync(srcDir)) {
+          if (item.match.test(entry)) {
+            fs.cpSync(path.join(srcDir, entry), path.join(destDir, entry));
+            matched += 1;
+            copiedCount += 1;
+          }
+        }
+        if (matched === 0) {
+          throw new Error(`[sync-frontend-vendor] No files matched ${item.match} in ${item.dir}`);
+        }
+        continue;
+      }
+
       const src = path.join(NODE_MODULES_DIR, item.from);
       const dest = path.join(VENDOR_OUT_DIR, item.to);
       if (!fs.existsSync(src)) {

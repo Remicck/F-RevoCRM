@@ -293,7 +293,7 @@ class Vtiger_Detail_View extends Vtiger_Index_View {
 			"modules.Emails.resources.MassEdit",
 			"modules.Vtiger.resources.JoditEditor",
 			"~/libraries/jquery/twitter-text-js/twitter-text.js",
-			"libraries.jquery.multiplefileupload.jquery_MultiFile",
+			'~vendor/jquery-multifile/jquery.MultiFile.js',
 			'~vendor/bootstrap-switch/js/bootstrap-switch.min.js',
 			'~vendor/bxslider/jquery.bxslider.min.js',
 			"~layouts/v7/lib/jquery/Lightweight-jQuery-In-page-Filtering-Plugin-instaFilta/instafilta.js",
