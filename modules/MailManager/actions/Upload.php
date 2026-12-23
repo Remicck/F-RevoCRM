@@ -8,10 +8,51 @@
  * All Rights Reserved.
  ************************************************************************************/
 
-include_once 'modules/MailManager/third-party/AjaxUpload/ajaxUpload.php';
 require_once 'modules/MailManager/MailManager.php';
 
-class MailManager_UploadFileXHR extends qqUploadedFileXhr {
+class MailManager_UploadFileXHR {
+
+	/**
+	 * Save the file from raw request body to the specified path.
+	 * @param string $path
+	 * @return bool
+	 */
+	public function save($path) {
+		$input = fopen('php://input', 'r');
+		$temp = tmpfile();
+		if ($input === false || $temp === false) {
+			return false;
+		}
+		$realSize = stream_copy_to_stream($input, $temp);
+		fclose($input);
+
+		if ($realSize != $this->getSize()) {
+			fclose($temp);
+			return false;
+		}
+
+		$target = fopen($path, 'w');
+		if ($target === false) {
+			fclose($temp);
+			return false;
+		}
+		fseek($temp, 0, SEEK_SET);
+		stream_copy_to_stream($temp, $target);
+		fclose($target);
+		fclose($temp);
+		return true;
+	}
+
+	public function getName() {
+		return $_GET['qqfile'];
+	}
+
+	public function getSize() {
+		if (isset($_SERVER['CONTENT_LENGTH'])) {
+			return (int)$_SERVER['CONTENT_LENGTH'];
+		}
+		throw new Exception('Getting content length is not supported.');
+	}
 
 	/**
 	 * Create a Document
@@ -105,7 +146,15 @@ class MailManager_UploadFileXHR extends qqUploadedFileXhr {
 /**
  * Class used to Upload file using Form, used to IE
  */
-class MailManager_UploadFileForm extends qqUploadedFileForm {
+class MailManager_UploadFileForm {
+
+	public function getName() {
+		return $_FILES['qqfile']['name'];
+	}
+
+	public function getSize() {
+		return $_FILES['qqfile']['size'];
+	}
 
 	/**
 	 * Saves the uploaded file
@@ -215,7 +264,11 @@ class MailManager_UploadFileForm extends qqUploadedFileForm {
 /**
  * Class used to control Uploading files
  */
-class MailManager_Upload_Action extends qqFileUploader {
+class MailManager_Upload_Action {
+
+	protected $allowedExtensions = array();
+	protected $sizeLimit = 10485760;
+	protected $file;
 
 	/**
 	 * Constructor used to invoke the Uploading Handler
