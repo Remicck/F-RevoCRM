@@ -7,27 +7,114 @@
  * Portions created by vtiger are Copyright (C) vtiger.
  * All Rights Reserved.
  ************************************************************************************/
-require_once('vtlib/thirdparty/dZip.inc.php');
 
 /**
- * Wrapper class over dZip.
+ * Wrapper class over PHP's native ZipArchive (replaces legacy dZip).
  * @package vtlib
  */
-class Vtiger_Zip extends dZip {
+class Vtiger_Zip {
+	/** @var string */
+	public $filename;
+
+	/** @var bool */
+	public $overwrite;
+
+	/** @var ZipArchive|null */
+	private $archive = null;
+
+	/** @var bool */
+	private $isOpen = false;
+
+	public function __construct($filename, $overwrite = true) {
+		$this->filename = $filename;
+		$this->overwrite = $overwrite;
+	}
+
+	private function ensureArchive() {
+		if ($this->isOpen && $this->archive !== null) {
+			return true;
+		}
+		if (!class_exists('ZipArchive')) {
+			return false;
+		}
+		$this->archive = new ZipArchive();
+		$flags = ZipArchive::CREATE;
+		if ($this->overwrite) {
+			$flags |= ZipArchive::OVERWRITE;
+		}
+		$result = $this->archive->open($this->filename, $flags);
+		if ($result !== true) {
+			$this->archive = null;
+			return false;
+		}
+		$this->isOpen = true;
+		return true;
+	}
+
+	public function addDir($dirname, $fileComments = '') {
+		if (substr($dirname, -1) != '/') {
+			$dirname .= '/';
+		}
+		if (!$this->ensureArchive()) {
+			return false;
+		}
+		$ok = $this->archive->addEmptyDir($dirname);
+		if ($ok && $fileComments !== '') {
+			$this->archive->setCommentName($dirname, $fileComments);
+		}
+		return $ok;
+	}
+
+	public function addFile($filename, $cfilename, $fileComments = '', $data = false) {
+		if (!$this->ensureArchive()) {
+			return false;
+		}
+		$cfilename = ltrim(str_replace('\\', '/', $cfilename), '/');
+		if ($data !== false) {
+			$ok = $this->archive->addFromString($cfilename, $data);
+		} else {
+			if (!is_file($filename) || !is_readable($filename)) {
+				return false;
+			}
+			$ok = $this->archive->addFile($filename, $cfilename);
+		}
+		if ($ok && $fileComments !== '') {
+			$this->archive->setCommentName($cfilename, $fileComments);
+		}
+		return $ok;
+	}
+
+	public function save($zipComments = '') {
+		if (!$this->ensureArchive()) {
+			return false;
+		}
+		if ($zipComments !== '') {
+			$this->archive->setArchiveComment($zipComments);
+		}
+		$ok = $this->archive->close();
+		$this->isOpen = false;
+		$this->archive = null;
+		return $ok;
+	}
+
 	/**
 	 * Push out the file content for download.
 	 */
 	function forceDownload($zipfileName) {
-        header("Pragma: public");
-        header("Expires: 0");
-        header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
-        header("Cache-Control: private",false);
+		header("Pragma: public");
+		header("Expires: 0");
+		header("Cache-Control: must-revalidate, post-check=0, pre-check=0");
+		header("Cache-Control: private", false);
 		header("Content-Type: application/zip");
-        header("Content-Disposition: attachment; filename=".basename($zipfileName).";" );
-        $disk_file_size = filesize($zipfileName);
-        header("Content-Length: ".$disk_file_size);
-        $fileContent = fread(fopen($zipfileName, "rb"), $disk_file_size);
-		echo $fileContent;
+		header("Content-Disposition: attachment; filename=".basename($zipfileName).";");
+		$disk_file_size = filesize($zipfileName);
+		header("Content-Length: ".$disk_file_size);
+		$handle = fopen($zipfileName, "rb");
+		if ($handle !== false) {
+			$fileContent = fread($handle, $disk_file_size);
+			fclose($handle);
+			echo $fileContent;
+		}
 	}
 
 	/**
@@ -37,6 +124,7 @@ class Vtiger_Zip extends dZip {
 		$base_realpath = $this->__normalizePath(realpath($basepath));
 		$src_realpath  = $this->__normalizePath(realpath($srcpath));
 		$search_index  = strpos($src_realpath, $base_realpath);
+		$relpath = '';
 		if($search_index === 0) {
 			$startindex = strlen($base_realpath)+1;
 			// On windows $base_realpath ends with / and On Linux it will not have / at end!
@@ -73,9 +161,9 @@ class Vtiger_Zip extends dZip {
 		if($basedirname == null) $basedirname = realpath($dirname);
 
 		while(false !== ($file = readdir($dir))) {
-			if($file != '.' && $file != '..' && 
+			if($file != '.' && $file != '..' &&
 				$file != '.svn' && $file != 'CVS') {
-					// Exclude the file/directory 
+					// Exclude the file/directory
 					if(!empty($excludeList) && in_array("$dirname$file", $excludeList))
 						continue;
 
@@ -103,4 +191,3 @@ class Vtiger_Zip extends dZip {
 		$this->addFile("$path$file", "$zippath$file");
 	}
 }
-?>
