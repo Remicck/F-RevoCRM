@@ -823,7 +823,13 @@ class PearDatabase{
 		}
 
 		$this->database = ADONewConnection($this->dbType);
-	
+
+		// MySQL は SHOW ... LIKE ? などをプリペアできないため、移行前の adodb_vtigerfix と同じく
+		// 値を ADOdb 側でエスケープして SQL に埋め込む。
+		if ($this->dbType == 'mysqli') {
+			$this->database->doNotUseBoundVariables = true;
+		}
+
 		// Setting client flag for Import csv to database(LOAD DATA LOCAL INFILE.....)
 		if ($this->database->clientFlags == 0 && isset($dbconfigoption['clientFlags'])) {
 			$this->database->clientFlags = $dbconfigoption['clientFlags'];
