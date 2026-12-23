@@ -21,7 +21,7 @@ final class PHPMailerMigrationTest extends TestCase
 
         // DB 接続なしで initialize() をスキップできるサブクラスで検証する
         $mailer = new class () extends Vtiger_Mailer {
-            public function initialize()
+            public function initialize(): void
             {
                 $this->Timeout = 30;
                 $this->isSMTP();
@@ -38,7 +38,7 @@ final class PHPMailerMigrationTest extends TestCase
         $mailer->IsHTML(true);
 
         $this->assertTrue($mailer->preSend());
-        $raw = $mailer->getMailString();
+        $raw = (string) $mailer->getMailString();
 
         $this->assertStringContainsString('charset=UTF-8', $raw);
         $this->assertStringContainsString('sender@example.com', $raw);

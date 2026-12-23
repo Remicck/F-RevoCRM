@@ -34,7 +34,6 @@ final class PdfTcpdfCustomFontTest extends TestCase
 
         $binary = $pdf->Output('test.pdf', 'S');
 
-        $this->assertIsString($binary);
         $this->assertStringStartsWith('%PDF-', $binary);
         $this->assertGreaterThan(1000, strlen($binary));
     }

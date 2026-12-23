@@ -42,8 +42,15 @@ final class ReportRunExcelExportTest extends TestCase
                 $this->primarymodule = 'Accounts';
             }
 
-            public function GenerateReport($outputformat, $filterlist, $directOutput = false, $sharedReport = false, $printReport = false, $exportType = '')
-            {
+            /** @return array<string, mixed>|list<array<string, string>> */
+            public function GenerateReport(
+                mixed $outputformat,
+                mixed $filterlist,
+                mixed $directOutput = false,
+                mixed $sharedReport = false,
+                mixed $printReport = false,
+                mixed $exportType = ''
+            ): array {
                 if ($outputformat === 'PDF') {
                     return [
                         'data' => [

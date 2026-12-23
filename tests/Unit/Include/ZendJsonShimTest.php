@@ -42,6 +42,7 @@ final class ZendJsonShimTest extends TestCase
 
     public function testCaseInsensitiveStaticCallCompatibility(): void
     {
+        /** @phpstan-ignore class.nameCase */
         $this->assertSame('[1,2,3]', \ZEND_JSON::encode([1, 2, 3]));
         $this->assertNull(Zend_Json::decode(''));
         $this->assertNull(Zend_Json::decode(null));

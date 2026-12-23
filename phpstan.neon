@@ -45,3 +45,6 @@ parameters:
         # スタブ本体（ParametersApiTestSupport.php）は vtiger と同名のクラスを
         # 定義するため解析対象にしない（本物の定義と食い違う）。
         - tests/Support/ParametersApiTestState.php
+        # パッケージ移行回帰テストが参照するクラス
+        - vtlib/Vtiger/PDF/TCPDF.php
+        - modules/Reports/ReportRun.php
