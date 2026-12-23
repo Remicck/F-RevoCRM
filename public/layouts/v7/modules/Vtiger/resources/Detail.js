@@ -1875,7 +1875,7 @@ Vtiger.Class("Vtiger_Detail_Js",{
 								app.event.trigger('post.save.failed', err);
 								detailViewElement.removeClass('hide');
 								currentTarget.show();
-								fieldElement.select2('val', previousValue);
+								fieldElement.val(previousValue).trigger('change.select2');
 							}
 					});
 				}
@@ -2524,7 +2524,7 @@ Vtiger.Class("Vtiger_Detail_Js",{
 			}
 			self.saveTag({'tagsList':tagsList,'newTagType': visibility}).then(function(data){
 				selectedTagElement.remove();
-				newTagEle.select2('val','');
+				vtSelect2.setSelected(newTagEle, []);
 			});
 		});
 

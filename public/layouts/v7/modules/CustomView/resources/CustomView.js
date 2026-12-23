@@ -33,7 +33,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 
 	getColumnListSelect2Element : function() {
 		if(this.columnListSelect2Element == false){
-			this.columnListSelect2Element = jQuery('#s2id_viewColumnsSelect');
+			this.columnListSelect2Element = vtSelect2.container(this.getColumnSelectElement());
 		}
 		return this.columnListSelect2Element;
 	},
@@ -53,41 +53,15 @@ jQuery.Class("Vtiger_CustomView_Js",{
 	 * Function to regiser the event to make the columns list sortable
 	 */
 	makeColumnListSortable : function() {
-		var select2Element = this.getColumnListSelect2Element();
-		//TODO : peform the selection operation in context this might break if you have multi select element in advance filter
-		//The sorting is only available when Select2 is attached to a hidden input field.
-		var chozenChoiceElement = select2Element.find('ul.select2-choices');
-		chozenChoiceElement.sortable({
-				'containment': chozenChoiceElement,
-				start: function() { },
-				update: function() {}
-			});
+		vtSelect2.sortable(this.getColumnSelectElement());
 	},
 
 	/**
 	 * Function which will arrange the chosen element choices in order
 	 */
 	arrangeSelectChoicesInOrder : function() {
-		var contentsContainer = this.getContainer();
-		var chosenElement = this.getColumnListSelect2Element();
-		var choicesContainer = chosenElement.find('ul.select2-choices');
-		var choicesList = choicesContainer.find('li.select2-search-choice');
-		var columnListSelectElement = this.getColumnSelectElement();
-		var selectedOptions = columnListSelectElement.find('option:selected');
-		var selectedOrder = JSON.parse(jQuery('input[name="columnslist"]', contentsContainer).val());
-
-		for(var index=selectedOrder.length ; index > 0 ; index--) {
-			var selectedValue = selectedOrder[index-1];
-			var value = selectedValue.replace("'", "&#39;");
-			var option = selectedOptions.filter('[value="'+value+'"]');
-			choicesList.each(function(choiceListIndex,element){
-				var liElement = jQuery(element);
-				if(liElement.find('div').text() == option.text()){
-					choicesContainer.prepend(liElement);
-					return false;
-				}
-			});
-		}
+		var selectedOrder = JSON.parse(jQuery('input[name="columnslist"]', this.getContainer()).val());
+		vtSelect2.order(this.getColumnSelectElement(), selectedOrder);
 	},
 
 	/**
@@ -95,24 +69,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 	 * @return : array of selected values in order
 	 */
 	getSelectedColumns : function() {
-		var columnListSelectElement = this.getColumnSelectElement();
-		var select2Element = this.getColumnListSelect2Element();
-
-		var selectedValuesByOrder = new Array();
-		var selectedOptions = columnListSelectElement.find('option:selected');
-
-		var orderedSelect2Options = select2Element.find('li.select2-search-choice').find('div');
-		orderedSelect2Options.each(function(index,element){
-			var chosenOption = jQuery(element);
-			selectedOptions.each(function(optionIndex, domOption){
-				var option = jQuery(domOption);
-				if(option.html() == chosenOption.html()) {
-					selectedValuesByOrder.push(option.val());
-					return false;
-				}
-			});
-		});
-		return selectedValuesByOrder;
+		return this.getColumnSelectElement().val() || [];
 	},
 
 	doOperation : function (url) {
@@ -158,10 +115,9 @@ jQuery.Class("Vtiger_CustomView_Js",{
 		formElement.find('.sort-condition-row').each(function() {
 			var row = jQuery(this);
 			var fieldSelect = row.find('.sort-field-select');
-			// select2 v3 対応: select2 が適用されている場合は select2('val') で正確な値を取得
-			var fieldVal = fieldSelect.data('select2') ? fieldSelect.select2('val') : fieldSelect.val();
+						var fieldVal = fieldSelect.val();
 			var orderSelect = row.find('.sort-order-select');
-			var orderVal = orderSelect.data('select2') ? orderSelect.select2('val') : orderSelect.val();
+			var orderVal = orderSelect.val();
 			if (fieldVal && !orderVal) {
 				hasInvalidSort = true;
 			}
@@ -248,7 +204,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 			var element = jQuery(e.currentTarget);
 			if(self.isAllUsersSelected()){
 				element.find('option').not('[value="All::Users"]').prop('disabled',true);
-				element.select2('val',['All::Users']);
+				element.val(['All::Users']).trigger('change.select2');
 				element.select2('close');
 			}else{
 				element.find('option').removeProp('disabled');
@@ -341,9 +297,8 @@ jQuery.Class("Vtiger_CustomView_Js",{
 				var prevVal = changedSelect.data('prev-sort-val');
 				if (prevVal) {
 					isReverting = true;
-					// select2 v3 は select2('val') で UI ごと正しく戻す
 					if (changedSelect.data('select2')) {
-						changedSelect.select2('val', prevVal);
+						changedSelect.val(prevVal).trigger('change.select2');
 					} else {
 						changedSelect.val(prevVal);
 					}
@@ -380,6 +335,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 					var sel = jQuery(this);
 					sel.removeClass('select2-offscreen select2-hidden-accessible');
 					sel.removeAttr('id');
+					sel.removeAttr('data-select2-id').find('option').removeAttr('data-select2-id');
 					sel.removeData('select2');
 					sel.removeData();
 				});
@@ -473,7 +429,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 	 */
 	registerSelect2ElementForColumnsSelection : function() {
 		var selectElement = this.getColumnSelectElement();
-		vtUtils.showSelect2ElementView(selectElement,{maximumSelectionSize: 15});
+		vtUtils.showSelect2ElementView(selectElement,{maximumSelectionLength: 15});
 	},
 
 	registerFilterCreateEvents : function() {
@@ -510,8 +466,7 @@ jQuery.Class("Vtiger_CustomView_Js",{
 					form.find('.sort-condition-row').each(function() {
 						var row = jQuery(this);
 						var fieldSelect = row.find('.sort-field-select');
-						// select2 v3 対応: select2 が適用されている場合は select2('val') で正確な値を取得
-						var fieldVal = fieldSelect.data('select2') ? fieldSelect.select2('val') : fieldSelect.val();
+												var fieldVal = fieldSelect.val();
 						if (fieldVal) {
 							if (fieldsUsed.indexOf(fieldVal) !== -1) {
 								hasDuplicateSortField = true;

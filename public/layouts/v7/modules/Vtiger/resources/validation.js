@@ -918,7 +918,7 @@ function calculateValidationRules(form,params,meta){
 		'focusInvalid': true,
 		//Refer for explanation on ignore attrbute https://github.com/select2/select2/issues/215
 		//As element with class select2-input doesn't have name attribute is leading to issue
-		'ignore' : ":hidden:not(.joditEditorSource),.ignore-validation,.select2-input",
+		'ignore' : ":hidden:not(.joditEditorSource),.ignore-validation,.select2-search__field",
 		errorPlacement: function(error, element) {
 			if($(error).text()) {
 				$(error).text(app.vtranslate($(error).text()));
@@ -1054,10 +1054,9 @@ function calculateValidationRules(form,params,meta){
 		},
 		highlight: function (element, errorClass, validClass) {
 			var elem = $(element);
-			if (elem.hasClass("select2-offscreen")) {
+			if (elem.hasClass("select2-hidden-accessible")) {
 				var select2Ele = app.helper.getSelect2FromSelect(elem);
-				select2Ele.find("ul").addClass(errorClass);
-				select2Ele.find('a.select2-choice').addClass(errorClass);
+				select2Ele.find('.select2-selection').addClass(errorClass);
 			} else {
 				elem.addClass(errorClass);
 			}
@@ -1065,10 +1064,9 @@ function calculateValidationRules(form,params,meta){
 
 		unhighlight: function (element, errorClass, validClass) {
 			var elem = $(element);
-			if (elem.hasClass("select2-offscreen")) {
+			if (elem.hasClass("select2-hidden-accessible")) {
 				var select2Ele = app.helper.getSelect2FromSelect(elem);
-				select2Ele.find('ul').removeClass(errorClass);
-				select2Ele.find('a.select2-choice').removeClass(errorClass);
+				select2Ele.find('.select2-selection').removeClass(errorClass);
 			} else {
 				elem.removeClass(errorClass);
 			}
@@ -1113,16 +1111,14 @@ function calculateValidationRules(form,params,meta){
 //			}
 //		});
 
-		$(document).on("select2-opening", function (arg) {
+		$(document).on("select2:opening", function (arg) {
 			var elem = $(arg.target);
 			var select2Elem = app.helper.getSelect2FromSelect(elem);
-			if (select2Elem.find("ul").hasClass("input-error") || select2Elem.find('a.select2-choice').hasClass("input-error")) {
+			if (select2Elem.find('.select2-selection').hasClass('input-error')) {
 				//jquery checks if nthe class exists before adding.
-				$(".select2-drop").addClass("input-error");
-				$(".select2-drop ul").addClass("input-error");
+				$(".select2-dropdown").addClass("input-error");
 			} else {
-				$(".select2-drop").removeClass("input-error");
-				$(".select2-drop ul").removeClass("input-error");
+				$(".select2-dropdown").removeClass("input-error");
 			}
 
 		});

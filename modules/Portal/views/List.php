@@ -136,7 +136,6 @@ class Portal_List_View extends Vtiger_Index_View {
 			"modules.$moduleName.resources.List",
 			"~layouts/v7/lib/jquery/sadropdown.js",
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -157,7 +156,6 @@ class Portal_List_View extends Vtiger_Index_View {
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(
-			'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

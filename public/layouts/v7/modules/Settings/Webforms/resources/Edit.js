@@ -98,25 +98,20 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 		var thisInstance = this;
 		var editViewForm = this.getForm();
 		var fieldsTable = this.getSourceModuleFieldTable();
-		jQuery('#fieldsList').on('change',function(e){
+		jQuery('#fieldsList').on('select2:select select2:unselect',function(e){
 			var element = jQuery(e.currentTarget);
 			//To handle the options that are removed from select2
-			if(typeof e.removed != "undefined"){
-				var removedFieldObject = e.removed;
+			if(e.type === "select2:unselect"){
+				var removedFieldObject = e.params.data;
 				var removedFieldName = removedFieldObject.id; 
 				var removedFieldLabel = removedFieldObject.text; 
 				var selectedFieldOption = editViewForm.find('option[value="'+removedFieldName+'"]');
 				var fieldMandatoryStatus = selectedFieldOption.data('mandatory');
 				//To handle the mandatory option that are removed using backspace from select2
 				if(fieldMandatoryStatus){
-					var existingOptions = element.select2("data");
-					var params = {
-						'id' : removedFieldName,
-						'text' : removedFieldLabel
-					}
-					existingOptions.push(params);
-					//By setting data attribute select2 mandatory options are added back to select2
-					element.select2("data",existingOptions);
+					//mandatory options are selected again
+					selectedFieldOption.prop('selected', true);
+					element.trigger('change.select2');
 					thisInstance.triggerLockMandatoryFieldOptions();
 				} else {
 					//Remove the row with respect to option that are removed from select2
@@ -127,9 +122,9 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 						jQuery('#saveFieldsOrder').attr('disabled',true);
 					}
 				}
-			} else if(typeof e.added != "undefined"){
+			} else {
 				//To add the row according to option that is selected from select2
-				var addedFieldObject = e.added;
+				var addedFieldObject = e.params.data;
 				var addedFieldName = addedFieldObject.id;
 				thisInstance.displaySelectedField(addedFieldName);
 				thisInstance.registerEventToHandleOnChangeOfOverrideValue();
@@ -225,12 +220,12 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 	 */
 	lockMandatoryOptionInSelect2 : function(mandatoryFieldLabel){
 		var sourceModuleContainer = this.getSourceModuleFieldTable();
-		var fieldsListSelect2Element = sourceModuleContainer.find('#s2id_fieldsList');
-		var fieldsListSelect2Elementcontext =fieldsListSelect2Element.find('.select2-search-choice');
+		var fieldsListSelect2Element = vtSelect2.container(sourceModuleContainer.find('#fieldsList'));
+		var fieldsListSelect2Elementcontext =fieldsListSelect2Element.find('.select2-selection__choice');
 		for(var fieldsListSelect2Elementcontextindex =0;fieldsListSelect2Elementcontextindex < fieldsListSelect2Elementcontext.length;fieldsListSelect2Elementcontextindex++){
 
-			if(mandatoryFieldLabel+'*'==fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].innerText && fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].querySelector('a')){
-			fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].querySelector('a').remove();
+			if(mandatoryFieldLabel+'*'==fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].title && fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].querySelector('button')){
+			fieldsListSelect2Elementcontext[fieldsListSelect2Elementcontextindex].querySelector('button').remove();
 			}
 		}
 	},
@@ -412,19 +407,12 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 	 */
 	makeMenuItemsListSortable : function() {
 		var selectElement = jQuery('#fieldsList');
-		var select2Element = app.helper.getSelect2FromSelect(selectElement);
-		//TODO : peform the selection operation in context this might break if you have multi select element in menu editor
-		//The sorting is only available when Select2 is attached to a hidden input field.
-		var select2ChoiceElement = select2Element.find('ul.select2-choices');
-		select2ChoiceElement.sortable({
-			'containment': select2ChoiceElement,
-			start: function() {  },
-			update: function() { 
-
-			//If arragments of fileds is completed save field order button should be enabled
-			 if(selectElement.val().length > 1){
-				 jQuery('#saveFieldsOrder').attr('disabled',false);
-			 }
+		vtSelect2.sortable(selectElement, {
+			update: function () {
+				//If arragments of fileds is completed save field order button should be enabled
+				if (selectElement.val().length > 1) {
+					jQuery('#saveFieldsOrder').attr('disabled', false);
+				}
 			}
 		});
 	},
@@ -476,21 +464,13 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 	arrangeSelectedChoicesInOrder : function(){
 		this.arrangeFieldRowsInSequence();
 		var selectElement = jQuery('#fieldsList');
-		var select2Element = app.helper.getSelect2FromSelect(selectElement);
-		var choicesContainer = select2Element.find('ul.select2-choices');
-		var choicesList = choicesContainer.find('li.select2-search-choice');
-		var selectedOptions = jQuery('tr.listViewEntries');
-		for(var index=selectedOptions.length ; index > 0  ; index--) {
-			var selectedRow = selectedOptions[index-1];
-			var fieldLabel = jQuery(selectedRow).find('.fieldLabel').data('label');
-			choicesList.each(function(choiceListIndex,element){
-				var liElement = jQuery(element);
-				if(liElement.find('div').html() == fieldLabel){
-					choicesContainer.prepend(liElement);
-					return false;
-				}
-			});
-		}
+		var values = jQuery('tr.listViewEntries').map(function () {
+			var fieldLabel = jQuery(this).find('.fieldLabel').data('label');
+			return selectElement.find('option').filter(function () {
+				return jQuery(this).html() == fieldLabel;
+			}).val();
+		}).get();
+		vtSelect2.order(selectElement, values);
 	},
 	
 	/**

@@ -90,7 +90,6 @@ class Vtiger_Extension_View extends Vtiger_List_View {
 			'modules.Vtiger.resources.Extension',
 			'modules.Vtiger.resources.ExtensionCommon',
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js'
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);

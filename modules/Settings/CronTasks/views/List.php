@@ -53,7 +53,6 @@ class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 
 		$jsFileNames = array(
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js'
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -65,7 +64,6 @@ class Settings_CronTasks_List_View extends Settings_Vtiger_List_View {
 		$headerCssInstances = parent::getHeaderCss($request);
 
 		$cssFileNames = array(
-			'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 			// 一覧のカーソルなど、この画面だけの調整
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/modules/Settings/CronTasks/resources/css/style.css",
 		);

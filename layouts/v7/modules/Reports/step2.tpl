@@ -76,7 +76,7 @@
                     {assign var=JOIN_COLUMN value=explode(",", $REPORT_MODEL->getJoinColumn())}
                     {foreach $SECONDARY_MODULES as $SECONDARY_MODULE_NAME}
                     <div class="col-lg-6">
-                        <select class="select2" name="joinfield_{$SECONDARY_MODULE_NAME}">
+                        <select class="select2" style="width:100%" name="joinfield_{$SECONDARY_MODULE_NAME}">
                             <option value="">{vtranslate("LBL_AUTO_SELECT", $MODULE)}
                             {assign var=RELATION_TABLES value=$REPORT_MODEL->getRelationTables($PRIMARY_MODULE_NAME, $SECONDARY_MODULE_NAME)}
                             {foreach key=JOIN_KEY item=JOIN_VALUE from=$RELATION_TABLES}

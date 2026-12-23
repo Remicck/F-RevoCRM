@@ -98,28 +98,18 @@ Settings_Vtiger_List_Js("Settings_Workflows_List_Js", {
     
     registerSelect2ForModuleFilter : function() {
         vtUtils.showSelect2ElementView(jQuery('#moduleFilter'), {
-            formatResult: function(result) {
-                var element = jQuery(result.element);
-                var count = element.data('count');
-                if (!count) {
-                    count = 0;
-                }
-
-                return result.text + "&nbsp; - &nbsp;" + count;
+            templateResult: function (result) {
+                var count = jQuery(result.element).data('count') || 0;
+                return jQuery('<span></span>').text(result.text + '\u00a0 - \u00a0' + count);
             },
-            formatSelection: function(result) {
-                var element = jQuery(result.element);
-                var count = element.data('count');
-                if (!count) {
-                    count = 0;
-                }
-
-                return "<span style='margin-right:0px;'><span style='max-width: 85%; display:inline-block; margin-right:5px;'>"
-                + result.text
-                + "&nbsp;&nbsp;</span><span class='label-success badge' style='display: inline; vertical-align:super; margin-right:0px;'>"
-                + count
-                + "</span>"
-                + "</span>";
+            templateSelection: function (result) {
+                var count = jQuery(result.element).data('count') || 0;
+                var selection = jQuery('<span style="margin-right:0px;"></span>');
+                jQuery('<span style="max-width: 85%; display:inline-block; margin-right:5px;"></span>')
+                        .text(result.text + '\u00a0\u00a0').appendTo(selection);
+                jQuery('<span class="label-success badge" style="display: inline; vertical-align:super; margin-right:0px;"></span>')
+                        .text(count).appendTo(selection);
+                return selection;
             }
         });
     },

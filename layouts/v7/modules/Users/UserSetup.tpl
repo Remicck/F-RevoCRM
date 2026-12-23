@@ -29,7 +29,7 @@
 			<script type="text/javascript">
 				{literal}
 				jQuery(function(){
-					jQuery('select').select2({blurOnChange:true});
+					jQuery('select').select2();
 					jQuery('[rel="tooltip"]').tooltip();
 					jQuery('form').validationEngine({
 						prettySelect: true,

@@ -63,7 +63,7 @@ body > .mCSB_inside > .mCSB_container {
   padding-top: 84px;
   height: inherit;
 }
-.select2-container .select2-choice {
+.select2-container .select2-selection--single {
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Hiragino Kaku Gothic Pro", "Meiryo", "MS PGothic", "MS Gothic", sans-serif;
 }
 .app-fixed-navbar {
@@ -1031,7 +1031,7 @@ input[type="text"].inputElement,
 input[type="password"].inputElement {
   padding: 3px 8px;
 }
-.select2-container-multi .select2-choices {
+.select2-container-multi .select2-selection--multiple > .select2-selection__rendered {
   min-height: 28px;
   border-radius: 1px;
   border-color: #ccc;
@@ -1039,18 +1039,18 @@ input[type="password"].inputElement {
   z-index: 3;
   border-width: thin;
 }
-.select2-container-multi .select2-choices .select2-search-field input {
+.select2-container-multi .select2-selection--multiple > .select2-selection__rendered .select2-search-field input {
   height: 29px;
   padding: 1px 10px;
 }
-.select2-container-multi .select2-choices .select2-search-choice {
+.select2-container-multi .select2-selection--multiple > .select2-selection__rendered .select2-selection__choice {
   cursor: move;
 }
-.select2-container .select2-choice {
+.select2-container .select2-selection--single {
   position: initial;
   font-weight: 100 !important;
 }
-.inputElement.select2-container .select2-choice {
+.inputElement.select2-container .select2-selection--single {
   border-radius: 0 2px 2px 0;
   height: 28px;
   border-width: thin;
@@ -1602,10 +1602,10 @@ ul.unstyled {
 .listview-table .listViewEntryValue .fieldValue {
   color: #222;
 }
-.listViewEntryValue .select2-container-multi .select2-choices {
+.listViewEntryValue .select2-container-multi .select2-selection--multiple > .select2-selection__rendered {
   min-height: 26px;
 }
-.select2-container .select2-choice .select2-arrow {
+.select2-container .select2-selection--single .select2-arrow {
   margin-right: 0px;
 }
 .listview-pagination p {
@@ -4560,7 +4560,7 @@ tr.file > td.fileOwnerData {
   position: relative;
   top: -1px;
 }
-form[name="notification_settings"] .select2-choice {
+form[name="notification_settings"] .select2-selection--single {
   height: 28px;
   border-radius: 0px;
 }
@@ -4813,35 +4813,35 @@ form[name="notification_settings"] .select2-choice {
 /******************************************* 
 ********** Groups view styles ********
 ********************************************/
-#s2id_memberList li > div,
+#memberList + .select2-container li > div,
 .groupMembersColors li > div {
   margin-left: 10px;
 }
 .groupMembersColors li {
   text-shadow: 1px 0px 2px #FFFFFF;
 }
-#s2id_memberList .Users,
+#memberList + .select2-container .Users,
 .groupMembersColors .Users {
   background-color: #F99984 !important;
   padding: 5px;
   margin-bottom: 2px;
   background-image: none;
 }
-#s2id_memberList .Groups,
+#memberList + .select2-container .Groups,
 .groupMembersColors .Groups {
   background-color: #ACD5FF !important;
   background-image: none;
   padding: 5px;
   margin-bottom: 2px;
 }
-#s2id_memberList .Roles,
+#memberList + .select2-container .Roles,
 .groupMembersColors .Roles {
   background-color: #FFEC98 !important;
   background-image: none;
   padding: 5px;
   margin-bottom: 2px;
 }
-#s2id_memberList .RoleAndSubordinates,
+#memberList + .select2-container .RoleAndSubordinates,
 .groupMembersColors .RoleAndSubordinates {
   background-color: #C4DEA2 !important;
   background-image: none;
@@ -5073,14 +5073,14 @@ li.dashboardWidget {
 /******************************************* 
 ********** Rewriting select2 for consistency********
 ********************************************/
-.select2-container .select2-choice {
+.select2-container .select2-selection--single {
   height: 29px;
   border-radius: 1px;
 }
 .modal {
   z-index: 1100;
 }
-.select2-container .select2-choice {
+.select2-container .select2-selection--single {
   height: 28px;
 }
 .vt-default-callout {
@@ -5568,10 +5568,10 @@ TN-34230 .row .nav > li > a:hover {
 .module-filters.active {
   background: #F7F7F7;
 }
-.workflowListContainer .select2-container .select2-choice {
+.workflowListContainer .select2-container .select2-selection--single {
   height: 36px;
 }
-.workflowListContainer .select2-container .select2-choice > .select2-chosen {
+.workflowListContainer .select2-container .select2-selection--single > .select2-chosen {
   margin-left: 10px;
   padding-top: 6px;
   font-size: 16px;
@@ -6015,7 +6015,7 @@ TN-34230 .row .nav > li > a:hover {
   width: auto;
 }
 .input-group .form-control,
-.select2-container-multi .select2-choices {
+.select2-container-multi .select2-selection--multiple > .select2-selection__rendered {
   z-index: 1;
 }
 /****** Customer Portal Settings ******/
@@ -6439,8 +6439,8 @@ div.tooltip-inner {
   color: #FFFFFF;
 }
 .select2-chosen,
-.select2-choice > span:first-child,
-.select2-container .select2-choices .select2-search-field input {
+.select2-selection--single > span:first-child,
+.select2-container .select2-selection--multiple > .select2-selection__rendered .select2-search-field input {
   padding: 6px 8px;
 }
 .socialActions .fa-star {
@@ -6757,8 +6757,15 @@ a.cp-modules:hover {
   max-width: inherit ! important;
 }
 /*****RSS Changes****/
-.ps-container > .ps-scrollbar-y-rail {
+.ps > .ps__rail-y {
   z-index: 1002;
+}
+/* レールを 3px 外側へずらす */
+.ps > .ps__rail-x {
+  margin-bottom: -3px;
+}
+.ps > .ps__rail-y {
+  margin-right: -3px;
 }
 #relationBlock .recordScroll {
   max-height: 150px;
@@ -6798,10 +6805,10 @@ a.cp-modules:hover {
 .main-container-MailManager .listViewPageDiv {
   padding-left: 230px;
 }
-.listViewPageDiv .ps-scrollbar-x-rail {
+.listViewPageDiv .ps__rail-x {
   z-index: 1000;
 }
-li.select2-search-choice div {
+li.select2-selection__choice div {
   white-space: nowrap;
 }
 #quickCreateModules .quickcreateMoreDropdownAction {
@@ -6911,7 +6918,7 @@ li.select2-search-choice div {
 .main-container-Reports .full-width {
   padding-left: 0px !important;
 }
-li.select2-search-choice div {
+li.select2-selection__choice div {
   white-space: nowrap;
 }
 #quickCreateModules .quickcreateMoreDropdownAction {
@@ -7922,4 +7929,125 @@ body .fc {
     border-width: thin;
     padding: 30px;
   }
+}
+/* bootbox 5 は見出しが h5 になるため、従来の h4 と同じ大きさにする */
+.bootbox h5.modal-title {
+  font-size: 18px;
+}
+/*
+ * select2 4.x を 3.x のときと同じ見た目にする
+ */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 1px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  color: #555;
+  text-shadow: none;
+}
+.select2-container--default .select2-selection--single {
+  position: relative;
+  height: 30px;
+  padding: 0;
+  border-radius: 0 2px 2px 0;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  display: block;
+  margin: 0;
+  padding: 4px 24px 4px 8px;
+  color: #555;
+  line-height: 20px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 100%;
+  top: 0;
+  right: 2px;
+}
+.select2-container--default.select2-container--open .select2-selection,
+.select2-container--default.select2-container--focus .select2-selection {
+  border-color: #66afe9;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(102, 175, 233, 0.6);
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  display: block;
+  margin: 0;
+}
+/* 選択済みの項目と入力欄を同じ行に折り返して並べる */
+.select2-container--default .select2-selection--multiple {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 31px;
+  padding: 0 5px 0 0;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  display: contents;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  /* flex の中では効かないが、jQuery UI の並べ替えが横並びと判定するために必要 */
+  float: left;
+  margin: 4px 0 3px 5px;
+  padding: 3px 5px 3px 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #555;
+  font-size: 12px;
+  line-height: 13px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+  padding: 0;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  border: 0;
+  color: #999;
+  line-height: 19px;
+}
+.select2-container--default .select2-selection--multiple .select2-search--inline {
+  flex: 1 0 40px;
+}
+.select2-container--default .select2-selection--multiple .select2-search--inline .select2-search__field {
+  max-width: 100%;
+  height: 20px;
+  margin: 5px 0 0;
+  padding: 0 8px;
+  line-height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.select2-container--default .select2-dropdown {
+  border-color: #66afe9;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.15);
+  color: #000;
+  font-size: 12px;
+  z-index: 1000002;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  height: 27px;
+  padding: 4px 20px 4px 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+}
+.select2-container--default .select2-results__option {
+  padding: 3px 7px 4px;
+  line-height: 17px;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background: #337ab7;
+  color: #fff;
+}
+/* 非表示の状態で作った部品は幅が決まらないので、親の幅に合わせる */
+.select2-container[style="width: auto;"] {
+  width: 100% !important;
+}
+/* 一覧の検索欄で多く選んだときに行が伸びすぎないようにする */
+.searchRow .select2-container--default .select2-selection--multiple {
+  max-height: 150px;
+  overflow-y: auto;
+}
+.select2-container--default .select2-selection.input-error,
+.select2-dropdown.input-error {
+  border-color: #b94a48;
 }
