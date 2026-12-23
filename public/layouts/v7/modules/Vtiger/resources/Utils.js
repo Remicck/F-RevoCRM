@@ -16,7 +16,7 @@ var vtUtils = {
 	 */
 	showSelect2ElementView : function(selectElement, params) {
 		// 表示用の枠も元の要素と同じ class を持つため、対象から外す
-		selectElement = jQuery(selectElement).not('.select2-container');
+		selectElement = jQuery(selectElement).not('span.select2-container');
 
 		if(typeof params == 'undefined') {
 			params = {};
