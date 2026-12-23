@@ -50,6 +50,15 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 - **JSON は必ず型付けする**: レスポンス／データには `src/types` に型定義を置き、`any` を避ける。
 - コミット前に **`npm run lint` / `npm run format`** を通す。
 
+### スタイル（LESS）とフロントエンド資産
+
+- **`public/layouts/v7/skins/*/style.less` と `public/layouts/v7/resources/custom.less` が元で、同名の `.css` は生成物**。`.css` を直接編集しない（次のビルドで消える）。
+- 全スキン共通の指定は `skins/vtiger/style.less` に書く（各スキンが import する）。スキン固有の指定は各スキンの `style.less` に書く。
+- 開発中はルートで **`npm run watch:skins`** を動かす。`.less` の保存のたびに CSS を作り直す（終了は Ctrl+C。ブラウザは手動で再読み込みする）。
+- コミット前にルートで `npm run build` を実行し、**`.less` と生成した `.css` を一緒にコミット**する。
+- `main` を取り込むときは、`main` 側で `.css` が直接直されていないか確認し、直されていれば `.less` に移してからビルドする。
+- `public/vendor/` は `npm run build` が `node_modules` から作る。初回や依存を変えたときは `npm ci && npm run build`。
+
 ### PHPUnit（PHP 側テスト）
 
 - 設定は `phpunit.xml`、ブートストラップは `tests/bootstrap.php`。実行は `./vendor/bin/phpunit`。

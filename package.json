@@ -6,6 +6,7 @@
     "postinstall": "patch-package",
     "build:vendor": "node scripts/sync-frontend-vendor.mjs",
     "build:skins": "node scripts/build-skins.mjs",
+    "watch:skins": "node scripts/build-skins.mjs --watch",
     "build": "npm run build:vendor && npm run build:skins",
     "verify:assets": "node scripts/verify-frontend-assets.mjs"
   },

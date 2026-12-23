@@ -34,14 +34,37 @@ if (fs.existsSync(customLessPath)) {
   targets.push(customLessPath);
 }
 
-for (const lessFile of targets) {
-  const source = fs.readFileSync(lessFile, 'utf8');
-  const output = await less.render(source, {
-    filename: lessFile,
-    math: 'always',
-  });
-  const cssFile = lessFile.replace(/\.less$/, '.css');
-  fs.writeFileSync(cssFile, output.css, 'utf8');
+async function build() {
+  for (const lessFile of targets) {
+    const source = fs.readFileSync(lessFile, 'utf8');
+    const output = await less.render(source, {
+      filename: lessFile,
+      math: 'always',
+    });
+    const cssFile = lessFile.replace(/\.less$/, '.css');
+    fs.writeFileSync(cssFile, output.css, 'utf8');
+  }
+
+  console.log(`[build-skins] Compiled ${targets.length} LESS stylesheets -> CSS`);
 }
 
-console.log(`[build-skins] Compiled ${targets.length} LESS stylesheets -> CSS`);
+await build();
+
+// --watch: .less の変更を監視して作り直す（コンパイルエラーが出ても監視は続ける）
+if (process.argv.includes('--watch')) {
+  let timer;
+  let queue = Promise.resolve();
+  const onChange = (_event, filename) => {
+    if (!filename || !filename.endsWith('.less')) {
+      return;
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      queue = queue.then(build).catch((error) => console.error(`[build-skins] ${error.message}`));
+    }, 200);
+  };
+  for (const dir of [SKINS_DIR, path.dirname(customLessPath)]) {
+    fs.watch(dir, { recursive: true }, onChange);
+  }
+  console.log('[build-skins] Watching *.less (Ctrl+C to stop)');
+}
