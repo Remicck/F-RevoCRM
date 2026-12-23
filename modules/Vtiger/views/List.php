@@ -139,7 +139,6 @@ class Vtiger_List_View extends Vtiger_Index_View {
 			"modules.$moduleName.resources.ListSidebar",
 			'modules.CustomView.resources.CustomView',
 			"modules.$moduleName.resources.CustomView",
-			"libraries.jodit.jodit.fat.min",
 			"modules.Vtiger.resources.JoditEditor",
 			//for vtiger7 
 			"modules.Vtiger.resources.MergeRecords",
@@ -148,7 +147,7 @@ class Vtiger_List_View extends Vtiger_Index_View {
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/resizableColumns/js/jquery.resizableColumns.js",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/store_js/store.legacy.min.js",
+			"~vendor/store/store.legacy.min.js",
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);

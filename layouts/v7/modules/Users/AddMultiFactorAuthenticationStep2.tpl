@@ -11,7 +11,7 @@
 {* START YOUR IMPLEMENTATION FROM BELOW. Use {debug} for information *}
 
 {strip}
-    <script type="text/javascript" src="{vresource_url('libraries/qrcodejs/qrcode.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/qrcodejs/qrcode.min.js')}"></script>
     <div id="massEditContainer" class="modal-dialog modelContainer {$TYPE}-modal">
         {assign var=HEADER_TITLE value={vtranslate('LBL_ADD_MULTI_FACTOR_AUTHENTICATION', $MODULE)}}
         {include file="ModalHeader.tpl"|vtemplate_path:$MODULE TITLE=$HEADER_TITLE}

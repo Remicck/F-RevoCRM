@@ -7,7 +7,7 @@
 * All Rights Reserved.
 ************************************************************************************}
 {strip}
-    <script type="text/javascript" src="{vresource_url('libraries/qrcodejs/qrcode.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/qrcodejs/qrcode.min.js')}"></script>
     <style>
         body {
             background: url(layouts/v7/resources/Images/login-background.jpg);

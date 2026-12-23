@@ -290,7 +290,6 @@ class Vtiger_Detail_View extends Vtiger_Index_View {
 			'modules.Vtiger.resources.RelatedList',
 			"modules.$moduleName.resources.RelatedList",
 			'libraries.jquery.jquery_windowmsg',
-			"libraries.jodit.jodit.fat.min",
 			"modules.Emails.resources.MassEdit",
 			"modules.Vtiger.resources.JoditEditor",
 			"~/libraries/jquery/twitter-text-js/twitter-text.js",

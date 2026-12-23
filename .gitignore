@@ -41,6 +41,11 @@ compose.override.yaml
 .env
 /vendor
 
+# for root frontend vendor assets
+/node_modules
+/public/vendor/*
+!/public/vendor/.gitkeep
+
 # for react-web-components
 /assets/react-web-components/node_modules
 /assets/react-web-components/.vite

@@ -30,7 +30,7 @@ function reply(message) {
 }
 
 try {
-  importScripts('luckyexcel.umd.js');
+  importScripts('../../../../vendor/luckyexcel/luckyexcel.umd.js');
 } catch (e) {
   // 読み込めない場合は呼び出し側でメインスレッド解析に切り替える
   reply({ ok: false, error: 'LIB_LOAD_FAILED' });

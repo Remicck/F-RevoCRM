@@ -57,7 +57,6 @@ Class EmailTemplates_Edit_View extends Vtiger_Index_View {
 	function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
-			"libraries.jodit.jodit.fat.min",
 			'modules.Vtiger.resources.JoditEditor',
 			'modules.Settings.Vtiger.resources.Vtiger',
 			'modules.Settings.Vtiger.resources.Index',

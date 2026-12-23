@@ -42,7 +42,7 @@
 			<script src="libraries/jquery/gantt/ganttDrawerSVG.js"></script>
 			<script src="libraries/jquery/gantt/ganttGridEditor.js"></script>
 			<script src="libraries/jquery/gantt/ganttMaster.js"></script> 
-			<script src="layouts/v7/lib/momentjs/moment.js"></script>
+			<script src="vendor/moment/moment.min.js"></script>
 			<style>
 				{foreach from=$TASK_STATUS_COLOR item=COLOR key=STATUS}
 					{Project_Record_Model::getGanttStatusCss($STATUS, $COLOR)}

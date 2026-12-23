@@ -34,7 +34,6 @@ Class Documents_Edit_View extends Vtiger_Edit_View {
 		$moduleName = $request->getModule();
 
 		$jsFileNames = array(
-				"libraries.jodit.jodit.fat.min",
 				'modules.Vtiger.resources.JoditEditor',
 		);
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);

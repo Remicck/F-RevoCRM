@@ -18,13 +18,13 @@
 		<link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/todc/css/bootstrap.min.css')}'>
 		<link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/todc/css/docs.min.css')}'>
 		<link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/todc/css/todc-bootstrap.min.css')}'>
-		<link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/font-awesome/css/font-awesome.min.css')}'>
+		<link type='text/css' rel='stylesheet' href='{vresource_url('vendor/font-awesome/css/font-awesome.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/select2/select2.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/select2-bootstrap/select2-bootstrap.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/select2-bootstrap/select2-bootstrap.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('libraries/bootstrap/js/eternicode-bootstrap-datepicker/css/datepicker3.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/jquery-ui-1.13.2.custom/jquery-ui.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/vt-icons/style.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/animate/animate.min.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/animate.css/animate.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/daterangepicker/daterangepicker.css')}'>
