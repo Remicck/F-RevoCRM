@@ -289,3 +289,70 @@ a.btnReport, a.btnReport:hover{
   height: 450px;
   overflow: auto;
 }
+/* marketing スキンだけに入っていた指定（共通の vtiger/style.less を上書きする） */
+.header_workflow {
+    white-space: nowrap;
+}
+input[type="text"]:read-only:not(.blankField) {
+    cursor: not-allowed;
+    color: #b3b3b3;
+    background-color: #eeeeee;
+}
+.dragdrop-dotted {
+    height: auto;
+    min-width: 265px;
+    padding-bottom: 20px;
+}
+.layoutContent li.dummyRow {
+    border: none;
+}
+.layoutContent .blockFieldsList ul {
+    display: flex;
+    float: none;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    align-items: top;
+    justify-content: left;
+}
+.layoutContent .blockFieldsList ul li {
+    width: 45%;
+    margin-left: 4%;
+}
+.table-container {
+    overflow: visible;
+    overflow-y: scroll;
+    scrollbar-width: 8px;
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+.table-container-of-translation {
+    height: 100%;
+    max-height: 70vh;
+}
+.table-container::-webkit-scrollbar {
+    width: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+    background: none;
+}
+.table-container::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: #c1c1c1;
+}
+@media (min-width: 769px) and (max-width: 991px) {
+    .main-container.calendarview .sidebar-essentials,
+    .main-container.calendarview .content-area {
+        width: 100%;
+        padding-left: 42px;
+    }
+    .main-container.calendarview .module-nav {
+        display: inline-block;
+        width: 42px;
+        z-index: 1093;
+        position: absolute;
+        bottom: 0;
+        top: 0;
+        left: 0;
+        min-height: 100%;
+    }
+}

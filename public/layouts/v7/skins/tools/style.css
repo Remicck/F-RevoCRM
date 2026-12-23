@@ -44,6 +44,7 @@ html {
   padding: 0;
   overflow-y: auto;
   min-height: 100%;
+  scroll-padding-bottom: 60px;
 }
 body {
   margin: 0;
@@ -497,10 +498,10 @@ body > .mCSB_inside > .mCSB_container {
 /** App Nav Styles */
 .active-app-title {
   white-space: nowrap;
-  font-family: Oswald, "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
 }
 .module-action-bar .module-title {
-  font-family: Oswald, "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
   color: #596875;
   margin: 12px 0;
   white-space: nowrap;
@@ -777,6 +778,9 @@ a.menu-item:hover {
 .app-menu .app-modules-dropdown .module-icon {
   font-size: 1.2em;
   opacity: 0.2;
+  display: inline-block;
+  width: 23px;
+  text-align: center;
 }
 .app-menu .app-list {
   margin-top: -10px;
@@ -1055,14 +1059,20 @@ input[type="password"].inputElement {
   border: 0;
   padding: 0px;
 }
+/* 検索ボックスの最小値を resizableColumns と統一 */
 .listSearchContributor {
   min-height: 28px;
   width: 100%;
-  min-width: 100px;
+  min-width: 10px;
 }
 .listViewContentHeaderValues {
   vertical-align: middle;
   white-space: nowrap;
+  /* ヘッダーの文字を切り詰め */
+  display: inline-block;
+  width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 #convertLeadContainer .inputElement,
 #editCurrency .inputElement {
@@ -1138,7 +1148,7 @@ input[type="password"].inputElement {
   display: inline-block;
   height: 0;
   overflow: hidden;
-  padding: 4px 0;
+  padding: 2px 0;
   width: 80%;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1649,6 +1659,10 @@ ul.unstyled {
   width: 100%;
   display: inline-block;
   word-break: normal;
+  /* 項目の文字を切り詰め */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .listViewEntries .relatedListEntryValues .value {
   vertical-align: middle;
@@ -2561,6 +2575,7 @@ th {
   min-width: 100px;
   width: 20%;
   word-break: break-all;
+  font-weight: bold;
 }
 .editViewContents .fieldValue {
   width: 30%;
@@ -3018,6 +3033,7 @@ th {
   cursor: pointer;
   position: relative;
   width: 18%;
+  min-width: 100px;
 }
 .crumbs li:first-child {
   border-top: 20px solid #ECECEC;
@@ -6734,18 +6750,14 @@ a.cp-modules:hover {
   z-index: 1100 !important;
 }
 /*****RSS Changes****/
-.feedListContainer .listview-table tr td:first-child,
 .listview-table tr th:first-child {
-  width: inherit ! important;
+  width: 130px !important;
 }
 .feedListContainer .listViewEntries .listViewEntryValue {
   max-width: inherit ! important;
 }
 /*****RSS Changes****/
 .ps-container > .ps-scrollbar-y-rail {
-  z-index: 1002;
-}
-.ps-container > .ps-scrollbar-x-rail {
   z-index: 1002;
 }
 #relationBlock .recordScroll {
@@ -6787,7 +6799,7 @@ a.cp-modules:hover {
   padding-left: 230px;
 }
 .listViewPageDiv .ps-scrollbar-x-rail {
-  opacity: 1 !important;
+  z-index: 1000;
 }
 li.select2-search-choice div {
   white-space: nowrap;
@@ -6898,9 +6910,6 @@ li.select2-search-choice div {
 .main-container-Documents .full-width,
 .main-container-Reports .full-width {
   padding-left: 0px !important;
-}
-.listViewPageDiv .ps-scrollbar-x-rail {
-  opacity: 1 !important;
 }
 li.select2-search-choice div {
   white-space: nowrap;
