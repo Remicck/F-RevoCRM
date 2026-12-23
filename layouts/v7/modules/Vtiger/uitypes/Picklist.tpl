@@ -37,7 +37,7 @@
 			background-color: {$PICKLIST_COLORS[$PICKLIST_NAME]} !important;
 			color: {Settings_Picklist_Module_Model::getTextColor($PICKLIST_COLORS[$PICKLIST_NAME])};
 		}
-		.picklistColor_{$CLASS_NAME|replace:'selectedFieldsData[':''|replace:'][defaultvalue]':''}.select2-highlighted {
+		.picklistColor_{$CLASS_NAME|replace:'selectedFieldsData[':''|replace:'][defaultvalue]':''}.select2-results__option--highlighted {
 			white: #ffffff !important;
 			background-color: #337ab7 !important;
 		}

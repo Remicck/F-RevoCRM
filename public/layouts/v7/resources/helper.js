@@ -510,13 +510,9 @@ jQuery.Class("Vtiger_Helper_Js",{
 
     getSelect2FromSelect : function(selectEle){
         if(typeof selectEle == "undefined") {
-            return jQuery({});
+            return jQuery();
         }
-        var select2 = selectEle.data('select2');
-        if(typeof select2 == "undefined") {
-            return jQuery({});
-        }
-        return jQuery('#'+select2.containerId);
+        return vtSelect2.container(selectEle);
     },
     
      /* 

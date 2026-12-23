@@ -15,12 +15,12 @@
     {assign var=SELECT2_I18N value=$SELECT2_LOCALE|default:'ja'}
     {if $SELECT2_LOCALE eq 'zh'}{assign var=SELECT2_I18N value='zh-CN'}{/if}
     <script type="text/javascript" src="{vresource_url('vendor/select2/i18n/'|cat:$SELECT2_I18N|cat:'.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('resources/select2-v3-bridge.js')}"></script>
     <script type="text/javascript">jQuery.fn.select2.defaults.set('language', '{$SELECT2_I18N}');</script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.class.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-ui/jquery-ui.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/popper.js/popper.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/bootstrap/js/bootstrap.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('resources/select2-helpers.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jstorage/jstorage.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-validation/jquery.validate.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-slimscroll/jquery.slimscroll.min.js')}"></script>

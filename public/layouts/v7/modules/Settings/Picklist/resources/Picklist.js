@@ -119,8 +119,8 @@ var Settings_Picklist_Js = {
 			var rolesSelectElement = jQuery(e.currentTarget);
 			var selectedValue = rolesSelectElement.val();
 			if(jQuery.inArray('all', selectedValue) != -1){
-				rolesSelectElement.select2("val", "");
-				rolesSelectElement.select2("val","all");
+				rolesSelectElement.val("").trigger('change.select2');
+				rolesSelectElement.val("all").trigger('change.select2');
 				rolesSelectElement.select2("close");
 				rolesSelectElement.find('option').not(':first').attr('disabled','disabled');
                 if(jQuery('.allRoleSelected').length < 1)
@@ -218,26 +218,16 @@ var Settings_Picklist_Js = {
 
 	registerDeleteOptionEvent : function() {
 
-		function result(value) {
+		jQuery('[name="delete_value[]"]').on('select2:select select2:unselect', function (e) {
 			var replaceValueElement = jQuery('#replaceValue');
-			if(typeof value.added != 'undefined'){
-				var id = value.added.id;
-				jQuery('#replaceValue option[value="'+id+'"]').remove();
-				replaceValueElement.trigger('change');
+			var item = e.params.data;
+			if (e.type === 'select2:select') {
+				jQuery('#replaceValue option[value="' + item.id + '"]').remove();
 			} else {
-				var id = value.removed.id;
-				var text = value.removed.text;
-				replaceValueElement.append('<option value="'+id+'">'+text+'</option>');
-				replaceValueElement.trigger('change');
+				replaceValueElement.append(new Option(item.text, item.id));
 			}
-		}
-		jQuery('[name="delete_value[]"]').on("change", function(e) {
-			result({
-				val:e.val,
-				added:e.added,
-				removed:e.removed
-				});
-		})
+			replaceValueElement.trigger('change');
+		});
 	},
 
 	duplicateItemNameCheck : function(container) {
@@ -468,7 +458,7 @@ var Settings_Picklist_Js = {
 			thisInstance.registerScrollForModal(form);
 			thisInstance.registerScrollForNonEditablePicklistValues(form);
 			var maximumSelectionSize = jQuery('#pickListValuesCount').val()-1;
-			vtUtils.showSelect2ElementView(jQuery('[name="delete_value[]"]'), {maximumSelectionSize: maximumSelectionSize, dropdownCss : {'z-index' : 100001}});
+			vtUtils.showSelect2ElementView(jQuery('[name="delete_value[]"]'), {maximumSelectionLength: maximumSelectionSize, dropdownCss : {'z-index' : 100001}});
 			jQuery('[name="delete_value[]"]').on('change', function() {
 				thisInstance.registerScrollForModal(form);
 			});

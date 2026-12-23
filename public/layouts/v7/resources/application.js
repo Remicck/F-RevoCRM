@@ -389,10 +389,7 @@ window.app = (function () {
 		 * @return : select2Element - corresponding select2 element
 		 */
 		getSelect2ElementFromSelect: function (selectElement) {
-			var selectId = selectElement.attr('id');
-			//since select2 will add s2id_ to the id of select element
-			var select2EleId = 's2id_'+selectId;
-			return jQuery('#'+select2EleId);
+			return vtSelect2.container(selectElement);
 		},
 		getUserLanguage: function () {
 			return jQuery('body').data('language');

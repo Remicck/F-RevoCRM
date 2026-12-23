@@ -15,6 +15,9 @@ var vtUtils = {
 	 * Function which will show the select2 element for select boxes . This will use select2 library
 	 */
 	showSelect2ElementView : function(selectElement, params) {
+		// 表示用の枠も元の要素と同じ class を持つため、対象から外す
+		selectElement = jQuery(selectElement).not('.select2-container');
+
 		if(typeof params == 'undefined') {
 			params = {};
 		}
@@ -47,68 +50,43 @@ var vtUtils = {
 			delete params['customSortOptGroup'];
 		}
 
-		//formatSelectionTooBig param is not defined even it has the maximumSelectionSize,
-		//then we should send our custom function for formatSelectionTooBig
-		if(typeof params.maximumSelectionSize != "undefined" && typeof params.formatSelectionTooBig == "undefined") {
-			var limit = params.maximumSelectionSize;
-			//custom function which will return the maximum selection size exceeds message.
-			var formatSelectionExceeds = function(limit) {
-					return app.vtranslate('JS_YOU_CAN_SELECT_ONLY')+' '+limit+' '+app.vtranslate('JS_ITEMS');
-			}
-			params.formatSelectionTooBig = formatSelectionExceeds;
+		//上限を超えたときの文言
+		if (typeof params.maximumSelectionLength != 'undefined' && typeof params.language == 'undefined') {
+			params.language = [{
+				maximumSelected: function (args) {
+					return app.vtranslate('JS_YOU_CAN_SELECT_ONLY') + ' ' + args.maximum + ' ' + app.vtranslate('JS_ITEMS');
+				}
+			}, jQuery.fn.select2.defaults.defaults.language];
 		}
-        if(selectElement.attr('multiple') != 'undefined' && typeof params.closeOnSelect == 'undefined') {
-            params.closeOnSelect = false;
+		if (selectElement.prop('multiple') && typeof params.closeOnSelect == 'undefined') {
+			params.closeOnSelect = false;
 		}
-		
-		// 複数選択肢項目で自由に選択肢を追加できないようにする（設定は除く）
-		if(selectElement.is('input') 
-			&& !params.hasOwnProperty('createSearchChoice')
-			&& app.getParentModuleName() !== 'Settings') {
-			params.createSearchChoice =  null;
+
+		if (selectElement.is('input')) {
+			// 自由入力で選択肢を増やせるのは設定画面だけ
+			var inputParams = jQuery.extend({closeOnSelect: false}, params);
+			inputParams.data = params.tags || params.data;
+			inputParams.tags = app.getParentModuleName() === 'Settings';
+			selectElement.each(function () {
+				var select = vtSelect2.makeInputSelect(jQuery(this), inputParams);
+				vtSelect2.container(select).find('.select2-search__field').addClass('ignore-validation');
+			});
+			return selectElement;
 		}
-		
-        selectElement.select2(params)
-					 .on("open", function(e) {
-						 var element = jQuery(e.currentTarget);
-						 var instance = element.data('select2');
-						 instance.$dropdown.css('z-index',1000002);
-					 }).on("select2-open", function(e) {
-						 var element = jQuery(e.currentTarget);
-						 var instance = element.data('select2');
-						 instance.$dropdown.css('z-index',1000002);
-					 }).on("select2-selecting", function(e) {
-						 var currentVal = jQuery(this).val() || [];
-						 if (Array.isArray(currentVal) && currentVal.indexOf(e.val) >= 0) {
-							 e.preventDefault();
-						 }
-					 });
-        //validator should not validate select2 text inputs
-        selectElement.select2("container").find('input.select2-input').addClass('ignore-validation');
-		if(typeof params.maximumSelectionSize != "undefined") {
-			vtUtils.registerChangeEventForMultiSelect(selectElement,params);
+
+		// option の class（選択肢の色など）を候補にも付ける
+		if (typeof params.templateResult == 'undefined') {
+			params.templateResult = function (data, container) {
+				if (data.element && data.element.className) {
+					jQuery(container).addClass(data.element.className);
+				}
+				return data.text;
+			};
 		}
+		selectElement.select2(params);
+		//validator should not validate select2 text inputs
+		vtSelect2.container(selectElement).find('.select2-search__field').addClass('ignore-validation');
 		return selectElement;
-	},
-
-    /**
-	 * Function to check the maximum selection size of multiselect and update the results
-	 * @params <object> multiSelectElement
-	 * @params <object> select2 params
-	 */
-	registerChangeEventForMultiSelect :  function(selectElement,params) {
-		if(typeof selectElement == 'undefined') {
-			return;
-		}
-
-		var limit = params.maximumSelectionSize;
-		selectElement.on('change',function(e){
-			var instance = jQuery(e.currentTarget).data('select2');
-			var data = instance.data();
-			if (jQuery.isArray(data) && data.length >= limit ) {
-				instance.updateResults();
-            }
-		});
 	},
 
     /**

@@ -112,13 +112,10 @@ Settings_Vtiger_Edit_Js("Settings_Groups_Edit_Js",{},{
 		var selectElement = this.getMemberSelectElement();
 		selectElement.addClass('select2');
 		var params = {};
-		params.formatSelection = function(object,container){
-			var selectedId = object.id;
-			var selectedOptionTag = editViewForm.find('option[value="'+selectedId+'"]');
-			var selectedMemberType = selectedOptionTag.data('memberType');
-			container.prevObject.addClass(selectedMemberType);
-			var element = '<div>'+selectedOptionTag.text()+'</div>';
-			return element;
+		params.templateSelection = function (object, container) {
+			var selectedOptionTag = editViewForm.find('option[value="' + object.id + '"]');
+			jQuery(container).closest('.select2-selection__choice').addClass(selectedOptionTag.data('memberType'));
+			return jQuery('<div></div>').text(selectedOptionTag.text());
 		};
 		selectElement.select2('destroy');
 		this.changeSelectElementView(selectElement, 'select2',params);

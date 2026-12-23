@@ -231,56 +231,42 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 	registerAutoCompleteFields : function(container) {
 		var thisInstance = this;
 		var lastResults = [];
-		container.find('#emailField').select2({
+		vtSelect2.makeInputSelect(container.find('#emailField'), {
 			minimumInputLength: 1,
 			closeOnSelect : false,
 
-			tags : [],
+			tags : true,
 			tokenSeparators: [","],
 
 			ajax : {
-				'url' : 'index.php?module=Emails&action=BasicAjax',
-				'dataType' : 'json',
-				'data' : function(term,page){
-					 var data = {};
-					 data['searchValue'] = term;
-					 return data;
+				url : 'index.php?module=Emails&action=BasicAjax',
+				dataType : 'json',
+				data : function(params){
+					return {searchValue : params.term};
 				},
-				'results' : function(data){
-					var finalResult = [];
-					var results = data.result;
-					var resultData = new Array();
-					for(var moduleName in results) {
-						var moduleResult = [];
-						moduleResult.text = moduleName;
-
-						var children = new Array();
+				processResults : function(data){
+					var resultData = [];
+					for(var moduleName in data.result) {
+						var children = [];
 						for(var recordId in data.result[moduleName]) {
 							var emailInfo = data.result[moduleName][recordId];
 							for (var i in emailInfo) {
-								var childrenInfo = [];
-								childrenInfo.recordId = recordId;
-								childrenInfo.id = emailInfo[i].value;
-								childrenInfo.text = emailInfo[i].label;
-								children.push(childrenInfo);
+								children.push({recordId : recordId, id : emailInfo[i].value, text : emailInfo[i].label});
 							}
 						}
-						moduleResult.children = children;
-						resultData.push(moduleResult);
+						resultData.push({text : moduleName, children : children});
 					}
-					finalResult.results = resultData;
 					lastResults = resultData;
-					return finalResult;
-				},
-				transport : function(params) {
-					return jQuery.ajax(params);
+					return {results : resultData};
 				}
 			},
-			createSearchChoice : function(term) {
+			createTag : function(params) {
 				//checking for results if there is any if not creating as value
-				if(lastResults.length == 0) {
+				var term = jQuery.trim(params.term);
+				if(term !== '' && lastResults.length == 0) {
 					return { id: term, text: term };
 				}
+				return null;
 			},
                         escapeMarkup: function(m) {
                             // Do not escape HTML in the select options text
@@ -307,7 +293,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 						}
 						if (uniqPd.length !== pd.length) {
 							thisInstance.setPreloadData(uniqPd);
-							emailField.select2('data', uniqPd, false);
+							vtSelect2.setSelected(emailField, uniqPd);
 						}
 					}, 100);
 				}
@@ -365,15 +351,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 			}
 		});
 
-		container.find('#emailField').select2("container").find("ul.select2-choices").sortable({
-			containment: container.find('#emailField').select2("container").find('.select2-selection'),
-			start: function(){
-				container.find('#emailField').select2("onSortStart");
-			},
-			update: function(){
-				container.find('#emailField').select2("onSortEnd");
-			}
-		});
+		vtSelect2.sortable(container.find('#emailField').data('vtSelect'));
 
 		var toEmailNamesList = JSON.parse(container.find('[name="toMailNamesList"]').val());
 		var toEmailInfo = JSON.parse(container.find('[name="toemailinfo"]').val());
@@ -418,7 +396,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 		}
 		if (typeof preloadData != 'undefined') {
 			thisInstance.setPreloadData(preloadData);
-			container.find('#emailField').select2('data', preloadData);
+			vtSelect2.setSelected(container.find('#emailField'), preloadData);
 		}
 
 	},
@@ -620,7 +598,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 		}
 		preloadData.push(emailInfo);
 		thisInstance.setPreloadData(preloadData);
-		container.find('#emailField').select2('data', preloadData);
+		vtSelect2.setSelected(container.find('#emailField'), preloadData);
 
 		var toEmailField = container.find('.sourceField');
 		var toEmailFieldExistingValue = toEmailField.val();
@@ -664,7 +642,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 	 registerEventsForToField: function() {
 		 var thisInstance = this;
 		this.getMassEmailForm().on('click','.selectEmail',function(e){
-			var moduleSelected = jQuery('.emailModulesList').select2('val');
+			var moduleSelected = jQuery('.emailModulesList').val();
 			var parentElem = jQuery(e.target).closest('.toEmailField');
 			var sourceModule = jQuery('[name=module]').val();
 			var params = {
@@ -699,7 +677,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 
 			var preloadData = [];
 			thisInstance.setPreloadData(preloadData);
-			thisInstance.getMassEmailForm().find('#emailField').select2('data', preloadData);
+			vtSelect2.setSelected(thisInstance.getMassEmailForm().find('#emailField'), preloadData);
 		});
 
 	 },

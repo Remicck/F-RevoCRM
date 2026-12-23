@@ -182,7 +182,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 			
 		var ulEle = container.find('ul.relatedModulesList');
 		var selectEle = container.find('[name="addToList"]');
-		vtUtils.showSelect2ElementView(selectEle, {maximumSelectionSize: 1});
+		vtUtils.showSelect2ElementView(selectEle, {maximumSelectionLength: 1});
 		selectEle.on('change', function () {
 			var selectedVal = selectEle.val();
 			var selectedOption = selectEle.find('option:selected');
@@ -205,7 +205,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 			thisInstance.makeRelatedModuleSortable();
 
 			//remove that selected module from the select element
-			selectEle.select2('data', []);
+			selectEle.val(null).trigger('change.select2');
 			selectEle.find('option[value="'+selectedVal[0]+'"]').remove();
 
 			thisInstance.removeModulesArray.splice(thisInstance.removeModulesArray.indexOf(selectedVal[0]), 1);
@@ -538,13 +538,13 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 				defaultValueUi.removeClass('zeroOpacity');
 				defaultField.removeAttr('disabled');
 				if (defaultField.is('select')) {
-					defaultField.select2('enable');
+					defaultField.prop('disabled', false);
 					defaultField.trigger("change", false);
 				}
 			} else {
 				defaultField.attr('disabled', 'disabled');
 				if (defaultField.is('select')) {
-					defaultField.select2('disable');
+					defaultField.prop('disabled', true);
 				}
 				//	defaultField.val('');
 				defaultValueUi.addClass('zeroOpacity');
@@ -2353,7 +2353,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 					duplicationContainer.html('');
 					contents.find('.duplicationTab').trigger('click');
 				});
-				vtUtils.showSelect2ElementView(form.find('select').addClass('select2'), {maximumSelectionSize: 3});
+				vtUtils.showSelect2ElementView(form.find('select').addClass('select2'), {maximumSelectionLength: 3});
 				vtUtils.enableTooltips();
 
 				var params = {

@@ -237,16 +237,15 @@ jQuery.Class("Settings_PotentialMapping_Js",{
 					previousSelectedValue = selectElement.find('option[value="'+selectedFieldId+'"]').text();
 					selectElement.attr('selectedId',selectedFieldId);
 				}
-				var params = {
-						'id' : previousSelectedValue,
-						'text' : previousSelectedValue
-					}
 				var warningMessage = selectedValue+" "+app.vtranslate('JS_IS_ALREADY_BEEN_MAPPED');
 				var notificationParams = {
 					message: warningMessage,
 				};
 				app.helper.showAlertNotification(notificationParams);
-				selectElement.select2("data",params);
+				selectElement.find('option').filter(function () {
+					return jQuery(this).text() === previousSelectedValue;
+				}).prop('selected', true);
+				selectElement.trigger('change.select2');
 			} else if(duplicateOption == false){
 				selectElement.attr('selectedId',selectedOptionId);
 			}

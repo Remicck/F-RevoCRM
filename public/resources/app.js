@@ -264,58 +264,12 @@ var app = {
 			delete params['customSortOptGroup'];
 		}
 
-		//formatSelectionTooBig param is not defined even it has the maximumSelectionSize,
-		//then we should send our custom function for formatSelectionTooBig
-		if(typeof params.maximumSelectionSize != "undefined" && typeof params.formatSelectionTooBig == "undefined") {
-			var limit = params.maximumSelectionSize;
-			//custom function which will return the maximum selection size exceeds message.
-			var formatSelectionExceeds = function(limit) {
-					return app.vtranslate('JS_YOU_CAN_SELECT_ONLY')+' '+limit+' '+app.vtranslate('JS_ITEMS');
-			}
-			params.formatSelectionTooBig = formatSelectionExceeds;
-		}
-		if(selectElement.attr('multiple') != 'undefined' && typeof params.closeOnSelect == 'undefined') {
+		if (selectElement.prop('multiple') && typeof params.closeOnSelect == 'undefined') {
 			params.closeOnSelect = false;
 		}
 
-		// 複数選択肢項目で自由に選択肢を追加できないようにする（設定は除く）
-		if(selectElement.is('input') 
-			&& !params.hasOwnProperty('createSearchChoice')
-			&& app.getParentModuleName() !== 'Settings') {
-			params.createSearchChoice =  null;
-		}
-
-		selectElement.select2(params)
-					 .on("open", function(e) {
-						 var element = jQuery(e.currentTarget);
-						 var instance = element.data('select2');
-						 instance.$dropdown.css('z-index',1000002);
-					 });
-		if(typeof params.maximumSelectionSize != "undefined") {
-			app.registerChangeEventForMultiSelect(selectElement,params);
-		}
+		selectElement.select2(params);
 		return selectElement;
-	},
-
-	/**
-	 * Function to check the maximum selection size of multiselect and update the results
-	 * @params <object> multiSelectElement
-	 * @params <object> select2 params
-	 */
-
-	registerChangeEventForMultiSelect :  function(selectElement,params) {
-		if(typeof selectElement == 'undefined') {
-			return;
-		}
-		var instance = selectElement.data('select2');
-		var limit = params.maximumSelectionSize;
-		selectElement.on('change',function(e){
-			var data = instance.data()
-			if (jQuery.isArray(data) && data.length >= limit ) {
-				instance.updateResults();
-			}
-		});
-
 	},
 
 	/**
@@ -789,10 +743,7 @@ var app = {
 	 * @return : select2Element - corresponding select2 element
 	 */
 	getSelect2ElementFromSelect : function(selectElement) {
-		var selectId = selectElement.attr('id');
-		//since select2 will add s2id_ to the id of select element
-		var select2EleId = "s2id_"+selectId;
-		return jQuery('#'+select2EleId);
+		return vtSelect2.container(selectElement);
 	},
 
 	/**

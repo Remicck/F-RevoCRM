@@ -112,7 +112,7 @@ Vtiger.Class("Settings_Vtiger_ConfigEditorDetail_Js", {}, {
 			thisInstance.loadContents(url).then(
 				function (data) {
 					jQuery('#ConfigEditorDetails').html(data);
-					vtUtils.showSelect2ElementView(jQuery('#editViewContent').find('.select2-container'));
+					vtUtils.showSelect2ElementView(jQuery('#editViewContent').find('select.select2-container'));
 					thisInstance.registerEditViewEvents();
 					thisInstance.registerEvents();
 				});
