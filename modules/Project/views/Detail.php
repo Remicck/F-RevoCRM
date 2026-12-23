@@ -154,7 +154,6 @@ class Project_Detail_View extends Vtiger_Detail_View {
 			'~/libraries/jquery/gantt/ganttDrawerSVG.js',
 			'~/libraries/jquery/gantt/ganttGridEditor.js',
 			'~/libraries/jquery/gantt/ganttMaster.js',
-			'~/libraries/jquery/gantt/libs/moment.min.js',
 			'~/libraries/jquery/colorpicker/js/colorpicker.js',
 		);
 

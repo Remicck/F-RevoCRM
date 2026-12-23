@@ -92,7 +92,7 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 		$moduleName = $request->getModule();
 
 		$jsFileNames = array(
-			'~libraries/jquery/malihu-custom-scrollbar/js/jquery.mCustomScrollbar.concat.min.js',
+			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -104,7 +104,7 @@ class Settings_PickListDependency_Edit_View extends Settings_Vtiger_Index_View {
 		$headerCssInstances = parent::getHeaderCss($request);
 
 		$cssFileNames = array(
-			'~/libraries/jquery/malihu-custom-scrollbar/css/jquery.mCustomScrollbar.css',
+			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

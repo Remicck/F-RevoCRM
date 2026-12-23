@@ -491,7 +491,7 @@ abstract class Vtiger_View_Controller extends Vtiger_Action_Controller {
 		$headerScriptInstances = array();
 		$languageHandlerShortName = Vtiger_Language_Handler::getShortLanguageName();
 		$fileName = "libraries/jquery/posabsolute-jQuery-Validation-Engine/js/languages/jquery.validationEngine-$languageHandlerShortName.js";
-		if (!file_exists($fileName)) {
+		if (!file_exists(Vtiger_Loader::resolveNameToPath('~' . $fileName, 'js'))) {
 			$fileName = "~libraries/jquery/posabsolute-jQuery-Validation-Engine/js/languages/jquery.validationEngine-en.js";
 		} else {
 			$fileName = "~libraries/jquery/posabsolute-jQuery-Validation-Engine/js/languages/jquery.validationEngine-$languageHandlerShortName.js";

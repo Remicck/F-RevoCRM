@@ -22,7 +22,7 @@
 			<link rel=stylesheet href="libraries/jquery/gantt/print.css" type="text/css" media="print">
 			<link rel="stylesheet" href="libraries/bootstrap/css/bootstrap.min.css" type="text/css">
 
-			<script src="libraries/jquery/jquery.min.js"></script>
+			<script src="layouts/v7/lib/jquery/jquery.min.js"></script>
 			<script src="libraries/jquery/jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
 
 			<script src="libraries/jquery/gantt/libs/jquery.livequery.min.js"></script>
@@ -42,7 +42,7 @@
 			<script src="libraries/jquery/gantt/ganttDrawerSVG.js"></script>
 			<script src="libraries/jquery/gantt/ganttGridEditor.js"></script>
 			<script src="libraries/jquery/gantt/ganttMaster.js"></script> 
-			<script src="libraries/jquery/gantt/libs/moment.min.js"></script>
+			<script src="layouts/v7/lib/momentjs/moment.js"></script>
 			<style>
 				{foreach from=$TASK_STATUS_COLOR item=COLOR key=STATUS}
 					{Project_Record_Model::getGanttStatusCss($STATUS, $COLOR)}

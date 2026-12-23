@@ -296,7 +296,7 @@ class Vtiger_Detail_View extends Vtiger_Index_View {
 			"~/libraries/jquery/twitter-text-js/twitter-text.js",
 			"libraries.jquery.multiplefileupload.jquery_MultiFile",
 			'~/libraries/jquery/bootstrapswitch/js/bootstrap-switch.min.js',
-			'~/libraries/jquery.bxslider/jquery.bxslider.min.js',
+			'~/libraries/jquery/boxslider/jquery.bxslider.min.js',
 			"~layouts/v7/lib/jquery/Lightweight-jQuery-In-page-Filtering-Plugin-instaFilta/instafilta.js",
 			'modules.Vtiger.resources.Tag',
 			'modules.Google.resources.Map'
