@@ -10,11 +10,7 @@
 
 define('_BENNU_VERSION', '0.1');
 require_once('Smarty_setup.php');
-include('modules/Calendar/iCal/iCalendar_rfc2445.php');
-include('modules/Calendar/iCal/iCalendar_components.php');
-include('modules/Calendar/iCal/iCalendar_properties.php');
-include('modules/Calendar/iCal/iCalendar_parameters.php');
-include('modules/Calendar/iCal/ical-parser-class.php');
+include_once('modules/Calendar/iCal/SabreICalAdapter.php');
 require_once('include/Zend/Json.php');
 require_once('modules/Calendar/iCalLastImport.php');
 

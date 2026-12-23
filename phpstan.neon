@@ -48,3 +48,4 @@ parameters:
         - vtlib/Vtiger/PDF/TCPDF.php
         - vtlib/Vtiger/Net/Client.php
         - modules/Reports/ReportRun.php
+        - modules/Calendar/iCal/SabreICalAdapter.php
