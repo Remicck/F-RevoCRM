@@ -47,4 +47,5 @@ parameters:
         - tests/Support/ParametersApiTestState.php
         # パッケージ移行回帰テストが参照するクラス
         - vtlib/Vtiger/PDF/TCPDF.php
+        - vtlib/Vtiger/Net/Client.php
         - modules/Reports/ReportRun.php
