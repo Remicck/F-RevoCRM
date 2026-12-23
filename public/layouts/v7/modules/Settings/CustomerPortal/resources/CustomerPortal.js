@@ -555,7 +555,7 @@ Vtiger.Class('Settings_Customer_Portal_Js', {}, {
 		});
 		changeRecordPermissionsEvent = function (disableAll, currentTab) {
 			if (disableAll) {
-				jQuery('#recordPrivilege_'+currentTab).find('input[type="checkbox"]').attr("disabled", "disabled").val(0).removeAttr('checked');
+				jQuery('#recordPrivilege_'+currentTab).find('input[type="checkbox"]').attr("disabled", "disabled").val(0).prop('checked', false);
 				var permissionsArray = [];
 				var createPermission = {create: "0"};
 				var editPermission = {edit: "0"};

@@ -247,10 +247,10 @@ Vtiger_Index_Js("Vtiger_TaskManagement_Js",{},{
 					fieldElement.val(value).trigger('change.select2');
 				}else if(elementType == "checkbox"){
 					if(value == 1){
-						fieldElement.attr("checked",true);
+						fieldElement.prop('checked', true);
 						fieldElement.prop("checked",true);
 					} else {
-						fieldElement.attr("checked",false);
+						fieldElement.prop('checked', false);
 						fieldElement.prop("checked",false);
 					}
 				} else if(elementType == "reference"){
@@ -555,13 +555,13 @@ Vtiger_Index_Js("Vtiger_TaskManagement_Js",{},{
 			if(Array.isArray(sessionTaskStatus.status)){
 				// 保持しているtaskfilterの内容を事前にselectedな状態にしておく
 				sessionTaskStatus.status.forEach(function(element){
-					taskStatus.find('[value="'+element+'"]').attr('selected', "selected");
+					taskStatus.find('[value="'+element+'"]').prop('selected', true);
 				});
 			}else{
-				taskStatus.find('[value="Not Started"]').attr('selected', "selected");
-				taskStatus.find('[value="In Progress"]').attr('selected', "selected");
-				taskStatus.find('[value="Pending Input"]').attr('selected', "selected");
-				taskStatus.find('[value="Planned"]').attr('selected', "selected");
+				taskStatus.find('[value="Not Started"]').prop('selected', true);
+				taskStatus.find('[value="In Progress"]').prop('selected', true);
+				taskStatus.find('[value="Pending Input"]').prop('selected', true);
+				taskStatus.find('[value="Planned"]').prop('selected', true);
 			}
 			vtUtils.showSelect2ElementView(taskStatus);
 			this.loadContents();

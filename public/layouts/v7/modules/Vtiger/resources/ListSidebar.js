@@ -69,7 +69,7 @@ Vtiger.Class('Vtiger_ListSidebar_Js',{},{
             el.closest('li').addClass('active');
             self.getParentInstance().filterClick = true;
             self.getParentInstance().loadFilter(el.data('filter-id'), {'page' : ''});
-            var selectedFilter = element.find('a.filterName').andSelf().filter('a.filterName');
+            var selectedFilter = element.find('a.filterName').addBack().filter('a.filterName');
 			var filtername =selectedFilter.text();
             var listName = jQuery('<a></a>').attr('href', selectedFilter.attr('href')).html('&nbsp;&nbsp;' + filtername);
 			var navi = jQuery('.module-action-content').find('.filter-name');

@@ -180,8 +180,8 @@ Vtiger_Edit_Js("Products_Edit_Js", {
 			form.removeData('submit');
 			return;
 		}
-		enabledBaseCurrency.attr('checked',"checked");
-		modalContainer.find('.enableCurrency').filter(":not(:checked)").removeAttr('checked');
+		enabledBaseCurrency.prop('checked', true).attr('checked', 'checked');
+		modalContainer.find('.enableCurrency').filter(":not(:checked)").prop('checked', false).removeAttr('checked');
 		var selectedBaseCurrency = modalContainer.find('.baseCurrency').filter(':checked');
 		if(selectedBaseCurrency.length < 1){
 			errorMessage = app.vtranslate('JS_PLEASE_ENABLE_BASE_CURRENCY_FOR_PRODUCT');
@@ -189,8 +189,8 @@ Vtiger_Edit_Js("Products_Edit_Js", {
 			form.removeData('submit');
 			return;
 		}
-		selectedBaseCurrency.attr('checked',"checked");
-		modalContainer.find('.baseCurrency').filter(":not(:checked)").removeAttr('checked');
+		selectedBaseCurrency.prop('checked', true).attr('checked', 'checked');
+		modalContainer.find('.baseCurrency').filter(":not(:checked)").prop('checked', false).removeAttr('checked');
 
 		var parentElem = selectedBaseCurrency.closest('tr');
 		var currencySymbol = jQuery('.currencySymbol', parentElem).text();

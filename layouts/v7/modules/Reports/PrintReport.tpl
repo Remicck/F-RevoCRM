@@ -72,7 +72,7 @@
             jQuery(document).ready(function () {
                 var splitted = false;
                 // chrome and safari doesn't support table-header-group option
-                if (jQuery.browser.webkit) {
+                if (/WebKit/i.test(navigator.userAgent)) {
                     function splitTable(table, maxHeight) {
                         var header = table.children("thead");
                         if (!header.length)

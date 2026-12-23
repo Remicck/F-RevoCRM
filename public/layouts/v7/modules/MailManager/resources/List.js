@@ -158,17 +158,17 @@ Vtiger_List_Js("MailManager_List_Js", {}, {
 				settingContainer.find('#_mbox_server').val(useServer);
 				settingContainer.find('.mbox_protocol').each(function(i, node) {
 					if(jQuery(node).val() == useProtocol) {
-						jQuery(node).attr('checked', true);
+						jQuery(node).prop('checked', true);
 					}
 				});
 				settingContainer.find('.mbox_ssltype').each(function(i, node) {
 					if(jQuery(node).val() == useSSLType) {
-						jQuery(node).attr('checked', true);
+						jQuery(node).prop('checked', true);
 					}
 				});
 				settingContainer.find('.mbox_certvalidate').each(function(i, node) {
 					if(jQuery(node).val() == useCert) {
-						jQuery(node).attr('checked', true);
+						jQuery(node).prop('checked', true);
 					}
 				});
 			}
@@ -1432,7 +1432,7 @@ Vtiger_List_Js("MailManager_List_Js", {}, {
 		var element = container.find('[name="_mlinkto"]');
 		if(element.length > 0) {
 			if(element.length == 1) {
-				element.attr('checked', true);
+				element.prop('checked', true);
 				return element.val();
 			} else {
 				selected = false;

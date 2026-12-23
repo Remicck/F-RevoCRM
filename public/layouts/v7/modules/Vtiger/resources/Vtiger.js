@@ -114,7 +114,7 @@ Vtiger.Class('Vtiger_Index_Js', {
 								emailEditInstance.registerEmailFieldSelectionEvent(cb);
 							}
 						}else{
-							emailFields.attr('checked','checked');
+							emailFields.prop('checked', true);
 							var params = form.serialize();
 							emailEditInstance.showComposeEmailForm(params).then(function(response) {
 								jQuery(document).on('shown.bs.modal', function() {

@@ -843,7 +843,7 @@ jQuery.Class("Vtiger_Popup_Js",{
 			});
 			thisInstance.writeSelectedIds(selectedId);			
 		}else {
-			jQuery('input.entryCheckBox', tableElement).removeAttr('checked').closest('tr').removeClass('highlightBackgroundColor');
+			jQuery('input.entryCheckBox', tableElement).prop('checked', false).closest('tr').removeClass('highlightBackgroundColor');
 			jQuery('input.entryCheckBox').each(function(index, checkBoxElement){
 				var selectedId = thisInstance.readSelectedIds();
 				var recordIds = thisInstance.getSelectedRecordIds();

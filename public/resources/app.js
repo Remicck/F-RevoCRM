@@ -204,14 +204,6 @@ var app = {
 
 		var chosenElement = selectElement.chosen({search_contains: true});
 		var chosenSelectConainer = jQuery('.chzn-container');
-		//Fix for z-index issue in IE 7
-		if (jQuery.browser.msie && jQuery.browser.version === "7.0") {
-			var zidx = 1000;
-			chosenSelectConainer.each(function(){
-				$(this).css('z-index', zidx);
-				zidx-=10;
-			});
-		}
 		return chosenSelectConainer;
 	},
 
@@ -1116,7 +1108,7 @@ jQuery(document).ready(function(){
 	}
 
 	// in IE resize option for textarea is not there, so we have to use .resizable() api
-	if(jQuery.browser.msie || (/Trident/).test(navigator.userAgent)) {
+	if((/Trident/).test(navigator.userAgent)) {
 		var makeResizable = function(e) {
 			if(e.resizable("option","disabled")) {
 				e.resizable().css('height','').css('width','');

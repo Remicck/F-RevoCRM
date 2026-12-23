@@ -148,9 +148,9 @@ Vtiger_List_Js.prototype.checkSelectAll = function () {
 		}
 	});
 	if (state == true) {
-		jQuery('#listViewEntriesMainCheckBox').attr('checked', true);
+		jQuery('#listViewEntriesMainCheckBox').prop('checked', true);
 	} else {
-		jQuery('#listViewEntriesMainCheckBox').attr('checked', false);
+		jQuery('#listViewEntriesMainCheckBox').prop('checked', false);
 	}
 };
 

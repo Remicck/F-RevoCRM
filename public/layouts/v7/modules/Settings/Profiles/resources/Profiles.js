@@ -403,7 +403,7 @@ var Settings_Profiles_Js = {
 				if(!status){
 					jQuery(e.currentTarget).prop('checked', true)
 				}else{
-					jQuery(e.currentTarget).removeAttr('checked');
+					jQuery(e.currentTarget).prop('checked', false);
 				}
 				e.preventDefault();
 			}

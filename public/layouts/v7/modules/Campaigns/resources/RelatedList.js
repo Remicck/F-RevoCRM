@@ -317,9 +317,9 @@ Vtiger_RelatedList_Js("Campaigns_RelatedList_Js",{
 		var selectAllContainer = self.relatedContentContainer.find('#selectAllMsgDiv');
 		selectAllContainer.click(function(){
 			self.relatedContentContainer.find('.listViewEntriesCheckBox').each(function(i, ele){
-				jQuery(ele).attr('checked', true);
+				jQuery(ele).prop('checked', true);
 			});
-			self.relatedContentContainer.find('#listViewEntriesMainCheckBox').attr('checked', true);
+			self.relatedContentContainer.find('#listViewEntriesMainCheckBox').prop('checked', true);
 			self.writeSelectedIds("all");
 			selectAllContainer.closest('div.messageContainer').addClass('hide');
 			self.relatedContentContainer.find('#deSelectAllMsgDiv').closest('div.messageContainer').removeClass('hide');
@@ -331,9 +331,9 @@ Vtiger_RelatedList_Js("Campaigns_RelatedList_Js",{
 		var deselectAllContainer = self.relatedContentContainer.find('#deSelectAllMsgDiv');
 		deselectAllContainer.click(function(){
 			self.relatedContentContainer.find('.listViewEntriesCheckBox').each(function(i, ele){
-				jQuery(ele).attr('checked', false);
+				jQuery(ele).prop('checked', false);
 			});
-			self.relatedContentContainer.find('#listViewEntriesMainCheckBox').attr('checked', false);
+			self.relatedContentContainer.find('#listViewEntriesMainCheckBox').prop('checked', false);
 			self.writeSelectedIds('');
 			self.writeExcludedIds('');
 			deselectAllContainer.closest('div.messageContainer').addClass('hide');

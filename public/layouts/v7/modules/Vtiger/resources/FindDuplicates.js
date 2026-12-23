@@ -30,7 +30,7 @@ Vtiger_List_Js("Vtiger_FindDuplicates_Js",{
             jQuery('[name=mergeRecord]').each( function(index,element) {
                 var id = "id" + jQuery(element).data('id');
                 if(selectedIds[id]){
-                    jQuery(this).attr('checked', true);
+                    jQuery(this).prop('checked', true);
                 }
             });
         }

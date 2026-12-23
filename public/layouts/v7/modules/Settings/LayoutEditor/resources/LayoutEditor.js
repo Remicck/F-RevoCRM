@@ -476,7 +476,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 					data.find('input[name="quickcreate"]').prop('checked', true).attr('readonly', 'readonly');
 					data.find('input[name="quickcreate"]').removeClass('cursorPointer').addClass('cursorPointerNotAllowed');
 				}
-				data.find('input[name="presence"]').attr('checked', true).attr('readonly', 'readonly');
+				data.find('input[name="presence"]').prop('checked', true).attr('readonly', 'readonly');
 				data.find('#fieldPresence').bootstrapSwitch('toggleReadonly', true);
 			} else {
 				if (data.find('input[name="isquickcreatesupported"]').val()) {
@@ -752,7 +752,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 					if (params.showBlock) {
 						data.find('.blockControlGroup').removeClass('hide');
 					}
-					data.find('.blockList').find('option[value="'+blockId+'"]').attr('selected', 'selected');
+					data.find('.blockList').find('option[value="'+blockId+'"]').prop('selected', true);
 					thisInstance.showFieldEditModel(data, blockId);
 				}
 			};
@@ -861,7 +861,7 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 			form.find('input[type="checkbox"][name="mandatory"]').removeClass('cursorPointerNotAllowed').removeAttr('readonly', 'readonly');
 			form.find('input[type="checkbox"][name="headerfield"]').removeClass('cursorPointerNotAllowed').removeAttr('readonly', 'readonly');
 			form.find('input[type="checkbox"][name="masseditable"]').removeClass('cursorPointerNotAllowed').removeAttr('readonly', 'readonly');
-			form.find('input[type="checkbox"][name="masseditable"]').attr('checked', 'checked');
+			form.find('input[type="checkbox"][name="masseditable"]').prop('checked', true);
 
 			if (typeof maxlengthValue === 'undefined')
 				maxlengthValue = "255";
@@ -922,14 +922,14 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 				form.find('.relationModules').removeClass('hide');
 				form.find('.relationType').removeClass('hide');
 
-				form.find('[name="defaultvalue"]').attr('readonly', 'readonly').removeAttr('checked');
+				form.find('[name="defaultvalue"]').attr('readonly', 'readonly').prop('checked', false);
 				form.find('.defaultValueUi').addClass('zeroOpacity');
 			}else{ // 「関連」項目以外はデフォルト値が設定できるためclassを削除している
 				form.find('.defaultValueUi').removeClass('zeroOpacity');
 			}
 
 			if (form.find('input[type="checkbox"][name="defaultvalue"]').data('defaultDisabled') == "1") {
-				form.find('input[type="checkbox"][name="defaultvalue"]').attr('readonly', 'readonly').removeAttr('checked');
+				form.find('input[type="checkbox"][name="defaultvalue"]').attr('readonly', 'readonly').prop('checked', false);
 			}
 
 			for (var i in nameAttrsList) {
@@ -993,10 +993,10 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 					form.find('.blankValueUi').closest('.form-group').addClass('hide');
 
 					// type="checkbox"のnameが"mandatory"、"summaryfield"、"headerfield"、"masseditable"をuncheckedにし、readonlyに設定する
-					form.find('input[type="checkbox"][name="mandatory"]').addClass('cursorPointerNotAllowed').removeAttr('checked').attr('readonly', 'readonly');
-					form.find('input[type="checkbox"][name="summaryfield"]').addClass('cursorPointerNotAllowed').removeAttr('checked').attr('readonly', 'readonly');
-					form.find('input[type="checkbox"][name="headerfield"]').addClass('cursorPointerNotAllowed').removeAttr('checked').attr('readonly', 'readonly'); 
-					form.find('input[type="checkbox"][name="masseditable"]').addClass('cursorPointerNotAllowed').removeAttr('checked').attr('readonly', 'readonly');
+					form.find('input[type="checkbox"][name="mandatory"]').addClass('cursorPointerNotAllowed').prop('checked', false).attr('readonly', 'readonly');
+					form.find('input[type="checkbox"][name="summaryfield"]').addClass('cursorPointerNotAllowed').prop('checked', false).attr('readonly', 'readonly');
+					form.find('input[type="checkbox"][name="headerfield"]').addClass('cursorPointerNotAllowed').prop('checked', false).attr('readonly', 'readonly'); 
+					form.find('input[type="checkbox"][name="masseditable"]').addClass('cursorPointerNotAllowed').prop('checked', false).attr('readonly', 'readonly');
 
 					// 入力値をクリア
 					form.find('input[name="fieldLabel"]').val("");
@@ -1814,8 +1814,8 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 				var quickcreateEle = form.find('[name="quickcreate"]').filter(':checkbox').not('.optionDisabled');
 				var presenceEle = form.find('[name="presence"]').filter(':checkbox').not('.optionDisabled');
 				if (currentTarget.is(':checked')) {
-					quickcreateEle.attr('checked', true).attr('readonly', 'readonly');
-					presenceEle.attr('checked', true).attr('readonly', 'readonly');
+					quickcreateEle.prop('checked', true).attr('readonly', 'readonly');
+					presenceEle.prop('checked', true).attr('readonly', 'readonly');
 				} else {
 					quickcreateEle.removeAttr('readonly');
 					presenceEle.removeAttr('readonly');
@@ -2080,9 +2080,9 @@ Vtiger.Class('Settings_LayoutEditor_Js', {
 			if (currentTarget.attr('readonly') == 'readonly') {
 				var status = jQuery(e.currentTarget).is(':checked');
 				if (!status) {
-					jQuery(e.currentTarget).attr('checked', 'checked')
+					jQuery(e.currentTarget).prop('checked', true)
 				} else {
-					jQuery(e.currentTarget).removeAttr('checked');
+					jQuery(e.currentTarget).prop('checked', false);
 				}
 				e.preventDefault();
 			}

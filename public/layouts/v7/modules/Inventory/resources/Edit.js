@@ -289,9 +289,9 @@ Vtiger_Edit_Js("Inventory_Edit_Js", {
 				} else{
 					self.mapAddressDetails(self.addressFieldsMapping[sourceModule], response['data'], container);
 					if(sourceModule == "Accounts"){
-						container.find('.accountAddress').attr('checked','checked');
+						container.find('.accountAddress').prop('checked', true);
 					}else if(sourceModule == "Contacts"){
-						container.find('.contactAddress').attr('checked','checked');
+						container.find('.contactAddress').prop('checked', true);
 					}
 				}
 			},
@@ -863,7 +863,7 @@ Vtiger_Edit_Js("Inventory_Edit_Js", {
 					var discountElement = jQuery(discountElement);
 					var discountType = discountElement.data('discountType');
 					if (discountType == checkedDiscountElements[actualRowId]) {
-						discountElement.attr('checked', true);
+						discountElement.prop('checked', true);
 					}
 				});
 			}
@@ -2665,7 +2665,7 @@ Vtiger_Edit_Js("Inventory_Edit_Js", {
 						objectToMapAddress = self.addressFieldsMappingBetweenModules['AccountsShipMap'];
 					}
 					self.copyAddressDetails(data,element.closest('table'),objectToMapAddress);
-					element.attr('checked','checked');
+					element.prop('checked', true);
 				}
 			}else if(elementClass == "contactAddress" || elementClass == "contactAddressWithoutLead"){
 				var recordRelativeContactId = jQuery('[name="contact_id"]').val();
@@ -2697,7 +2697,7 @@ Vtiger_Edit_Js("Inventory_Edit_Js", {
 						objectToMapAddress = self.addressFieldsMappingBetweenModules[editViewSelection+'ShipMap'];
 					}
 					self.copyAddressDetails(data,element.closest('table'),objectToMapAddress);
-					element.attr('checked','checked');
+					element.prop('checked', true);
 				}
 			} else if(elementClass == "shippingAddress"){
 				var target = element.data('target');

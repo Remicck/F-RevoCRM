@@ -240,11 +240,11 @@
 						});
 						jQuery(".selectAll").click(function () {
 							if (jQuery(this).is(':checked')) {
-								jQuery("input[type='checkbox']").attr('checked', true);
+								jQuery("input[type='checkbox']").prop('checked', true);
 								jQuery('.group-container').not(jQuery('.js-basePack')).removeClass('unSelectedContainer').addClass('selectedContainer');
 
 							} else {
-								jQuery("input[type='checkbox']").attr('checked', false);
+								jQuery("input[type='checkbox']").prop('checked', false);
 								jQuery('.group-container').not(jQuery('.js-basePack')).removeClass('selectedContainer').addClass('unSelectedContainer');
 							}
 						});
@@ -253,10 +253,10 @@
 								jQuery(this).closest('.group-container').removeClass('unSelectedContainer').addClass('selectedContainer');
 							} else {
 								jQuery(this).closest('.group-container').removeClass('selectedContainer').addClass('unSelectedContainer');
-								jQuery(".selectAll").attr('checked', false);
+								jQuery(".selectAll").prop('checked', false);
 							}
-							if (jQuery("input[type='checkbox']:checked").size() === jQuery("input[type='checkbox']").size() - 1) {
-								jQuery(".selectAll").attr('checked', true);
+							if (jQuery("input[type='checkbox']:checked").length === jQuery("input[type='checkbox']").length - 1) {
+								jQuery(".selectAll").prop('checked', true);
 							}
 						});
 					});

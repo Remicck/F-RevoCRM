@@ -184,7 +184,7 @@ Calendar_Calendar_Js('Calendar_SharedCalendar_Js', {
 					attr('data-calendar-fieldlabel',selectedUserName).
 					attr('data-calendar-userid',selectedUserId).
 					attr('data-calendar-group',calendarGroup).
-					attr('checked','checked');
+					prop('checked', true);
 					calendarFeedList.append(newFeedIndicator);
 					message = app.vtranslate('JS_CALENDAR_VIEW_ADDED_SUCCESSFULLY');
 				}
@@ -395,7 +395,7 @@ Calendar_Calendar_Js('Calendar_SharedCalendar_Js', {
 					attr('data-calendar-fieldlabel',user).
 					attr('data-calendar-userid',id).
 					attr('data-calendar-group',"").
-					attr('checked','checked');
+					prop('checked', true);
 					$area.append(newFeedIndicator);
 
 					var contrast = app.helper.getColorContrast(color);
@@ -409,7 +409,7 @@ Calendar_Calendar_Js('Calendar_SharedCalendar_Js', {
 
 					if(cashDisabledFeedsStorageKey.indexOf('Events_'+id) !== -1){
 						// thisInstance.disableFeed('Events_'+id);
-						newFeedCheckbox.removeAttr('checked');
+						newFeedCheckbox.prop('checked', false);
 					}else{
 						// thisInstance.enableFeed('Events_'+id);
 					}
@@ -424,7 +424,7 @@ Calendar_Calendar_Js('Calendar_SharedCalendar_Js', {
 						attr('data-calendar-type','Calendar_'+id).
 						attr('data-calendar-userid',id).
 						attr('data-calendar-group',"").
-						attr('checked','checked');
+						prop('checked', true);
 
 						todoFeedCheckbox.data('calendarFeedColor',color)
 							.data('calendarFeedTextcolor',textColor);

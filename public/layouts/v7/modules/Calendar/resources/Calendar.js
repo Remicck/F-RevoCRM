@@ -466,7 +466,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			var feedCheckbox = jQuery(this);
 			var sourceKey = feedCheckbox.data('calendarSourcekey');
 			if (disabledFeeds.indexOf(sourceKey) === -1) {
-				feedCheckbox.attr('checked', true);
+				feedCheckbox.prop('checked', true);
 				checkedCount++;
 			}
 			thisInstance.colorizeFeed(feedCheckbox);
@@ -475,7 +475,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 		// 全選択チェックボックスを選択する（現時点では共有カレンダーにのみ実装）
 		var feedCheckbox = jQuery('#calendarview-feeds-all .toggleCalendarFeed');
 		if (feedCheckbox.length > 0 && calendarfeeds.length == checkedCount) {
-			feedCheckbox.attr('checked', true);
+			feedCheckbox.prop('checked', true);
 		}
 	},
 	fetchEvents: function (feedCheckbox) {
@@ -560,11 +560,11 @@ Vtiger.Class("Calendar_Calendar_Js", {
 						if (sharedTodoInput.length > 0) {
 							var sharedTodosourceKey = sharedTodoInput.data('calendarSourcekey');
 							if (curentTargetIsChecked) {
-								sharedTodoInput.attr('checked','checked');
+								sharedTodoInput.prop('checked', true);
 								thisInstance.enableFeed(sharedTodosourceKey);
 								thisInstance.addEvents(sharedTodoInput);
 							} else {
-								sharedTodoInput.removeAttr('checked');
+								sharedTodoInput.prop('checked', false);
 								thisInstance.disableFeed(sharedTodosourceKey);
 								thisInstance.removeEvents(sharedTodoInput);
 							}
@@ -576,9 +576,9 @@ Vtiger.Class("Calendar_Calendar_Js", {
 					var params = thisInstance.getCheckedCheckboxCounts();
 					if (feedCheckbox.length > 0) {
 						if (params.checkboxCount > params.checkedCount) {
-							feedCheckbox.removeAttr('checked');
+							feedCheckbox.prop('checked', false);
 						}else if (params.checkboxCount == params.checkedCount) {
-							feedCheckbox.attr('checked','checked');
+							feedCheckbox.prop('checked', true);
 						}
 					}
 				});
@@ -595,11 +595,11 @@ Vtiger.Class("Calendar_Calendar_Js", {
 	
 				if (sourceKey !== undefined) {
 					if (todoCheckbox && eventsTarget.is(':checked') && !todoTarget.is(':checked')) {
-						todoTarget.attr('checked','checked');
+						todoTarget.prop('checked', true);
 						thisInstance.enableFeed(sourceKey);
 						thisInstance.addEvents(todoTarget);
 					} else if (!todoCheckbox && todoTarget.is(':checked')) {
-						todoTarget.removeAttr('checked');
+						todoTarget.prop('checked', false);
 						thisInstance.disableFeed(sourceKey);
 						thisInstance.removeEvents(todoTarget);
 					}
@@ -622,20 +622,20 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			
 						if (sourceKey !== undefined) {
 							if (feedCheckbox.is(':checked') && !eventsTarget.is(':checked')) {
-								eventsTarget.attr('checked','checked');
+								eventsTarget.prop('checked', true);
 								thisInstance.enableFeed(sourceKey);
 								thisInstance.addEvents(eventsTarget);
 								if (todoCheckbox && !todoTarget.is(':checked')) {
-									todoTarget.attr('checked','checked');
+									todoTarget.prop('checked', true);
 									thisInstance.enableFeed(sourceKey);
 									thisInstance.addEvents(todoTarget);
 								}
 							} else if (!feedCheckbox.is(':checked') && eventsTarget.is(':checked')) {
-								eventsTarget.removeAttr('checked');
+								eventsTarget.prop('checked', false);
 								thisInstance.disableFeed(sourceKey);
 								thisInstance.removeEvents(eventsTarget);
 								if (todoTarget.is(':checked')) {
-									todoTarget.removeAttr('checked');
+									todoTarget.prop('checked', false);
 									thisInstance.disableFeed(sourceKey);
 									thisInstance.removeEvents(todoTarget);
 								}
@@ -661,7 +661,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 		if (optionsCount.length > 1) {
 			container.find('[name="rangeFields"]').removeAttr('disabled').trigger('change');
 		} else {
-			container.find('[name="rangeFields"]').attr('disabled', true).attr('checked', false).trigger('change');
+			container.find('[name="rangeFields"]').attr('disabled', true).prop('checked', false).trigger('change');
 		}
 
 		var selectedValue = fieldSelectElement.find('option:selected').val();
@@ -835,7 +835,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 							attr('data-calendar-fieldname', fieldName).
 							attr('data-calendar-is_own', isOwn).
 							attr('title', translatedModuleName).
-							attr('checked', 'checked');
+							prop('checked', true);
 					if (data['type']) {
 						newFeedCheckbox.attr('data-calendar-type', data['type']);
 					}
@@ -911,7 +911,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			selectedColor.val(selectedColorCode);
 		});
 
-		modalContainer.find('input[name="is_own"]').attr('checked', feedIndicator.find('.toggleCalendarFeed').data('calendarIs_own') === 1);
+		modalContainer.find('input[name="is_own"]').prop('checked', feedIndicator.find('.toggleCalendarFeed').data('calendarIs_own') === 1);
 		if(feedIndicator.find('.toggleCalendarFeed').data('calendarIsdefault') === 1) {
 			modalContainer.find('input[name="is_own"]').parents('.form-group').hide();
 		}
@@ -1393,7 +1393,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			※ startDateTime._ambigTime: カレンダーの上部終日エリアを押したときtrueになる
 		*/
 		if(startDateTime._ambigTime) {
-			alldayElement.attr('checked', true);
+			alldayElement.prop('checked', true);
 			Calendar_Edit_Js.changeAllDay();
 		}
 		startDateElement.trigger('change');

@@ -319,9 +319,9 @@ Vtiger.Class("Settings_Vtiger_TaxIndex_Js",{
 		currentTrElement.find('.taxType').text(data['taxType']);
 		currentTrElement.find('.taxMethod').text(data['method']);
 		if(data['deleted'] == '0') {
-			currentTrElement.find('.editTaxStatus').attr('checked', 'true');
+			currentTrElement.find('.editTaxStatus').prop('checked', true);
 		} else {
-			currentTrElement.find('.editTaxStatus').removeAttr('checked');
+			currentTrElement.find('.editTaxStatus').prop('checked', false);
 		}
 	},
 

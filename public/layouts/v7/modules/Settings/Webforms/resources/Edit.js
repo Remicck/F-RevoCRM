@@ -150,10 +150,10 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 			var isMandatory = element.closest('tr').data('mandatoryField');
 			if(isMandatory){
 				if(element.hasClass('mandatoryField')){
-					element.attr('checked',true);
+					element.prop('checked', true);
 				}else if(element.hasClass('hiddenField')){
 					if(fieldValue == ''){
-						element.attr('checked',false);
+						element.prop('checked', false);
 						thisInstance.showErrorMessage(message);
 					}
 				}
@@ -165,7 +165,7 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 						var hiddenOption = elementRow.find('.hiddenField');
 						if(hiddenOption.is(':checked')){
 							if(fieldValue == ''){
-								element.attr('checked',false);
+								element.prop('checked', false);
 								thisInstance.showErrorMessage(message);
 								e.preventDefault();
 								return;
@@ -175,7 +175,7 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 				}else if(element.hasClass('hiddenField')){
 					var mandatoryOption = elementRow.find('.mandatoryField');
 					if(mandatoryOption.is(':checked') && fieldValue == ''){
-						element.attr('checked',false);
+						element.prop('checked', false);
 						thisInstance.showErrorMessage(message);
 						e.preventDefault();
 						return;
@@ -206,7 +206,7 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 			//x click removes element in select2 automatically (2 actions below is not required)
 			//var select2Element = vtUtils.showSelect2ElementView(selectElement);
 			//select2Element.find('li.select2-search-choice').find('div:contains('+removedFieldLabel+')').closest('li').remove();
-			selectElement.find('option:contains('+removedFieldLabel+')').removeAttr('selected');
+			selectElement.find('option:contains('+removedFieldLabel+')').prop('selected', false);
 			if(selectElement.val().length == 1){
 				jQuery('#saveFieldsOrder').attr('disabled',true);
 			}
@@ -394,7 +394,7 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 				var mandatoryField = fieldRow.find('.mandatoryField');
 				var hiddenField = fieldRow.find('.hiddenField');
 				if((value == "") && (mandatoryField.is(':checked')) && (hiddenField.is(':checked'))){
-					hiddenField.attr('checked',false);
+					hiddenField.prop('checked', false);
 					thisInstance.showErrorMessage(app.vtranslate('JS_MANDATORY_FIELDS_WITHOUT_OVERRIDE_VALUE_CANT_BE_HIDDEN'));
 					return;
 				}

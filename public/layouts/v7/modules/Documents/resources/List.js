@@ -179,8 +179,8 @@ Vtiger_List_Js("Documents_List_Js", {
                 folder_value : el.data('filterId')
             });
 
-            if(element.parent('#folders-list').size() === 0) {
-                var selectedFilter = element.find('a.filterName').andSelf().filter('a.filterName');
+            if(element.parent('#folders-list').length === 0) {
+                var selectedFilter = element.find('a.filterName').addBack().filter('a.filterName');
                 var filtername =selectedFilter.text();
                 var listName = jQuery('<a></a>').attr('href', selectedFilter.attr('href')).html('&nbsp;&nbsp;' + filtername);
                 listName.on('click', function(e) {
@@ -195,7 +195,7 @@ Vtiger_List_Js("Documents_List_Js", {
                 var viewName = jQuery('input[name="allCvId"]').val()
                 console.log(viewName);
                 var selectedFilter = jQuery('.lists-menu .filterName[data-filter-id="'+viewName+'"]');
-                if(selectedFilter.size() > 0) {
+                if(selectedFilter.length > 0) {
                     var filtername =selectedFilter.text();
                     var listName = jQuery('<a></a>').attr('href', selectedFilter.attr('href')).html('&nbsp;&nbsp;' + filtername);
                     listName.on('click', function(e) {

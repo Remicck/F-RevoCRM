@@ -118,9 +118,9 @@ PriceBooks_Detail_Js("Products_Detail_Js", {
                         function(err, response) {
                             jQuery('.isShowBundles').val(value);
                             if (value) {
-                                currentTarget.attr('checked', 'true');
+                                currentTarget.prop('checked', true);
                             } else {
-                                currentTarget.removeAttr('checked');
+                                currentTarget.prop('checked', false);
                             }
                             var message = 'JS_SUB_PRODUCTS_WILL_NOT_BE_SHOWN_IN_INVENTORY';
                             if (value) {

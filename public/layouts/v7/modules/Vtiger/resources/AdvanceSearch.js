@@ -168,12 +168,12 @@ Vtiger_BasicSearch_Js("Vtiger_AdvanceSearch_Js",{
             }
             var conditionRow = anyConditionContainer.find('.conditionList').find('.conditionRow:last');
             var fieldSelectElemnt = conditionRow.find('select[name="columnname"]');
-            fieldSelectElemnt.find('option[data-field-name="'+ labelFieldName +'"]').attr('selected','selected');
+            fieldSelectElemnt.find('option[data-field-name="'+ labelFieldName +'"]').prop('selected', true);
             fieldSelectElemnt.trigger('change').trigger('liszt:updated');
 
             var comparatorSelectElemnt = conditionRow.find('select[name="comparator"]');
             //select the contains value
-            comparatorSelectElemnt.find('option[value="c"]').attr('selected','selected');
+            comparatorSelectElemnt.find('option[value="c"]').prop('selected', true);
             comparatorSelectElemnt.trigger('liszt:updated');
 
             var valueElement = conditionRow.find('[name="'+labelFieldName+'"]');

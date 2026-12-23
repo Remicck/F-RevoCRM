@@ -56,7 +56,7 @@ Vtiger_AdvanceFilter_Js('Workflows_AdvanceFilter_Js',{},{
 
         //change in to chosen elements
         vtUtils.showSelect2ElementView(newRowElement.find('select.select2'));
-        newRowElement.find('[name="columnname"]').find('optgroup:first option:first').attr('selected','selected').trigger('change');
+        newRowElement.find('[name="columnname"]').find('optgroup:first option:first').prop('selected', true).trigger('change');
         return this;
     },
 

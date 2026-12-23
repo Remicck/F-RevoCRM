@@ -216,9 +216,9 @@ Settings_Vtiger_Edit_Js("Settings_Workflows_Edit_Js", {
 
             var fieldValue = clonedPopupUi.find('.fieldValueContainer input').val();
             if (value == 'true:boolean' || value == '') {
-               clonedPopupUi.find('.fieldValueContainer input').attr('checked', 'checked');
+               clonedPopupUi.find('.fieldValueContainer input').prop('checked', true);
             } else {
-               clonedPopupUi.find('.fieldValueContainer input').removeAttr('checked');
+               clonedPopupUi.find('.fieldValueContainer input').prop('checked', false);
             }
          }
          var callBackFunction = function (data) {
@@ -927,7 +927,7 @@ Settings_Vtiger_Edit_Js("Settings_Workflows_Edit_Js", {
                var type = selectedOptionFieldInfo.type;
                if (type == 'picklist' || type == 'multipicklist') {
                   var moduleName = jQuery('#createEntityModule').val();
-                  moduleNameElement.find('option[value="' + moduleName + '"]').attr('selected', true);
+                  moduleNameElement.find('option[value="' + moduleName + '"]').prop('selected', true);
                   moduleNameElement.trigger('change');
                   moduleNameElement.prop('disabled', true);
                }
@@ -1413,7 +1413,7 @@ Settings_Vtiger_Edit_Js("Settings_Workflows_Edit_Js", {
 			if(currentRadioButtonElement.hasClass('recreate')){
 				if(currentRadioButtonElement.is(':checked')){
 					advanceFilterContainer.removeClass('zeroOpacity');
-					advanceFilterContainer.find('.conditionList').find('[name="columnname"]').find('optgroup:first option:first').attr('selected','selected').trigger('change');
+					advanceFilterContainer.find('.conditionList').find('[name="columnname"]').find('optgroup:first option:first').prop('selected', true).trigger('change');
 				}
 			} else {
 				advanceFilterContainer.addClass('zeroOpacity');

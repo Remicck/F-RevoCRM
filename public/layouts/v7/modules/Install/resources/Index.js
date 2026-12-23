@@ -215,7 +215,7 @@ jQuery.Class('Install_Index_Js', {}, {
 		jQuery('input[name="back"]').on('click', function () {
 			var createDatabase = jQuery('input[name="create_db"]:checked');
 			if (createDatabase.length > 0) {
-				jQuery('input[name="create_db"]').removeAttr('checked');
+				jQuery('input[name="create_db"]').prop('checked', false);
 			}
 			window.history.back();
 		});

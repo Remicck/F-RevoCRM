@@ -261,7 +261,7 @@
 					prevText: "",
 					autoHover: true
 				});
-				jQuery('.bx-prev, .bx-next, .bx-pager-item').live('click',function(){ slider.startAuto(); });
+				jQuery(document).on('click', '.bx-prev, .bx-next, .bx-pager-item',function(){ slider.startAuto(); });
 				jQuery('.bx-wrapper .bx-viewport').css('background-color', 'transparent');
 				jQuery('.bx-wrapper .bxslider li').css('text-align', 'left');
 				jQuery('.bx-wrapper .bx-pager').css('bottom', '-15px');
