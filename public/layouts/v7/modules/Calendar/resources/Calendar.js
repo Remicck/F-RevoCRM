@@ -3063,6 +3063,8 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			'todayBtn': "linked",
 			'format': thisInstance.getUserPrefered('date_format'),
 			'language': lang,
+			// bootstrap-datepicker 1.10 は input 以外を常時表示にするため、クリックで開くポップアップを指定する
+			'isInline': false,
 		}).on('changeDate', function (e) {
 			thisInstance.getCalendarViewContainer().fullCalendar('gotoDate', moment(e.date));
 		});
