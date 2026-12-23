@@ -8,24 +8,75 @@
  * All Rights Reserved.
  ************************************************************************************/
 
-define('XML_HTMLSAX3', dirname(__FILE__) . '/../third-party/XML/');
-include_once dirname(__FILE__) . '/../third-party/HTML.Safe.php';
+/**
+ * メール本文内のインライン添付画像 (cid:...) を HTMLPurifier で許可するためのスキーム定義。
+ */
+class MailManager_HTMLPurifier_URIScheme_cid extends HTMLPurifier_URIScheme {
+	public $browsable = true;
+	public $may_omit_host = true;
+
+	public function doValidate(&$uri, $config, $context) {
+		$uri->userinfo = null;
+		$uri->host = null;
+		$uri->port = null;
+		$uri->query = null;
+		$uri->fragment = null;
+		// Content-ID は RFC 2392 に準じた安全な文字のみ許可する
+		return is_string($uri->path) && $uri->path !== '' && preg_match('/^[A-Za-z0-9._@%+\-]+$/', $uri->path) === 1;
+	}
+}
 
 class MailManager_Utils_Helper {
 
-	public static function safe_html_string( $string) {
-		$htmlSafe = new HTML_Safe();
-		// Mails coming from HipChat has xml tag in body content. It has tag like <?xml encoding="utf-8"> and no closing tag for this
-		// But HTML_Safe considers xml tag as dangerous tag and removes content between these tags.
-		// Since there is no closing tag for this it removes all content. Also if it finds opening tag with ? it searches for closing
-		// tag with ? and removes all content between them. So replacing <?xml to <xml, removing xml tag from deleteTagsContent
-		// and adding it in noClose so that this tag can be there without closing tag.
-		$string = str_replace('<?xml', '<xml', $string);
-		unset($htmlSafe->deleteTagsContent[array_search('xml', $htmlSafe->deleteTagsContent)]);
-		array_push($htmlSafe->noClose, 'xml');
-		// End
-		array_push($htmlSafe->whiteProtocols, 'cid');
-		return $htmlSafe->parse($string);
+	/** @var HTMLPurifier|null */
+	private static $purifierInstance = null;
+
+	public static function safe_html_string($string) {
+		if (!is_string($string) || $string === '') {
+			return (string)$string;
+		}
+
+		// HipChat 等が送る閉じタグなしの <?xml ...> 宣言が残ると本文が途切れるため除去する
+		$string = preg_replace('/<\?xml\b[^>]*\??>/i', '', $string);
+		if (!is_string($string)) {
+			return '';
+		}
+
+		return self::getPurifier()->purify($string);
+	}
+
+	private static function getPurifier() {
+		if (self::$purifierInstance !== null) {
+			return self::$purifierInstance;
+		}
+
+		HTMLPurifier_URISchemeRegistry::instance()->register('cid', new MailManager_HTMLPurifier_URIScheme_cid());
+
+		global $default_charset, $root_directory;
+		$charset = !empty($default_charset) ? $default_charset : 'UTF-8';
+		$cacheDir = (!empty($root_directory) ? rtrim($root_directory, '/\\') : dirname(__DIR__, 3)) . '/test/vtlib';
+
+		$config = HTMLPurifier_Config::createDefault();
+		$config->set('Core.Encoding', $charset);
+		if (is_dir($cacheDir) && is_writable($cacheDir)) {
+			$config->set('Cache.SerializerPath', $cacheDir);
+		} else {
+			$config->set('Cache.DefinitionImpl', null);
+		}
+		$config->set('CSS.AllowTricky', true);
+		$config->set('Attr.EnableID', true);
+		$config->set('URI.AllowedSchemes', array(
+			'http' => true,
+			'https' => true,
+			'mailto' => true,
+			'ftp' => true,
+			'nntp' => true,
+			'news' => true,
+			'cid' => true,
+		));
+
+		self::$purifierInstance = new HTMLPurifier($config);
+		return self::$purifierInstance;
 	}
 
 	public static function allowedFileExtension($filename) {
@@ -42,5 +93,3 @@ class MailManager_Utils_Helper {
 		echo Zend_Json::encode($object);
 	}
 }
-
-?>
