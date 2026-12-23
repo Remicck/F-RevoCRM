@@ -4482,23 +4482,24 @@ class ReportRun extends CRMEntity {
 		global $currentModule, $current_language;
 		$mod_strings = return_module_language($current_language, $currentModule);
 
-		require_once("libraries/PHPExcel/PHPExcel.php");
-
-		$workbook = new PHPExcel();
+		$workbook = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
 		$worksheet = $workbook->setActiveSheetIndex(0);
 
 		$reportData = $this->GenerateReport("PDF", $filterlist, false, false, false, 'ExcelExport');
-		$arr_val = $reportData['data'];
+		$arr_val = $reportData['data'] ?? null;
 		$totalxls = $this->GenerateReport("XLS", $filterlist, false, false, false, 'ExcelExport');
 		$numericTypes = array('currency', 'double', 'integer', 'percentage');
 
 		$header_styles = array(
-			'fill' => array('type' => PHPExcel_Style_Fill::FILL_SOLID, 'color' => array('rgb' => 'E1E0F7')),
+			'fill' => array(
+				'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+				'color' => array('rgb' => 'E1E0F7'),
+			),
 				//'font' => array( 'bold' => true )
 		);
 
-		if (isset($arr_val)) {
-			$count = 0;
+		if (isset($arr_val) && !empty($arr_val[0]) && is_array($arr_val[0])) {
+			$col = 1;
 			$rowcount = 1;
 			//copy the first value details
 			$arrayFirstRowValues = $arr_val[0];
@@ -4507,18 +4508,19 @@ class ReportRun extends CRMEntity {
 				if ($key == 'ACTION' || $key == vtranslate('LBL_ACTION', $this->primarymodule) || $key == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $key == vtranslate('LBL ACTION', $this->primarymodule) || $key == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule)) {
 					continue;
 				}
-				$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, decode_html($key), true);
-				$worksheet->getStyleByColumnAndRow($count, $rowcount)->applyFromArray($header_styles);
+				$cellCoord = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $rowcount;
+				$worksheet->setCellValueExplicit($cellCoord, decode_html($key), \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
+				$worksheet->getStyle($cellCoord)->applyFromArray($header_styles);
 
 				// NOTE Performance overhead: http://stackoverflow.com/questions/9965476/phpexcel-column-size-issues
-				//$worksheet->getColumnDimensionByColumn($count)->setAutoSize(true);
+				//$worksheet->getColumnDimensionByColumn($col)->setAutoSize(true);
 
-				$count = $count + 1;
+				$col = $col + 1;
 			}
 
 			$rowcount++;
 			foreach ($arr_val as $key => $array_value) {
-				$count = 0;
+				$col = 1;
 				foreach ($array_value as $hdr => $valueDataType) {
 					if (is_array($valueDataType)) {
 						$value = $valueDataType['value'];
@@ -4531,53 +4533,60 @@ class ReportRun extends CRMEntity {
 					if ($hdr == 'ACTION' || $hdr == vtranslate('LBL_ACTION', $this->primarymodule) || $hdr == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL_ACTION', $this->primarymodule) || $hdr == vtranslate('LBL ACTION', $this->primarymodule) || $hdr == vtranslate($this->primarymodule, $this->primarymodule) . " " . vtranslate('LBL ACTION', $this->primarymodule))
 						continue;
 					$value = decode_html($value);
-					if (in_array($dataType, $numericTypes)) {
-						$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $value, PHPExcel_Cell_DataType::TYPE_NUMERIC);
+					$cellCoord = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $rowcount;
+					if (in_array($dataType, $numericTypes) && is_numeric($value)) {
+						$worksheet->setCellValueExplicit($cellCoord, $value, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_NUMERIC);
 					} else {
-						$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $value, PHPExcel_Cell_DataType::TYPE_STRING);
+						$worksheet->setCellValueExplicit($cellCoord, $value, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 					}
-					$count = $count + 1;
+					$col = $col + 1;
 				}
 				$rowcount++;
 			}
 
 			// Summary Total
 			$rowcount++;
-			$count = 0;
-			if (is_array($totalxls[0])) {
+			$col = 1;
+			if (is_array($totalxls) && isset($totalxls[0]) && is_array($totalxls[0])) {
 				foreach ($totalxls[0] as $key => $value) {
 					$exploedKey = explode('_', $key);
 					$chdr = end($exploedKey);
-					$translated_str = in_array($chdr, array_keys($mod_strings)) ? $mod_strings[$chdr] : $chdr;
-					$worksheet->setCellValueExplicitByColumnAndRow($count, $rowcount, $translated_str);
+					$translated_str = is_array($mod_strings) && in_array($chdr, array_keys($mod_strings)) ? $mod_strings[$chdr] : $chdr;
+					$cellCoord = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $rowcount;
+					$worksheet->setCellValueExplicit($cellCoord, $translated_str, \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING);
 
-					$worksheet->getStyleByColumnAndRow($count, $rowcount)->applyFromArray($header_styles);
+					$worksheet->getStyle($cellCoord)->applyFromArray($header_styles);
 
-					$count = $count + 1;
+					$col = $col + 1;
 				}
 			}
 
 			$ignoreValues = array('sumcount','avgcount','mincount','maxcount');
 			$rowcount++;
-			foreach ($totalxls as $key => $array_value) {
-				$count = 0;
-				foreach ($array_value as $hdr => $value) {
-					if (in_array($hdr, $ignoreValues)) {
-						continue;
+			if (is_array($totalxls)) {
+				foreach ($totalxls as $key => $array_value) {
+					$col = 1;
+					foreach ($array_value as $hdr => $value) {
+						if (in_array($hdr, $ignoreValues)) {
+							continue;
+						}
+						$value = decode_html($value);
+						$excelDatatype = \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_STRING;
+						if (is_numeric($value)) {
+							$excelDatatype = \PhpOffice\PhpSpreadsheet\Cell\DataType::TYPE_NUMERIC;
+						}
+						$cellCoord = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . ($key + $rowcount);
+						$worksheet->setCellValueExplicit($cellCoord, $value, $excelDatatype);
+						$col = $col + 1;
 					}
-					$value = decode_html($value);
-					$excelDatatype = PHPExcel_Cell_DataType::TYPE_STRING;
-					if (is_numeric($value)) {
-						$excelDatatype = PHPExcel_Cell_DataType::TYPE_NUMERIC;
-					}
-					$worksheet->setCellValueExplicitByColumnAndRow($count, $key + $rowcount, $value, $excelDatatype);
-					$count = $count + 1;
 				}
 			}
 		}
 		//Reference Article:  http://phpexcel.codeplex.com/discussions/389578
-		ob_clean();
-		$workbookWriter = PHPExcel_IOFactory::createWriter($workbook, 'Excel2007');
+		if (ob_get_level() > 0) {
+			ob_clean();
+		}
+		$workbookWriter = \PhpOffice\PhpSpreadsheet\IOFactory::createWriter($workbook, 'Xlsx');
 		$workbookWriter->save($fileName);
 	}
 
