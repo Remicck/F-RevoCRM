@@ -19,7 +19,6 @@ $finder = (new PhpCsFixer\Finder())
     ->exclude([
         'vendor',            // composer 管理
         'libraries',         // vtiger 同梱のサードパーティ
-        'kcfinder',          // 同梱ファイルマネージャ
         'packages',          // 配布パッケージ
         'cache',             // 生成物
         'logs',
