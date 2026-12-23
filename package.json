@@ -4,9 +4,13 @@
   "description": "Legacy main-app frontend vendor dependencies for F-RevoCRM (separate from assets/react-web-components)",
   "scripts": {
     "build:vendor": "node scripts/sync-frontend-vendor.mjs",
-    "build": "npm run build:vendor"
+    "build:skins": "node scripts/build-skins.mjs",
+    "build": "npm run build:vendor && npm run build:skins"
   },
   "dependencies": {
+    "@fontsource/lato": "5.3.1",
+    "@fontsource/open-sans": "5.3.1",
+    "@fontsource/oswald": "5.3.1",
     "animate.css": "3.7.2",
     "bootstrap-datepicker": "1.10.1",
     "bootstrap-daterangepicker": "2.1.30",
@@ -38,5 +42,8 @@
     "timepicker": "1.15.0",
     "video.js": "^8.21.0",
     "webui-popover": "1.2.18"
+  },
+  "devDependencies": {
+    "less": "^4.2.2"
   }
 }

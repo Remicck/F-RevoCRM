@@ -1,9 +1,6 @@
 @font-face {
   font-family: 'Oswald';
-  src: url('../fonts/Oswald/Oswald-Regular/Oswald-Regular.eot');
-  /* IE9 Compat Modes */
-  src: url('../fonts/Oswald/Oswald-Regular/Oswald-Regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */ url('../fonts/Oswald/Oswald-Regular/Oswald-Regular.woff') format('woff'), /* Pretty Modern Browsers */ url('../fonts/Oswald/Oswald-Regular/Oswald-Regular.ttf') format('truetype'), /* Safari, Android, iOS */ url('../fonts/Oswald/Oswald-Regular/Oswald-Regular.svg#Oswald') format('svg');
-  /* Legacy iOS */
+  src: url('../../../../vendor/fonts/oswald/oswald-latin-400-normal.woff2') format('woff2'), url('../../../../vendor/fonts/oswald/oswald-latin-400-normal.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   text-rendering: optimizeLegibility;
@@ -16,17 +13,11 @@ a:active {
 }
 @font-face {
   font-family: 'OpenSans-Regular';
-  src: url('../fonts/OpenSans/Regular/OpenSans-Regular.eot');
-  /* IE9 Compat Modes */
-  src: url('../fonts/OpenSans/Regular/OpenSans-Regular.ttf') format('truetype'), /* Safari, Android, iOS */ url('../fonts/OpenSans/Regular/OpenSans-Regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */ url('../fonts/OpenSans/Regular/OpenSans-Regular.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/OpenSans/Regular/OpenSans-Regular.woff') format('woff'), /* Pretty Modern Browsers */ url('../fonts/OpenSans/Regular/OpenSans-Regular.svg#svgFontName') format('svg');
-  /* Legacy iOS */
+  src: url('../../../../vendor/fonts/open-sans/open-sans-latin-400-normal.woff2') format('woff2'), url('../../../../vendor/fonts/open-sans/open-sans-latin-400-normal.woff') format('woff');
 }
 @font-face {
   font-family: 'OpenSans-Semibold';
-  src: url('../fonts/OpenSans/Semibold/OpenSans-Semibold.eot');
-  /* IE9 Compat Modes */
-  src: url('../fonts/OpenSans/Semibold/OpenSans-Semibold.ttf') format('truetype'), /* Safari, Android, iOS */ url('../fonts/OpenSans/Semibold/OpenSans-Semibold.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */ url('../fonts/OpenSans/Semibold/OpenSans-Semibold.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/OpenSans/Semibold/OpenSans-Semibold.woff') format('woff'), /* Pretty Modern Browsers */ url('../fonts/OpenSans/Semibold/OpenSans-Semibold.svg#svgFontName') format('svg');
-  /* Legacy iOS */
+  src: url('../../../../vendor/fonts/open-sans/open-sans-latin-600-normal.woff2') format('woff2'), url('../../../../vendor/fonts/open-sans/open-sans-latin-600-normal.woff') format('woff');
 }
 @font-face {
   font-family: 'ProximaNova-Regular';
@@ -53,7 +44,6 @@ html {
   padding: 0;
   overflow-y: auto;
   min-height: 100%;
-  scroll-padding-bottom: 60px;
 }
 body {
   margin: 0;
@@ -507,10 +497,10 @@ body > .mCSB_inside > .mCSB_container {
 /** App Nav Styles */
 .active-app-title {
   white-space: nowrap;
-  font-family: "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: Oswald, "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
 }
 .module-action-bar .module-title {
-  font-family: "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
+  font-family: Oswald, "OpenSans-Semibold", "Helvetica Neue", Helvetica, sans-serif;
   color: #596875;
   margin: 12px 0;
   white-space: nowrap;
@@ -787,9 +777,6 @@ a.menu-item:hover {
 .app-menu .app-modules-dropdown .module-icon {
   font-size: 1.2em;
   opacity: 0.2;
-  display: inline-block;
-  width: 23px;
-  text-align: center;
 }
 .app-menu .app-list {
   margin-top: -10px;
@@ -1032,7 +1019,7 @@ a {
   border: 1px solid #cccccc;
   border-width: thin;
 }
-.blankField{
+.blankField {
   border: none;
   cursor: default;
 }
@@ -1069,19 +1056,13 @@ input[type="password"].inputElement {
   padding: 0px;
 }
 .listSearchContributor {
-  /* 検索ボックスの最小値をresizabldcolumnsと統一 */
   min-height: 28px;
   width: 100%;
-  min-width: 10px;
+  min-width: 100px;
 }
 .listViewContentHeaderValues {
-  /* ヘッダーの文字を切り詰め */
-  display: inline-block;
   vertical-align: middle;
   white-space: nowrap;
-  width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
 }
 #convertLeadContainer .inputElement,
 #editCurrency .inputElement {
@@ -1157,7 +1138,7 @@ input[type="password"].inputElement {
   display: inline-block;
   height: 0;
   overflow: hidden;
-  padding: 2px 0;
+  padding: 4px 0;
   width: 80%;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1668,10 +1649,6 @@ ul.unstyled {
   width: 100%;
   display: inline-block;
   word-break: normal;
-  /* 項目の文字を切り詰め */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .listViewEntries .relatedListEntryValues .value {
   vertical-align: middle;
@@ -1760,9 +1737,6 @@ input[type=checkbox]:checked {
   width: 85%;
   text-shadow: none;
   padding: 3px;
-}
-.listview-table tr th:first-child{
-  width: 130px ! important;
 }
 .relatedContents .listview-table tr.searchRow th.inline-search-btn button {
   width: 95px;
@@ -2587,7 +2561,6 @@ th {
   min-width: 100px;
   width: 20%;
   word-break: break-all;
-  font-weight: bold;
 }
 .editViewContents .fieldValue {
   width: 30%;
@@ -2696,7 +2669,7 @@ th {
   height: 100vh;
 }
 .p-xy-8 {
-    padding: 8px !important;
+  padding: 8px !important;
 }
 #advanceSearchHolder {
   max-height: 0px;
@@ -3045,7 +3018,6 @@ th {
   cursor: pointer;
   position: relative;
   width: 18%;
-  min-width: 100px;
 }
 .crumbs li:first-child {
   border-top: 20px solid #ECECEC;
@@ -6330,8 +6302,8 @@ div.tooltip-inner {
   width: 100%;
   display: inline-block;
 }
-.fieldValueWidth80{
-    width:80% !important;
+.fieldValueWidth80 {
+  width: 80% !important;
 }
 .input-group-addon {
   line-height: 1.5;
@@ -6762,15 +6734,18 @@ a.cp-modules:hover {
   z-index: 1100 !important;
 }
 /*****RSS Changes****/
-/* .feedListContainer .listview-table tr td:first-child,
+.feedListContainer .listview-table tr td:first-child,
 .listview-table tr th:first-child {
   width: inherit ! important;
-} */
+}
 .feedListContainer .listViewEntries .listViewEntryValue {
   max-width: inherit ! important;
 }
 /*****RSS Changes****/
 .ps-container > .ps-scrollbar-y-rail {
+  z-index: 1002;
+}
+.ps-container > .ps-scrollbar-x-rail {
   z-index: 1002;
 }
 #relationBlock .recordScroll {
@@ -6812,8 +6787,7 @@ a.cp-modules:hover {
   padding-left: 230px;
 }
 .listViewPageDiv .ps-scrollbar-x-rail {
-  /* opacity: 1 !important; */
-  z-index: 1000;
+  opacity: 1 !important;
 }
 li.select2-search-choice div {
   white-space: nowrap;
@@ -6925,9 +6899,9 @@ li.select2-search-choice div {
 .main-container-Reports .full-width {
   padding-left: 0px !important;
 }
-/* .listViewPageDiv .ps-scrollbar-x-rail {
+.listViewPageDiv .ps-scrollbar-x-rail {
   opacity: 1 !important;
-} */
+}
 li.select2-search-choice div {
   white-space: nowrap;
 }
@@ -7932,16 +7906,15 @@ body .fc {
     overflow: scroll !important;
   }
 }
-@media all and (min-width:0px) and (max-width: 767px) {
-    #appnavcontent {
-        border: 1px solid #ccc;
-        background: #f0f0f0;
-        border-width: thin;
-        padding: 30px;
-    }
+@media all and (min-width: 0px) and (max-width: 767px) {
+  #appnavcontent {
+    border: 1px solid #ccc;
+    background: #f0f0f0;
+    border-width: thin;
+    padding: 30px;
+  }
 }
 .modules-menu ul li.active a {
   border-left: 3px solid #3CB878;
   opacity: 1;
 }
-/*# sourceMappingURL=style.css.map */

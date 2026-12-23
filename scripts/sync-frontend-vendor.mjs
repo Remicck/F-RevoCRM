@@ -25,6 +25,31 @@ const VENDOR_OUT_DIR = path.join(ROOT_DIR, 'public', 'vendor');
 /** @type {VendorPackage[]} */
 const VENDOR_PACKAGES = [
   {
+    name: '@fontsource/lato',
+    files: [
+      { from: '@fontsource/lato/files/lato-latin-400-normal.woff2', to: 'fonts/lato/lato-latin-400-normal.woff2' },
+      { from: '@fontsource/lato/files/lato-latin-400-normal.woff', to: 'fonts/lato/lato-latin-400-normal.woff' },
+    ],
+  },
+  {
+    name: '@fontsource/open-sans',
+    files: [
+      { from: '@fontsource/open-sans/files/open-sans-latin-400-normal.woff2', to: 'fonts/open-sans/open-sans-latin-400-normal.woff2' },
+      { from: '@fontsource/open-sans/files/open-sans-latin-400-normal.woff', to: 'fonts/open-sans/open-sans-latin-400-normal.woff' },
+      { from: '@fontsource/open-sans/files/open-sans-latin-600-normal.woff2', to: 'fonts/open-sans/open-sans-latin-600-normal.woff2' },
+      { from: '@fontsource/open-sans/files/open-sans-latin-600-normal.woff', to: 'fonts/open-sans/open-sans-latin-600-normal.woff' },
+    ],
+  },
+  {
+    name: '@fontsource/oswald',
+    files: [
+      { from: '@fontsource/oswald/files/oswald-latin-400-normal.woff2', to: 'fonts/oswald/oswald-latin-400-normal.woff2' },
+      { from: '@fontsource/oswald/files/oswald-latin-400-normal.woff', to: 'fonts/oswald/oswald-latin-400-normal.woff' },
+      { from: '@fontsource/oswald/files/oswald-latin-700-normal.woff2', to: 'fonts/oswald/oswald-latin-700-normal.woff2' },
+      { from: '@fontsource/oswald/files/oswald-latin-700-normal.woff', to: 'fonts/oswald/oswald-latin-700-normal.woff' },
+    ],
+  },
+  {
     name: 'animate.css',
     files: [
       { from: 'animate.css/animate.min.css', to: 'animate.css/animate.min.css' },
