@@ -554,7 +554,8 @@ Vtiger.Class("Calendar_Calendar_Js", {
 
 					// 共有カレンダーの場合はToDoを連動させる
 					// toggleTodoFeed(bootstrap-switch)がYesの場合
-					if (jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch('state')) {
+					var todoFeedToggle = jQuery('input[type="checkbox"].toggleTodoFeed');
+					if (todoFeedToggle.length && todoFeedToggle.bootstrapSwitch('state')) {
 						var parent = curentTarget.closest('.calendar-feed-indicator');
 						var sharedTodoInput = parent.find('input.toggleSharedTodo');
 						if (sharedTodoInput.length > 0) {
@@ -612,7 +613,8 @@ Vtiger.Class("Calendar_Calendar_Js", {
 				'input[type="checkbox"].toggleCalendarFeed',
 				function () {
 					var feedCheckbox = jQuery(this);
-					var todoCheckbox = jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch('state');
+					var todoFeedToggle = jQuery('input[type="checkbox"].toggleTodoFeed');
+					var todoCheckbox = todoFeedToggle.length ? todoFeedToggle.bootstrapSwitch('state') : false;
 					var $area = jQuery("#calendarview-feeds .feedslist");
 
 					$area.children().each(function(){
