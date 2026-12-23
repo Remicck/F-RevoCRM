@@ -46,7 +46,6 @@ class Settings_PickListDependency_List_View extends Settings_Vtiger_List_View {
 		$jsFileNames = array(
 			'~vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.js',
 			'~vendor/floatthead/jquery.floatThead.min.js',
-			'~vendor/perfect-scrollbar/js/perfect-scrollbar.jquery.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -59,7 +58,6 @@ class Settings_PickListDependency_List_View extends Settings_Vtiger_List_View {
 
 		$cssFileNames = array(
 			'~vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.css',
-			'~vendor/perfect-scrollbar/css/perfect-scrollbar.min.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

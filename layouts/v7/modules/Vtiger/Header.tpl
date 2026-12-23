@@ -26,6 +26,7 @@
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/vt-icons/style.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/animate.css/animate.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/perfect-scrollbar/css/perfect-scrollbar.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/jquery-date-range-picker/daterangepicker.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('resources/styles.css')}'>

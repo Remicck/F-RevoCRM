@@ -6757,8 +6757,15 @@ a.cp-modules:hover {
   max-width: inherit ! important;
 }
 /*****RSS Changes****/
-.ps-container > .ps-scrollbar-y-rail {
+.ps > .ps__rail-y {
   z-index: 1002;
+}
+/* レールを 3px 外側へずらす */
+.ps > .ps__rail-x {
+  margin-bottom: -3px;
+}
+.ps > .ps__rail-y {
+  margin-right: -3px;
 }
 #relationBlock .recordScroll {
   max-height: 150px;
@@ -6798,7 +6805,7 @@ a.cp-modules:hover {
 .main-container-MailManager .listViewPageDiv {
   padding-left: 230px;
 }
-.listViewPageDiv .ps-scrollbar-x-rail {
+.listViewPageDiv .ps__rail-x {
   z-index: 1000;
 }
 li.select2-search-choice div {

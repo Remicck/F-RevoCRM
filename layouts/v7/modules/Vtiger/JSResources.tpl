@@ -29,6 +29,8 @@
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery-play-sound/jquery.playSound.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-mousewheel/jquery.mousewheel.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/perfect-scrollbar/js/perfect-scrollbar.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('resources/perfect-scrollbar.jquery-adapter.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-textcomplete/jquery.textcomplete.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-visibility/jquery-visibility.min.js')}"></script>

@@ -252,8 +252,8 @@ const VENDOR_PACKAGES = [
   {
     name: 'perfect-scrollbar',
     files: [
-      { from: 'perfect-scrollbar/dist/js/perfect-scrollbar.jquery.js', to: 'perfect-scrollbar/js/perfect-scrollbar.jquery.js' },
-      { from: 'perfect-scrollbar/dist/css/perfect-scrollbar.min.css', to: 'perfect-scrollbar/css/perfect-scrollbar.min.css' },
+      { from: 'perfect-scrollbar/dist/perfect-scrollbar.min.js', to: 'perfect-scrollbar/js/perfect-scrollbar.min.js' },
+      { from: 'perfect-scrollbar/css/perfect-scrollbar.css', to: 'perfect-scrollbar/css/perfect-scrollbar.css' },
     ],
   },
   {
