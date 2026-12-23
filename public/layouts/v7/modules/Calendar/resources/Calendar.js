@@ -1191,10 +1191,14 @@ Vtiger.Class("Calendar_Calendar_Js", {
 					if(thisInstance.registerGroupChangeEvent) {
 						thisInstance.registerGroupChangeEvent();
 					}
-					jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch();
-					jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch('handleWidth', '37px');
-					jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch('labelWidth', '35px');
-					jQuery('input[type="checkbox"].toggleTodoFeed').bootstrapSwitch('disabled', false);
+					// 切り替えスイッチは共有カレンダーにしかなく、プラグインもそこでだけ読み込む
+					var todoFeedToggles = jQuery('input[type="checkbox"].toggleTodoFeed');
+					if (todoFeedToggles.length) {
+						todoFeedToggles.bootstrapSwitch();
+						todoFeedToggles.bootstrapSwitch('handleWidth', '37px');
+						todoFeedToggles.bootstrapSwitch('labelWidth', '35px');
+						todoFeedToggles.bootstrapSwitch('disabled', false);
+					}
 				});
 	},
 	changeWidgetDisplayState: function (widget, state) {
