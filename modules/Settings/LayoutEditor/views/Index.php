@@ -251,8 +251,8 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
 		$jsFileNames = array(
-			'~libraries/garand-sticky/jquery.sticky.js',
-			'~/libraries/jquery/bootstrapswitch/js/bootstrap-switch.min.js',
+			'~vendor/jquery-sticky/jquery.sticky.js',
+			'~vendor/bootstrap-switch/js/bootstrap-switch.min.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -297,7 +297,7 @@ class Settings_LayoutEditor_Index_View extends Settings_Vtiger_Index_View {
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(
-			'~/libraries/jquery/bootstrapswitch/css/bootstrap2/bootstrap-switch.min.css',
+			'~vendor/bootstrap-switch/css/bootstrap2/bootstrap-switch.min.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

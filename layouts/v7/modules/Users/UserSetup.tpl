@@ -20,7 +20,7 @@
 			<link rel="stylesheet" href="layouts/v7/lib/jquery/select2/select2.css" />
 			<link rel="stylesheet" href="libraries/jquery/posabsolute-jQuery-Validation-Engine/css/validationEngine.jquery.css" />
 
-			<script type="text/javascript" src="layouts/v7/lib/jquery/jquery.min.js"></script>
+			<script type="text/javascript" src="vendor/jquery/jquery.min.js"></script>
 			<script type="text/javascript" src="libraries/bootstrap/js/bootstrap-tooltip.js"></script>
 			<script type="text/javascript" src="layouts/v7/lib/jquery/select2/select2.min.js"></script>
 			<script type="text/javascript" src="libraries/jquery/posabsolute-jQuery-Validation-Engine/js/jquery.validationEngine.js" ></script>

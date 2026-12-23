@@ -58,9 +58,9 @@ class Vtiger_Popup_View extends Vtiger_Footer_View {
 		$moduleName = $request->getModule();
 
 		$jsFileNames = array(
-						'libraries.bootstrap.js.eternicode-bootstrap-datepicker.js.bootstrap-datepicker',
-			'~libraries/bootstrap/js/eternicode-bootstrap-datepicker/js/locales/bootstrap-datepicker.'.Vtiger_Language_Handler::getShortLanguageName().'.js',
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/timepicker/jquery.timepicker.min.js',
+						'~vendor/bootstrap-datepicker/js/bootstrap-datepicker.min.js',
+			'~vendor/bootstrap-datepicker/js/locales/bootstrap-datepicker.'.Vtiger_Language_Handler::getShortLanguageName().'.js',
+			'~vendor/timepicker/jquery.timepicker.min.js',
 
 			'modules.Vtiger.resources.Popup',
 			"modules.$moduleName.resources.Popup",

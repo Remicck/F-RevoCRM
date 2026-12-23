@@ -33,7 +33,7 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/fullcalendar/fullcalendar.js",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/webui-popover/dist/jquery.webui-popover.js",
+			'~vendor/webui-popover/jquery.webui-popover.min.js',
 			"modules.Calendar.resources.CalendarView",
 			"~/libraries/jquery/colorpicker/js/colorpicker.js"
 		);
@@ -49,7 +49,7 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		$cssFileNames = array(
 			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/fullcalendar/fullcalendar.css',
 			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/fullcalendar/fullcalendar-bootstrap.css',
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/webui-popover/dist/jquery.webui-popover.css',
+			'~vendor/webui-popover/jquery.webui-popover.min.css',
 			'~/libraries/jquery/colorpicker/css/colorpicker.css'
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);

@@ -14,27 +14,27 @@
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/select2/select2.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/select2/select2_locale_'|cat:$SELECT2_LOCALE|cat:'.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.class.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery-ui-1.13.2.custom/jquery-ui.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-ui/jquery-ui.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/todc/js/popper.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/todc/js/bootstrap.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jstorage.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery-validation/jquery.validate.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.slimscroll.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jstorage/jstorage.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-validation/jquery.validate.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-slimscroll/jquery.slimscroll.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('libraries/jquery/jquery.ba-outside-events.min.js')}"></script>
 	<script type="text/javascript" src="{vresource_url('libraries/jquery/defunkt-jquery-pjax/jquery.pjax.js')}"></script>
     <script type="text/javascript" src="{vresource_url('libraries/jquery/multiplefileupload/jquery_MultiFile.js')}"></script>
     <script type="text/javascript" src="{vresource_url('resources/jquery.additions.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/bootstrap-notify/bootstrap-notify.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/bootstrap-notify/bootstrap-notify.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/websockets/reconnecting-websocket.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery-play-sound/jquery.playSound.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mousewheel.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/autoComplete/jquery.textcomplete.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-textcomplete/jquery.textcomplete.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('libraries/jquery/jquery-visibility.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-visibility/jquery-visibility.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/moment/moment.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/daterangepicker/jquery.daterangepicker.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.timeago.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/timeago/jquery.timeago.js')}"></script>
     <link rel="stylesheet" type="text/css" href="{vresource_url('vendor/jodit/jodit.fat.min.css')}">
     <script type="text/javascript" src="{vresource_url('vendor/jodit/jodit.fat.min.js')}"></script>
 	<script type='text/javascript' src="{vresource_url('layouts/v7/lib/anchorme_js/anchorme.min.js')}"></script>

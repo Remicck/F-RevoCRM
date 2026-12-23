@@ -21,8 +21,8 @@
 		<link type='text/css' rel='stylesheet' href='{vresource_url('vendor/font-awesome/css/font-awesome.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/select2/select2.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/select2-bootstrap/select2-bootstrap.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('libraries/bootstrap/js/eternicode-bootstrap-datepicker/css/datepicker3.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/jquery-ui-1.13.2.custom/jquery-ui.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/jquery-ui/jquery-ui.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/vt-icons/style.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/animate.css/animate.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.css')}'>
@@ -50,8 +50,8 @@
 		}
 		</style>
 		<script type="text/javascript">var __pageCreationTime = (new Date()).getTime();</script>
-		<script src="{vresource_url('layouts/v7/lib/jquery/jquery.min.js')}"></script>
-		<script src="{vresource_url('layouts/v7/lib/jquery/jquery-migrate-1.4.1.js')}"></script>
+		<script src="{vresource_url('vendor/jquery/jquery.min.js')}"></script>
+		<script src="{vresource_url('vendor/jquery-migrate/jquery-migrate.min.js')}"></script>
 		<script type="text/javascript">
 			var _META = { 'module': "{$MODULE|escape:'javascript'}", view: "{$VIEW|escape:'javascript'}", 'parent': "{$PARENT_MODULE|escape:'javascript'}", 'notifier':"{$NOTIFIER_URL|escape:'javascript'}", 'app':"{$SELECTED_MENU_CATEGORY|escape:'javascript'}" };
             {if $EXTENSION_MODULE}

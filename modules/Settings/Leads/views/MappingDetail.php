@@ -41,7 +41,7 @@ class Settings_Leads_MappingDetail_View extends Settings_Vtiger_Index_View {
 
 		$jsFileNames = array(
 			"modules.Settings.$moduleName.resources.LeadMapping",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
+			'~vendor/floatthead/jquery.floatThead.min.js',
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
 		);
 

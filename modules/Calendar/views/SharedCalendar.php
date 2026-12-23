@@ -27,7 +27,7 @@ class Calendar_SharedCalendar_View extends Calendar_Calendar_View {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
 			'modules.Calendar.resources.SharedCalendar',
-			'~/libraries/jquery/bootstrapswitch/js/bootstrap-switch.min.js',
+			'~vendor/bootstrap-switch/js/bootstrap-switch.min.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -38,7 +38,7 @@ class Calendar_SharedCalendar_View extends Calendar_Calendar_View {
 	public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(
-			'~/libraries/jquery/bootstrapswitch/css/bootstrap2/bootstrap-switch.min.css',
+			'~vendor/bootstrap-switch/css/bootstrap2/bootstrap-switch.min.css',
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
 		$headerCssInstances = array_merge($headerCssInstances, $cssInstances);

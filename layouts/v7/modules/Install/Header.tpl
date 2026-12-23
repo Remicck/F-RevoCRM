@@ -20,8 +20,8 @@
 			<link type='text/css' rel='stylesheet' href='layouts/v7/lib/todc/css/todc-bootstrap.min.css'/>
 			<link type='text/css' rel='stylesheet' href='vendor/font-awesome/css/font-awesome.min.css'/>
 			<link type='text/css' rel='stylesheet' href='layouts/v7/lib/jquery/select2/select2.css'/>
-			<link type='text/css' rel='stylesheet' href='libraries/bootstrap/js/eternicode-bootstrap-datepicker/css/datepicker3.css'/>
-			<link type='text/css' rel='stylesheet' href='layouts/v7/lib/jquery/jquery-ui-1.13.2.custom/jquery-ui.css'/>
+			<link type='text/css' rel='stylesheet' href='vendor/bootstrap-datepicker/css/bootstrap-datepicker3.min.css'/>
+			<link type='text/css' rel='stylesheet' href='vendor/jquery-ui/jquery-ui.min.css'/>
 			<link type='text/css' rel='stylesheet' href='layouts/v7/lib/vt-icons/style.css'/>
 
 			{if strpos($V7_THEME_PATH,".less")!== false}
@@ -41,7 +41,7 @@
 			}
 			</style>
 
-			<script src="{vresource_url('layouts/v7/lib/jquery/jquery.min.js')}"></script>
+			<script src="{vresource_url('vendor/jquery/jquery.min.js')}"></script>
 			<script type="text/javascript">
 				var _META = { 'module': "{$MODULE|escape:'javascript'}", view: "{$VIEW|escape:'javascript'}", 'parent': "{$PARENT_MODULE|escape:'javascript'}" };
 				{if $EXTENSION_MODULE}

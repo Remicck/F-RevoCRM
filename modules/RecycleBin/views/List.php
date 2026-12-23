@@ -257,7 +257,7 @@ class RecycleBin_List_View extends Vtiger_Index_View {
 			"modules.Vtiger.resources.JoditEditor",
 			"modules.Vtiger.resources.ListSidebar",
 			"~layouts/v7/lib/jquery/sadropdown.js",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
+			'~vendor/floatthead/jquery.floatThead.min.js',
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
 		);
 

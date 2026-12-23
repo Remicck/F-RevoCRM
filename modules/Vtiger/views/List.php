@@ -144,7 +144,7 @@ class Vtiger_List_View extends Vtiger_Index_View {
 			"modules.Vtiger.resources.MergeRecords",
 			"~layouts/v7/lib/jquery/Lightweight-jQuery-In-page-Filtering-Plugin-instaFilta/instafilta.min.js",
 			'modules.Vtiger.resources.Tag',
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
+			'~vendor/floatthead/jquery.floatThead.min.js',
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/resizableColumns/js/jquery.resizableColumns.js",
 			"~vendor/store/store.legacy.min.js",

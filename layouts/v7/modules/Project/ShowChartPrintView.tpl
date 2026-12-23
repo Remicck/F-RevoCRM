@@ -22,8 +22,8 @@
 			<link rel=stylesheet href="libraries/jquery/gantt/print.css" type="text/css" media="print">
 			<link rel="stylesheet" href="libraries/bootstrap/css/bootstrap.min.css" type="text/css">
 
-			<script src="layouts/v7/lib/jquery/jquery.min.js"></script>
-			<script src="libraries/jquery/jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
+			<script src="vendor/jquery/jquery.min.js"></script>
+			<script src="vendor/jquery-ui/jquery-ui.min.js"></script>
 
 			<script src="libraries/jquery/gantt/libs/jquery.livequery.min.js"></script>
 			<script src="libraries/jquery/gantt/libs/jquery.timers.js"></script>

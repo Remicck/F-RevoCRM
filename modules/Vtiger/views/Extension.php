@@ -89,7 +89,7 @@ class Vtiger_Extension_View extends Vtiger_List_View {
 		$jsFileNames = array(
 			'modules.Vtiger.resources.Extension',
 			'modules.Vtiger.resources.ExtensionCommon',
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
+			'~vendor/floatthead/jquery.floatThead.min.js',
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js"
 		);
 

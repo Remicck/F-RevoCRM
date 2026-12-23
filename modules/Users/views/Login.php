@@ -157,7 +157,7 @@ class Users_Login_View extends Vtiger_View_Controller {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 
 		$jsFileNames = array(
-							'~libraries/jquery/boxslider/jquery.bxslider.min.js',
+							'~vendor/bxslider/jquery.bxslider.min.js',
 							'modules.Vtiger.resources.List',
 							'modules.Vtiger.resources.Popup',
 							);

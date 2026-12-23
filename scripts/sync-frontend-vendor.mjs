@@ -31,9 +31,59 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'bootstrap-datepicker',
+    files: [
+      { from: 'bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js', to: 'bootstrap-datepicker/js/bootstrap-datepicker.min.js' },
+      { from: 'bootstrap-datepicker/dist/css/bootstrap-datepicker3.min.css', to: 'bootstrap-datepicker/css/bootstrap-datepicker3.min.css' },
+      { from: 'bootstrap-datepicker/js/locales', to: 'bootstrap-datepicker/js/locales' },
+    ],
+  },
+  {
+    name: 'bootstrap-daterangepicker',
+    files: [
+      { from: 'bootstrap-daterangepicker/daterangepicker.js', to: 'bootstrap-daterangepicker/daterangepicker.js' },
+      { from: 'bootstrap-daterangepicker/daterangepicker.css', to: 'bootstrap-daterangepicker/daterangepicker.css' },
+    ],
+  },
+  {
+    name: 'bootstrap-notify',
+    files: [
+      { from: 'bootstrap-notify/bootstrap-notify.min.js', to: 'bootstrap-notify/bootstrap-notify.min.js' },
+    ],
+  },
+  {
+    name: 'bootstrap-switch',
+    files: [
+      { from: 'bootstrap-switch/dist/js/bootstrap-switch.min.js', to: 'bootstrap-switch/js/bootstrap-switch.min.js' },
+      { from: 'bootstrap-switch/dist/css/bootstrap2/bootstrap-switch.min.css', to: 'bootstrap-switch/css/bootstrap2/bootstrap-switch.min.css' },
+      { from: 'bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.min.css', to: 'bootstrap-switch/css/bootstrap3/bootstrap-switch.min.css' },
+    ],
+  },
+  {
+    name: 'bxslider',
+    files: [
+      { from: 'bxslider/dist/jquery.bxslider.min.js', to: 'bxslider/jquery.bxslider.min.js' },
+      { from: 'bxslider/dist/jquery.bxslider.min.css', to: 'bxslider/jquery.bxslider.min.css' },
+      { from: 'bxslider/dist/images', to: 'bxslider/images' },
+    ],
+  },
+  {
     name: 'dompurify',
     files: [
       { from: 'dompurify/dist/purify.min.js', to: 'dompurify/purify.min.js' },
+    ],
+  },
+  {
+    name: 'dsmorse-gridster',
+    files: [
+      { from: 'dsmorse-gridster/dist/jquery.dsmorse-gridster.min.js', to: 'gridster/jquery.gridster.min.js' },
+      { from: 'dsmorse-gridster/dist/jquery.dsmorse-gridster.min.css', to: 'gridster/jquery.gridster.min.css' },
+    ],
+  },
+  {
+    name: 'floatthead',
+    files: [
+      { from: 'floatthead/dist/jquery.floatThead.min.js', to: 'floatthead/jquery.floatThead.min.js' },
     ],
   },
   {
@@ -48,6 +98,62 @@ const VENDOR_PACKAGES = [
     files: [
       { from: 'jodit/es2021/jodit.fat.min.js', to: 'jodit/jodit.fat.min.js' },
       { from: 'jodit/es2021/jodit.fat.min.css', to: 'jodit/jodit.fat.min.css' },
+    ],
+  },
+  {
+    name: 'jquery',
+    files: [
+      { from: 'jquery/dist/jquery.min.js', to: 'jquery/jquery.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-migrate',
+    files: [
+      { from: 'jquery-migrate/dist/jquery-migrate.min.js', to: 'jquery-migrate/jquery-migrate.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-slimscroll',
+    files: [
+      { from: 'jquery-slimscroll/jquery.slimscroll.min.js', to: 'jquery-slimscroll/jquery.slimscroll.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-sticky',
+    files: [
+      { from: 'jquery-sticky/jquery.sticky.js', to: 'jquery-sticky/jquery.sticky.js' },
+    ],
+  },
+  {
+    name: 'jquery-textcomplete',
+    files: [
+      { from: 'jquery-textcomplete/dist/jquery.textcomplete.min.js', to: 'jquery-textcomplete/jquery.textcomplete.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-ui-dist',
+    files: [
+      { from: 'jquery-ui-dist/jquery-ui.min.js', to: 'jquery-ui/jquery-ui.min.js' },
+      { from: 'jquery-ui-dist/jquery-ui.min.css', to: 'jquery-ui/jquery-ui.min.css' },
+      { from: 'jquery-ui-dist/images', to: 'jquery-ui/images' },
+    ],
+  },
+  {
+    name: 'jquery-validation',
+    files: [
+      { from: 'jquery-validation/dist/jquery.validate.min.js', to: 'jquery-validation/jquery.validate.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-visibility',
+    files: [
+      { from: 'jquery-visibility/jquery-visibility.min.js', to: 'jquery-visibility/jquery-visibility.min.js' },
+    ],
+  },
+  {
+    name: 'jstorage',
+    files: [
+      { from: 'jstorage/jstorage.min.js', to: 'jstorage/jstorage.min.js' },
     ],
   },
   {
@@ -85,9 +191,28 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'sticky-table-headers',
+    files: [
+      { from: 'sticky-table-headers/js/jquery.stickytableheaders.min.js', to: 'sticky-table-headers/jquery.stickytableheaders.min.js' },
+    ],
+  },
+  {
     name: 'store',
     files: [
       { from: 'store/dist/store.legacy.min.js', to: 'store/store.legacy.min.js' },
+    ],
+  },
+  {
+    name: 'timeago',
+    files: [
+      { from: 'timeago/jquery.timeago.js', to: 'timeago/jquery.timeago.js' },
+    ],
+  },
+  {
+    name: 'timepicker',
+    files: [
+      { from: 'timepicker/jquery.timepicker.min.js', to: 'timepicker/jquery.timepicker.min.js' },
+      { from: 'timepicker/jquery.timepicker.min.css', to: 'timepicker/jquery.timepicker.min.css' },
     ],
   },
   {
@@ -96,6 +221,13 @@ const VENDOR_PACKAGES = [
       { from: 'video.js/dist/video.min.js', to: 'video-js/video.min.js' },
       { from: 'video.js/dist/video-js.min.css', to: 'video-js/video-js.min.css' },
       { from: 'video.js/dist/font', to: 'video-js/font' },
+    ],
+  },
+  {
+    name: 'webui-popover',
+    files: [
+      { from: 'webui-popover/dist/jquery.webui-popover.min.js', to: 'webui-popover/jquery.webui-popover.min.js' },
+      { from: 'webui-popover/dist/jquery.webui-popover.min.css', to: 'webui-popover/jquery.webui-popover.min.css' },
     ],
   },
 ];

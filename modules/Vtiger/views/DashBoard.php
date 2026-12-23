@@ -124,7 +124,7 @@ class Vtiger_Dashboard_View extends Vtiger_Index_View {
 			'~/libraries/jquery/jqplot/plugins/jqplot.logAxisRenderer.min.js',
 			'~/libraries/jquery/VtJqplotInterface.js',
 			'~/libraries/jquery/vtchart.js',
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/gridster/jquery.gridster.min.js',
+			'~vendor/gridster/jquery.gridster.min.js',
 			'modules.Vtiger.resources.DashBoard',
 			'modules.'.$moduleName.'.resources.DashBoard',
 			'modules.Vtiger.resources.dashboards.Widget',
@@ -133,7 +133,7 @@ class Vtiger_Dashboard_View extends Vtiger_Index_View {
 			'~/layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/modules/Reports/resources/ChartDetail.js',
 			"modules.Emails.resources.MassEdit",
 			"modules.Vtiger.resources.JoditEditor",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/bootstrap-daterangepicker/daterangepicker.js",
+			'~vendor/bootstrap-daterangepicker/daterangepicker.js',
 		);
 
 		$jsScriptInstances = $this->checkAndConvertJsScripts($jsFileNames);
@@ -150,8 +150,8 @@ class Vtiger_Dashboard_View extends Vtiger_Index_View {
 		$parentHeaderCssScriptInstances = parent::getHeaderCss($request);
 
 		$headerCss = array(
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/gridster/jquery.gridster.min.css',
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/bootstrap-daterangepicker/daterangepicker.css',
+			'~vendor/gridster/jquery.gridster.min.css',
+			'~vendor/bootstrap-daterangepicker/daterangepicker.css',
 			'~libraries/jquery/jqplot/jquery.jqplot.min.css'
 		);
 		$cssScripts = $this->checkAndConvertCssStyles($headerCss);

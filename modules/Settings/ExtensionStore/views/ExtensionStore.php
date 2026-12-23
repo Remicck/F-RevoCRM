@@ -127,7 +127,7 @@ class Settings_ExtensionStore_ExtensionStore_View extends Settings_Vtiger_Index_
 
 		$jsFileNames = array(
 			"libraries.jquery.jqueryRating",
-			"libraries.jquery.boxslider.jqueryBxslider",
+			'~vendor/bxslider/jquery.bxslider.min.js',
 			"~modules/Settings/ExtensionStore/libraries/jasny-bootstrap.min.js",
 		);
 

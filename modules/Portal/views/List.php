@@ -135,7 +135,7 @@ class Portal_List_View extends Vtiger_Index_View {
 			'modules.Vtiger.resources.List',
 			"modules.$moduleName.resources.List",
 			"~layouts/v7/lib/jquery/sadropdown.js",
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/floatThead/jquery.floatThead.js",
+			'~vendor/floatthead/jquery.floatThead.min.js',
 			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/perfect-scrollbar/js/perfect-scrollbar.jquery.js",
 		);
 

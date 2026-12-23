@@ -65,7 +65,7 @@ class Products_Detail_View extends Vtiger_Detail_View {
 		$moduleName = $request->getModule();
 		$moduleDetailFile = 'modules.'.$moduleName.'.resources.Detail';
 		$jsFileNames = array(
-			'~libraries/jquery/boxslider/jquery.bxslider.min.js',
+			'~vendor/bxslider/jquery.bxslider.min.js',
 			'modules.PriceBooks.resources.Detail',
 		);
 		$jsFileNames[] = $moduleDetailFile;
@@ -83,7 +83,7 @@ class Products_Detail_View extends Vtiger_Detail_View {
 
 		$jsFileNames = array(
 			'~libraries/jquery/jquery.cycle.min.js',
-			'~libraries/jquery/boxslider/jquery.bxslider.min.js', 
+			'~vendor/bxslider/jquery.bxslider.min.js', 
 			'modules.PriceBooks.resources.Detail',
 			'modules.PriceBooks.resources.RelatedList',
 		);

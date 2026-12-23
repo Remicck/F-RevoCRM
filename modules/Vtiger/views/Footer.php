@@ -27,7 +27,7 @@ abstract class Vtiger_Footer_View extends Vtiger_Header_View {
        public function getHeaderCss(Vtiger_Request $request) {
 		$headerCssInstances = parent::getHeaderCss($request);
 		$cssFileNames = array(
-            '~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/timepicker/jquery.timepicker.css',
+            '~vendor/timepicker/jquery.timepicker.min.css',
             '~/libraries/jquery/lazyYT/lazyYT.min.css'
 		);
 		$cssInstances = $this->checkAndConvertCssStyles($cssFileNames);
