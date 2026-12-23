@@ -16,7 +16,6 @@ use PHPUnit\Framework\TestCase;
 $root = dirname(__DIR__, 4);
 
 require_once $root . '/includes/runtime/Controller.php';
-require_once $root . '/libraries/HTTP_Session2/HTTP/Session2.php';
 require_once $root . '/includes/http/Session.php';
 require_once $root . '/config.php';
 require_once $root . '/modules/Users/actions/Logout.php';

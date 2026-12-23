@@ -11,7 +11,7 @@
 class Mobile_UI_Logout extends Mobile_WS_Controller {
 	
 	function process(Mobile_API_Request $request) {
-		HTTP_Session2::destroy(HTTP_Session2::detectId());
+		Vtiger_Session::destroy(Vtiger_Session::detectId());
 		header('Location: index.php');
 		exit;
 	}

@@ -7,7 +7,7 @@
  * Portions created by vtiger are Copyright (C) vtiger.
  * All Rights Reserved.
  ************************************************************************************/
-include_once 'libraries/HTTP_Session/Session.php';
+include_once 'includes/http/Session.php';
 
 class Mobile_API_Session {
 
@@ -15,29 +15,29 @@ class Mobile_API_Session {
 	}
 
 	static function destroy($sessionid = false) {
-		HTTP_Session::destroy($sessionid);
+		Vtiger_Session::destroy($sessionid);
 	}
 
 	static function init($sessionid = false) {
 		if(empty($sessionid)) {
-			HTTP_Session::start(null, null);
-			$sessionid = HTTP_Session::id();
+			Vtiger_Session::start(null, null);
+			$sessionid = Vtiger_Session::id();
 		} else {
-			HTTP_Session::start(null, $sessionid);
+			Vtiger_Session::start(null, $sessionid);
 		}
 
-		if(HTTP_Session::isIdle() || HTTP_Session::isExpired()) {
+		if(Vtiger_Session::isIdle() || Vtiger_Session::isExpired()) {
 			return false;
 		}
 		return $sessionid;
 	}
 
 	static function get($key, $defvalue = '') {
-		return HTTP_Session::get($key, $defvalue);
+		return Vtiger_Session::get($key, $defvalue);
 	}
 
 	static function set($key, $value) {
-		HTTP_Session::set($key, $value);
+		Vtiger_Session::set($key, $value);
 	}
 
 }
