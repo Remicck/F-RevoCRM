@@ -54,6 +54,13 @@ jobs:
           path: vendor
           key: vendor-${{ hashFiles('composer.lock') }}
 
+      # ルートのフロントエンド vendor 用 node_modules をキャッシュ
+      - name: Cache root frontend vendor node_modules
+        uses: actions/cache@v5
+        with:
+          path: node_modules
+          key: root-node-${{ hashFiles('package-lock.json') }}
+
       # web-components の node_modules をキャッシュ
       - name: Cache web-components node_modules
         uses: actions/cache@v5

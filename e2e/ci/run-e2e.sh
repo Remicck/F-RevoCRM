@@ -130,6 +130,9 @@ $COMPOSE exec -T php git config --global --add safe.directory /var/www/html
 # CI では platform チェックを無視して lock どおり導入する(実挙動は E2E で担保)。
 $COMPOSE exec -T php composer install --no-interaction --no-progress --optimize-autoloader --ignore-platform-reqs
 
+echo "==> フロントエンド vendor ビルド"
+$COMPOSE exec -T php bash -lc 'npm ci --no-audit --no-fund && npm run build'
+
 echo "==> web-components ビルド"
 # package-lock.json は package.json と同期済みなので npm ci で lock どおりに入れる。
 # npm install だと解決結果が実行ごとに変わり、ローカルと CI で別の成果物になる

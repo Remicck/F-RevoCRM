@@ -155,13 +155,19 @@ cd /var/www/html/frevocrm
 composer install
 ```
 
-### 4. WebComponentsのビルド
+### 4. フロントエンドアセットのビルド
 
-F-RevoCRMの一部機能はWebComponentsを使用しています。以下のコマンドでビルドしてください。
+F-RevoCRMはフロントエンドライブラリおよびWebComponentsをnpm経由でビルドする必要があります。以下のコマンドを実行してください。
+
+```bash
+cd /var/www/html/frevocrm
+npm ci
+npm run build
+```
 
 ```bash
 cd /var/www/html/frevocrm/assets/react-web-components
-npm install
+npm ci
 npm run build
 ```
 

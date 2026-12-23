@@ -20,11 +20,15 @@ cd /var/www/html/
 composer install
 ```
 
-## WebComponentsのビルド
+## フロントエンドアセット・WebComponentsのビルド
 ```bash
 # Dockerコンテナ内で実行
+cd /var/www/html
+npm ci
+npm run build
+
 cd /var/www/html/assets/react-web-components
-npm install
+npm ci
 npm run build
 ```
 
