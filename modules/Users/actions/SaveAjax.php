@@ -132,8 +132,7 @@ class Users_SaveAjax_Action extends Vtiger_SaveAjax_Action {
 			}
 			if($fieldName == 'signature'){
 				$requestData = $request->getAll();
-				$instyle = new InStyle();
-				$signature = $instyle->convertStylesToInlineCss($requestData['signature']);
+				$signature = Emails_Mailer_Model::convertCssToInline($requestData['signature']);
 				//#4823970 - Added to remove any action tags like <form>, <input>, <button>..
 				$fieldValue = vtlib_purify($signature);
 				// Purify malicious html event attributes

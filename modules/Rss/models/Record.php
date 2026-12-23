@@ -213,7 +213,9 @@ class Rss_Record_Model extends Vtiger_Record_Model {
      * @return <string> html contents of url
      */
     public function getHtmlFromUrl($url) {
-        $html = file_get_html($url);
-        return $html->innertext;
+        require_once 'vtlib/Vtiger/Net/Client.php';
+        $client = new Vtiger_Net_Client($url);
+        $html = $client->doGet();
+        return is_string($html) ? $html : '';
     }
 }

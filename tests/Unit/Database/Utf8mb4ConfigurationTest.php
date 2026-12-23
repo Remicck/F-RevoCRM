@@ -71,14 +71,12 @@ final class Utf8mb4ConfigurationTest extends TestCase
      *   setup/migration/FRMigration…  マイグレーションの実行記録を持つ台帳テーブル
      *   setup/migration/scripts       変換マイグレーションより前に実行される既存の移行処理
      *                                 （変換マイグレーション自身は test_5 / Integration 側で見る）
-     *   include/simplehtmldom         外部ライブラリ
      */
     private const SCAN_EXCLUDES = [
         'modules/Migration/schema',
         'setup/scripts',
         'setup/migration/FRMigrationClass.php',
         'setup/migration/scripts',
-        'include/simplehtmldom',
         'e2e/node_modules',
     ];
 

@@ -8,8 +8,6 @@
  * All Rights Reserved.
  *************************************************************************************/
 include_once 'vtlib/Vtiger/Mailer.php';
-include_once 'include/simplehtmldom/simple_html_dom.php';
-include_once 'libraries/InStyle/InStyle.php';
 include_once 'include/database/PearDatabase.php';
 
 class Emails_Mailer_Model extends Vtiger_Mailer {
@@ -49,10 +47,16 @@ class Emails_Mailer_Model extends Vtiger_Mailer {
 	}
 
 	public static function convertCssToInline($content) {
-		if (preg_match('/<style[^>]+>(?<css>[^<]+)<\/style>/s', $content)) {
-			$instyle = new InStyle();
-			$convertedContent = $instyle->convert($content);
-			if ($convertedContent) {
+		if (!is_string($content) || $content === '') {
+			return (string)$content;
+		}
+		if (preg_match('/<style[^>]*>.*?<\/style>/is', $content)) {
+			$inliner = new \TijsVerkoyen\CssToInlineStyles\CssToInlineStyles();
+			$convertedContent = $inliner->convert($content);
+			if ($convertedContent !== '') {
+				if (stripos($content, '<html') === false && preg_match('/<body[^>]*>(.*)<\/body>/is', $convertedContent, $matches)) {
+					return $matches[1];
+				}
 				return $convertedContent;
 			}
 		}
