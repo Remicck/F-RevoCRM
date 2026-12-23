@@ -7934,6 +7934,31 @@ body .fc {
 .bootbox h5.modal-title {
   font-size: 18px;
 }
+/*
+ * select2 4.x: 3.x 向けの指定（.select2-choice）と Bootstrap テーマが重なる分を打ち消す
+ */
+.select2-container--bootstrap .select2-selection--single.select2-choice {
+  position: relative;
+  padding: 3px 28px 3px 8px;
+}
+.select2-container--bootstrap .select2-selection--single.select2-choice > .select2-selection__rendered {
+  margin: 0;
+  padding: 0;
+  line-height: 20px;
+}
+.select2-container--bootstrap .select2-selection--single .select2-selection__arrow {
+  width: 20px;
+  right: 4px;
+}
+.select2-container--bootstrap .select2-selection--single .select2-selection__arrow b {
+  left: 50%;
+  margin-left: -4px;
+}
+/* 未選択の複数選択は、入力例が切れないように入力欄を全幅にする */
+.select2-container--bootstrap .select2-selection--multiple .select2-search--inline:only-child,
+.select2-container--bootstrap .select2-selection--multiple .select2-search--inline:only-child .select2-search__field {
+  width: 100% !important;
+}
 .modules-menu ul li.active a {
   border-left: 3px solid #3CB878;
   opacity: 1;

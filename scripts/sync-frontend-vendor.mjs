@@ -271,18 +271,15 @@ const VENDOR_PACKAGES = [
   {
     name: 'select2',
     files: [
-      { from: 'select2/select2.js', to: 'select2/select2.js' },
-      { from: 'select2/select2.css', to: 'select2/select2.css' },
-      { from: 'select2/select2.png', to: 'select2/select2.png' },
-      { from: 'select2/select2x2.png', to: 'select2/select2x2.png' },
-      { from: 'select2/select2-spinner.gif', to: 'select2/select2-spinner.gif' },
-      { dir: 'select2', match: /^select2_locale_.*\.js$/, toDir: 'select2' },
+      { from: 'select2/dist/js/select2.full.min.js', to: 'select2/select2.js' },
+      { from: 'select2/dist/css/select2.min.css', to: 'select2/select2.css' },
+      { dir: 'select2/dist/js/i18n', match: /\.js$/, toDir: 'select2/i18n' },
     ],
   },
   {
-    name: 'select2-bootstrap-css',
+    name: 'select2-bootstrap-theme',
     files: [
-      { from: 'select2-bootstrap-css/select2-bootstrap.css', to: 'select2-bootstrap/select2-bootstrap.css' },
+      { from: 'select2-bootstrap-theme/dist/select2-bootstrap.min.css', to: 'select2-bootstrap/select2-bootstrap.css' },
     ],
   },
   {

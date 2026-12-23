@@ -289,7 +289,7 @@ var app = {
 					 .on("open", function(e) {
 						 var element = jQuery(e.currentTarget);
 						 var instance = element.data('select2');
-						 instance.dropdown.css('z-index',1000002);
+						 instance.$dropdown.css('z-index',1000002);
 					 });
 		if(typeof params.maximumSelectionSize != "undefined") {
 			app.registerChangeEventForMultiSelect(selectElement,params);

@@ -72,11 +72,11 @@ var vtUtils = {
 					 .on("open", function(e) {
 						 var element = jQuery(e.currentTarget);
 						 var instance = element.data('select2');
-						 instance.dropdown.css('z-index',1000002);
+						 instance.$dropdown.css('z-index',1000002);
 					 }).on("select2-open", function(e) {
 						 var element = jQuery(e.currentTarget);
 						 var instance = element.data('select2');
-						 instance.dropdown.css('z-index',1000002);
+						 instance.$dropdown.css('z-index',1000002);
 					 }).on("select2-selecting", function(e) {
 						 var currentVal = jQuery(this).val() || [];
 						 if (Array.isArray(currentVal) && currentVal.indexOf(e.val) >= 0) {

@@ -288,7 +288,8 @@ jQuery.Class("Emails_MassEdit_Js",{},{
                             return m;
  			}
 
-		}).on("change", function (selectedData) {
+		}).on("select2:select select2:unselect", function (e) {
+			var selectedData = (e.type === 'select2:select') ? {added: e.params.data} : {removed: e.params.data};
 			var addedElement = selectedData.added;
 			if (typeof addedElement != 'undefined') {
 				var emailField = container.find('#emailField');
