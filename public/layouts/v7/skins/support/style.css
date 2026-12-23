@@ -7935,29 +7935,108 @@ body .fc {
   font-size: 18px;
 }
 /*
- * select2 4.x: 3.x 向けの指定（.select2-choice）と Bootstrap テーマが重なる分を打ち消す
+ * select2 4.x を 3.x のときと同じ見た目にする
  */
-.select2-container--bootstrap .select2-selection--single.select2-choice {
-  position: relative;
-  padding: 3px 28px 3px 8px;
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 1px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  color: #555;
+  text-shadow: none;
 }
-.select2-container--bootstrap .select2-selection--single.select2-choice > .select2-selection__rendered {
-  margin: 0;
+.select2-container--default .select2-selection--single {
+  position: relative;
+  height: 30px;
   padding: 0;
+  border-radius: 0 2px 2px 0;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  display: block;
+  margin: 0;
+  padding: 4px 24px 4px 8px;
+  color: #555;
   line-height: 20px;
 }
-.select2-container--bootstrap .select2-selection--single .select2-selection__arrow {
-  width: 20px;
-  right: 4px;
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 100%;
+  top: 0;
+  right: 2px;
 }
-.select2-container--bootstrap .select2-selection--single .select2-selection__arrow b {
-  left: 50%;
-  margin-left: -4px;
+.select2-container--default.select2-container--open .select2-selection,
+.select2-container--default.select2-container--focus .select2-selection {
+  border-color: #66afe9;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(102, 175, 233, 0.6);
 }
-/* 未選択の複数選択は、入力例が切れないように入力欄を全幅にする */
-.select2-container--bootstrap .select2-selection--multiple .select2-search--inline:only-child,
-.select2-container--bootstrap .select2-selection--multiple .select2-search--inline:only-child .select2-search__field {
-  width: 100% !important;
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  display: block;
+  margin: 0;
+}
+/* 選択済みの項目と入力欄を同じ行に折り返して並べる */
+.select2-container--default .select2-selection--multiple {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 31px;
+  padding: 0 5px 0 0;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  display: contents;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  /* flex の中では効かないが、jQuery UI の並べ替えが横並びと判定するために必要 */
+  float: left;
+  margin: 4px 0 3px 5px;
+  padding: 3px 5px 3px 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #555;
+  font-size: 12px;
+  line-height: 13px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__display {
+  padding: 0;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  border: 0;
+  color: #999;
+  line-height: 19px;
+}
+.select2-container--default .select2-selection--multiple .select2-search--inline {
+  flex: 1 0 40px;
+}
+.select2-container--default .select2-selection--multiple .select2-search--inline .select2-search__field {
+  max-width: 100%;
+  height: 20px;
+  margin: 5px 0 0;
+  padding: 0 8px;
+  line-height: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.select2-container--default .select2-dropdown {
+  border-color: #66afe9;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.15);
+  color: #000;
+  font-size: 12px;
+  z-index: 1000002;
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  height: 27px;
+  padding: 4px 20px 4px 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+}
+.select2-container--default .select2-results__option {
+  padding: 3px 7px 4px;
+  line-height: 17px;
+}
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+  background: #337ab7;
+  color: #fff;
 }
 .modules-menu ul li.active a {
   border-left: 3px solid #6297C3;

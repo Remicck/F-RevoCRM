@@ -277,12 +277,6 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
-    name: 'select2-bootstrap-theme',
-    files: [
-      { from: 'select2-bootstrap-theme/dist/select2-bootstrap.min.css', to: 'select2-bootstrap/select2-bootstrap.css' },
-    ],
-  },
-  {
     name: 'sticky-table-headers',
     files: [
       { from: 'sticky-table-headers/js/jquery.stickytableheaders.min.js', to: 'sticky-table-headers/jquery.stickytableheaders.min.js' },

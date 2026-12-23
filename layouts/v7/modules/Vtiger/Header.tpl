@@ -20,7 +20,6 @@
 		<link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/todc/css/todc-bootstrap.min.css')}'>
 		<link type='text/css' rel='stylesheet' href='{vresource_url('vendor/font-awesome/css/font-awesome.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/select2/select2.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/select2-bootstrap/select2-bootstrap.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/bootstrap-datepicker/css/bootstrap-datepicker3.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/jquery-ui/jquery-ui.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/vt-icons/style.css')}'>

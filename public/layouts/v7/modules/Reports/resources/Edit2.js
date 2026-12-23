@@ -226,7 +226,7 @@ Reports_Edit_Js("Reports_Edit2_Js",{},{
 		//The sorting is only available when Select2 is attached to a hidden input field.
 		var chozenChoiceElement = select2Element.find('ul.select2-choices');
 		chozenChoiceElement.sortable({
-                containment: chozenChoiceElement,
+                containment: chozenChoiceElement.parent(),
                 start: function() {},
                 update: function() {}
             });

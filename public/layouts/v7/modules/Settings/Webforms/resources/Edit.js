@@ -417,7 +417,7 @@ Settings_Vtiger_Edit_Js('Settings_Webforms_Edit_Js', {}, {
 		//The sorting is only available when Select2 is attached to a hidden input field.
 		var select2ChoiceElement = select2Element.find('ul.select2-choices');
 		select2ChoiceElement.sortable({
-			'containment': select2ChoiceElement,
+			'containment': select2ChoiceElement.parent(),
 			start: function() {  },
 			update: function() { 
 

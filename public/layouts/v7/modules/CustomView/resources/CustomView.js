@@ -58,7 +58,8 @@ jQuery.Class("Vtiger_CustomView_Js",{
 		//The sorting is only available when Select2 is attached to a hidden input field.
 		var chozenChoiceElement = select2Element.find('ul.select2-choices');
 		chozenChoiceElement.sortable({
-				'containment': chozenChoiceElement,
+				// 一覧の ul はレイアウト上の箱を持たないので、外側の要素を移動範囲にする
+				'containment': chozenChoiceElement.parent(),
 				start: function() { },
 				update: function() {}
 			});

@@ -366,7 +366,7 @@ jQuery.Class("Emails_MassEdit_Js",{},{
 		});
 
 		container.find('#emailField').select2("container").find("ul.select2-choices").sortable({
-			containment: 'parent',
+			containment: container.find('#emailField').select2("container").find('.select2-selection'),
 			start: function(){
 				container.find('#emailField').select2("onSortStart");
 			},
