@@ -38,7 +38,8 @@ class PDF_helper {
 			}
 
 
-			$tcpdf = new TCPDF();
+			require_once('vtlib/Vtiger/PDF/TCPDF.php');
+			$tcpdf = new Vtiger_PDF_TCPDF();
 			$tcpdf->setPrintHeader(false);
 			$tcpdf->AddPage();
 			$tcpdf->SetFont('ume-tgo4','B');

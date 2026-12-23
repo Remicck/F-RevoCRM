@@ -18,6 +18,30 @@ class Vtiger_PDF_TCPDF extends TCPDF {
 		$this->setFontFamily('ume-tgo4');
 	}
 
+	/**
+	 * assets/fonts/tcpdf/ に配置されたカスタムフォントを自動解決する。
+	 * Composer 管理の vendor/tecnickcom/tcpdf/fonts/ と併用するための拡張。
+	 */
+	public function AddFont($family, $style = '', $fontfile = '', $subset = 'default') {
+		if ($fontfile === '' && is_string($family) && $family !== '') {
+			$normalizedFamily = strtolower(str_replace(' ', '', $family));
+			$customDir = dirname(__DIR__, 3) . '/assets/fonts/tcpdf/';
+			$styleSuffix = strtolower(preg_replace('/[^bi]/i', '', (string)$style));
+			$candidates = array();
+			if ($styleSuffix !== '') {
+				$candidates[] = $customDir . $normalizedFamily . $styleSuffix . '.php';
+			}
+			$candidates[] = $customDir . $normalizedFamily . '.php';
+			foreach ($candidates as $candidate) {
+				if (is_file($candidate)) {
+					$fontfile = $candidate;
+					break;
+				}
+			}
+		}
+		return parent::AddFont($family, $style, $fontfile, $subset);
+	}
+
 	function getFontSize() {
 		return $this->FontSizePt;
 	}
