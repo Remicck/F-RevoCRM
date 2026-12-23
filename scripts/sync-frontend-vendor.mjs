@@ -56,6 +56,12 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'bootstrap',
+    files: [
+      { from: 'bootstrap/dist/js/bootstrap.min.js', to: 'bootstrap/js/bootstrap.min.js' },
+    ],
+  },
+  {
     name: 'bootstrap-datepicker',
     files: [
       { from: 'bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js', to: 'bootstrap-datepicker/js/bootstrap-datepicker.min.js' },
@@ -119,6 +125,13 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'fullcalendar',
+    files: [
+      { from: 'fullcalendar/dist/fullcalendar.min.js', to: 'fullcalendar/fullcalendar.min.js' },
+      { from: 'fullcalendar/dist/fullcalendar.min.css', to: 'fullcalendar/fullcalendar.min.css' },
+    ],
+  },
+  {
     name: 'jodit',
     files: [
       { from: 'jodit/es2021/jodit.fat.min.js', to: 'jodit/jodit.fat.min.js' },
@@ -132,9 +145,22 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'jquery-date-range-picker',
+    files: [
+      { from: 'jquery-date-range-picker/dist/jquery.daterangepicker.min.js', to: 'jquery-date-range-picker/jquery.daterangepicker.min.js' },
+      { from: 'jquery-date-range-picker/dist/daterangepicker.min.css', to: 'jquery-date-range-picker/daterangepicker.min.css' },
+    ],
+  },
+  {
     name: 'jquery-migrate',
     files: [
       { from: 'jquery-migrate/dist/jquery-migrate.min.js', to: 'jquery-migrate/jquery-migrate.min.js' },
+    ],
+  },
+  {
+    name: 'jquery-mousewheel',
+    files: [
+      { from: 'jquery-mousewheel/jquery.mousewheel.min.js', to: 'jquery-mousewheel/jquery.mousewheel.min.js' },
     ],
   },
   {
@@ -198,9 +224,23 @@ const VENDOR_PACKAGES = [
     ],
   },
   {
+    name: 'malihu-custom-scrollbar-plugin',
+    files: [
+      { from: 'malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.js', to: 'malihu-custom-scrollbar/jquery.mCustomScrollbar.js' },
+      { from: 'malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css', to: 'malihu-custom-scrollbar/jquery.mCustomScrollbar.css' },
+      { from: 'malihu-custom-scrollbar-plugin/mCSB_buttons.png', to: 'malihu-custom-scrollbar/mCSB_buttons.png' },
+    ],
+  },
+  {
     name: 'moment',
     files: [
       { from: 'moment/min/moment.min.js', to: 'moment/moment.min.js' },
+    ],
+  },
+  {
+    name: 'popper.js',
+    files: [
+      { from: 'popper.js/dist/umd/popper.min.js', to: 'popper.js/popper.min.js' },
     ],
   },
   {

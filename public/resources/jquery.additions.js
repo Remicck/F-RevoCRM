@@ -47,3 +47,15 @@
 		return (obj.textContent || obj.innerText || jQuery(obj).text() || '').toLowerCase().indexOf(meta[3].toLowerCase()) >= 0;
 	}
 })(jQuery);
+
+/* passive event listener fix: malihu-custom-scrollbar 等の touchmove における cancelable=false 警告を解消する */
+;(function($) {
+	if ($.event && $.event.special) {
+		$.event.special.touchmove = {
+			setup: function(data, ns, eventHandle) {
+				this.addEventListener('touchmove', eventHandle, { passive: false });
+				return true;
+			}
+		};
+	}
+})(jQuery);

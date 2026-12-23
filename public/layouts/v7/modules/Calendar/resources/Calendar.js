@@ -2649,6 +2649,7 @@ Vtiger.Class("Calendar_Calendar_Js", {
 			firstDay: thisInstance.daysOfWeek[thisInstance.getUserPrefered('start_day')],
 			scrollTime: thisInstance.getUserPrefered('start_hour'),
 			editable: true,
+			selectable: true,
 			eventLimit: false,
 			defaultDate:defaultDate,
 			defaultView: ($(window).width() > 1020 ? userDefaultActivityView : 'agendaDay'),

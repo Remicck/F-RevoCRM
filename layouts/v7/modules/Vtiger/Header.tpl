@@ -25,9 +25,9 @@
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/jquery-ui/jquery-ui.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/vt-icons/style.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/animate.css/animate.min.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.css')}'>
-        <link type='text/css' rel='stylesheet' href='{vresource_url('layouts/v7/lib/jquery/daterangepicker/daterangepicker.css')}'>
+        <link type='text/css' rel='stylesheet' href='{vresource_url('vendor/jquery-date-range-picker/daterangepicker.min.css')}'>
         <link type='text/css' rel='stylesheet' href='{vresource_url('resources/styles.css')}'>
         
         <input type="hidden" id="inventoryModules" value={ZEND_JSON::encode($INVENTORY_MODULES)}>

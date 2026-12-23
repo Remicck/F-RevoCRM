@@ -32,7 +32,7 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 	public function getHeaderScripts(Vtiger_Request $request) {
 		$headerScriptInstances = parent::getHeaderScripts($request);
 		$jsFileNames = array(
-			"~layouts/".Vtiger_Viewer::getDefaultLayoutName()."/lib/jquery/fullcalendar/fullcalendar.js",
+			'~vendor/fullcalendar/fullcalendar.min.js',
 			'~vendor/webui-popover/jquery.webui-popover.min.js',
 			"modules.Calendar.resources.CalendarView",
 			"~/libraries/jquery/colorpicker/js/colorpicker.js"
@@ -47,8 +47,8 @@ class Calendar_Calendar_View extends Vtiger_Index_View {
 		$headerCssInstances = parent::getHeaderCss($request);
 
 		$cssFileNames = array(
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/fullcalendar/fullcalendar.css',
-			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/lib/jquery/fullcalendar/fullcalendar-bootstrap.css',
+			'~vendor/fullcalendar/fullcalendar.min.css',
+			'~layouts/'.Vtiger_Viewer::getDefaultLayoutName().'/modules/Calendar/resources/fullcalendar-bootstrap.css',
 			'~vendor/webui-popover/jquery.webui-popover.min.css',
 			'~/libraries/jquery/colorpicker/css/colorpicker.css'
 		);

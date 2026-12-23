@@ -15,8 +15,8 @@
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/select2/select2_locale_'|cat:$SELECT2_LOCALE|cat:'.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.class.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-ui/jquery-ui.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/todc/js/popper.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/todc/js/bootstrap.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/popper.js/popper.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/bootstrap/js/bootstrap.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jstorage/jstorage.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-validation/jquery.validate.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-slimscroll/jquery.slimscroll.min.js')}"></script>
@@ -27,13 +27,14 @@
     <script type="text/javascript" src="{vresource_url('vendor/bootstrap-notify/bootstrap-notify.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/websockets/reconnecting-websocket.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery-play-sound/jquery.playSound.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mousewheel.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/malihu-custom-scrollbar/jquery.mCustomScrollbar.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-mousewheel/jquery.mousewheel.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/malihu-custom-scrollbar/jquery.mCustomScrollbar.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-textcomplete/jquery.textcomplete.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/jquery.qtip.custom/jquery.qtip.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/jquery-visibility/jquery-visibility.min.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/moment/moment.min.js')}"></script>
-    <script type="text/javascript" src="{vresource_url('layouts/v7/lib/jquery/daterangepicker/jquery.daterangepicker.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('vendor/jquery-date-range-picker/jquery.daterangepicker.min.js')}"></script>
+    <script type="text/javascript" src="{vresource_url('resources/daterangepicker-locale-ja.js')}"></script>
     <script type="text/javascript" src="{vresource_url('vendor/timeago/jquery.timeago.js')}"></script>
     <link rel="stylesheet" type="text/css" href="{vresource_url('vendor/jodit/jodit.fat.min.css')}">
     <script type="text/javascript" src="{vresource_url('vendor/jodit/jodit.fat.min.js')}"></script>
