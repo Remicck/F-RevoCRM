@@ -14,7 +14,7 @@
  ********************************************************************************/
 
 require_once 'include/logging.php';
-require_once 'libraries/adodb_vtigerfix/adodb.inc.php';
+require_once 'vendor/adodb/adodb-php/adodb.inc.php';
 
 $log = Logger::getLogger('VT');
 $logsqltm = Logger::getLogger('SQLTIME');
@@ -935,8 +935,8 @@ class PearDatabase{
 		$this->checkConnection();
 		$db = $this->database;
 
-		require_once 'libraries/adodb_vtigerfix/adodb-xmlschema.inc.php';
-		$schema = new adoSchema( $db );
+		require_once 'include/database/VtigerAdoSchema.php';
+		$schema = new VtigerAdoSchema( $db );
 		
 		//Debug Adodb XML Schema
 		$schema->XMLS_DEBUG = TRUE;

@@ -50,3 +50,5 @@ parameters:
         - modules/Reports/ReportRun.php
         - modules/Calendar/iCal/SabreICalAdapter.php
         - include/events/VTEventCondition.php
+        - vendor/adodb/adodb-php/adodb-xmlschema.inc.php
+        - include/database/VtigerAdoSchema.php
