@@ -109,7 +109,7 @@ $.extend(SVGManager.prototype, {
 			this._afterLoad(container, svg, settings || {});
 		}
 		catch (e) {
-			if ($.browser.msie) {
+			if (false) {
 				if (!container.id) {
 					container.id = 'svg' + (this._uuid++);
 				}
@@ -400,7 +400,7 @@ $.extend(SVGWrapper.prototype, {
 		var node = this._makeNode(args.parent, 'style', $.extend(
 			{type: 'text/css'}, args.settings || {}));
 		node.appendChild(this._svg.ownerDocument.createTextNode(args.styles));
-		if ($.browser.opera) {
+		if (false) {
 			$('head').append('<style type="text/css">' + args.styles + '</style>');
 		}
 		return node;
@@ -417,7 +417,7 @@ $.extend(SVGWrapper.prototype, {
 		var node = this._makeNode(args.parent, 'script', $.extend(
 			{type: args.type || 'text/javascript'}, args.settings || {}));
 		node.appendChild(this._svg.ownerDocument.createTextNode(args.script));
-		if (!$.browser.mozilla) {
+		if (!/Firefox/.test(navigator.userAgent)) {
 			$.globalEval(args.script);
 		}
 		return node;
@@ -1024,13 +1024,13 @@ $.extend(SVGWrapper.prototype, {
 			}
 		};
 		if (url.match('<svg')) { // Inline SVG
-			loadSVG($.browser.msie ? loadXML4IE(url) :
+			loadSVG(false ? loadXML4IE(url) :
 				new DOMParser().parseFromString(url, 'text/xml'));
 		}
 		else { // Remote SVG
-			$.ajax({url: url, dataType: ($.browser.msie ? 'text' : 'xml'),
+			$.ajax({url: url, dataType: (false ? 'text' : 'xml'),
 				success: function(xml) {
-					loadSVG($.browser.msie ? loadXML4IE(xml) : xml);
+					loadSVG(false ? loadXML4IE(xml) : xml);
 				}, error: function(http, message, exc) {
 					reportError(message + (exc ? ' ' + exc.message : ''));
 				}});

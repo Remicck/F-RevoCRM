@@ -62,8 +62,8 @@ function nearBestPosition(whereId, theObjId, centerOnEl) {
 
     var left = trueX;
     var top = trueY;
-    var barHeight = ($.browser.msie) ? 45 : 35;
-    var barWidth = ($.browser.msie) ? 20 : 0;
+    var barHeight = (false) ? 45 : 35;
+    var barWidth = (false) ? 20 : 0;
 
     if (trueX && trueY) {
       target.css("left", left);
@@ -636,7 +636,7 @@ function daysFromString(string,considerWorkingdays) {
 /* Object Functions */
 
 function stopBubble(e) {
-  if ($.browser.msie && event){
+  if (false && event){
     event.cancelBubble = true;
     event.returnValue = false;
 
@@ -700,7 +700,7 @@ jQuery.fn.createErrorAlert = function(errorCode, message) {
   this.each(function() {
     var el = $(this);
     el.attr("invalid", "true").addClass("formElementsError");
-    if ($("#" + el.attr("id") + "error").size() <= 0) {
+    if ($("#" + el.attr("id") + "error").length <= 0) {
       var errMess = (errorCode?errorCode:"") + ": " + (message?message:"");
       var err = "<img width='17' heigh='17' id=\"" + el.attr("id") + "error\" error='1'";
       err += " onclick=\"alert($(this).attr('title'))\" border='0' align='absmiddle'>";
