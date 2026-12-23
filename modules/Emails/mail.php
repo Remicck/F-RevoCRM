@@ -9,8 +9,7 @@
  *
  ********************************************************************************/
 
-require_once('modules/Emails/class.smtp.php');
-require_once("modules/Emails/class.phpmailer.php");
+require_once 'vendor/autoload.php';
 require_once 'include/utils/CommonUtils.php';
 require_once 'include/utils/VTCacheUtils.php';
 
@@ -71,7 +70,9 @@ function send_mail($module,$to_email,$from_name,$from_email,$subject,$contents,$
 			$contents = addSignature($contents,$from_name,$from_email);
 		}
 	}
-	$mail = new PHPMailer();
+	global $default_charset;
+	$mail = new \PHPMailer\PHPMailer\PHPMailer();
+	$mail->CharSet = !empty($default_charset) ? $default_charset : 'UTF-8';
 
 	setMailerProperties($mail,$subject,$contents,$from_email,$from_name,trim($to_email,","),$attachment,$emailid,$module,$logo);
 	setCCAddress($mail,'cc',$cc);

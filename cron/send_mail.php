@@ -22,14 +22,15 @@
 //file modified by richie
 
 
-require("class.smtp.php");
-require("class.phpmailer.php");
+require_once dirname(__DIR__) . '/vendor/autoload.php';
 require_once 'include/utils/CommonUtils.php';
 
 function sendmail($to,$from,$subject,$contents,$mail_server,$mail_server_username,$mail_server_password,$filename,$smtp_auth='')
 {
-  $mail = new PHPMailer();
-  $mail->Subject = $subject;
+	global $default_charset;
+	$mail = new \PHPMailer\PHPMailer\PHPMailer();
+	$mail->CharSet = !empty($default_charset) ? $default_charset : 'UTF-8';
+	$mail->Subject = $subject;
 	$mail->Body    = $contents;//"This is the HTML message body <b>in bold!</b>";
 
 	$initialfrom = $from;

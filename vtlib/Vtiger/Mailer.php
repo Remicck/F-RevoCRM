@@ -7,8 +7,7 @@
  * Portions created by vtiger are Copyright (C) vtiger.
  * All Rights Reserved.
  ************************************************************************************/
-require_once('modules/Emails/class.smtp.php');
-require_once('modules/Emails/class.phpmailer.php');
+require_once('vendor/autoload.php');
 include_once('include/utils/CommonUtils.php');
 include_once('config.inc.php');
 include_once('include/database/PearDatabase.php');
@@ -19,18 +18,21 @@ include_once('vtlib/Vtiger/Event.php');
  * Provides API to work with PHPMailer & Email Templates
  * @package vtlib
  */
-class Vtiger_Mailer extends PHPMailer {
+class Vtiger_Mailer extends \PHPMailer\PHPMailer\PHPMailer {
 
 	var $_serverConfigured = false;
+
+	/** @var string */
+	public $Signature = '';
 
 	/**
 	 * Constructor
 	 */
 	function __construct($exceptions=null) {
 		global $default_charset;
-		parent::__construct();
+		parent::__construct($exceptions);
 		$this->initialize();
-		$this->CharSet = $default_charset;
+		$this->CharSet = !empty($default_charset) ? $default_charset : 'UTF-8';
 	}
 
 	/**
