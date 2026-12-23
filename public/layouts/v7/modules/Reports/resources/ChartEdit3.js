@@ -34,7 +34,7 @@ Reports_Edit3_Js("Reports_ChartEdit3_Js",{
 		groupByField.select2().val(groupByFieldValue).trigger('change.select2');
 
 		if(selectedChartType == 'pieChart') {
-			if(!dataFieldsValue){
+			if(!dataFieldsValue || !dataFieldsValue.length){
 				dataFieldsValue = dataFields.find('option:first').val();
 			}
 			dataFields.attr('multiple', false).select2().val(dataFieldsValue[0]).trigger('change.select2');
@@ -90,7 +90,7 @@ Reports_Edit3_Js("Reports_ChartEdit3_Js",{
 				var dataFieldsValue = dataFields.val();
 				var dataFieldsHTML = jQuery('#datafields_element').clone().html();
 				dataFields.html(dataFieldsHTML);
-				if(!dataFieldsValue){
+				if(!dataFieldsValue || !dataFieldsValue.length){
 					dataFieldsValue = dataFields.find('option:first').val();
 				}
 				dataFields.attr('multiple', false).select2().val(dataFieldsValue).trigger('change.select2');
