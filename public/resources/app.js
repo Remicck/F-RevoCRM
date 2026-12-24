@@ -644,7 +644,7 @@ var app = {
 		}else{
 			var element = jQuery('.dateField', parentElement);
 		}
-		element.datepicker({'autoclose':true}).on('changeDate', function(ev){
+		element.datepicker({'autoclose':true, 'forceParse':false, 'orientation':'bottom'}).on('changeDate', function(ev){
 			var currentElement = jQuery(ev.currentTarget);
 			var dateFormat = currentElement.data('dateFormat');
 			var finalFormat = app.getDateInVtigerFormat(dateFormat,ev.date);

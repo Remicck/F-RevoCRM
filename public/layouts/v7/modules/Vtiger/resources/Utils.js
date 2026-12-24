@@ -190,6 +190,11 @@ var vtUtils = {
                         todayHighlight: true,
 						clearBtn : true,
 						language : lang[0],
+						// bootstrap-datepicker 1.10 は閉じるときに内部の日付を入力欄へ書き戻すため、
+						// キー操作を伴わずに入った値が消えたり古い日付に戻ったりする。入力値はそのまま残し、検証に任せる
+						forceParse : false,
+						// 1.10 の自動配置は入力欄の上に出るため、従来どおり下に出す
+						orientation : 'bottom',
                     };
 					jQuery.extend(defaultPickerParams, params);
 					element.datepicker(defaultPickerParams);
