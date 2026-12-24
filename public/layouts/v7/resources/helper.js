@@ -1069,3 +1069,9 @@ function VtError(params) {
 }
 VtError.prototype = Object.create(Error.prototype);
 VtError.prototype.constructor = VtError;
+
+// bootbox 5 は aria-hidden="true" を付けたままダイアログを出し、Bootstrap 3 はそれを外さない。
+// 表示中のダイアログが読み上げの対象から外れるので、表示するときに外す
+jQuery(document).on('show.bs.modal', '.bootbox', function () {
+	jQuery(this).removeAttr('aria-hidden');
+});
