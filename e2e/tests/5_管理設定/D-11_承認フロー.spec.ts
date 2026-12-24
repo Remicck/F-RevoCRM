@@ -63,9 +63,9 @@ test.describe.skip("管理: 承認フロー (ApprovalFlow)", () => {
     await modal(page).locator('input[name="approvedstatus"]').first().fill(approvedStatus);
 
     // 割当先(select2)を選択する
-    const dropdownInput = modal(page).locator("input.select2-input").first();
+    const dropdownInput = modal(page).locator(".select2-search__field").first();
     await dropdownInput.click();
-    await page.locator(".select2-results > li").nth(2).click();
+    await page.locator(".select2-results__option").nth(2).click();
 
     // リストを閉じるため sequence 欄へフォーカスを移す
     const sequence = modal(page).locator('input[name="sequence"]');

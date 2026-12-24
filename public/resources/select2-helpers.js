@@ -31,6 +31,21 @@
 		placeContainer.apply(this, arguments);
 	};
 
+	// 4.x は一覧を開いたまま新しい値を足すと検索欄の文字が残り、次に打った文字がつながる。3.x と同じく空にする。
+	// 候補を絞り込んで選んだときは、3.x と同じく検索語を残す
+	$(document).on('select2:select', 'select[multiple]', function (e) {
+		var instance = $(this).data('select2');
+		var $search = instance && instance.selection.$search;
+		if (!$search || $.trim($search.val()) !== String(e.params.data.text)) {
+			return;
+		}
+		// Enter キーの処理が終わってから空にする。直後の input は検索されないので印を戻す
+		setTimeout(function () {
+			instance.selection._keyUpPrevented = false;
+			$search.val('').trigger('input');
+		}, 0);
+	});
+
 	// input に対して作った select を返す。select はそのまま返す
 	function selectOf($element) {
 		return $element.data('vtSelect') || $element;

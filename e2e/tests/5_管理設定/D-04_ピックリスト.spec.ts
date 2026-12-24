@@ -47,12 +47,12 @@ test.describe.serial("管理: 選択肢エディタ (Picklist)", () => {
     await page.getByRole("button", { name: "選択肢の追加" }).first().click();
 
     const valueWidget = modal(page).locator(".select2-container").first();
-    const tagInput = valueWidget.locator("input.select2-input");
+    const tagInput = valueWidget.locator(".select2-search__field");
     await tagInput.click();
     await tagInput.pressSequentially(newValue);
     await tagInput.press("Enter");
     await expect(
-      valueWidget.locator("li.select2-search-choice")
+      valueWidget.locator("li.select2-selection__choice")
     ).toContainText(newValue);
 
     await modal(page).locator('button.btn-success[name="saveButton"]').click();
