@@ -257,6 +257,21 @@ var vtUtils = {
 		if (element.length) {
 			element.off('.timepicker');
             element.timepicker(params);
+			// timepicker 1.15 は「10:0あ」を 10:00 に直して保存してしまう。以前と同じく、
+			// 全体が時刻の形をしていない入力は書き換えず、入力チェックでエラーにする
+			element.each(function() {
+				var picker = this.timepickerObj;
+				var parse = picker.time2int;
+				picker.time2int = function(value) {
+					if (typeof value === 'string' && value !== 'now') {
+						var time = value.toLowerCase().replace(/[\s.]/g, '').replace(/^(.*[ap])$/, '$1m');
+						if (!/^([ap]m)?[0-2]?[0-9]\W?([0-5][0-9])?\W?([0-5][0-9])?([ap]m)?$/.test(time)) {
+							return null;
+						}
+					}
+					return parse.call(this, value);
+				};
+			});
         }
 
 		return container;
