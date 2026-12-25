@@ -6,7 +6,7 @@
  * 使い方:
  *   cd e2e
  *   node scripts/run-selected.mjs ~/Downloads/e2e-selection.json
- *   npm run test:e2e:selected -- ~/Downloads/e2e-selection.json
+ *   pnpm test:e2e:selected ~/Downloads/e2e-selection.json
  *
  *   # Playwright への追加オプションはそのまま後ろに渡せる
  *   node scripts/run-selected.mjs sel.json --ui
@@ -23,7 +23,7 @@
  *  スペースで連結した文字列に対してマッチするため、同名テストでもファイルパスを
  *  含めることで一意に指定できる)
  *
- * 認証情報等はリポジトリルートの .env から読む (npm run test:e2e と同じ挙動)。
+ * 認証情報等はリポジトリルートの .env から読む (pnpm test:e2e と同じ挙動)。
  * setup プロジェクト (auth/seed) は依存関係により常に実行される。
  */
 
@@ -37,6 +37,8 @@ const E2E_DIR = resolve(__dirname, "..");
 const REPO_ROOT = resolve(E2E_DIR, "..");
 
 const argv = process.argv.slice(2);
+// pnpm は `--` をそのまま渡すため、npm の習慣で付けても動くように読み飛ばす
+if (argv[0] === "--") argv.shift();
 if (!argv.length || argv[0].startsWith("-")) {
   console.error(
     [
@@ -99,7 +101,7 @@ if (!patterns.length) {
 }
 const grep = patterns.map((p) => `(?:${p})`).join("|");
 
-/* --- .env の読み込み (npm run test:e2e と同じ挙動) --------------------- */
+/* --- .env の読み込み (pnpm test:e2e と同じ挙動) --------------------- */
 
 function loadDotenv(file) {
   if (!existsSync(file)) return {};
@@ -127,12 +129,12 @@ const env = { ...dotenv, ...process.env };
 
 const args = ["playwright", "test", "--grep", grep, ...passthrough];
 
-console.log(`\n==> 実行コマンド (cwd: e2e)\n    npx playwright test --grep '<選択 ${patterns.length} 件>' ${passthrough.join(" ")}`.trimEnd());
+console.log(`\n==> 実行コマンド (cwd: e2e)\n    pnpm exec playwright test --grep '<選択 ${patterns.length} 件>' ${passthrough.join(" ")}`.trimEnd());
 if (dryRun) {
   console.log("\n--dry-run のため実行しません。実際の grep は以下:\n");
   console.log(grep);
   process.exit(0);
 }
 
-const child = spawn("npx", args, { cwd: E2E_DIR, env, stdio: "inherit" });
+const child = spawn("pnpm", ["exec", ...args], { cwd: E2E_DIR, env, stdio: "inherit" });
 child.on("exit", (code) => process.exit(code ?? 1));

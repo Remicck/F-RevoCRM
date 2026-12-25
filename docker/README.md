@@ -21,15 +21,18 @@ composer install
 ```
 
 ## フロントエンドアセット・WebComponentsのビルド
+パッケージ管理は pnpm です。`pnpm: command not found` になる場合は、イメージが古いので `docker compose build php` で作り直してください。
+`node_modules` を作り直すかの確認が出たら `y` で進めます（TTY が無い場合は `CI=true pnpm install --frozen-lockfile`）。
+
 ```bash
 # Dockerコンテナ内で実行
 cd /var/www/html
-npm ci
-npm run build
+pnpm install --frozen-lockfile
+pnpm build
 
 cd /var/www/html/assets/react-web-components
-npm ci
-npm run build
+pnpm install --frozen-lockfile
+pnpm build
 ```
 
 ## F-RevoCRMのインストール

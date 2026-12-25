@@ -25,14 +25,22 @@ jobs:
       COMPOSE_BAKE: "true"
       # CI 用 override (dump 自動投入 + gha ビルドキャッシュ)
       COMPOSE_EXTRA: "-f compose.cache.yaml"
+      PNPM_CONTAINER_STORE: /var/www/html/.pnpm-store
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: e2e/package.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: pnpm
+          cache-dependency-path: e2e/pnpm-lock.yaml
 
       # Docker イメージ層のキャッシュ (php イメージの apt/pecl ビルドが重いため)
       - name: Setup Docker Buildx
@@ -54,33 +62,21 @@ jobs:
           path: vendor
           key: vendor-${{ hashFiles('composer.lock') }}
 
-      # ルートのフロントエンド vendor 用 node_modules をキャッシュ
-      - name: Cache root frontend vendor node_modules
+      # コンテナ内で入れるルート / web-components 用の pnpm store をキャッシュ
+      # (runner 側で入れる e2e 分は setup-node の cache: pnpm が受け持つ)
+      - name: Cache pnpm store for container builds
         uses: actions/cache@v5
         with:
-          path: node_modules
-          key: root-node-${{ hashFiles('package-lock.json') }}
-
-      # web-components の node_modules をキャッシュ
-      - name: Cache web-components node_modules
-        uses: actions/cache@v5
-        with:
-          path: assets/react-web-components/node_modules
-          key: wc-node-${{ hashFiles('assets/react-web-components/package-lock.json') }}
-
-      # e2e (Playwright) の node_modules をキャッシュ
-      - name: Cache e2e node_modules
-        uses: actions/cache@v5
-        with:
-          path: e2e/node_modules
-          key: e2e-node-${{ hashFiles('e2e/package-lock.json') }}
+          path: .pnpm-store
+          key: pnpm-container-${{ hashFiles('pnpm-lock.yaml', 'assets/react-web-components/pnpm-lock.yaml') }}
+          restore-keys: pnpm-container-
 
       # Playwright のブラウザバイナリをキャッシュ
       - name: Cache Playwright browsers
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('e2e/package-lock.json') }}
+          key: playwright-${{ hashFiles('e2e/pnpm-lock.yaml') }}
 
       # 失敗時スクショの日本語が豆腐(□)になるのを防ぐ。Playwright の Chromium は
       # runner 直で動くため、runner 側に CJK フォントを入れておく。
@@ -129,7 +125,7 @@ jobs:
 
       # 実測結果(json)。docs/e2e-catalog の「実測」列に取り込める:
       #   gh run download <run-id> -n playwright-results -D /tmp/ci
-      #   cd e2e && npm run e2e:catalog -- --results /tmp/ci/playwright-results.json \
+      #   cd e2e && pnpm e2e:catalog --results /tmp/ci/playwright-results.json \
       #                                    --results /tmp/ci/playwright-results-serial.json
       - name: Upload Playwright results (json)
         if: ${{ !cancelled() }}

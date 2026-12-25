@@ -44,6 +44,10 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY --from=node:22-slim /usr/local/bin/node /usr/local/bin/node
 COPY --from=node:22-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
+# pnpm (各 package.json の packageManager と揃える)
+RUN npm install -g pnpm@10.34.10
+# store はマウントしたリポジトリの外に置く
+ENV npm_config_store_dir=/var/pnpm-store
 
 # Optional: Install Xdebug (uncomment for development)
 # RUN pecl install xdebug \

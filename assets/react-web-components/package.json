@@ -14,7 +14,7 @@
     "lint": "eslint . --report-unused-disable-directives",
     "lint:fix": "eslint . --fix",
     "format:write": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,scss,md}\"",
-    "format": "npm run lint:fix && npm run format:write",
+    "format": "pnpm lint:fix && pnpm format:write",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,scss,md}\""
   },
   "dependencies": {
@@ -65,5 +65,6 @@
     "vite": "^8.1.2",
     "vitest": "^4.1.9"
   },
-  "description": "F-RevoCRM React Web Components - QuickCreate"
+  "description": "F-RevoCRM React Web Components - QuickCreate",
+  "packageManager": "pnpm@10.34.10"
 }

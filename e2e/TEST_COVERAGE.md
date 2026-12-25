@@ -46,7 +46,7 @@ F-RevoCRM の E2E（Playwright）テストについて、**どの機能が存在
 >
 > **【重要】CI(GitHub Actions)は最小限の最適サブセットのみ、フルはローカル**。全 spec + matrix 全 29 モジュール + admin 一式 + fr.common 17 モジュールを CI で回すと 30 分ジョブに収まらないため、CI は挙動の代表を薄く広くカバーするサブセットに限定する。
 > - **CI で回すもの**（`e2e/ci/run-e2e.sh` の `CI_SPECS` + `E2E_SCOPE=ci`）: matrix 代表 6 モジュール（Accounts/Contacts/Invoice/Calendar/Documents/HelpDesk = 標準・関連・CV / インベントリskip / 特殊フォームskip / ファイルna の代表）、カレンダー基本(`calendar.basic`)、在庫明細(`inventory`)、横断機能の 検索(`common.search`)・CustomView(`common.customview`)・権限可視範囲(`common.permission`)。
-> - **ローカルでフル**: `cd e2e && npm run test:e2e`(`E2E_SCOPE` 未設定 → matrix 全 29 モジュール + 全 spec)。
+> - **ローカルでフル**: `cd e2e && pnpm test:e2e`(`E2E_SCOPE` 未設定 → matrix 全 29 モジュール + 全 spec)。
 > - **サブセット調整**: `e2e/ci/run-e2e.sh` の `CI_SPECS` と `tests/2_CRUD/2-1_マトリクス.spec.ts` の `CI_SAMPLE_MODULES` を編集する。
 
 **共通 CRUD の対象モジュール（17）**: Accounts, Contacts, Potentials, Leads, Products, Assets, Campaigns, Dailyreports, Faq, HelpDesk, PriceBooks, Project, ProjectMilestone, ProjectTask, ServiceContracts, Services, Vendors。
@@ -447,7 +447,7 @@ CI サブセット再構成後の初回 CI 実行は **16 分 49 秒**（目標 
 
 > **運用上の教訓**: `public/resources/web-components/*` は .gitignore なので、
 > ローカルの成果物が古いままだと E2E は「実際に CI で動くもの」とは別物を検証してしまう。
-> E2E を触る前に `cd assets/react-web-components && npm ci && npm run build` で
+> E2E を触る前に `cd assets/react-web-components && pnpm install --frozen-lockfile && pnpm build` で
 > lock どおりの成果物に揃えること。
 
 - [x] **`reset-local-db.sh` の dump 投入が壊れていたのを修正**（2026-08-27）。

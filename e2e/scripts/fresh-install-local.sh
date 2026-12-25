@@ -20,10 +20,10 @@
 # インストーラは config.inc.php を書き出すため、複製したディレクトリ側でインストールする。
 #
 # 使い方(リポジトリルート or e2e から):
-#   npm run test:e2e:fresh                       # インストール → E2E 全件
-#   npm run test:e2e:fresh -- tests/1_スモーク   # インストール → 対象を絞って E2E
-#   SKIP_E2E=1 npm run test:e2e:fresh            # インストールと検証だけ
-#   FORCE=1 npm run test:e2e:fresh               # 確認プロンプトを省略
+#   pnpm test:e2e:fresh                          # インストール → E2E 全件
+#   pnpm test:e2e:fresh tests/1_スモーク        # インストール → 対象を絞って E2E
+#   SKIP_E2E=1 pnpm test:e2e:fresh               # インストールと検証だけ
+#   FORCE=1 pnpm test:e2e:fresh                  # 確認プロンプトを省略
 #
 # 環境変数 (既定値):
 #   FRESH_DIR  複製先ディレクトリ   (リポジトリの隣の <リポジトリ名>_fresh)
@@ -33,6 +33,9 @@
 #
 # ※破壊的: FRESH_DIR と FRESH_DB は毎回作り直す。開発用のディレクトリ・DB は指定しないこと。
 set -euo pipefail
+
+# pnpm は `--` をそのまま渡すため、付いていても読み飛ばす
+if [ "${1:-}" = "--" ]; then shift; fi
 
 cd "$(dirname "$0")/../.."   # リポジトリルート
 SRC_DIR="$(pwd -P)"
@@ -126,6 +129,7 @@ rsync -a --delete \
   --exclude='/logs/*.log' \
   --exclude='/cache/*' \
   --exclude='/test/templates_c/*' \
+  --exclude='/.pnpm-store/' \
   --exclude='/e2e/node_modules/' \
   --exclude='/e2e/playwright-report/' \
   --exclude='/e2e/test-results/' \
@@ -260,4 +264,4 @@ E2E_BASE_URL="$FRESH_URL" \
 E2E_USER_NAME="$E2E_USER_NAME" \
 E2E_USER_PASSWORD="$E2E_USER_PASSWORD" \
 E2E_USER_ACCESSKEY="$E2E_USER_ACCESSKEY" \
-  npx dotenv -e ../.env -- playwright test "$@"
+  pnpm exec dotenv -e ../.env -- playwright test "$@"

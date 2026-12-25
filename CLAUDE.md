@@ -46,18 +46,25 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 
 ### Web コンポーネント（`assets/react-web-components/`）
 
-- React + TypeScript + Vite。テストは **Vitest**、ビルドは `npm run build`（`tsc && vite build`）。
+- React + TypeScript + Vite。テストは **Vitest**、ビルドは `pnpm build`（`tsc && vite build`）。
 - **JSON は必ず型付けする**: レスポンス／データには `src/types` に型定義を置き、`any` を避ける。
-- コミット前に **`npm run lint` / `npm run format`** を通す。
+- コミット前に **`pnpm lint` / `pnpm format`** を通す。
+
+### パッケージ管理（pnpm）
+
+- Node の依存は pnpm で管理する（`npm` / `yarn` は使わない）。ルート・`e2e/`・`assets/react-web-components/` はそれぞれ独立していて、`pnpm-lock.yaml` を持つ。
+- バージョンは各 `package.json` の `packageManager` で固定する。上げるときは 3 つと `docker/php/Dockerfile` を揃える。
+- git worktree を作ったら、使うディレクトリで `pnpm install --frozen-lockfile` を実行する。パッケージ本体は共有の store から参照するので、`node_modules` はコピーしない。
+- 同じ `node_modules` をホストとコンテナの両方から入れると、store の場所が違うため毎回作り直しになる。どちらか一方で入れる。
 
 ### スタイル（LESS）とフロントエンド資産
 
 - **`public/layouts/v7/skins/*/style.less` と `public/layouts/v7/resources/custom.less` が元で、同名の `.css` は生成物**。`.css` を直接編集しない（次のビルドで消える）。
 - 全スキン共通の指定は `skins/vtiger/style.less` に書く（各スキンが import する）。スキン固有の指定は各スキンの `style.less` に書く。
-- 開発中はルートで **`npm run watch:skins`** を動かす。`.less` の保存のたびに CSS を作り直す（終了は Ctrl+C。ブラウザは手動で再読み込みする）。
-- コミット前にルートで `npm run build` を実行し、**`.less` と生成した `.css` を一緒にコミット**する。
+- 開発中はルートで **`pnpm watch:skins`** を動かす。`.less` の保存のたびに CSS を作り直す（終了は Ctrl+C。ブラウザは手動で再読み込みする）。
+- コミット前にルートで `pnpm build` を実行し、**`.less` と生成した `.css` を一緒にコミット**する。
 - `main` を取り込むときは、`main` 側で `.css` が直接直されていないか確認し、直されていれば `.less` に移してからビルドする。
-- `public/vendor/` は `npm run build` が `node_modules` から作る。初回や依存を変えたときは `npm ci && npm run build`。
+- `public/vendor/` は `pnpm build` が `node_modules` から作る。初回や依存を変えたときは `pnpm install --frozen-lockfile && pnpm build`。
 
 ### PHPUnit（PHP 側テスト）
 
@@ -107,4 +114,4 @@ F-RevoCRM は vtiger ベースの PHP 製 CRM。`modules/` 配下に機能モジ
 ### Don't
 - **コア由来を直接改変しない**: `vtlib/` / `includes/` / `modules/Vtiger/`（アップグレードで上書き・フォールバック元のため）。脆弱性の修正に限っては例外とする。その場合も、呼び出し側で守れないかを先に検討し、改変は最小限にして、理由をコミットと PR に書く
 - `config*.php` の秘匿値をコミットしない
-- **テスト・ビルド系コマンド（`phpunit` / `vitest` / `npm run build` 等）は、実行前に同じプロセスが動いていないか確認**してから実行する
+- **テスト・ビルド系コマンド（`phpunit` / `vitest` / `pnpm build` 等）は、実行前に同じプロセスが動いていないか確認**してから実行する

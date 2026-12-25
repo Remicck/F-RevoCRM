@@ -104,5 +104,5 @@ ActivityList/
 Run tests with:
 
 ```bash
-npm test -- ActivityListItem
+pnpm test ActivityListItem
 ```

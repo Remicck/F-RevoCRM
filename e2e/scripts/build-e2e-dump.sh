@@ -88,4 +88,4 @@ SELECT CONCAT('  [E2E-PAGE]     = ', COUNT(*)) FROM vtiger_account WHERE account
 SELECT CONCAT('  [E2E-SRCH]     = ', COUNT(*)) FROM vtiger_account WHERE accountname LIKE '[E2E-SRCH]%';
 "
 
-echo "==> 完了: $OUT を再生成しました。'cd e2e && npm run test:e2e' で検証できます。"
+echo "==> 完了: $OUT を再生成しました。'cd e2e && pnpm test:e2e' で検証できます。"

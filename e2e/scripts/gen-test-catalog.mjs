@@ -21,7 +21,7 @@
  *   docs/e2e-catalog/catalog.json … 機械可読用 (スクリプトから使う場合)
  *
  * 使い方:
- *   cd e2e && npm run e2e:catalog
+ *   cd e2e && pnpm e2e:catalog
  *
  * 注意: docs/ は .gitignore 対象 (docs/*)。出力はローカル確認用であり
  *       コミットされない。カタログが古くなったら本スクリプトを再実行する。
@@ -49,8 +49,8 @@ const CI_RUNNER = resolve(E2E_DIR, "ci/run-e2e.sh");
  */
 function listTests(specArgs = [], extraEnv = {}) {
   const raw = execFileSync(
-    "npx",
-    ["playwright", "test", "--list", "--reporter=json", ...specArgs],
+    "pnpm",
+    ["exec", "playwright", "test", "--list", "--reporter=json", ...specArgs],
     {
       cwd: E2E_DIR,
       encoding: "utf8",
@@ -263,7 +263,7 @@ function loadRunResults(paths) {
  *   ...
  *   E2E_SCOPE=ci \
  *   E2E_BASE_URL="$BASE_URL" \
- *     npx playwright test "${CI_SPECS[@]}"
+ *     pnpm exec playwright test "${CI_SPECS[@]}"
  *
  * 値にシェル変数($)を含む env は再現できないため除外する(URL や認証情報は
  * カタログ生成には不要)。spec を絞っていなければ specs は空配列。
@@ -303,7 +303,7 @@ function ciConfig() {
   // playwright 起動行は複数段ありうる(通常の並列実行 + 単独実行が必要な spec)。
   // すべての段を走査して、対象 spec と env をマージする。
   const runIdxs = shLines
-    .map((l, i) => (/npx playwright test/.test(l) ? i : -1))
+    .map((l, i) => (/pnpm exec playwright test/.test(l) ? i : -1))
     .filter((i) => i >= 0);
   if (!runIdxs.length) {
     info.note = "run-e2e.sh に playwright 起動行が見つかりません。";
@@ -344,7 +344,7 @@ function ciConfig() {
         }
       }
     } else {
-      const tail = cmd.split("npx playwright test")[1] || "";
+      const tail = cmd.split("pnpm exec playwright test")[1] || "";
       for (const raw of tail.split(/\s+/)) {
         const v = raw.replace(/^["']|["']$/g, "");
         if (v && !v.startsWith("-") && /\.(spec|setup)\.ts$/.test(v) && !info.specs.includes(v)) {

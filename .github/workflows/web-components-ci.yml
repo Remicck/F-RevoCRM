@@ -31,35 +31,40 @@ jobs:
           # (cross-fork PR で base リポジトリに head ブランチが無く checkout 失敗するのを回避)
           ref: ${{ github.event_name == 'push' && github.ref_name || '' }}
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: assets/react-web-components/package.json
+
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 22 # 推奨 Node.js (LTS)
-          cache: npm
-          cache-dependency-path: assets/react-web-components/package-lock.json
+          cache: pnpm
+          cache-dependency-path: assets/react-web-components/pnpm-lock.yaml
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
 
       # Test は整形コミットの push より前に実行する。
       # (テスト失敗時に整形コミットが push されて赤いコミットが残るのを防ぐ)
       - name: Test
-        run: npm run test
+        run: pnpm test
 
       # pull_request: フォーマット崩れを検知するのみ（fork PR は書き込み権限が無いため）
       - name: Format check
         if: github.event_name == 'pull_request'
-        run: npm run format:check
+        run: pnpm format:check
 
       # push: prettier --write の結果に差分があれば整形コミットを積んで push する。
       # GITHUB_TOKEN 由来の push は新たな workflow を再トリガーしないためループしない。
       - name: Format and commit
         if: github.event_name == 'push'
         run: |
-          npm run format:write
+          pnpm format:write
           if [ -z "$(git status --porcelain)" ]; then
             echo "整形差分なし。"
             exit 0

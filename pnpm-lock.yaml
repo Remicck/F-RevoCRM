@@ -1,0 +1,908 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+overrides:
+  jquery-multifile>jquery: 3.8.0
+  bootbox>jquery: 3.8.0
+
+importers:
+
+  .:
+    dependencies:
+      '@fontsource/lato':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/open-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/oswald':
+        specifier: 5.3.1
+        version: 5.3.1
+      animate.css:
+        specifier: 3.7.2
+        version: 3.7.2
+      bootbox:
+        specifier: 5.5.3
+        version: 5.5.3(bootstrap@3.4.1)(jquery@3.8.0)(popper.js@1.16.1)
+      bootstrap:
+        specifier: 3.4.1
+        version: 3.4.1
+      bootstrap-datepicker:
+        specifier: 1.10.1
+        version: 1.10.1
+      bootstrap-daterangepicker:
+        specifier: 2.1.30
+        version: 2.1.30
+      bootstrap-notify:
+        specifier: 3.1.3
+        version: 3.1.3
+      bootstrap-switch:
+        specifier: 3.3.4
+        version: 3.3.4(bootstrap@3.4.1)(jquery@3.8.0)
+      bxslider:
+        specifier: 4.2.17
+        version: 4.2.17
+      dompurify:
+        specifier: ^3.2.0
+        version: 3.5.2
+      dsmorse-gridster:
+        specifier: 0.8.0
+        version: 0.8.0
+      floatthead:
+        specifier: 1.4.5
+        version: 1.4.5
+      font-awesome:
+        specifier: ^4.7.0
+        version: 4.7.0
+      fullcalendar:
+        specifier: 3.10.5
+        version: 3.10.5(jquery@3.8.0)(moment@2.31.0)
+      jodit:
+        specifier: ^4.12.2
+        version: 4.22.3
+      jquery:
+        specifier: 3.8.0
+        version: 3.8.0
+      jquery-date-range-picker:
+        specifier: 0.14.4
+        version: 0.14.4
+      jquery-migrate:
+        specifier: 3.6.0
+        version: 3.6.0(jquery@3.8.0)
+      jquery-mousewheel:
+        specifier: 3.2.2
+        version: 3.2.2
+      jquery-multifile:
+        specifier: 2.2.2
+        version: 2.2.2
+      jquery-slimscroll:
+        specifier: 1.3.8
+        version: 1.3.8
+      jquery-sticky:
+        specifier: 1.0.4
+        version: 1.0.4
+      jquery-textcomplete:
+        specifier: 1.8.5
+        version: 1.8.5
+      jquery-ui-dist:
+        specifier: 1.13.2
+        version: 1.13.2
+      jquery-validation:
+        specifier: 1.19.5
+        version: 1.19.5(jquery@3.8.0)
+      jquery-visibility:
+        specifier: 1.0.11
+        version: 1.0.11
+      jstorage:
+        specifier: 0.4.8
+        version: 0.4.8
+      luckyexcel:
+        specifier: ^1.0.1
+        version: 1.0.1
+      luckysheet:
+        specifier: ^2.1.13
+        version: 2.1.13
+      malihu-custom-scrollbar-plugin:
+        specifier: 3.1.5
+        version: 3.1.5
+      moment:
+        specifier: ^2.30.1
+        version: 2.31.0
+      perfect-scrollbar:
+        specifier: 1.5.6
+        version: 1.5.6
+      popper.js:
+        specifier: 1.16.1
+        version: 1.16.1
+      qrcodejs:
+        specifier: 1.0.0
+        version: 1.0.0
+      select2:
+        specifier: 4.2.0
+        version: 4.2.0
+      select2-bootstrap-css:
+        specifier: 1.4.6
+        version: 1.4.6
+      select2-bootstrap-theme:
+        specifier: 0.1.0-beta.10
+        version: 0.1.0-beta.10
+      sticky-table-headers:
+        specifier: 0.1.24
+        version: 0.1.24
+      store:
+        specifier: ^2.0.12
+        version: 2.0.12
+      timeago:
+        specifier: 1.6.7
+        version: 1.6.7
+      timepicker:
+        specifier: 1.15.0
+        version: 1.15.0
+      video.js:
+        specifier: ^8.21.0
+        version: 8.24.2
+      webui-popover:
+        specifier: 1.2.18
+        version: 1.2.18
+    devDependencies:
+      less:
+        specifier: ^4.2.2
+        version: 4.9.1
+
+packages:
+
+  '@babel/runtime@7.29.20':
+    resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
+    engines: {node: '>=6.9.0'}
+
+  '@fontsource/lato@5.3.1':
+    resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
+
+  '@fontsource/open-sans@5.3.1':
+    resolution: {integrity: sha512-wlDkPKQM9qrD98W/7UfeAMv3fBcBX8WZo+EqhFK4ePRCvEAe1LELSz6KJ1UQYa44x9fTXMBOolQZ8lsGx4Q5Rw==}
+
+  '@fontsource/oswald@5.3.1':
+    resolution: {integrity: sha512-O361rZh0GFNCui7R9o8i2meojQS0u5INNqZdSk5hQ0lRRmoz5Ua4Q8qu2Bl2F97R7rz7oupTsQPeUW4rEwFPSw==}
+
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
+  '@videojs/http-streaming@3.17.6':
+    resolution: {integrity: sha512-uVHa5+aYboZgQwwrp5772YkBu9IHHCvx+JJRF5acNStqI8nlY6Q+MKV9TZ53EY/bYcLJeQRa5anfdnK1LxybGA==}
+    engines: {node: ^22.13.0 || >=24}
+    peerDependencies:
+      video.js: ^8.19.0
+
+  '@videojs/vhs-utils@4.1.3':
+    resolution: {integrity: sha512-hnb5RRi8HgPnnK5fEVHuJo/LoqsAY3xUjBS5dywhXXFC/qRcGRXgRy6qGXfx8ms3rvPMJq1jMVdeplhujxmm3A==}
+    engines: {node: ^22.13.0 || >=24}
+
+  '@videojs/xhr@2.7.0':
+    resolution: {integrity: sha512-giab+EVRanChIupZK7gXjHy90y3nncA2phIOyG3Ne5fvpiMJzvqYwiTOnEVW2S4CoYcuKJkomat7bMXA/UoUZQ==}
+
+  '@xmldom/xmldom@0.8.15':
+    resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
+    engines: {node: '>=10.0.0'}
+
+  aes-decrypter@4.0.3:
+    resolution: {integrity: sha512-pJQUBZEv9kWNfW0yfklM1K2zD3Gl77YYrD9ngesrxzkk5DNLsID/ZsOAaP0g0CI1oA0cwu5wbYwwtE+oT4+eFg==}
+    engines: {node: ^22.13.0 || >=24}
+
+  animate.css@3.7.2:
+    resolution: {integrity: sha512-0bE8zYo7C0KvgOYrSVfrzkbYk6IOTVPNqkiHg2cbyF4Pq/PXzilz4BRWA3hwEUBoMp5VBgrC29lQIZyhRWdBTw==}
+
+  bootbox@5.5.3:
+    resolution: {integrity: sha512-B4mnm1DYgNHzoNtD7I0L/fixqvya4EEQy5bFF/yNmGI2Eq3WwVVwdfWf3hoF8KS+EaV4f0uIMqtxB1EAZwZPhQ==}
+    peerDependencies:
+      bootstrap: ^3.1.0 || ^4.4.0
+      jquery: 3.8.0
+      popper.js: ^1.16.0
+
+  bootstrap-datepicker@1.10.1:
+    resolution: {integrity: sha512-GIe+fsLp9Hi30oW7L2v2Q9/a4+aojrIA2p4ZagtLuKw2lpfQgjJjM0L6vl/lYQydGXWUbpoKbEC/O5tzWIkEKQ==}
+
+  bootstrap-daterangepicker@2.1.30:
+    resolution: {integrity: sha512-lZAmyQxwsthEbsIBKl2KVcUca+b/O8uAJxxY8AvlsCYF9dQlIY7WjskuqMJ3b/1YdXUgxHN/R6HFdVVNFSgeVQ==}
+
+  bootstrap-notify@3.1.3:
+    resolution: {integrity: sha512-cnTactFVG8aHri03+RmuZ5sl9VcA+jTTM/mTdEOQN+R1V9u4YBu8Ca+Pf6NGeVfieGv0Z6CxK8FzlWg59omzyg==}
+
+  bootstrap-switch@3.3.4:
+    resolution: {integrity: sha512-7YQo+Ir6gCUqC36FFp1Zvec5dRF/+obq+1drMtdIMi9Xc84Kx63Evi0kdcp4HfiGsZpiz6IskyYDNlSKcxsL7w==}
+    peerDependencies:
+      bootstrap: ^3.1.1
+      jquery: '>=1.9.0'
+
+  bootstrap@3.4.1:
+    resolution: {integrity: sha512-yN5oZVmRCwe5aKwzRj6736nSmKDX7pLYwsXiCj/EYmo16hODaBiT4En5btW/jhBF/seV+XMx3aYwukYC3A49DA==}
+    engines: {node: '>=6'}
+    deprecated: This version of Bootstrap is no longer supported. Please upgrade to the latest version.
+
+  bxslider@4.2.17:
+    resolution: {integrity: sha512-FaYRFl4vegopkChYJEfHS504VtIc+x+2r8i3oUvDkumgYqHTlNu0H1VPP9m8kFW447CXpp9RddLFxCy/qCWJhg==}
+    engines: {node: '>=0.10.28'}
+
+  copy-anything@3.0.5:
+    resolution: {integrity: sha512-yCEafptTtb4bk7GLEQoM8KVJpxAfdBJYaXyzQEgQQQgYrZiDp8SJmGKlYza6CYjEDNstAdNdKA3UuoULlEbS6w==}
+    engines: {node: '>=12.13'}
+
+  core-util-is@1.0.3:
+    resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
+
+  dayjs@1.11.23:
+    resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
+
+  debug@3.2.7:
+    resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
+  dom-walk@0.1.2:
+    resolution: {integrity: sha512-6QvTW9mrGeIegrFXdtQi9pk7O/nSK6lSdXW2eqUspN5LWD7UTji2Fqw5V2YLjBpHEoU9Xl/eUWNpDeZvoyOv2w==}
+
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
+
+  dsmorse-gridster@0.8.0:
+    resolution: {integrity: sha512-4wZxXUjGlesKRSu2hcMd8FvCfxVaqTlGEmO9ZRK1sg5knQHg8MnSeYVjgHuxNUeKlgQL3nbK6FSXDxTHszxXsA==}
+
+  errno@0.1.8:
+    resolution: {integrity: sha512-dJ6oBr5SQ1VSd9qkk7ByRgb/1SH4JZjCHSW/mr63/QcXO9zLVxvJ6Oy13nio03rxpSnVDDjFor75SjVeZWPW/A==}
+    hasBin: true
+
+  flatpickr@4.6.13:
+    resolution: {integrity: sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==}
+
+  floatthead@1.4.5:
+    resolution: {integrity: sha512-x93fwWG45YzJZT2mzumN2R6SJhuTYjy47/EObncyMqmmcT80tJVpw4BIFUy+O1vT5oRvrZdO63OMJkLL+TLptA==}
+
+  font-awesome@4.7.0:
+    resolution: {integrity: sha512-U6kGnykA/6bFmg1M/oT9EkFeIYv7JlX3bozwQJWiiLz6L0w3F5vBVPxHlwyX/vtNq1ckcpRKOB9f2Qal/VtFpg==}
+    engines: {node: '>=0.10.3'}
+
+  fullcalendar@3.10.5:
+    resolution: {integrity: sha512-JGWpECKgza/344bbF5QT0hBJpx04DZ/7QGPlR1ZbAwrG6Yz6mWEkQd+NnZUh1sK6HCBIPnPRW2x53aJxeLGvvQ==}
+    peerDependencies:
+      jquery: 2 - 3
+      moment: ^2.20.1
+
+  global@4.4.0:
+    resolution: {integrity: sha512-wv/LAoHdRE3BeTGz53FAamhGlPLhlssK45usmGFThIi4XqnBmjKQ16u+RNbP7WvigRZDxUsM0J3gcQ5yicaL0w==}
+
+  graceful-fs@4.2.12:
+    resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  iconv-lite@0.4.24:
+    resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
+    engines: {node: '>=0.10.0'}
+
+  iconv-lite@0.6.3:
+    resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
+    engines: {node: '>=0.10.0'}
+
+  immediate@3.0.6:
+    resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
+
+  inherits@2.0.4:
+    resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
+
+  is-function@1.0.2:
+    resolution: {integrity: sha512-lw7DUp0aWXYg+CBCN+JKkcE0Q2RayZnSvnZBlwgxHBQhqt5pZNVy4Ri7H9GmmXkdu7LUthszM+Tor1u/2iBcpQ==}
+
+  is-what@4.1.16:
+    resolution: {integrity: sha512-ZhMwEosbFJkA0YhFnNDgTM4ZxDRsS6HqTo7qsZM08fehyRYIYa0yHu5R6mgo1n/8MgaPBXiPimPD77baVFYg+A==}
+    engines: {node: '>=12.13'}
+
+  isarray@1.0.0:
+    resolution: {integrity: sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==}
+
+  jodit@4.22.3:
+    resolution: {integrity: sha512-Xw0P/fn0b5u4Wayu4F//ZJR8jB/XR+P0Tv/rQF5+qIz0HpOWdXWYzI+zr+r7E8/pAZkwdWghCCiopHKy2bD8aw==}
+
+  jquery-date-range-picker@0.14.4:
+    resolution: {integrity: sha512-M/o/itDRb7RPWLSXd5Bcnd3E6f9sTFRkeK+2Df6WP8W8BhRekTDzOn1nnn8dMmBwNCozbGVuHcirRc4SvnlCXw==}
+    engines: {node: 0.12.x, npm: ~3.9.2}
+
+  jquery-migrate@3.6.0:
+    resolution: {integrity: sha512-2k3GMQXXEellCOkj8tczgCd/Y0KMm7LErz4rE6CkHIZV1JTUDlgs7XFN+GpwGKXDQtw/HsjtJuE+CS8IfEOnPg==}
+    peerDependencies:
+      jquery: '>=3 <4'
+
+  jquery-mousewheel@3.2.2:
+    resolution: {integrity: sha512-JP71xTAg08ZY3hcs9ZbYUZ5i+dkSsz4yRl/zpWkAmtzc+kMs5EfPkpkINSidiLYMaR0MTo3DfFGF9WIezMsFQQ==}
+
+  jquery-multifile@2.2.2:
+    resolution: {integrity: sha512-1iF+XbXkLUB5CFrr8K0yOnKQdMlpTyx1c6ilSb3cAXO/XqsVUr5GzacgAD0ue46qUG9N0A/LCxr5wBVlkqZwhA==}
+
+  jquery-slimscroll@1.3.8:
+    resolution: {integrity: sha512-3cNGNCq6i3b+rZQOx1tSBlSFewk4X35eUuQmoRVSA4MSytw3rGPvCw6cEB2oEHf+u15RVzgfh4hN+/3dDNzwiQ==}
+
+  jquery-sticky@1.0.4:
+    resolution: {integrity: sha512-AdeFsrufKRBf1yPVK2O7FRvbVCJnaiq4X100afPXOr5WoBICU8ENhsuB+gHYCh0w4GVGvSZcssWB0ehpq0u6aw==}
+
+  jquery-textcomplete@1.8.5:
+    resolution: {integrity: sha512-WctSUxFk7GF5Tx2gHeVKrpkQ9tsV7mibBJ0AYNwEx+Zx3ZoUQgU5grkBXY3SCqpq/owMAMEvksN96DBSWT4PSg==}
+
+  jquery-ui-dist@1.13.2:
+    resolution: {integrity: sha512-oVDRd1NLtTbBwpRKAYdIRgpWVDzeBhfy7Gu0RmY6JEaZtmBq6kDn1pm5SgDiAotrnDS+RoTRXO6xvcNTxA9tOA==}
+
+  jquery-validation@1.19.5:
+    resolution: {integrity: sha512-X2SmnPq1mRiDecVYL8edWx+yTBZDyC8ohWXFhXdtqFHgU9Wd4KHkvcbCoIZ0JaSaumzS8s2gXSkP8F7ivg/8ZQ==}
+    peerDependencies:
+      jquery: ^1.7 || ^2.0 || ^3.1
+
+  jquery-visibility@1.0.11:
+    resolution: {integrity: sha512-M06I/iaZS1yIixwlbGhjPSf5GASevJJjClEWeMSqgMFgnJC9xpoR8CITw5e+mVAazHQZ5t+Hqjc9+L5lVpZcUQ==}
+
+  jquery@2.2.4:
+    resolution: {integrity: sha512-lBHj60ezci2u1v2FqnZIraShGgEXq35qCzMv4lITyHGppTnA13rwR0MgwyNJh9TnDs3aXUvd1xjAotfraMHX/Q==}
+    deprecated: This version is deprecated. Please upgrade to the latest version or find support at https://www.herodevs.com/support/jquery-nes or https://tuxcare.com/lp/click-jquery-support/.
+
+  jquery@3.8.0:
+    resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+
+  jquery@4.1.0:
+    resolution: {integrity: sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==}
+
+  jstorage@0.4.8:
+    resolution: {integrity: sha512-pfHVhk06UuuXAM+FAf2o8YCf6rPEmgWDd44BL1E0GlpphjsVYHt9fmRGKTkFPZY53ACW1TF3V0yk/JlZgrOYUg==}
+
+  jszip@3.10.2:
+    resolution: {integrity: sha512-3l+rb15IOWtUhU0H5MFqES/T6Kh7abYwjosBey/vD6hDt8zoEffkSC5Ws5SGtgVw3gBx2NEbhTeSW1+kWkpyTQ==}
+
+  less@4.9.1:
+    resolution: {integrity: sha512-orp15PfJvvNDIqJdVWzMI9Sjpjp3VTiw3sfvbB+67LlISTEn8uVT2EdYSuyl02BLvaftv6sdk9Umnxmm5rckmg==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  lie@3.3.0:
+    resolution: {integrity: sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==}
+
+  lodash.merge@4.6.2:
+    resolution: {integrity: sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==}
+
+  luckyexcel@1.0.1:
+    resolution: {integrity: sha512-hvbJmCXNp/vST/huA6sieDn32Ib8bd80L9aIu5ZGxniJvZle7VlpHZrl6weLGaEnX99+t7cPAoYGqrqbfZp/AQ==}
+
+  luckysheet@2.1.13:
+    resolution: {integrity: sha512-ZotItRKh3fxEtYz0GrZxkf97jeQSGsJpFNAu1I0NMDQ6rVrHAWKeggFak5pClGQ3DP62Gi8kd+8rzOpyY/UNZw==}
+
+  m3u8-parser@7.2.1:
+    resolution: {integrity: sha512-doiyBRizXYFn7g9Ss4ZWAq1rF1KGpko6dRUemBakphiLJnmG61XifhQpyfYzgKkJpCE/F40APpEIDaM7PBjA3Q==}
+    engines: {node: ^22.13.0 || >=24}
+
+  make-dir@5.1.0:
+    resolution: {integrity: sha512-IfpFq6UM39dUNiphpA6uDezNx/AvWyhwfICWPR3t1VspkgkMZrL+Rk1RbN1bx+aeNYwOrqGJgEgV3yotk+ZUVw==}
+    engines: {node: '>=18'}
+
+  malihu-custom-scrollbar-plugin@3.1.5:
+    resolution: {integrity: sha512-lwW3LgI+CNDMPnP4ED2la6oYxWMkCXlnhex+s2wuOLhFDFGnGmQuTQVdRK9bvDLpxs10sGlfErVufJy9ztfgJQ==}
+
+  mime@1.6.0:
+    resolution: {integrity: sha512-x0Vn8spI+wuJ1O6S7gnbaQg8Pxh4NNHb7KSINmEWKiPE4RKOplvijn+NkmYmmRgP68mc70j2EbeTFRsrswaQeg==}
+    engines: {node: '>=4'}
+    hasBin: true
+
+  min-document@2.19.2:
+    resolution: {integrity: sha512-8S5I8db/uZN8r9HSLFVWPdJCvYOejMcEC82VIzNUc6Zkklf/d1gg2psfE79/vyhWOj4+J8MtwmoOz3TmvaGu5A==}
+
+  moment@2.31.0:
+    resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
+
+  mpd-parser@1.4.1:
+    resolution: {integrity: sha512-TGvl1TYJ0A9wvVVguTPYik+bVqiYDr7Lie0xsoFMgcWeZ5Xu8ZgTSNB2QsEZkNJT5aypiTmni2o5gBTq/zBCjA==}
+    engines: {node: ^22.13.0 || >=24}
+    hasBin: true
+
+  ms@2.1.3:
+    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
+
+  mux.js@7.1.1:
+    resolution: {integrity: sha512-RlxBK5RkBdJjoYXxJ83eVC1t4uf+KVDHl5mOcWXuwWHpY4ezuPIkEoApNqWJLyrGxiVZVNWDZGsdtfgNaf+PiQ==}
+    engines: {node: ^22.13.0 || >=24}
+    hasBin: true
+
+  needle@2.9.1:
+    resolution: {integrity: sha512-6R9fqJ5Zcmf+uYaFgdIHmLwNldn5HbK8L5ybn7Uz+ylX/rnOsSp1AHcvQSrCaFN+qNM1wpymHqD7mVasEOlHGQ==}
+    engines: {node: '>= 4.4.x'}
+    hasBin: true
+
+  needle@3.5.0:
+    resolution: {integrity: sha512-jaQyPKKk2YokHrEg+vFDYxXIHTCBgiZwSHOoVx/8V3GIBS8/VN6NdVRmg8q1ERtPkMvmOvebsgga4sAj5hls/w==}
+    engines: {node: '>= 4.4.x'}
+    hasBin: true
+
+  numeral@2.0.6:
+    resolution: {integrity: sha512-qaKRmtYPZ5qdw4jWJD6bxEf1FJEqllJrwxCLIm0sQU/A7v2/czigzOb+C2uSiFsa9lBUzeH7M1oK+Q+OLxL3kA==}
+
+  pako@1.0.11:
+    resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
+
+  parse-node-version@1.0.1:
+    resolution: {integrity: sha512-3YHlOa/JgH6Mnpr05jP9eDG254US9ek25LyIxZlDItp2iJtwyaXQb57lBYLdT3MowkUFYEV2XXNAYIPlESvJlA==}
+    engines: {node: '>= 0.10'}
+
+  perfect-scrollbar@1.5.6:
+    resolution: {integrity: sha512-rixgxw3SxyJbCaSpo1n35A/fwI1r2rdwMKOTCg/AcG+xOEyZcE8UHVjpZMFCVImzsFoCZeJTT+M/rdEIQYO2nw==}
+
+  pkcs7@1.0.4:
+    resolution: {integrity: sha512-afRERtHn54AlwaF2/+LFszyAANTCggGilmcmILUzEjvs3XgFZT+xE6+QWQcAGmu4xajy+Xtj7acLOPdx5/eXWQ==}
+    hasBin: true
+
+  popper.js@1.16.1:
+    resolution: {integrity: sha512-Wb4p1J4zyFTbM+u6WuO4XstYx4Ky9Cewe4DWrel7B0w6VVICvPwdOpotjzcf6eD8TsckVnIMNONQyPIUFOUbCQ==}
+    deprecated: You can find the new Popper v2 at @popperjs/core, this package is dedicated to the legacy v1
+
+  probe-image-size@7.5.0:
+    resolution: {integrity: sha512-ietdx4XPgmnzHRZOq1/KtcnsBkL4bRsBe+Szj5Tuq1/KPqDG42OspG1IhJb7vz6Z9pSzhp0J6UPnw6hujJTWoQ==}
+
+  process-nextick-args@2.0.1:
+    resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
+
+  process@0.11.10:
+    resolution: {integrity: sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==}
+    engines: {node: '>= 0.6.0'}
+
+  prr@1.0.1:
+    resolution: {integrity: sha512-yPw4Sng1gWghHQWj0B3ZggWUm4qVbPwPFcRG8KyxiU7J2OHFSoEHKS+EZ3fv5l1t9CyCiop6l/ZYeWbrgoQejw==}
+
+  qrcodejs@1.0.0:
+    resolution: {integrity: sha512-67rj3mMBhSBepaD57qENnltO+r8rSYlqM7HGThks/BiyDAkc86sLvkKqjkqPS5v13f7tvnt6dbEf3qt7zq+BCg==}
+
+  readable-stream@2.3.8:
+    resolution: {integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==}
+
+  safe-buffer@5.1.2:
+    resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
+
+  safer-buffer@2.1.2:
+    resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
+
+  sax@1.8.1:
+    resolution: {integrity: sha512-eeTfYeNqx5qwVmnVcjreqzKR0tI7o/eTIKSEUjD3Wwje1jnjM0tJSvt4uCgn3HuXbBe7gC58sGhMklF6uCSOpQ==}
+    engines: {node: '>=11.0.0'}
+
+  select2-bootstrap-css@1.4.6:
+    resolution: {integrity: sha512-BBsisfivUYjwhj3QdWNS15sBqC/DHoszRC4B3GIzJwMNO1pT1uVvwDm5u2TLXi7oj/3S4vIeQ6yAuMa86d7c9A==}
+
+  select2-bootstrap-theme@0.1.0-beta.10:
+    resolution: {integrity: sha512-gc9Y9yNjkGRqeFmI/pAKyL4maMKH9VKAn62E+uF/hxz8FTmfuKH0sDEGhFhk3f8Jp+emtsDdK1c1nb6S51BV0Q==}
+
+  select2@4.2.0:
+    resolution: {integrity: sha512-wptq1br36O1UHPyXR2QTyqzyCcLUhYy90c+iFNMaotP7raeVAsUQdbHObikYOwC+mHU1hoVFIJwJTagly115TQ==}
+
+  setimmediate@1.0.5:
+    resolution: {integrity: sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==}
+
+  source-map@0.6.1:
+    resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
+    engines: {node: '>=0.10.0'}
+
+  sticky-table-headers@0.1.24:
+    resolution: {integrity: sha512-mCzYWjJGcKinc2Ja4+V3idoxlmhxz7PONtWyTTt0OyzCiGb0AYyVoFIsV3STG/4NFiv5W9dacb+zD4619VwC9g==}
+
+  store@2.0.12:
+    resolution: {integrity: sha512-eO9xlzDpXLiMr9W1nQ3Nfp9EzZieIQc10zPPMP5jsVV7bLOziSFFBP0XoDXACEIFtdI+rIz0NwWVA/QVJ8zJtw==}
+
+  string_decoder@1.1.1:
+    resolution: {integrity: sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==}
+
+  timeago@1.6.7:
+    resolution: {integrity: sha512-FikcjN98+ij0siKH4VO4dZ358PR3oDDq4Vdl1+sN9gWz1/+JXGr3uZbUShYH/hL7bMhcTpPbplJU5Tej4b4jbQ==}
+
+  timepicker@1.15.0:
+    resolution: {integrity: sha512-p21IMbH2a2P7NPu+2u93+TNE2CQdEiK7RE4iYwdPStIq0DxjnWYzhzr/zi50/QWLIN4/WVMktSblnlgVRkvUrA==}
+
+  util-deprecate@1.0.2:
+    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  video.js@8.24.2:
+    resolution: {integrity: sha512-Ya8gFnxWxr/m8YYdOOjOqsAVLtbZ4/RI6Vpqn4KoAFdKBjl8vy5KXF/n7Z4GqPtArBG05/Z71WX6/gZS3HWLbg==}
+    engines: {node: ^22.13.0 || >=24}
+
+  videojs-contrib-quality-levels@4.1.0:
+    resolution: {integrity: sha512-TfrXJJg1Bv4t6TOCMEVMwF/CoS8iENYsWNKip8zfhB5kTcegiFYezEA0eHAJPU64ZC8NQbxQgOwAsYU8VXbOWA==}
+    engines: {node: '>=16', npm: '>=8'}
+    peerDependencies:
+      video.js: ^8
+
+  videojs-font@4.2.0:
+    resolution: {integrity: sha512-YPq+wiKoGy2/M7ccjmlvwi58z2xsykkkfNMyIg4xb7EZQQNwB71hcSsB3o75CqQV7/y5lXkXhI/rsGAS7jfEmQ==}
+
+  videojs-vtt.js@0.15.5:
+    resolution: {integrity: sha512-yZbBxvA7QMYn15Lr/ZfhhLPrNpI/RmCSCqgIff57GC2gIrV5YfyzLfLyZMj0NnZSAz8syB4N0nHXpZg9MyrMOQ==}
+
+  webui-popover@1.2.18:
+    resolution: {integrity: sha512-JIpcJnXXjtjg1/VKIEzLRC8ZEutpMZNY9/uBV8ztZ8Hh2IF7Op31Y55krARiTr9CLqXSyBghr9jPAG0dZFL2cA==}
+
+snapshots:
+
+  '@babel/runtime@7.29.20': {}
+
+  '@fontsource/lato@5.3.1': {}
+
+  '@fontsource/open-sans@5.3.1': {}
+
+  '@fontsource/oswald@5.3.1': {}
+
+  '@types/trusted-types@2.0.7':
+    optional: true
+
+  '@videojs/http-streaming@3.17.6(video.js@8.24.2)':
+    dependencies:
+      '@babel/runtime': 7.29.20
+      '@videojs/vhs-utils': 4.1.3
+      aes-decrypter: 4.0.3
+      global: 4.4.0
+      m3u8-parser: 7.2.1
+      mpd-parser: 1.4.1
+      mux.js: 7.1.1
+      video.js: 8.24.2
+
+  '@videojs/vhs-utils@4.1.3':
+    dependencies:
+      '@babel/runtime': 7.29.20
+      global: 4.4.0
+
+  '@videojs/xhr@2.7.0':
+    dependencies:
+      '@babel/runtime': 7.29.20
+      global: 4.4.0
+      is-function: 1.0.2
+
+  '@xmldom/xmldom@0.8.15': {}
+
+  aes-decrypter@4.0.3:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      '@videojs/vhs-utils': 4.1.3
+      global: 4.4.0
+      pkcs7: 1.0.4
+
+  animate.css@3.7.2: {}
+
+  bootbox@5.5.3(bootstrap@3.4.1)(jquery@3.8.0)(popper.js@1.16.1):
+    dependencies:
+      bootstrap: 3.4.1
+      jquery: 3.8.0
+      popper.js: 1.16.1
+
+  bootstrap-datepicker@1.10.1:
+    dependencies:
+      jquery: 3.8.0
+
+  bootstrap-daterangepicker@2.1.30:
+    dependencies:
+      jquery: 4.1.0
+      moment: 2.31.0
+
+  bootstrap-notify@3.1.3: {}
+
+  bootstrap-switch@3.3.4(bootstrap@3.4.1)(jquery@3.8.0):
+    dependencies:
+      bootstrap: 3.4.1
+      jquery: 3.8.0
+
+  bootstrap@3.4.1: {}
+
+  bxslider@4.2.17: {}
+
+  copy-anything@3.0.5:
+    dependencies:
+      is-what: 4.1.16
+
+  core-util-is@1.0.3: {}
+
+  dayjs@1.11.23: {}
+
+  debug@3.2.7:
+    dependencies:
+      ms: 2.1.3
+    optional: true
+
+  dom-walk@0.1.2: {}
+
+  dompurify@3.5.2:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
+
+  dsmorse-gridster@0.8.0: {}
+
+  errno@0.1.8:
+    dependencies:
+      prr: 1.0.1
+    optional: true
+
+  flatpickr@4.6.13: {}
+
+  floatthead@1.4.5: {}
+
+  font-awesome@4.7.0: {}
+
+  fullcalendar@3.10.5(jquery@3.8.0)(moment@2.31.0):
+    dependencies:
+      jquery: 3.8.0
+      moment: 2.31.0
+
+  global@4.4.0:
+    dependencies:
+      min-document: 2.19.2
+      process: 0.11.10
+
+  graceful-fs@4.2.12:
+    optional: true
+
+  iconv-lite@0.4.24:
+    dependencies:
+      safer-buffer: 2.1.2
+    optional: true
+
+  iconv-lite@0.6.3:
+    dependencies:
+      safer-buffer: 2.1.2
+    optional: true
+
+  immediate@3.0.6: {}
+
+  inherits@2.0.4: {}
+
+  is-function@1.0.2: {}
+
+  is-what@4.1.16: {}
+
+  isarray@1.0.0: {}
+
+  jodit@4.22.3: {}
+
+  jquery-date-range-picker@0.14.4:
+    dependencies:
+      jquery: 4.1.0
+      moment: 2.31.0
+
+  jquery-migrate@3.6.0(jquery@3.8.0):
+    dependencies:
+      jquery: 3.8.0
+
+  jquery-mousewheel@3.2.2:
+    dependencies:
+      jquery: 4.1.0
+
+  jquery-multifile@2.2.2:
+    dependencies:
+      jquery: 3.8.0
+
+  jquery-slimscroll@1.3.8:
+    dependencies:
+      jquery: 4.1.0
+
+  jquery-sticky@1.0.4:
+    dependencies:
+      jquery: 4.1.0
+
+  jquery-textcomplete@1.8.5: {}
+
+  jquery-ui-dist@1.13.2:
+    dependencies:
+      jquery: 3.8.0
+
+  jquery-validation@1.19.5(jquery@3.8.0):
+    dependencies:
+      jquery: 3.8.0
+
+  jquery-visibility@1.0.11:
+    dependencies:
+      jquery: 4.1.0
+
+  jquery@2.2.4: {}
+
+  jquery@3.8.0: {}
+
+  jquery@4.1.0: {}
+
+  jstorage@0.4.8: {}
+
+  jszip@3.10.2:
+    dependencies:
+      lie: 3.3.0
+      pako: 1.0.11
+      readable-stream: 2.3.8
+      setimmediate: 1.0.5
+
+  less@4.9.1:
+    dependencies:
+      copy-anything: 3.0.5
+      parse-node-version: 1.0.1
+    optionalDependencies:
+      errno: 0.1.8
+      graceful-fs: 4.2.12
+      make-dir: 5.1.0
+      mime: 1.6.0
+      needle: 3.5.0
+      probe-image-size: 7.5.0
+      source-map: 0.6.1
+    transitivePeerDependencies:
+      - supports-color
+
+  lie@3.3.0:
+    dependencies:
+      immediate: 3.0.6
+
+  lodash.merge@4.6.2:
+    optional: true
+
+  luckyexcel@1.0.1:
+    dependencies:
+      jszip: 3.10.2
+
+  luckysheet@2.1.13:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      dayjs: 1.11.23
+      flatpickr: 4.6.13
+      jquery: 2.2.4
+      numeral: 2.0.6
+      pako: 1.0.11
+
+  m3u8-parser@7.2.1:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      '@videojs/vhs-utils': 4.1.3
+      global: 4.4.0
+
+  make-dir@5.1.0:
+    optional: true
+
+  malihu-custom-scrollbar-plugin@3.1.5:
+    dependencies:
+      jquery-mousewheel: 3.2.2
+
+  mime@1.6.0:
+    optional: true
+
+  min-document@2.19.2:
+    dependencies:
+      dom-walk: 0.1.2
+
+  moment@2.31.0: {}
+
+  mpd-parser@1.4.1:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      '@videojs/vhs-utils': 4.1.3
+      '@xmldom/xmldom': 0.8.15
+      global: 4.4.0
+
+  ms@2.1.3:
+    optional: true
+
+  mux.js@7.1.1:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      global: 4.4.0
+
+  needle@2.9.1:
+    dependencies:
+      debug: 3.2.7
+      iconv-lite: 0.4.24
+      sax: 1.8.1
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
+  needle@3.5.0:
+    dependencies:
+      iconv-lite: 0.6.3
+      sax: 1.8.1
+    optional: true
+
+  numeral@2.0.6: {}
+
+  pako@1.0.11: {}
+
+  parse-node-version@1.0.1: {}
+
+  perfect-scrollbar@1.5.6: {}
+
+  pkcs7@1.0.4:
+    dependencies:
+      '@babel/runtime': 7.29.20
+
+  popper.js@1.16.1: {}
+
+  probe-image-size@7.5.0:
+    dependencies:
+      lodash.merge: 4.6.2
+      needle: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
+    optional: true
+
+  process-nextick-args@2.0.1: {}
+
+  process@0.11.10: {}
+
+  prr@1.0.1:
+    optional: true
+
+  qrcodejs@1.0.0: {}
+
+  readable-stream@2.3.8:
+    dependencies:
+      core-util-is: 1.0.3
+      inherits: 2.0.4
+      isarray: 1.0.0
+      process-nextick-args: 2.0.1
+      safe-buffer: 5.1.2
+      string_decoder: 1.1.1
+      util-deprecate: 1.0.2
+
+  safe-buffer@5.1.2: {}
+
+  safer-buffer@2.1.2:
+    optional: true
+
+  sax@1.8.1:
+    optional: true
+
+  select2-bootstrap-css@1.4.6: {}
+
+  select2-bootstrap-theme@0.1.0-beta.10: {}
+
+  select2@4.2.0: {}
+
+  setimmediate@1.0.5: {}
+
+  source-map@0.6.1:
+    optional: true
+
+  sticky-table-headers@0.1.24: {}
+
+  store@2.0.12: {}
+
+  string_decoder@1.1.1:
+    dependencies:
+      safe-buffer: 5.1.2
+
+  timeago@1.6.7:
+    dependencies:
+      jquery: 3.8.0
+
+  timepicker@1.15.0:
+    dependencies:
+      jquery: 4.1.0
+
+  util-deprecate@1.0.2: {}
+
+  video.js@8.24.2:
+    dependencies:
+      '@babel/runtime': 7.29.20
+      '@videojs/http-streaming': 3.17.6(video.js@8.24.2)
+      '@videojs/vhs-utils': 4.1.3
+      '@videojs/xhr': 2.7.0
+      aes-decrypter: 4.0.3
+      global: 4.4.0
+      m3u8-parser: 7.2.1
+      mpd-parser: 1.4.1
+      mux.js: 7.1.1
+      videojs-contrib-quality-levels: 4.1.0(video.js@8.24.2)
+      videojs-font: 4.2.0
+      videojs-vtt.js: 0.15.5
+
+  videojs-contrib-quality-levels@4.1.0(video.js@8.24.2):
+    dependencies:
+      global: 4.4.0
+      video.js: 8.24.2
+
+  videojs-font@4.2.0: {}
+
+  videojs-vtt.js@0.15.5:
+    dependencies:
+      global: 4.4.0
+
+  webui-popover@1.2.18: {}

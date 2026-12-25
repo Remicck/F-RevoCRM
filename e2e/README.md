@@ -15,13 +15,13 @@ Playwright 一式は `e2e/` 配下にあります。依存インストールと�
 ```bash
 # 1. 依存をインストール
 cd e2e
-npm install
+pnpm install --frozen-lockfile
 
 # 2. ブラウザ(chromium)をインストール
-npx playwright install chromium
+pnpm exec playwright install chromium
 ```
 
-環境変数はリポジトリルートの `.env` を使います（`e2e/` の npm スクリプトは `../.env` を読みます）。
+環境変数はリポジトリルートの `.env` を使います（`e2e/` の pnpm スクリプトは `../.env` を読みます）。
 
 ```bash
 # リポジトリルートで
@@ -52,13 +52,13 @@ cp .env.example .env
 cd e2e
 
 # 全テスト
-npm run test:e2e
+pnpm test:e2e
 
 # UI モード（ブラウザで対話的に実行）
-npm run test:e2e:ui
+pnpm test:e2e:ui
 
 # 特定モジュールだけ（テスト名でフィルタ）
-npm run test:e2e -- -g "Accounts"
+pnpm test:e2e -g "Accounts"
 ```
 
 初回に `setup`（ログイン認証＋参照先モジュールのシード）が走り、認証状態を
@@ -75,13 +75,13 @@ npm run test:e2e -- -g "Accounts"
 cd e2e
 
 # 新規インストール → E2E 全件
-npm run test:e2e:fresh
+pnpm test:e2e:fresh
 
 # 新規インストール → 対象を絞って E2E（引数は playwright test へそのまま渡す）
-npm run test:e2e:fresh -- tests/0_準備 tests/1_スモーク
+pnpm test:e2e:fresh tests/0_準備 tests/1_スモーク
 
 # 新規インストールと検証だけ（E2E は実行しない）
-SKIP_E2E=1 npm run test:e2e:fresh
+SKIP_E2E=1 pnpm test:e2e:fresh
 ```
 
 `e2e/scripts/fresh-install-local.sh` が以下を行います。開発用のサイト（リポジトリの

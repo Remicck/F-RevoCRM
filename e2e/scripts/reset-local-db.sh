@@ -9,8 +9,8 @@
 #   ローカル環境専用。普段の開発 DB では実行しないこと。
 #
 # 使い方(リポジトリルート or e2e から):
-#   npm run e2e:reset          # 確認プロンプトあり
-#   FORCE=1 npm run e2e:reset  # 確認をスキップ
+#   pnpm e2e:reset          # 確認プロンプトあり
+#   FORCE=1 pnpm e2e:reset  # 確認をスキップ
 #
 # DB 接続情報は config.inc.php から読む。認証情報は dump に焼き込んだ固定値
 #   admin / Admin1234/ / PqllmJsVZ0Kv5ICx  (.env と一致)。
@@ -81,4 +81,4 @@ php setup/migration/run_migration.php --all
 echo "==> キャッシュ再生成 (tabdata / user_privileges)"
 php setup/scripts/RecreateUserFiles.php
 
-echo "==> 完了: クリーンなベースラインに戻しました。'npm run test:e2e' を実行できます。"
+echo "==> 完了: クリーンなベースラインに戻しました。'pnpm test:e2e' を実行できます。"

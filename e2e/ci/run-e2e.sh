@@ -130,16 +130,23 @@ $COMPOSE exec -T php git config --global --add safe.directory /var/www/html
 # CI では platform チェックを無視して lock どおり導入する(実挙動は E2E で担保)。
 $COMPOSE exec -T php composer install --no-interaction --no-progress --optimize-autoloader --ignore-platform-reqs
 
+# CI では pnpm の store をキャッシュできる場所(マウントしたリポジトリ配下)に置く。
+# 未指定なら Dockerfile の既定(コンテナ内)を使う。
+# exec -T には TTY が無く、別の store で入れた node_modules があると作り直しの確認で止まるため CI=true を渡す。
+PNPM_ENV=(-e CI=true)
+if [ -n "${PNPM_CONTAINER_STORE:-}" ]; then
+  PNPM_ENV+=(-e "npm_config_store_dir=${PNPM_CONTAINER_STORE}")
+fi
+
 echo "==> フロントエンド vendor ビルド"
-$COMPOSE exec -T php bash -lc 'npm ci --no-audit --no-fund && npm run build'
+$COMPOSE exec -T "${PNPM_ENV[@]}" php bash -lc 'pnpm install --frozen-lockfile && pnpm build'
 
 echo "==> web-components ビルド"
-# package-lock.json は package.json と同期済みなので npm ci で lock どおりに入れる。
-# npm install だと解決結果が実行ごとに変わり、ローカルと CI で別の成果物になる
+# pnpm-lock.yaml どおりに入れる(--frozen-lockfile)。
+# 解決結果が実行ごとに変わると、ローカルと CI で別の成果物になる
 # (2026-08-26: ローカルの node_modules が vite 5 のまま古く、CI は vite 8 でビルドしており
 #  成果物が 458KB / 496KB と食い違っていた。カレンダーの CI 失敗調査で判明)。
-# 再現性のため lock 固定にする。
-$COMPOSE exec -T php bash -lc 'cd assets/react-web-components && npm ci --no-audit --no-fund && npm run build'
+$COMPOSE exec -T "${PNPM_ENV[@]}" php bash -lc 'cd assets/react-web-components && pnpm install --frozen-lockfile && pnpm build'
 
 echo "==> migration 適用 (スキーマ最新化)"
 $COMPOSE exec -T php php setup/migration/run_migration.php --all
@@ -167,7 +174,7 @@ echo "==> Playwright 実行"
 #  - matrix の CustomView 系 8 ケースは CI では生成しない(matrix.spec.ts の CI_SKIP_CASES)。
 #    実測でマトリクス CPU 時間の 68% を占めており、CustomView 自体は 3-04_リスト が担保する。
 #  - フル版(全 spec・matrix 全 29 モジュール・admin 一式・fr.common 17 モジュール 等)は
-#    ローカルの `cd e2e && npm run test:e2e`(E2E_SCOPE 未設定)で実行する運用。
+#    ローカルの `cd e2e && pnpm test:e2e`(E2E_SCOPE 未設定)で実行する運用。
 #  - CI のサブセットを増減したい場合はこの CI_SPECS と matrix.spec.ts の CI_SAMPLE_MODULES を編集する。
 CI_SPECS=(
   tests/0_準備/auth.setup.ts
@@ -224,10 +231,10 @@ CI_GREP_INVERT='管理: モジュール管理'
   cd e2e
   # lock 固定で入れる(web-components と同じ理由: 実行ごとに解決結果が変わると
   #  ローカルと CI で Playwright のバージョンがずれ、再現性が失われる)。
-  npm ci --no-audit --no-fund
+  pnpm install --frozen-lockfile
   # ubuntu-latest は Chromium の必要ライブラリを概ね同梱しており、ブラウザバイナリは
   # actions/cache 済みのため --with-deps(apt) は付けない(毎回の apt を省略)。
-  npx playwright install chromium
+  pnpm exec playwright install chromium
   RC=0
 
   # 1段目: 通常の並列実行(workers は playwright.config.ts の CI 設定 = 4)。
@@ -237,7 +244,7 @@ CI_GREP_INVERT='管理: モジュール管理'
   E2E_USER_NAME="$E2E_USER_NAME" \
   E2E_USER_PASSWORD="$E2E_USER_PASSWORD" \
   E2E_USER_ACCESSKEY="$E2E_USER_ACCESSKEY" \
-    npx playwright test "${CI_SPECS[@]}" --grep-invert "$CI_GREP_INVERT" || RC=1
+    pnpm exec playwright test "${CI_SPECS[@]}" --grep-invert "$CI_GREP_INVERT" || RC=1
 
   # 2段目: 単独実行が必要な spec。空のときは実行しない
   # (空配列を渡すと絞り込み無し = 全 spec 実行になってしまうため)。
@@ -250,7 +257,7 @@ CI_GREP_INVERT='管理: モジュール管理'
     E2E_USER_NAME="$E2E_USER_NAME" \
     E2E_USER_PASSWORD="$E2E_USER_PASSWORD" \
     E2E_USER_ACCESSKEY="$E2E_USER_ACCESSKEY" \
-      npx playwright test "${CI_SERIAL_SPECS[@]}" --workers=1 --reporter=list,github,json || RC=1
+      pnpm exec playwright test "${CI_SERIAL_SPECS[@]}" --workers=1 --reporter=list,github,json || RC=1
   fi
 
   exit $RC

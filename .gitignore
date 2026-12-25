@@ -43,6 +43,7 @@ compose.override.yaml
 
 # for root frontend vendor assets
 /node_modules
+.pnpm-store/
 /public/vendor/*
 !/public/vendor/.gitkeep
 
