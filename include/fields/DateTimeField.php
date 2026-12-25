@@ -274,6 +274,8 @@ class DateTimeField {
 			// create datetime object for given time in source timezone
 			$sourceTimeZone = new DateTimeZone($sourceTimeZoneName);
 			if($time == '24:00') $time = '00:00';
+			// PHP 8.5.14 から空白だけの文字列は例外になる。以前の挙動(現在時刻)に揃える
+			if(is_string($time) && trim($time) === '') $time = 'now';
 			$myDateTime = new DateTime($time, $sourceTimeZone);
 
 			// convert this to target timezone using the DateTimeZone object
